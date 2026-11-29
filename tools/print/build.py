@@ -360,8 +360,9 @@ p{margin:0 0 5pt;text-align:justify}
 /* chapter opening: the chapter picture with its title, then its topics */
 /* chapter cover: a page of its own (owner, 29 Nov 2026) */
 .cov{height:262mm;display:flex;flex-direction:column;break-after:page}
-.cov .ctop{display:flex;align-items:center;gap:3.5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
-.cov .ctop img{width:15mm;height:15mm}
+.cov .ctop{display:flex;align-items:center;justify-content:space-between;gap:5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
+.cov .ctop img{height:19mm;width:auto}
+.cov .ctop div{text-align:right}
 .cov .ctop b{font:800 11pt/1.1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .cov .ctop span{display:block;font:500 8pt Inter,sans-serif;color:var(--muted);margin-top:.8mm;letter-spacing:.04em}
 .cov .cno{margin:11mm 0 0;font:800 10pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ch)}
@@ -482,10 +483,10 @@ def build(chs):
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
         h = ['<section class="chap c%d" style="%s">' % (ch, COL.get(str(ch), ''))]
         many = len(tps) > 5
-        h.append('<section class="cov"%s><div class="ctop"><img src="%slogo3.webp" alt=""><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
+        h.append('<section class="cov"%s><div class="ctop"><img src="../../ishrah/img/mr/logo-smra.webp" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
                  '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
-                 ' style="--cc:2"' if many else '', IMG, ch, html.escape(info['name']), cover,
+                 ' style="--cc:2"' if many else '', ch, html.escape(info['name']), cover,
                  ''.join('<li><i>%s</i><span>%s<small>%s</small></span><em data-pg="%s"></em></li>' % (t['no'], html.escape(t['title']), '' if many else html.escape(t.get('sub', '')), t['no']) for t in tps), ch))
         for t in tps:
             if t['id'] not in topics:
