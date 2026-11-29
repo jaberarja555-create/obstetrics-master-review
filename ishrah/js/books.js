@@ -259,21 +259,3 @@
     loadBookFeedback(main, name === 'books' && /\/comments$/.test(arg)).catch(function () {});
   };
 })();
-/* book cards without empty rows (owner, 29 Nov 2026: «a lot of empty spaces in the cards; you don't need to put everything on its own line»):
-   the stars + Rate move under the authors beside the cover, and «Open the book» joins Like · Comment · Share · Report in one bottom row */
-(function () {
-  function tidy(card) {
-    if (!card || card.dataset.tidy === '2') return;
-    var tx = card.querySelector('.bk-tx'), fb = card.querySelector('.bk-feedback'), rate = fb && fb.querySelector('.fv-rate'), acts = fb && fb.querySelector('.fv-acts');
-    if (!tx || !rate || !acts) return;
-    var after = tx.querySelector('.bk-authors') || tx.querySelector('h2');
-    rate.classList.add('bk-rate'); after.insertAdjacentElement('afterend', rate);
-    var open = tx.querySelector('.bk-read'); if (open) { open.classList.add('bk-open'); acts.insertBefore(open, acts.firstChild); }
-    card.dataset.tidy = '2'; card.classList.add('bk-tidy');
-  }
-  function all(root) { Array.prototype.forEach.call((root || document).querySelectorAll('.bk-card'), tidy); }
-  new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) { var t = list[i].target; if (t.closest) { var c = t.closest('.bk-card'); if (c) tidy(c); else if (t.querySelector && t.querySelector('.bk-card')) all(t); } }
-  }).observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(all, 0);
-})();

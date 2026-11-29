@@ -3084,17 +3084,32 @@ html body .bkp2 .bkp-bar{flex:1 1 90px;height:5px;border-radius:3px;background:#
 html body .bkp2 .bkp-bar i{display:block;height:100%;background:#0b6b5c;border-radius:3px}
 html body .bkp2 b{font-size:12px;color:#0b6b5c}html body .bkp2 small{flex-basis:100%;font-size:11.5px;color:#6c817c}
 html body .bk-card .bk-authors{font-size:12.5px!important}
-/* tidy book cards */
-html body .bk-card.bk-tidy .bk-tx{gap:3px}
-html body .bk-card.bk-tidy .bk-rate{display:flex!important;margin:2px 0 4px!important;padding:0!important;border:0!important;background:none!important;height:auto!important}
-html body .bk-card.bk-tidy .bk-rate .library-rating{padding:0!important;background:none!important}
-html body .bk-card.bk-tidy .bk-chips{flex-wrap:nowrap;overflow:hidden;gap:4px;margin:3px 0 0}
-html body .bk-card.bk-tidy .bk-chips span{font-size:10.5px;padding:1px 7px;flex:none}
-html body .bk-card.bk-tidy .bk-progress.bkp2{margin:4px 0 0}
-html body .bk-card.bk-tidy .bk-feedback{margin-top:10px!important;padding-top:10px!important}
-html body .bk-card.bk-tidy .feed-votes{gap:0!important}
-html body .bk-card.bk-tidy .fv-stats:not(:has(.rx-n:not(:empty))):not(:has(.feed-comment:not(.zero))){display:none!important}
-html body .bk-card.bk-tidy .fv-acts{display:flex!important;gap:6px!important;margin:0!important;border:0!important;padding:0!important}
-html body .bk-card.bk-tidy .fv-acts .bk-open{flex:1 1 auto;margin:0!important;min-height:40px;justify-content:center}
-html body .bk-card.bk-tidy .fv-acts .fv-btn{flex:none!important;width:40px;min-width:40px;height:40px;padding:0!important;justify-content:center}
-html body .bk-card.bk-tidy .fv-acts .fv-btn>span,html body .bk-card.bk-tidy .fv-acts .fv-btn .rx-l{display:none!important}
+/* book cards laid out by the stylesheet only (owner, 29 Nov 2026: no empty rows; the first try moved elements and broke when the
+   like / comment bar was redrawn). The text column and the feedback bar dissolve into the card's grid: everything stays where the app draws it. */
+html body .bk-card{display:grid!important;grid-template-columns:minmax(92px,32%) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:none!important;column-gap:12px!important;row-gap:3px!important;align-items:start!important;align-content:start!important}
+html body .bk-card>.bk-cv{grid-column:1!important;grid-row:1 / span 8!important;align-self:start;width:100%!important;height:auto!important;margin:0!important}
+html body .bk-card>.bk-cv img{width:100%!important;height:auto!important}
+html body .bk-card .bk-tx,html body .bk-card .bk-feedback,html body .bk-card .bk-feedback .feed-votes{display:contents!important}
+html body .bk-card .bk-tx>*,html body .bk-card .fv-rate{grid-area:auto;grid-column:2!important;margin:0!important;min-width:0}
+html body .bk-card .bk-subject{order:1;justify-self:start}
+html body .bk-card .bk-tx>h2{order:2}
+html body .bk-card .bk-authors{order:3}
+html body .bk-card .fv-rate{order:4;display:flex!important;padding:0!important;border:0!important;background:none!important;height:auto!important;justify-content:flex-start!important}
+html body .bk-card .fv-rate .library-rating{padding:0!important;background:none!important}
+html body .bk-card .bk-chips{order:5;flex-wrap:wrap;gap:4px}
+html body .bk-card .bk-chips span{font-size:10.5px;padding:1px 7px}
+html body .bk-card .bk-tx>[data-bk-progress],html body .bk-card .bk-tx>.bk-progress{order:6}
+html body .bk-card .bk-tx>[data-bk-progress]:empty{display:none}
+html body .bk-card .bk-progress.bkp2{margin:2px 0 0!important}
+html body .bk-card .bk-tx>.bk-read{order:7;justify-self:start;margin-top:4px!important;width:auto!important;white-space:nowrap}
+html body .bk-card .fv-stats{order:8;grid-column:1 / -1!important;margin:6px 0 0!important}
+html body .bk-card .fv-stats:not(:has(.rx-n:not(:empty))):not(:has(.feed-comment:not(.zero))){display:none!important}
+html body .bk-card .fv-acts{order:9;grid-column:1 / -1!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px!important;margin:10px 0 0!important;padding:10px 0 0!important;border-top:1px solid #e3ebe9!important}
+html body .bk-card .fv-acts .fv-btn{width:auto!important;min-width:0!important;height:40px;padding:0!important;justify-content:center}
+html body .bk-card .fv-acts .fv-btn>span,html body .bk-card .fv-acts .fv-btn .rx-l{display:none!important}
+html body .bk-card .feed-comment-panel{order:10;grid-column:1 / -1!important}
+html body .bk-card .bk-tx>div:empty{display:none}
+html body .bk-card .fv-rate,html body .bk-card .fv-rate>.library-rating{grid-column:2!important;grid-row:auto!important;order:4!important;justify-self:start}
+html body .bk-card .fv-stats{grid-row:auto!important}
+html body .bk-card .fv-acts,html body .bk-card .feed-comment-panel{grid-row:auto!important}
+html body .bk-card .fv-rate>.library-rating{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;margin:0!important}
