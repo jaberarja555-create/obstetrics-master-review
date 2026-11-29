@@ -233,6 +233,19 @@
   }
   /* The shelf sits between the library filters and uploaded files. */
   var r0 = IS.onRoute;
+  /* My Library shows only the study space's own books (owner, 29 Nov 2026: «in library show only related contents of the specific section»):
+     the three Master Review books in Medicine → Clinical, the HO Guide and the Permanent Exam in Medicine → House Officer, none elsewhere */
+  function shelfForSection(main) {
+    var sh = main.querySelector('.bk-shelf'); if (!sh) return;
+    var sec = IS.mySection && IS.mySection(), spec = IS.SPEC, sid = sec && sec.id;
+    var keep = spec !== 'medicine' ? [] : sid === 'clinical' ? ['master'] : sid === 'house' ? ['ho', 'exam'] : [];
+    Array.prototype.forEach.call(sh.querySelectorAll('.bk-card'), function (c) {
+      var kind = c.classList.contains('ho-book') ? 'ho' : c.classList.contains('exam-book') ? 'exam' : c.hasAttribute('data-master-book') ? 'master' : '';
+      if (keep.indexOf(kind) < 0) c.remove();
+    });
+    if (!sh.querySelector('.bk-card')) sh.remove();
+    else { var h = sh.querySelector('header h2'); if (h && sid === 'house') h.textContent = '📚 ' + A('أدوات طبيب الامتياز', 'House Officer tools'); }
+  }
   IS.onRoute = function (name, arg, main) {
     if (r0) try { r0.apply(this, arguments); } catch (e) {}
     if (name !== 'library' && name !== 'books') return;
@@ -243,6 +256,7 @@
       if (at) at.insertAdjacentHTML('afterbegin', IS.booksShelf());
       else if (title) title.insertAdjacentHTML('afterend', IS.booksShelf());
     }
+    if (name === 'library') shelfForSection(main);
     loadBookFeedback(main, name === 'books' && /\/comments$/.test(arg)).catch(function () {});
   };
 })();

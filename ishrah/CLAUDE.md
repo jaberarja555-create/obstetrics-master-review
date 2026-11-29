@@ -1925,3 +1925,6 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   is typed. Fake-server test, 3 s per reply: Home in 0.2 s for a student and an admin (was 3.2 s); Control still shows the 2-step screen.
 - **Ratings (owner, 29 Nov 2026):** stars only everywhere (no score, no number of ratings, no grade word: .gnum/.gcount/.gtitle hidden, overriding
   the earlier «score beside the stars» rules), and a small «قيّم / Rate» pill (`data-rl`, «✓ قيّمت / ✓ Rated» once rated; «Your rating» beside the average stars confused the owner) on every star button.
+- **My Library by section (owner, 29 Nov 2026):** the books shelf shows only the study space's own books (books.js `shelfForSection`): Medicine →
+  Clinical = Surgery / Pediatric / Obstetrics Master Review; Medicine → House Officer = HO Guide + Permanent Exam (shelf titled «House Officer
+  tools»); every other section and speciality has no shelf. Uploaded library files were already limited to the space (`IS.studyScope`).
