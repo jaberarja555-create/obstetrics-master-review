@@ -3066,3 +3066,11 @@ html body .mrh .feed-card.feed-ho [data-ho-fb]>.feed-votes{border-top:0!importan
 .xpl em{position:absolute;top:-9px;inset-inline-end:10px;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:#e9c46a;color:#3d2c00}
 .xpl:has(input:checked){border-color:#313a3b;background:#eff1f0;box-shadow:0 0 0 2px rgba(49,58,59,.18)}
 :root[data-theme=dark] .xpl{background:#1b1e1f;border-color:#373d3c}:root[data-theme=dark] .xpl-n,:root[data-theme=dark] .xpl-p{color:#edeeee}
+
+/* ratings (owner, 29 Nov 2026): only the stars — no score, no number of ratings, no grade word — and a small «Rate» pill where people can rate */
+html body .gnum,html body .gcount,html body .gtitle,
+html body .mrh .feed-card .feed-stars .library-rating .gnum,html body .mrh .feed-card .feed-stars .library-rating .gcount{display:none!important}
+html body button.library-rating{display:inline-flex!important;align-items:center;gap:6px}
+html body button.library-rating::after{content:attr(data-rl);display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font:700 11px/1.5 Cairo,Poppins,sans-serif;
+  color:#35413f;background:#eaedec;border:1px solid #cbd1cf;white-space:nowrap}
+:root[data-theme=dark] html body button.library-rating::after,:root[data-theme=dark] body button.library-rating::after{color:#bec7c4;background:#212625;border-color:#3b4241}

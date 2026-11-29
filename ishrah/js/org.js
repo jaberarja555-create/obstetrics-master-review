@@ -457,9 +457,13 @@
     return String((((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3]) % 1e6).padStart(6, '0'); }
   async function totpOk(secret, code) { var s = Math.floor(Date.now() / 30000); for (var d = -1; d <= 1; d++) if (await totp(secret, s + d) === String(code).trim()) return true; return false; }
   var MFA = DB.live ? {
-    state: async function () { var sb = DB.sb, a = (await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data || {}, f = ((await sb.auth.mfa.listFactors()).data || {}).totp || []; var v = f.filter(function (x) { return x.status === 'verified'; })[0]; return { on: !!v, factor: v && v.id, aal2: a.currentLevel === 'aal2' }; },
+    /* read from the saved login, with no call to the server (owner, 29 Nov 2026: the app waited at opening; listFactors asked the server while
+       holding the sign-in lock, so every other request of an admin waited behind it on a slow network) */
+    state: async function () { var sb = DB.sb, a = (await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data || {}, ses = ((await sb.auth.getSession()).data || {}).session;
+      var f = ((ses && ses.user && ses.user.factors) || []).filter(function (x) { return x.status === 'verified' && (x.factor_type || 'totp') === 'totp'; })[0];
+      return { on: a.nextLevel === 'aal2' || !!f, factor: f && f.id, aal2: a.currentLevel === 'aal2' }; },
     enroll: async function () { var r = await DB.sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Ishrah Li ' + Date.now() }); if (r.error) throw r.error; return { id: r.data.id, qr: r.data.totp.qr_code, secret: r.data.totp.secret }; },
-    verify: async function (factor, code) { var c = await DB.sb.auth.mfa.challenge({ factorId: factor }); if (c.error) throw c.error; var v = await DB.sb.auth.mfa.verify({ factorId: factor, challengeId: c.data.id, code: code }); if (v.error) throw v.error; return true; }
+    verify: async function (factor, code) { if (!factor) { var lf = ((await DB.sb.auth.mfa.listFactors()).data || {}).totp || []; factor = (lf.filter(function (x) { return x.status === 'verified'; })[0] || {}).id; } var c = await DB.sb.auth.mfa.challenge({ factorId: factor }); if (c.error) throw c.error; var v = await DB.sb.auth.mfa.verify({ factorId: factor, challengeId: c.data.id, code: code }); if (v.error) throw v.error; return true; }
   } : {
     state: async function () { var p = await DB.one('profiles', uid()); return { on: !!(p && p.mfa_on), factor: 'local', aal2: sessionStorage.getItem('ish-aal2-' + uid()) === '1' }; },
     enroll: async function () { var a = new Uint8Array(20); crypto.getRandomValues(a); var s = ''; a.forEach(function (x) { s += B32[x & 31]; }); await DB.upd('profiles', uid(), { mfa_secret: s }); return { id: 'local', secret: s, uri: 'otpauth://totp/Ishrah%20Li:' + encodeURIComponent(me().name) + '?secret=' + s + '&issuer=Ishrah%20Li' }; },

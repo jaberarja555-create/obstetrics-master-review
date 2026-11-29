@@ -1918,3 +1918,10 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
 - **Permanent Exam question screen on one screen (28 Nov 2026):** the question card sits in `.qpanel` sized by `fitQ()` between the labels and the
   bottom buttons and scrolls inside itself (long stems, explanations); the top band is hidden while a test runs. Scan (scratchpad exall.js): Home,
   Exams, Subjects, Progress, More, 15 questions before and after answering, Result — nothing scrolls at 360×640, 390×740, 412×915.
+- **Opening without waiting (owner, 29 Nov 2026: «why this delay in opening the SMRA app»):** core.js `quickStart()` opens at once from the
+  saved account (`ish-me`, same user as the saved session) and lists (`ish-base`); the server's answer refreshes them in the background and the page
+  redraws only if something changed (`quickSig`). Admin accounts waited a full round trip because the 2-step check (org.js MFA.state) called
+  `listFactors` (server) inside the sign-in lock; it now reads the level and factors from the saved login, and asks the server only when a code
+  is typed. Fake-server test, 3 s per reply: Home in 0.2 s for a student and an admin (was 3.2 s); Control still shows the 2-step screen.
+- **Ratings (owner, 29 Nov 2026):** stars only everywhere (no score, no number of ratings, no grade word: .gnum/.gcount/.gtitle hidden, overriding
+  the earlier «score beside the stars» rules), and a small «قيّم / Rate» pill (`data-rl`, «تقييمك / Your rating» once rated) on every star button.

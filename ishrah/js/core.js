@@ -1123,6 +1123,20 @@
   IS.SUB.search = function (d) { IS.go('search/' + encodeURIComponent(d.q || '')); };
 
   /* ---------- start ---------- */
+  function quickSig() { return JSON.stringify([IS.ME ? [IS.ME.id, IS.ME.team, IS.ME.name, IS.ME.photo, IS.ME.status] : null, !!IS.LEC, (IS.CATS || []).length, (IS.SPECS || []).length, (IS.SUBJ || []).length]); }
+  function quickStart() {
+    try {
+      if (!localStorage.getItem('ish-base')) return '';
+      var cached = JSON.parse(localStorage.getItem('ish-me') || 'null'), sess = null;
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { sess = JSON.parse(localStorage.getItem(k) || 'null'); break; } }
+      var uid = sess && (sess.user ? sess.user.id : sess.currentSession && sess.currentSession.user && sess.currentSession.user.id);
+      if (uid && !(cached && cached.uid === uid && cached.me)) return '';   /* a session without its saved account: wait for the server */
+      restoreBase();
+      if (!IS.CATS || !IS.CATS.length) return '';
+      if (uid) { IS.ME = cached.me; IS.LEC = cached.lec; }
+      return quickSig();
+    } catch (e) { return ''; }
+  }
   IS.start = async function () {
     var googleReturn = DB.live ? googleRedirectResult() : null;
     var googleSuccess = googleReturn && !googleReturn.failed;
@@ -1138,7 +1152,12 @@
         googleReturn.boot = boot.catch(function () {});
         resumeSignIn(googleReturn).catch(IS.fail);
       }
-      var slow = await Promise.race([boot.then(function () { return false; }, function () { return false; }), new Promise(function (ok) { setTimeout(function () { ok(true); }, 8000); })]);
+      /* open at once from what this device saved (owner, 29 Nov 2026: «why this delay in opening the SMRA app»): the account and the app's lists
+         saved last time are shown straight away, and the server's answer refreshes them in the background (one redraw only if something
+         changed). Only a first opening, a different account or a sign-in from Google waits for the server. */
+      var quick = !googleSuccess && quickStart();
+      if (quick) boot.then(function () { if (!signInFlow && quickSig() !== quick) return IS.route(); }).catch(IS.fail);
+      var slow = quick ? false : await Promise.race([boot.then(function () { return false; }, function () { return false; }), new Promise(function (ok) { setTimeout(function () { ok(true); }, 8000); })]);
       if (slow) { restoreBase(); boot.then(function () { if (!signInFlow) return IS.route(); }).catch(IS.fail); }
     }
     IS.beat();
