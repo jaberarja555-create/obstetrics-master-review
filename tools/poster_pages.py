@@ -7,7 +7,7 @@ HASDR=bool(glob.glob('content/pages/*_y00_drcover.html'))   # Obstetric drugs ar
 if HASDR: DRF,DRN=fpath('y00_drcover')
 m=json.load(open('content/meta.json'))
 def top():
-  return ('<div class="cvtop"><img class="cvseal" src="img/logo3.webp" alt=""><div class="cvbook"><b>OBSTETRICS</b><span>Master Review</span></div>'
+  return ('<div class="cvtop"><img class="cvseal" src="img/smra-mark.webp" alt=""><div class="cvbook"><b>OBSTETRICS</b><span>Master Review</span></div>'
           '<div class="cvtag">Student Master Note Series · 4th edition · 2026</div></div>')
 bot='<div class="cvbot"><span>Obstetrics Master Review</span><i></i><span>4th edition · 2026</span></div>'
 VARS='--ch:#1f4e8c;--ch-dark:#0e2547;--ch-mid:#4f7ab8;--ch-tint:#e6edf6;--ch-line:#d6e0ef;--ch-line2:#e8eef6;overflow:hidden'

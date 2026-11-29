@@ -130,6 +130,10 @@ Last work: features ported from the Pediatrics book (see "Ported from the Pediat
 ## Less AI look (owner, 7 Nov 2026: students distrust a book that looks AI-made)
 - New cover `assets/img/cover4.jpg` (shown as cover5.jpg: trimmed and resized to the page shape 816×1152, fills page 1 with no blurred edges) (owner's navy/gold design). The app now follows the cover: every purple of the app shell was shifted to the
   cover's navy hue (same lightness), gold kept; chapter colours unchanged (chapter 2 keeps its purple), "Distinguishing features" box stays purple.
+- **SMRA emblem in the book (owner, 29 Nov 2026: «I see the old logo on pages such as the authors… change it in the app too»):** the round OB
+  seal `logo3.webp` is replaced by the SMRA emblem `assets/img/smra-mark.webp` (from ishrah/img/mr) on the front-matter banners (`.toc-h::after`,
+  `.au-ban::after`), the Reviewers line, the chapter covers and the Rapid Review cover/band (pages + tools/chapter_covers.py, tools/poster_pages.py,
+  `img.cvseal/.smseal/.blogo/.rrlogo{object-fit:contain}`). The app icons and v2_logo are unchanged.
 - New flat seal `assets/img/logo3.webp` (navy disc, gold rings, OBSTETRICS / OB / 4TH EDITION / MASTER REVIEW in Inter, drawn as SVG, no AI art);
   icons in site_static rebuilt from it. logo2.webp is no longer used.
 - Chapter covers (tools/chapter_covers.py): the owner's new still-life picture `assets/img/chcov<n>.jpg` when it exists (header band with garbled AI text cut off), otherwise a typographic panel with the big outlined chapter number (`.cvart`). All 7 chapter covers done (picture box follows the picture shape, max 420 px high); chapter 7 uses the Home OSCE banner picture (ban7, owner), its teal left fade cut off, shown from the top.
