@@ -467,8 +467,9 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
 /* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple»; then «the yellow one is bad»):
-   scenario light green (owner, same day), clinical picture maroon, distinguishing steel blue, trap rust, protocol slate, local practice taupe */
-.box.case{--bc:#4caf6e}.box.pic{--bc:#8c2f39}.box.dif{--bc:#2f6690}.box.trap{--bc:#b4471f}.box.guide{--bc:#3f4d5f}.box.next{--bc:#2f6690}.box.loc{--bc:#6b5a48}.box.core{--bc:var(--ch-dark)}
+   (owner, same day: «distinguishing, pseudocyesis, hospital protocol bar colours I didn't like»): scenario light green, clinical picture maroon, distinguishing apricot, trap light red, protocol teal, key points periwinkle;
+   older note: distinguishing steel blue, trap rust, protocol slate, local practice taupe */
+.box.case{--bc:#4caf6e}.box.pic{--bc:#8c2f39}.box.dif{--bc:#e8892b}.box.trap{--bc:#d64545}.box.guide{--bc:#1a9a9a}.box.next{--bc:#2b8fd6}.box.loc{--bc:#6b5a48}.box.core{--bc:#5a6fd6}
 /* design A (owner, 29 Nov 2026: shown A band / B edge / C tag, chose A): a full-width colour band on top with the title in white, the
    box white with a fine border, the text inside black */
 .box{background:#fff!important;padding:0 0 2.2mm!important;border:.6pt solid #cfcac4;border-radius:2mm;overflow:hidden}
