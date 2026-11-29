@@ -830,7 +830,7 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   and the title in black; a soft border in a tint of the colour.
   Owner's colour choice (same day): title bars light blue (tab #5b9bd5 with a white number, bar #e4f0fa; `--tb` / `--tbl`), clinical scenario
   light green (#4caf6e: light green bar, green arrow). Table header rows are in the same light blue (`--tbl`, blue top rule 1.4 pt, owner: «the table bars
-  look grey»), row lines a soft blue-grey. A tap meaning
+  look grey»); every cell has a visible 0.55 pt blue-grey grid line (#a9bccf; owner: «lines inside tables must be visible»). A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).

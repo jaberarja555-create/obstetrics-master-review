@@ -564,7 +564,11 @@ ul.b>li::before{background:#57534e}
 /* table header bars in the light blue of the title bars (owner, 29 Nov 2026: «the table bars look grey, use something better») */
 table.t{border-top:1.4pt solid var(--tb);border-bottom:.9pt solid var(--tb)}
 table.t th{background:var(--tbl);color:#1c1917;border-bottom:.7pt solid var(--tb)}
-table.t td{border-bottom-color:#dfe8f1}
+/* a visible grid so every cell is clearly divided (owner, 29 Nov 2026: «lines inside tables must be visible») */
+table.t th,table.t td{border:.55pt solid #a9bccf!important}
+table.t th{border-top:1.4pt solid var(--tb)!important;border-bottom:.8pt solid var(--tb)!important}
+table.t tr:last-child td{border-bottom:.9pt solid var(--tb)!important}
+table.t td[rowspan]{border-left:.55pt solid #a9bccf}
 table.t td.hl{color:#1c1917}
 .ladder .st{background:#f5f5f4;border-left-color:#d6d3d1}
 .ladder .st.dark{border-left-color:#44403c}
