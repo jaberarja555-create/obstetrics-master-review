@@ -14,7 +14,8 @@ window.paginate = function () {
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
   const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
   const used = (pg) => { const l = pg.lastElementChild; if (!l) return 0; return l.getBoundingClientRect().bottom + parseFloat(getComputedStyle(l).marginBottom || 0) - pg.getBoundingClientRect().top; };
-  const fits = (pg) => pg.scrollHeight <= H + 1 && used(pg) <= H + 1;
+  // the last block's own bottom margin may fall below the foot (it is space, not ink)
+  const fits = (pg) => { const top = pg.getBoundingClientRect().top; let m = 0; for (const c of pg.children) m = Math.max(m, c.getBoundingClientRect().bottom - top); return m <= H + 1; };
   const isHead = (b) => b.matches('.tt,.tsub,h2,h3,h4');
   const isText = (b) => !isHead(b) && b.matches('p,ul,ol,table.t,.box.brk,.abl,.gll');
   const keepNext = (b, nx) => isHead(b) || (!!nx && b.matches('p') && nx.matches('table,ul,ol,.ladder') && b.textContent.length < 260);

@@ -101,7 +101,8 @@ class Terms:
 
     def full(self, data):
         t = (data or '').split(':')[0].strip()
-        return t
+        # a meaning that has its own brackets is written with a comma, so the text never shows «((…))»
+        return re.sub(r'\s*\(([^()]*)\)', r', \1', t)
 
     def lower_first(self, t):
         if len(t) > 1 and t[0].isupper() and t[1].islower():
@@ -350,18 +351,16 @@ def tidy_boxes(root):
         to = r.find(class_='to')
         if to is not None and not r.find(class_='ld'):
             to.insert_before(BeautifulSoup('<i class="ld"></i>', 'html.parser'))
+    # clinical picture (owner, 29 Nov 2026: the chips and lists looked distorted): one layout for every card: the findings as one
+    # line of text joined by «+», the answer under them after an arrow, all in black
     for eq in root.select('.eq'):
         kids = [k for k in eq.children if isinstance(k, Tag)]
         parts = [k for k in kids if 'c' in k.get('class', [])]
         ans = next((k for k in kids if 'ans' in k.get('class', [])), None)
         if not parts or ans is None:
             continue
-        if len(parts) <= 3 and sum(len(k.get_text(' ', strip=True)) for k in parts) <= 52:
-            eq['class'] = eq.get('class', []) + ['eqh']
-            continue
-        rows = ''.join('<div class="er"><i>%s</i><span class="c">%s</span></div>' % ('' if n == 0 else '+', k.decode_contents()) for n, k in enumerate(parts))
-        rows += '<div class="er ea"><i>=</i><span class="ans">%s</span></div>' % ans.decode_contents()
-        eq.replace_with(BeautifulSoup('<div class="eqv">%s</div>' % rows, 'html.parser'))
+        line = ' <i>+</i> '.join('<span>%s</span>' % k.decode_contents() for k in parts)
+        eq.replace_with(BeautifulSoup('<div class="eqs"><div class="eqf">%s</div><div class="eqa">%s</div></div>' % (line, ans.decode_contents()), 'html.parser'))
 
 
 def size_pictures(root):
@@ -459,14 +458,15 @@ p:has(+table.t.long){break-after:avoid}
 .newpage{break-before:page}
 table.t td[rowspan]{border-left:.4pt solid var(--line)}
 /* light print (owner, 29 Nov 2026: the printer: fewer colours; «light colours, especially fewer solid bars and heavy areas, but keep the
-   design»): no solid colour fills; topic number, box title tags, answer tags and picture letters are outlined in their colour; picture
-   labels are white tags with dark text; table rules thinner, header rows the lightest tint */
+   design»): topic number and picture letters outlined, picture labels white with dark text, table rules thinner, header rows the lightest
+   tint; box title bars stay filled in their colour (owner: «leave these in nice design»), everything inside a box is black */
 /* boxes: only the title tag is coloured */
 .box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
 .box.brk{break-inside:auto}
-.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--bc,var(--ch));background:#fff;border:.8pt solid var(--bc,var(--ch));padding:.8mm 2mm;border-radius:1mm;margin:0 0 2mm}
+.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
-.box.case{--bc:#0f766e}.box.pic{--bc:#15803d}.box.dif{--bc:#6d28d9}.box.trap{--bc:#c2410c}.box.guide{--bc:#1d4ed8}.box.next{--bc:#0369a1}.box.loc{--bc:#4d7c0f}.box.core{--bc:var(--ch)}
+/* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple») */
+.box.case{--bc:#22406a}.box.pic{--bc:#9a6a14}.box.dif{--bc:#7d2f45}.box.trap{--bc:#b4531b}.box.guide{--bc:#4a5d74}.box.next{--bc:#2f5f8c}.box.loc{--bc:#6b4f36}.box.core{--bc:var(--ch)}
 .box .box{margin:2.5mm 0 0;background:#fff}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0 4mm;align-items:stretch;break-inside:avoid}
 .pair>.box{margin:0}
@@ -474,25 +474,20 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .xrow,.two{display:block}
 .qa .q{margin:0 0 1.2mm}
 .qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
-.qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--ch))}
+.qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#57534e}
 .fl>b{display:block;font:700 9pt Inter,sans-serif;margin:0 0 1.5mm}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 1.5mm;font:500 8.8pt Inter,sans-serif}
-.eqv{font:500 9pt/1.35 Inter,sans-serif}
-.eqv .er{display:flex;align-items:baseline;gap:2mm;padding:.7mm 0}
-.eqv .er i{flex:none;width:4mm;text-align:center;font:800 10pt/1 Inter,sans-serif;font-style:normal;color:var(--bc,var(--ch))}
-.eqv .ea{margin-top:1mm;padding-top:1.6mm;border-top:.5pt solid #e7e5e4}
-.eqv .ans{background:#fff;color:var(--bc,var(--ch));border:.8pt solid var(--bc,var(--ch));border-radius:1mm;padding:.5mm 2mm;font-weight:700}
-.eq .c{background:#fff;border:.5pt solid #d6d3d1;border-radius:1mm;padding:.6mm 1.8mm}
-.eq .p{font-weight:800;color:var(--muted)}
-.eq .ans{background:#fff;color:var(--bc,var(--ch));border:.8pt solid var(--bc,var(--ch));border-radius:1mm;padding:.5mm 1.9mm;font-weight:700}
+.eqs{font:400 9pt/1.5 Inter,sans-serif;color:#1c1917}
+.eqs .eqf i{font-style:normal;font-weight:800;color:#78716c;margin:0 1.2mm}
+.eqs .eqa{margin-top:1.4mm;padding-top:1.4mm;border-top:.5pt dashed #d6d3d1;font-weight:700}
+.eqs .eqa::before{content:'→';margin-right:1.6mm;font-weight:800;color:#78716c}
 .rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,sans-serif}
 .rs .r>span:first-child{flex:0 1 auto}
 .rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
-.rs .r .to::before{content:'→';margin-right:1.4mm;font-weight:800}
+.rs .r .to::before{content:'→';margin-right:1.4mm;font-weight:800;color:#78716c}
 .rs .r:last-child{border-bottom:0}
 .rs .r,.qa .q,.qa .a,.eq,.fl{break-inside:avoid}
 .box.brk>.bh+*{break-before:avoid}
-.rs .to{flex:0 0 auto;max-width:52%;font-weight:700;color:var(--bc,var(--ch));text-align:right}
+.rs .to{flex:0 0 auto;max-width:52%;font-weight:700;color:#1c1917;text-align:right}
 .ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,sans-serif;break-inside:avoid}
 .ladder .st{display:flex;justify-content:space-between;gap:3mm;padding:1.4mm 2.4mm;margin:0 0 1mm;border-radius:1mm;background:var(--ch-tint-2);border-left:1.2mm solid var(--ch-line)}
 .ladder .st.dark{border-left-color:var(--ch)}

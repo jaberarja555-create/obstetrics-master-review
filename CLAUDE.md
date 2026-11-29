@@ -803,4 +803,12 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   tags with dark text; table rules thinner and header rows the lightest tint (`--ch-tint-2`). front_shots.js turns every dark panel of the
   app's front pages (navy banners, «كلمة في حق المؤلفين», «شكر وتقدير», the authors' caption) into a light navy tint with dark text; the book
   cover is left as it is.
-- Chapter 1: cover + 21 A4 pages, after 6 front pages (28 app pages).
+- **Boxes, final look in print (owner, 29 Nov 2026: «the clinical picture cards are distorted again»; «leave the bars in nice design but no
+  need for the inside text to be coloured»; «use better colours than these greens and purple»):** box title bars filled in their colour
+  with white text, everything inside a box black (answers, arrows grey). Print box colours come from the cover's navy and gold: clinical
+  scenario navy #22406a, clinical picture ochre #9a6a14, distinguishing features wine #7d2f45, exam trap / caution burnt orange #b4531b,
+  hospital protocol slate #4a5d74, next step blue #2f5f8c, local practice brown #6b4f36 (the app keeps its own colours). Every clinical
+  picture card has ONE layout: title, the findings as one line joined by «+», then «→ answer» under a dashed line (`.eqs`). A tap meaning
+  that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
+  block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
+- Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
