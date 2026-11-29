@@ -749,3 +749,15 @@ books). Work is on branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f943-ba
 **22 Nov 2026: the books are moving INTO this platform (SMRA) on studentmasterreview.com: read `ishrah/PLAN-one-platform.md` before changing the books, the old platform or the domains.**
 Lives in `ishrah/` with its own instructions: read `ishrah/CLAUDE.md` before working on it. It does not touch the books, Student Master Review
 or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f943-ba1ode.ishrah.pages.dev) until the owner approves.
+
+## Print book (owner, 29 Nov 2026: «a PDF to print for students: A4, fair pages, nothing missed, easy language; some colour, not too much; OSCE in the same book»)
+- `python3 tools/print/build.py <chapters…>` reads the SAME content/pages as the app, joins every section, table and list the app split
+  between pages, and writes build/print/obs_print.html for A4: Source Serif text 9.6 pt in two columns, tables of 3+ columns and wide
+  drawings across the page (a drawing goes across when its labels would print under 6.2 pt in a column), pictures small, the chapter colour
+  on topic bands, section titles and table heads only; boxes keep the app's colours on their title tag (scenario teal, picture green,
+  distinguishing purple, trap orange, protocol blue, local practice green). Tap meanings become text: each abbreviation is written in full
+  the first time in a chapter (unless the sentence already says it), and each chapter ends with its abbreviations and «Words explained».
+  `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers).
+- `python3 tools/print/rrcheck.py <chapters…>` lists Rapid Review facts not found in the chapter text (build/print/rrmissing.json): the
+  print book has no separate Rapid Review; anything missing must be written into its topic first (chapter 1: none missing).
+- Chapter 1 sample: 16 A4 pages (28 app pages). Plan: chapters 1–7 with the OSCE in the same book, about 180–220 pages.
