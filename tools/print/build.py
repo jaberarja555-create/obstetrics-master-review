@@ -547,6 +547,28 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .abl b,.gll b{color:var(--ch-dark)}
 .abl b{display:inline-block;min-width:13mm}
 .ar,[dir=rtl]{font-family:'Cairo',sans-serif}
+
+/* black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured: keep the chapter pages white and black, only specific
+   things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
+   on the topic title bar, and the box title bars, now a light tint of their colour with the title in that colour. Headings, tables,
+   bullets, rules, picture letters and captions are black and grey. */
+h2,h3,h4{color:#1c1917}
+h2{border-bottom-color:#d6d3d1}
+h2 .sn{color:#57534e}
+ul.b>li::before{background:#57534e}
+table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
+table.t th{background:#f2f1ef;color:#1c1917;border-bottom:.6pt solid #44403c}
+table.t td.hl{color:#1c1917}
+.ladder .st{background:#f5f5f4;border-left-color:#d6d3d1}
+.ladder .st.dark{border-left-color:#44403c}
+.ladder .st.gold{border-left-color:#a8a29e}
+figure .fk{color:#1c1917;border-color:#44403c}
+figure figcaption .fn,.cap b{color:#1c1917}
+.tt b{background:#f5f5f4;color:#1c1917}
+.box{border-color:#d6d3d1!important}
+.box .bh{background:color-mix(in srgb,var(--bc,#44403c) 11%,#fff)!important;color:var(--bc,#44403c)!important;border-bottom:.6pt solid color-mix(in srgb,var(--bc,#44403c) 30%,#fff)!important;font-weight:800!important}
+.abl b,.gll b{color:#1c1917}
+.endm{border-top-color:#44403c}
 """
 
 

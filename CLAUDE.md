@@ -811,7 +811,12 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   green, purple, then «the yellow one»; the app keeps its own colours). Box design A (owner chose it from A band / B edge / C tag):
   white box with a fine border, a full-width colour band on top with the title in white, the text inside black. Every clinical picture
   card is ONE flowing line (`p.eqs`): «finding + finding + finding = **answer**» (owner: «no need to put each small text on its own line
-  and then all of them equals Dilution»: no list, no separate answer panel, no wasted space). A tap meaning
+  and then all of them equals Dilution»: no list, no separate answer panel, no wasted space).
+- **Black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured; keep the chapter pages white and black, only specific
+  things coloured; reduce the density of the design-A bars»):** last CSS block of build.py: headings, section numbers, tables (dark grey
+  rules, light grey header row), bullets, ladders, picture letters and captions are black / grey; colour stays only on the photos and
+  drawings, the topic band's thin chapter-colour frame, and the box title bars, now a light tint of their colour (`color-mix` 11 %) with the
+  title in that colour. Chapter covers and the front pages keep their colours. A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
