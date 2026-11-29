@@ -359,8 +359,11 @@ def tidy_boxes(root):
         ans = next((k for k in kids if 'ans' in k.get('class', [])), None)
         if not parts or ans is None:
             continue
-        line = ' <i>+</i> '.join('<span>%s</span>' % k.decode_contents() for k in parts)
-        eq.replace_with(BeautifulSoup('<div class="eqs"><div class="eqf">%s</div><div class="eqa">%s</div></div>' % (line, ans.decode_contents()), 'html.parser'))
+        # findings listed on the left, the answer in its own panel on the right: «these findings → this answer»
+        def cap(h):     # a finding starts with a capital letter in a list («red cell mass» → «Red cell mass»; hCG, pH, pCO₂ stay)
+            return re.sub(r'^((?:<[^>]+>)*)([a-z])(?=[a-z]{2})', lambda m: m.group(1) + m.group(2).upper(), h.strip())
+        items = ''.join('<li>%s</li>' % cap(k.decode_contents()) for k in parts)
+        eq.replace_with(BeautifulSoup('<div class="eqs"><ul class="eqf">%s</ul><div class="eqa"><i>→</i><b>%s</b></div></div>' % (items, ans.decode_contents()), 'html.parser'))
 
 
 def size_pictures(root):
@@ -465,8 +468,15 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .box.brk{break-inside:auto}
 .box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
-/* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple») */
-.box.case{--bc:#22406a}.box.pic{--bc:#9a6a14}.box.dif{--bc:#7d2f45}.box.trap{--bc:#b4531b}.box.guide{--bc:#4a5d74}.box.next{--bc:#2f5f8c}.box.loc{--bc:#6b4f36}.box.core{--bc:var(--ch)}
+/* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple»; then «the yellow one is bad»):
+   scenario navy, clinical picture maroon, distinguishing steel blue, trap rust, protocol slate, local practice taupe */
+.box.case{--bc:#1f3a5f}.box.pic{--bc:#8c2f39}.box.dif{--bc:#2f6690}.box.trap{--bc:#b4471f}.box.guide{--bc:#3f4d5f}.box.next{--bc:#2f6690}.box.loc{--bc:#6b5a48}.box.core{--bc:var(--ch-dark)}
+/* design B (owner chose between A band / B edge / C tag, 29 Nov 2026): a coloured edge on the left and the title in its colour with a fine
+   line after it; white box, least ink */
+.box{background:#fff!important;border:.6pt solid #e2ddd8;border-left:1.8mm solid var(--bc,var(--ch));border-radius:0 2mm 2mm 0}
+.box .bh{display:flex!important;align-items:center;gap:2.4mm;width:auto!important;background:none!important;color:var(--bc,var(--ch))!important;padding:0!important;border:0!important;font-size:7.8pt!important;margin:0 0 2.2mm!important}
+.box .bh::after{content:'';flex:1;height:.7pt;background:var(--bc,var(--ch));opacity:.35}
+.box .box{border-left-width:1.2mm}
 .box .box{margin:2.5mm 0 0;background:#fff}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0 4mm;align-items:stretch;break-inside:avoid}
 .pair>.box{margin:0}
@@ -476,10 +486,19 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
 .qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#57534e}
 .fl>b{display:block;font:700 9pt Inter,sans-serif;margin:0 0 1.5mm}
-.eqs{font:400 9pt/1.5 Inter,sans-serif;color:#1c1917}
-.eqs .eqf i{font-style:normal;font-weight:800;color:#78716c;margin:0 1.2mm}
-.eqs .eqa{margin-top:1.4mm;padding-top:1.4mm;border-top:.5pt dashed #d6d3d1;font-weight:700}
-.eqs .eqa::before{content:'→';margin-right:1.6mm;font-weight:800;color:#78716c}
+.eqs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3mm;align-items:stretch;font:400 9pt/1.45 Inter,sans-serif;color:#1c1917}
+.eqs .eqf{list-style:none;margin:0;padding:0}
+.eqs .eqf li{position:relative;padding:.5mm 0 .5mm 4mm;margin:0}
+.eqs .eqf li::before{content:'';position:absolute;left:.6mm;top:2.15mm;width:1.4mm;height:1.4mm;border-radius:50%;background:#a8a29e}
+.eqs .eqa{display:flex;align-items:center;gap:2mm;max-width:62mm;padding:1.6mm 3mm;border-left:.8pt solid #d6d3d1;font-weight:700}
+.eqs .eqa i{font-style:normal;font-weight:800;color:#78716c;font-size:11pt}
+.eqs .eqa b{font-weight:700}
+.eqs{grid-template-columns:minmax(0,1fr) minmax(24mm,max-content)}
+.eqs .eqa{max-width:none}
+/* a card beside another box is narrow: the answer goes under the findings */
+.pair .eqs{grid-template-columns:1fr;gap:1.2mm}
+.pair .eqs .eqa{max-width:none;border-left:0;border-top:.6pt dashed #d6d3d1;padding:1.4mm 0 0}
+.eqs .eqf li{break-inside:avoid}
 .rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,sans-serif}
 .rs .r>span:first-child{flex:0 1 auto}
 .rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
