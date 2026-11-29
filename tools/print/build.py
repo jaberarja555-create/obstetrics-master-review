@@ -561,8 +561,10 @@ h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-s
 h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--tb);color:#fff;
   border-radius:1.2mm 0 0 1.2mm;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
 ul.b>li::before{background:#57534e}
-table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
-table.t th{background:#f2f1ef;color:#1c1917;border-bottom:.6pt solid #44403c}
+/* table header bars in the light blue of the title bars (owner, 29 Nov 2026: «the table bars look grey, use something better») */
+table.t{border-top:1.4pt solid var(--tb);border-bottom:.9pt solid var(--tb)}
+table.t th{background:var(--tbl);color:#1c1917;border-bottom:.7pt solid var(--tb)}
+table.t td{border-bottom-color:#dfe8f1}
 table.t td.hl{color:#1c1917}
 .ladder .st{background:#f5f5f4;border-left-color:#d6d3d1}
 .ladder .st.dark{border-left-color:#44403c}
