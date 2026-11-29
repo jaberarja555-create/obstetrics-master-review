@@ -138,7 +138,7 @@
     var rating = ratingData(file);
     var attributes = ' class="library-rating" data-library-file="' + esc(file.id) + '" data-library-kind="' + file.feedback_kind + '" aria-label="' + esc(ratingLabel(file)) + '"';
     /* a small «Rate» pill beside the stars shows where to rate (owner, 29 Nov 2026); «Your rating» once rated */
-    attributes += ' data-rl="' + esc(file.my_stars ? IS.A('تقييمك', 'Your rating') : IS.A('قيّم', 'Rate')) + '"';
+    attributes += ' data-rl="' + esc(file.my_stars ? IS.A('✓ قيّمت', '✓ Rated') : IS.A('قيّم', 'Rate')) + '"';
     return interactive ? '<button type="button"' + attributes + ' data-act="rate-library-file" aria-expanded="false" data-owner="' + esc(file.owner_id || (file.feedback_kind === 'event' ? file.lecturer_id : file.feedback_kind === 'file' ? '' : file.user_id) || '') +
       '" data-likes="' + (Number(file.like_count) || 0) + '" data-dislikes="' + (Number(file.dislike_count) || 0) + '" data-rated-like="' + (Number(file.rated_like_count) || 0) + '" data-rated-dislike="' + (Number(file.rated_dislike_count) || 0) + '" data-own-stars="' + (file.my_stars == null ? '' : Number(file.my_stars)) + '" data-count="' + rating.rating_count + '" data-points="' + rating.rating_points + '">' +
       ratingContents(file) + '</button>' : '<span' + attributes + ' role="img">' + ratingContents(file) + '</span>';
@@ -149,7 +149,7 @@
     IS.$$('[data-library-file]').filter(function (el) { return el.dataset.libraryFile === id && el.dataset.libraryKind === feedbackKind; }).forEach(function (el) {
       file = Object.assign(IS.libraryRatingRow(el), { feedback_kind: feedbackKind }, file);
       el.innerHTML = ratingContents(file);
-      el.setAttribute('aria-label', ratingLabel(file)); if (file.my_stars) el.dataset.rl = IS.A('تقييمك', 'Your rating');
+      el.setAttribute('aria-label', ratingLabel(file)); if (file.my_stars) el.dataset.rl = IS.A('✓ قيّمت', '✓ Rated');
       el.dataset.count = starsCount(file);
       el.dataset.points = Number(file.rating_points) || 0;
       el.dataset.likes = Number(file.like_count) || 0;

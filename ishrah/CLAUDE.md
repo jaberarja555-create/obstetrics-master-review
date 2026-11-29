@@ -1924,4 +1924,4 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   `listFactors` (server) inside the sign-in lock; it now reads the level and factors from the saved login, and asks the server only when a code
   is typed. Fake-server test, 3 s per reply: Home in 0.2 s for a student and an admin (was 3.2 s); Control still shows the 2-step screen.
 - **Ratings (owner, 29 Nov 2026):** stars only everywhere (no score, no number of ratings, no grade word: .gnum/.gcount/.gtitle hidden, overriding
-  the earlier «score beside the stars» rules), and a small «قيّم / Rate» pill (`data-rl`, «تقييمك / Your rating» once rated) on every star button.
+  the earlier «score beside the stars» rules), and a small «قيّم / Rate» pill (`data-rl`, «✓ قيّمت / ✓ Rated» once rated; «Your rating» beside the average stars confused the owner) on every star button.
