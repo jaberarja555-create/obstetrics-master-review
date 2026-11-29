@@ -37,8 +37,8 @@
   function hoBook() {
     return '<article class="bk-card ho-book"><a href="#ho" class="bk-cv" aria-label="HO Guide"><img src="' + IS.U('img/books/ho.webp') + '" alt="" width="600" height="800" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A('طبيب الامتياز', 'House Officer')) + '</span><h2 lang="en" dir="auto"><a href="#ho">HO Guide</a></h2>' +
-      '<p class="bk-authors"><bdi lang="en" dir="ltr">House Officer Clinical Guide · SMRA</bdi></p>' +
-      '<p class="bk-tools">' + ic('qb') + esc(A('الجرعات المحسوبة · خطة العلاج · السوائل · الوصفة · التشخيص من الأعراض', 'Calculated doses · Treatment plans · Fluids · Prescription · Diagnosis from symptoms')) + '</p>' +
+      '<p class="bk-authors"><bdi lang="en" dir="ltr">Clinical guide · SMRA</bdi></p>' +
+      IS.bkChips([[A('الجرعات', 'Doses')], [A('خطط العلاج', 'Plans')], [A('السوائل', 'Fluids')], [A('الوصفة', 'Prescription')]]) +
       '<a class="btn ghost sm bk-read" href="#ho">' + ic('open') + esc(A('افتح الدليل', 'Open the guide')) + '</a></div>' +
       '<div class="bk-feedback" data-ho-fb hidden></div></article>';
   }

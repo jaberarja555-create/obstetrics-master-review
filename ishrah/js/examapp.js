@@ -164,8 +164,8 @@
   function examBook() {
     return '<article class="bk-card exam-book"><a href="#exam" class="bk-cv" aria-label="' + esc(TITLE) + '"><img src="' + IS.U(COVER) + '" alt="" width="600" height="900" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A('طبيب الامتياز', 'House Officer')) + '</span><h2 lang="en" dir="auto"><a href="#exam">' + esc(TITLE) + '</a></h2>' +
-      '<p class="bk-authors"><bdi lang="en" dir="ltr">' + esc(SUB) + '</bdi></p>' +
-      '<p class="bk-tools">' + ic('qb') + esc(A('بنك أسئلة الامتحان الدائم · شرح · امتحان تجريبي · تقييم التقدم', 'Permanent exam bank · explanations · mock exam · progress')) + '</p>' +
+      '<p class="bk-authors"><bdi lang="en" dir="ltr">Medical Council bank · SMRA</bdi></p>' +
+      IS.bkChips([[A('4,206 سؤال', '4,206 MCQs')], [A('الشرح', 'Explanations')], [A('امتحان تجريبي', 'Mock exam')]]) +
       '<a class="btn ghost sm bk-read" href="#exam">' + ic('open') + esc(A('ابدأ', 'Open the bank')) + '</a></div>' +
       '<div class="bk-feedback" data-ex-fb hidden></div></article>';
   }

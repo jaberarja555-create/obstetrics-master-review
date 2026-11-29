@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var A = IS.A, esc = IS.esc, ic = IS.ic, N = IS.N;
-  var authors = 'Dr. Abdaljalil Abdalkareem Arja · Dr. Alabass Abdulrahman';
+  var authors = 'Dr. Arja · Dr. Alabass';   /* short (owner, 29 Nov 2026: «the text is too much; just Dr Arja, Dr Alabass») */
   var BOOKS = IS.BOOKS = [
     { id: 'surgery', en: 'Surgery Master Review', ar: 'الجراحة', subject: 'Surgery', feedback: '3b3f6050-a5c1-450d-bf8c-4904dd066f5b' },
     { id: 'pediatrics', en: 'Pediatric Master Review', ar: 'الأطفال', subject: 'Pediatrics', feedback: '0bda629d-0d58-49b2-a837-aeb13802d96c' },
@@ -18,25 +18,24 @@
   function progressKey(b, reader) { return 'master-progress/' + reader + '/' + b.id; }
   function progressMarkup(b) {
     var s = IS.LS.get(progressKey(b, DB.uid() || 'guest'), null);
-    if (!s) return '<p class="bk-progress mut">' + esc(A('يظهر التقدّم هنا بعد فتح الكتاب', 'Progress appears here after opening the book')) + '</p>';
-    var read = A('صفحة مقروءة', 'pages read'), answered = A('سؤال مُجاب', 'MCQs answered');
-    var counts = [s.pages.total ? N(s.pages.read) + ' / ' + N(s.pages.total) + ' ' + esc(read) : '',
-      s.q.total ? N(s.q.answered) + ' / ' + N(s.q.total) + ' ' + esc(answered) : ''].filter(Boolean);
-    return '<div class="bk-progress"><b>' + esc(A('تقدّمك على هذا الجهاز', 'Progress on this device')) + '</b>' +
-      (s.pages.total ? '<progress value="' + s.pages.read + '" max="' + s.pages.total + '" aria-label="' + esc(A('الصفحات المقروءة', 'Pages read')) + '"></progress>' : '') +
+    if (!s) return '';
+    var counts = [s.pages.total ? N(s.pages.read) + '/' + N(s.pages.total) + ' ' + esc(A('صفحة', 'pages')) : '', s.q.answered ? N(s.q.answered) + ' ' + esc(A('سؤال', 'MCQs')) : ''].filter(Boolean);
+    var pct = s.pages.total ? Math.round(100 * s.pages.read / s.pages.total) : 0;
+    return '<div class="bk-progress bkp2">' + (s.pages.total ? '<span class="bkp-bar"><i style="width:' + pct + '%"></i></span><b>' + pct + '%</b>' : '') +
       '<small>' + counts.join(' · ') + '</small></div>';
   }
   function feedbackMarkup(b, row) {
     return IS.feedVoteBar('file', row, true, 'books/' + b.id);
   }
+  /* small chips instead of long lines (owner, 29 Nov 2026) */
+  IS.bkChips = function (list) { return '<div class="bk-chips">' + list.map(function (c) { return '<span class="' + (c[1] || '') + '">' + esc(c[0]) + '</span>'; }).join('') + '</div>'; };
   function card(b) {
     var href = '#book/' + b.id, row = bookFeedback.get(b.feedback);
     return '<article class="bk-card" data-master-book="' + b.id + '"><a href="' + href + '" class="bk-cv" aria-label="' + esc(b.en) +
       '"><img src="' + IS.U('img/books/' + b.id + '.webp') + '" alt="" width="480" height="678" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A(b.ar, b.subject)) + '</span><h2 lang="en" dir="auto"><a href="' + href + '">' + esc(b.en) +
       '</a></h2><p class="bk-authors"><bdi lang="en" dir="ltr">' + esc(authors) + '</bdi></p>' +
-      '<div class="bk-access"><span>' + esc(A('معاينة مجانية', 'Free preview')) + '</span><span>' + esc(A('النسخة الكاملة باشتراك', 'Paid full access')) + '</span></div>' +
-      '<p class="bk-tools">' + ic('qb') + esc(A('بنك أسئلة واختيارات متعددة · بطاقات · مراجعة سريعة', 'Question bank (MCQs) · Flashcards · Rapid Review')) + '</p>' +
+      IS.bkChips([[A('معاينة مجانية', 'Free preview'), 'free'], [A('أسئلة', 'MCQs')], [A('بطاقات', 'Flashcards')], [A('مراجعة سريعة', 'Rapid Review')]]) +
       '<div data-bk-progress>' + progressMarkup(b) + '</div>' +
       '<a class="btn ghost sm bk-read" href="' + href + '">' + ic('open') + esc(A('افتح الكتاب', 'Open the book')) + '</a></div>' +
       '<div class="bk-feedback" data-bk-feedback' + (row ? '' : ' hidden') + '>' + (row ? feedbackMarkup(b, row) : '') + '</div></article>';

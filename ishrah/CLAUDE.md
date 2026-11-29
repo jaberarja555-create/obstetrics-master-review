@@ -1928,3 +1928,7 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
 - **My Library by section (owner, 29 Nov 2026):** the books shelf shows only the study space's own books (books.js `shelfForSection`): Medicine →
   Clinical = Surgery / Pediatric / Obstetrics Master Review; Medicine → House Officer = HO Guide + Permanent Exam (shelf titled «House Officer
   tools»); every other section and speciality has no shelf. Uploaded library files were already limited to the space (`IS.studyScope`).
+- **Book cards shortened (owner, 29 Nov 2026: «the text is too much; Dr Arja, Dr Alabass; short and organised»):** authors «Dr. Arja · Dr. Alabass»;
+  one row of small chips (`IS.bkChips`) instead of the access tags and the tools line (Master Review: Free preview · MCQs · Flashcards · Rapid
+  Review; HO Guide: Doses · Plans · Fluids · Prescription, «Clinical guide · SMRA»; Permanent Exam: 4,206 MCQs · Explanations · Mock exam, «Medical
+  Council bank · SMRA»); progress = thin bar + % + «46/727 pages · 3 MCQs», nothing before the first opening.
