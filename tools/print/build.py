@@ -209,7 +209,7 @@ def pair_boxes(root):
         kids = [k for k in x.children if isinstance(k, Tag)]
         if len(kids) == 2 and all(small_box(k) for k in kids):
             h = [est_mm(k, 84) for k in kids]
-            if min(h) / max(h) >= 0.62:
+            if min(h) / max(h) >= 0.75:
                 x['class'] = ['pair']
     # two neighbouring blocks that each hold one small box
     for x in list(root.select('div.xsec')):
@@ -227,7 +227,7 @@ def pair_boxes(root):
         if not ni or len(ni) != 1 or not small_box(ni[0]):
             continue
         h = [est_mm(inner[0], 84), est_mm(ni[0], 84)]
-        if min(h) / max(h) < 0.62:
+        if min(h) / max(h) < 0.75:
             continue
         p = BeautifulSoup('<div class="pair"></div>', 'html.parser').div
         x.insert_before(p)
@@ -322,6 +322,42 @@ def section_html(b, tno, ch):
         mc = mb.select_one('.mc')
         return '<section class="sec cont">%s</section>' % (mc.decode_contents() if mc else mb.decode_contents())
     return '<div class="xsec">%s</div>' % b.decode_contents()
+
+
+OBVIOUS = {'umbilicus'}     # labels everyone knows (owner, 29 Nov 2026: «a label like umbilicus is not needed»)
+
+
+def tidy_labels(root):
+    for lb in list(root.select('.lbt')):
+        if lb.get_text(' ', strip=True).lower() in OBVIOUS:
+            m = re.search(r'left:([\d.]+)%;top:([\d.]+)%', lb.get('style', ''))
+            svg = lb.find_parent(class_='lbw').find('svg')
+            if m and svg is not None:
+                x, y = float(m.group(1)), float(m.group(2))
+                for ln in svg.find_all('line'):
+                    if abs(float(ln.get('x1', -99)) - x) < 0.6 and abs(float(ln.get('y1', -99)) - y) < 0.6:
+                        ln.decompose()
+            lb.decompose()
+
+
+def tidy_boxes(root):
+    """distinguishing rows: clue · · · → answer; a clinical picture of more than three parts or long parts is a list"""
+    for r in root.select('.rs .r'):
+        to = r.find(class_='to')
+        if to is not None and not r.find(class_='ld'):
+            to.insert_before(BeautifulSoup('<i class="ld"></i>', 'html.parser'))
+    for eq in root.select('.eq'):
+        kids = [k for k in eq.children if isinstance(k, Tag)]
+        parts = [k for k in kids if 'c' in k.get('class', [])]
+        ans = next((k for k in kids if 'ans' in k.get('class', [])), None)
+        if not parts or ans is None:
+            continue
+        if len(parts) <= 3 and sum(len(k.get_text(' ', strip=True)) for k in parts) <= 52:
+            eq['class'] = eq.get('class', []) + ['eqh']
+            continue
+        rows = ''.join('<div class="er"><i>%s</i><span class="c">%s</span></div>' % ('' if n == 0 else '+', k.decode_contents()) for n, k in enumerate(parts))
+        rows += '<div class="er ea"><i>=</i><span class="ans">%s</span></div>' % ans.decode_contents()
+        eq.replace_with(BeautifulSoup('<div class="eqv">%s</div>' % rows, 'html.parser'))
 
 
 def size_pictures(root):
@@ -432,15 +468,23 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
 .qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--ch))}
 .fl>b{display:block;font:700 9pt Inter,sans-serif;margin:0 0 1.5mm}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 1.5mm;font:500 8.6pt Inter,sans-serif}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 1.5mm;font:500 8.8pt Inter,sans-serif}
+.eqv{font:500 9pt/1.35 Inter,sans-serif}
+.eqv .er{display:flex;align-items:baseline;gap:2mm;padding:.7mm 0}
+.eqv .er i{flex:none;width:4mm;text-align:center;font:800 10pt/1 Inter,sans-serif;font-style:normal;color:var(--bc,var(--ch))}
+.eqv .ea{margin-top:1mm;padding-top:1.6mm;border-top:.5pt solid #e7e5e4}
+.eqv .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.6mm 2.2mm;font-weight:700}
 .eq .c{background:#fff;border:.5pt solid #d6d3d1;border-radius:1mm;padding:.6mm 1.8mm}
 .eq .p{font-weight:800;color:var(--muted)}
 .eq .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.6mm 2mm;font-weight:700}
-.rs .r{display:grid;grid-template-columns:1fr auto;gap:3mm;padding:1mm 0;border-bottom:.4pt solid #e7e5e4;font:400 8.6pt/1.35 Inter,sans-serif}
+.rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,sans-serif}
+.rs .r>span:first-child{flex:0 1 auto}
+.rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
+.rs .r .to::before{content:'→';margin-right:1.4mm;font-weight:800}
 .rs .r:last-child{border-bottom:0}
 .rs .r,.qa .q,.qa .a,.eq,.fl{break-inside:avoid}
 .box.brk>.bh+*{break-before:avoid}
-.rs .to{font-weight:700;color:var(--bc,var(--ch));text-align:right}
+.rs .to{flex:0 0 auto;max-width:52%;font-weight:700;color:var(--bc,var(--ch));text-align:right}
 .ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,sans-serif;break-inside:avoid}
 .ladder .st{display:flex;justify-content:space-between;gap:3mm;padding:1.4mm 2.4mm;margin:0 0 1mm;border-radius:1mm;background:var(--ch-tint-2);border-left:1.2mm solid var(--ch-line)}
 .ladder .st.dark{border-left-color:var(--ch)}
@@ -456,7 +500,10 @@ figure .fp{position:relative;flex:none}
 figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
-figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.4pt/1.15 Inter,sans-serif;color:#111;background:rgba(255,255,255,.9);padding:.5mm 1.2mm;border-radius:.8mm;white-space:nowrap}
+figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,sans-serif;color:#fff;background:rgba(17,24,39,.88);border:.5pt solid rgba(255,255,255,.9);padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
+figure .lbs line{vector-effect:non-scaling-stroke;stroke-linecap:round}
+figure .lbs line.o{stroke:#fff;stroke-width:3.4px}
+figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
 figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-serif;background:var(--ch);color:#fff;border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
 figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
@@ -467,7 +514,7 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .pg>:first-child{margin-top:0!important}
 .pg .cov{height:100%}
 .splitA{text-align-last:justify}
-.boxcont .bh{display:none}
+.boxcont>.bh{display:none}
 /* the hidden marks render.js reads to find blank page feet */
 [data-fl]{position:relative}
 .mk{position:absolute;left:0;font:3pt/1 Inter,sans-serif;color:#fff;white-space:nowrap}
@@ -513,6 +560,8 @@ def build(chs):
             soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
             root = soup.select_one('.tb')
             join_tables(root)
+            tidy_labels(root)
+            tidy_boxes(root)
             pair_boxes(root)
             size_pictures(root)
             terms.run(root)

@@ -775,4 +775,16 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
 - Every chapter opens with a cover page of its own (owner, 29 Nov 2026: «cover page on its own page»): the SMRA logo (ishrah/img/mr/logo-smra.webp) + book name, Chapter N, title,
   the chapter picture filling the page, «In this chapter» with each topic's page (render.js reads the hidden mark qT<no>q of every topic band
   and writes the page numbers in; two columns when there are more than 5 topics).
-- Chapter 1: 21 A4 pages: cover, then text, abbreviations and glossary (28 app pages).
+- **Front matter (owner, 29 Nov 2026: «where are the book cover, about the authors, the contents…»):** the app's own front pages (cover,
+  About the authors, About this edition, Reviewers, References) as 300 dpi pictures made from the review copy by
+  `OBS_KEY=<any 32-byte base64 key, checking only> python3 build.py && node tools/print/front_shots.js` (build/print/front/*.png; the app page
+  has the A4 shape), then a Contents page with the print page numbers (render.js reads the chapter covers and topic bands after paging).
+  render.js prints build/print/front.pdf (no margins, no running head) and build/print/body.pdf (page numbers from 1); tools/print/merge.py
+  joins them into obs_print.pdf. The app's how-to pages (about the app) are not printed.
+- **Boxes in print (owner, same day: «the distinguishing card looks bad: the answer at the end with nothing showing it belongs to the text»;
+  «clinical picture cards look bad and disorganised»; «the labels on pictures do not show things exactly; a label like umbilicus is not
+  needed»):** distinguishing rows are «clue · · · · → answer» (dotted leader, arrow); a clinical picture of more than three parts (or long
+  parts) is a list with + before each part and = before the answer; picture labels use the app's dark tags with their pointer lines, and
+  labels everyone knows (OBVIOUS in build.py: Umbilicus) are dropped with their lines; two boxes sit side by side only when their heights are
+  within 25 %.
+- Chapter 1: cover + 21 A4 pages, after 6 front pages (28 app pages).
