@@ -780,7 +780,8 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
 - **Front matter (owner, 29 Nov 2026: «where are the book cover, about the authors, the contents…»):** the app's own front pages (cover,
   About the authors, About this edition, Reviewers, References) as 300 dpi pictures made from the review copy by
   `OBS_KEY=<any 32-byte base64 key, checking only> python3 build.py && node tools/print/front_shots.js` (build/print/front/*.png; the app page
-  has the A4 shape), then a Contents page with the print page numbers (render.js reads the chapter covers and topic bands after paging).
+  has the A4 shape; the old round OB seal of their banners and of the Reviewers line is replaced by the SMRA emblem ishrah/img/mr/smra-mark.webp,
+  owner 29 Nov 2026: «I see the old logo on pages such as the authors»; the app pages themselves still show the OB seal), then a Contents page with the print page numbers (render.js reads the chapter covers and topic bands after paging).
   render.js prints build/print/front.pdf (no margins, no running head) and build/print/body.pdf (page numbers from 1); tools/print/merge.py
   joins them into obs_print.pdf. The app's how-to pages (about the app) are not printed.
 - **Boxes in print (owner, same day: «the distinguishing card looks bad: the answer at the end with nothing showing it belongs to the text»;
