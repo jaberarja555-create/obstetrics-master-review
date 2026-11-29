@@ -752,12 +752,19 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
 
 ## Print book (owner, 29 Nov 2026: «a PDF to print for students: A4, fair pages, nothing missed, easy language; some colour, not too much; OSCE in the same book»)
 - `python3 tools/print/build.py <chapters…>` reads the SAME content/pages as the app, joins every section, table and list the app split
-  between pages, and writes build/print/obs_print.html for A4: Source Serif text 9.6 pt in two columns, tables of 3+ columns and wide
-  drawings across the page (a drawing goes across when its labels would print under 6.2 pt in a column), pictures small, the chapter colour
-  on topic bands, section titles and table heads only; boxes keep the app's colours on their title tag (scenario teal, picture green,
-  distinguishing purple, trap orange, protocol blue, local practice green). Tap meanings become text: each abbreviation is written in full
-  the first time in a chapter (unless the sentence already says it), and each chapter ends with its abbreviations and «Words explained».
-  `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers).
+  between pages, and writes build/print/obs_print.html for A4: ONE text column (owner, 29 Nov 2026: the first two-column draft was
+  «very very bad: empty space, bad lines, distortion»; Chrome's column balancing left blank areas before every wide table or drawing), Source
+  Serif 10 pt justified with no hyphenation, chapter opening = the chapter picture with its title + its topics, topic band, numbered section titles
+  (1.1.2), tables with chapter-colour rules and a tinted header row, boxes with a light background and only their title tag coloured (scenario
+  teal, picture green, distinguishing purple, trap orange, protocol blue, local practice green), two short boxes of close height side by side
+  (`.pair`), each picture row one height (≤ 52 mm, as wide as the text allows), drawings wide enough for 7 pt labels. Tap meanings become text:
+  an abbreviation is written in full the first time in a chapter (not when the sentence already says it or it sits inside brackets); each
+  chapter ends with its abbreviations and «Words explained».
+- `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). Pictures, drawings,
+  short boxes and short tables are never cut, so one that does not fit leaves a blank page foot: render.js reads the PDF text positions
+  (pdftotext -bbox, hidden marks qS<n>q / qE<n>q on every such piece) and, for a piece that opens a page after a blank foot over 17 mm, moves
+  it down past the next paragraph; when it cannot (a heading follows) it splits a box pair, lets the box continue on the next page, lets a short
+  table break, or makes a picture up to 38 % smaller. It prints the pages that still end more than 17 mm short.
 - `python3 tools/print/rrcheck.py <chapters…>` lists Rapid Review facts not found in the chapter text (build/print/rrmissing.json): the
   print book has no separate Rapid Review; anything missing must be written into its topic first (chapter 1: none missing).
-- Chapter 1 sample: 16 A4 pages (28 app pages). Plan: chapters 1–7 with the OSCE in the same book, about 180–220 pages.
+- Chapter 1: 21 A4 pages including its abbreviations and glossary (28 app pages).

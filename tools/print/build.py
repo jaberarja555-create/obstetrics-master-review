@@ -3,7 +3,8 @@ some colour but not too much, OSCE in the same book»).
 
 The app pages (content/pages) are made for a phone: 13 pt, one column, large pictures, wide spacing (about 215 words a page). This tool
 reads the SAME pages, joins every section that the app divided between pages, and writes one HTML laid out for A4 paper: serif text
-in two columns, tables and wide drawings across the page, small pictures, the chapter colour on headings and box titles only.
+in one column (owner, 29 Nov 2026: the two-column draft left blank spaces and bad lines), pictures one height per row, the chapter
+colour on topic bands, section titles and table rules; boxes have only their title tag coloured; two short boxes sit side by side.
 The app's tap meanings become text: an abbreviation is written in full the first time in each chapter, and the chapter ends with its
 abbreviations and a short glossary of the words the app explains. tools/print/render.js turns the HTML into the PDF.
 
@@ -16,9 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PAGES = os.path.join(ROOT, 'content', 'pages')
 OUT = os.path.join(ROOT, 'build', 'print')
 IMG = '../../assets/img/'
-COL_MM = 88.0            # one text column on A4 with 13 mm margins and a 7 mm gap
-WIDE_MM = 184.0          # the whole text width
-MIN_PT = 6.2             # smallest label size allowed in a drawing
+TEXT_MM = 176.0          # the text width on A4 with 17 mm side margins
+PIC_MM = 52.0            # tallest picture row
+MIN_PT = 7.0             # smallest label size allowed in a drawing
 
 
 def meta():
@@ -116,6 +117,14 @@ class Terms:
             in_head = sp.find_parent(['h1', 'h2', 'h3', 'th']) is not None or sp.find_parent(class_='bh') is not None
             block = sp.find_parent(['p', 'li', 'td', 'div'])
             ctx = block.get_text(' ').lower() if block else ''
+            before = ''
+            for x in sp.previous_elements:
+                if x is block:
+                    break
+                if isinstance(x, NavigableString):
+                    before = str(x) + before
+            if before.count('(') > before.count(')'):
+                in_head = True        # already inside brackets: «white cell count (WBC)» stays as written
             key = ab
             if key not in self.seen and not in_head and full and full.lower() not in ctx:
                 self.seen.add(key)
@@ -135,19 +144,16 @@ class Terms:
 
 
 # ---------------------------------------------------------------- drawings and pictures
-def svg_place(svg):
-    """one column, or the whole width, so that the smallest label prints at MIN_PT or more"""
+def svg_width(svg):
+    """the printed width of a drawing: wide enough that its smallest label is MIN_PT, never wider than the text"""
     vb = svg.get('viewbox') or svg.get('viewBox') or ''
     parts = vb.replace(',', ' ').split()
     if len(parts) != 4:
-        return 'col', None
+        return None
     w = float(parts[2])
     sizes = [float(x) for x in re.findall(r'font-size[=:]"?\s*([\d.]+)', str(svg))] or [9.0]
-    small = min(sizes)
-    need = w * (MIN_PT * 0.3528) / small          # mm
-    if need <= COL_MM:
-        return 'col', None
-    return 'wide', min(WIDE_MM, need)
+    need = w * (MIN_PT * 0.3528) / min(sizes)
+    return max(90.0, min(TEXT_MM, need))
 
 
 def tidy(root, ch):
@@ -156,11 +162,10 @@ def tidy(root, ch):
             m = re.search(r'width:(\d+)px;height:(\d+)px', a['style'])
             if m:
                 a['style'] = 'aspect-ratio:%s/%s' % (m.group(1), m.group(2))
-                a['data-w'] = m.group(1)
             continue
-        if a.name in ('col',):
+        if a.name == 'col':
             continue
-        if a.name in ('svg', 'path', 'line', 'text', 'rect', 'circle', 'g', 'tspan', 'polygon', 'polyline', 'ellipse', 'span') and a.find_parent('svg') is not None:
+        if a.find_parent('svg') is not None or a.name == 'svg':
             continue
         if 'lbt' in (a.get('class') or []):
             continue
@@ -169,31 +174,85 @@ def tidy(root, ch):
         src = img.get('src', '')
         if src.startswith('img/'):
             img['src'] = IMG + src[4:]
-    # drawings: column or whole width
     for fig in root.select('div.fig'):
         svg = fig.find('svg')
-        if svg is None:
-            continue
-        where, mm = svg_place(svg)
-        if where == 'wide':
-            fig['class'] = fig.get('class', []) + ['wide']
-            svg['style'] = 'width:%.0fmm' % mm
-    # picture rows: three or more pictures across the page
-    for fig in root.select('figure.frow'):
-        n = len(fig.select('.fp'))
-        if n >= 3:
-            fig['class'] = fig.get('class', []) + ['wide']
-    # wide tables: three or more columns go across the page
+        if svg is not None:
+            mm = svg_width(svg)
+            if mm:
+                svg['style'] = 'width:%.0fmm' % mm
     for t in root.select('table.t'):
         cols = 0
         tr = t.find('tr')
         if tr:
             cols = sum(int(c.get('colspan', 1)) for c in tr.find_all(['th', 'td'], recursive=False))
-        if cols >= 3:
-            t['class'] = t.get('class', []) + ['wide']
         cg = t.find('colgroup')
         if cg and cols < 3:
             cg.decompose()
+
+
+def est_mm(box, width_mm):
+    """rough printed height of a box at a given width (9 pt text)"""
+    chars = len(box.get_text(' ', strip=True))
+    per_line = width_mm * 0.62          # characters per mm at 9 pt
+    rows = len(box.select('li, .r, .q, .a, tr, p, .eq'))
+    return 8 + (chars / per_line + rows * 0.6) * 4.1
+
+
+def small_box(b):
+    return isinstance(b, Tag) and 'box' in b.get('class', []) and not b.find(['table', 'img', 'svg', 'figure']) and est_mm(b, 84) < 70
+
+
+def pair_boxes(root):
+    """two small boxes one after the other sit side by side when their heights are close (saves room, no blank half)"""
+    # inside one row
+    for x in root.select('div.xrow, div.two'):
+        kids = [k for k in x.children if isinstance(k, Tag)]
+        if len(kids) == 2 and all(small_box(k) for k in kids):
+            h = [est_mm(k, 84) for k in kids]
+            if min(h) / max(h) >= 0.62:
+                x['class'] = ['pair']
+    # two neighbouring blocks that each hold one small box
+    for x in list(root.select('div.xsec')):
+        if not x.parent:
+            continue
+        kids = [k for k in x.find_all(recursive=False) if isinstance(k, Tag)]
+        inner = kids[0].find_all(recursive=False) if len(kids) == 1 and kids[0].name == 'div' and 'pair' not in kids[0].get('class', []) else None
+        if not inner or len(inner) != 1 or not small_box(inner[0]):
+            continue
+        n = next_tag(x)
+        if not isinstance(n, Tag) or 'xsec' not in n.get('class', []):
+            continue
+        nk = [k for k in n.find_all(recursive=False)]
+        ni = nk[0].find_all(recursive=False) if len(nk) == 1 and nk[0].name == 'div' and 'pair' not in nk[0].get('class', []) else None
+        if not ni or len(ni) != 1 or not small_box(ni[0]):
+            continue
+        h = [est_mm(inner[0], 84), est_mm(ni[0], 84)]
+        if min(h) / max(h) < 0.62:
+            continue
+        p = BeautifulSoup('<div class="pair"></div>', 'html.parser').div
+        x.insert_before(p)
+        p.append(inner[0].extract())
+        p.append(ni[0].extract())
+        x.decompose()
+        n.decompose()
+
+
+def mark_floats(root, start):
+    """pieces that must not be cut between pages get a number; render.js moves one down past the next paragraph when it
+    leaves a blank foot on the page before it"""
+    n = start
+    for x in root.select('figure, div.fig, div.pair, div.box, table.t'):
+        if x.find_parent(['figure']) is not None or (x.name == 'div' and x.find_parent('div', class_='pair') is not None):
+            continue
+        if x.name == 'table':
+            if len(x.find_all('tr')) > 7:
+                continue            # long tables break between rows
+        elif x.name == 'div' and 'box' in x.get('class', []) and est_mm(x, TEXT_MM) > 80:
+            x['class'] = x.get('class', []) + ['brk']     # a long box may break
+            continue
+        n += 1
+        x['data-fl'] = str(n)
+    return n
 
 
 def next_tag(t):
@@ -244,15 +303,6 @@ def join_tables(root):
                 holder = up
 
 
-def keep_heads(root):
-    """a section title followed straight away by something printed across the page goes across the page with it"""
-    for h in root.find_all('h2'):
-        n = next_tag(h)
-        cls = n.get('class', []) if isinstance(n, Tag) else []
-        if isinstance(n, Tag) and 'wide' in cls:
-            h['class'] = h.get('class', []) + ['wide']
-
-
 def section_html(b, tno, ch):
     """a .blk → print markup"""
     mb = b.select_one('.mrow > .mb')
@@ -273,6 +323,21 @@ def section_html(b, tno, ch):
     return '<div class="xsec">%s</div>' % b.decode_contents()
 
 
+def size_pictures(root):
+    """every picture row is one height, as tall as the text width allows (at most PIC_MM)"""
+    for fig in root.select('figure'):
+        boxes = fig.select('.lbw')
+        if not boxes:
+            continue
+        ars = []
+        for b in boxes:
+            m = re.search(r'aspect-ratio:(\d+)/(\d+)', b.get('style', ''))
+            ars.append(int(m.group(1)) / int(m.group(2)) if m else 1.4)
+        h = min(PIC_MM, (TEXT_MM - 4 * (len(boxes) - 1)) / sum(ars))
+        for b, ar in zip(boxes, ars):
+            b['style'] = 'width:%.1fmm;height:%.1fmm' % (h * ar, h)
+
+
 CSS = r"""
 @font-face{font-family:'Src';src:url(../../assets/fonts/sourceserif4-latin.woff2) format('woff2');font-weight:200 900;font-style:normal}
 @font-face{font-family:'Inter';src:url(../../assets/fonts/inter-400.woff) format('woff');font-weight:400}
@@ -282,110 +347,113 @@ CSS = r"""
 @font-face{font-family:'Inter';src:url(../../assets/fonts/inter-800.woff) format('woff');font-weight:800}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+FB50-FEFF}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+FB50-FEFF}
-@page{size:A4;margin:16mm 13mm 15mm 13mm}
-:root{--ink:#1c1917;--muted:#57534e;--rule:#d6d3d1;--line:#e7e5e4;--trap:#c2410c;--trap-bg:#fff4ec;--guide:#1d4ed8;--guide-bg:#eef3ff;--next-bg:#eef6ff;
-  --gold:#b7791f;--gold-soft:#fdf3dc;--hi:#fde68a;--ink-2:#44403c;
-  --case:#0f766e;--case-bg:#effaf8;--pic:#15803d;--pic-bg:#f0faf3;--dif:#6d28d9;--dif-bg:#f6f2ff;--loc:#3f7d20}
+@page{size:A4;margin:18mm 17mm 16mm 17mm}
+:root{--ink:#1c1917;--muted:#57534e;--ink-2:#44403c;--rule:#d6d3d1;--line:#e7e5e4;--gold:#b7791f;--gold-soft:#fdf3dc;--hi:#fde68a;
+  --trap:#c2410c;--trap-bg:#fff;--guide:#1d4ed8;--guide-bg:#fff;--next-bg:#fff}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:'Src',Georgia,serif;font-size:9.6pt;line-height:1.38;color:var(--ink);font-variant-numeric:lining-nums;hyphens:auto;-webkit-hyphens:auto}
+body{margin:0;font-family:'Src',Georgia,serif;font-size:10pt;line-height:1.45;color:var(--ink);font-variant-numeric:lining-nums;hyphens:manual;orphans:3;widows:3}
 b,strong{font-weight:650}
-p{margin:0 0 4.2pt;text-align:justify}
+p{margin:0 0 5pt;text-align:justify}
 .chap{break-before:page}
 .chap:first-child{break-before:auto}
-/* chapter opener: a band, not a whole page */
-.cho{display:grid;grid-template-columns:62mm 1fr;gap:6mm;align-items:stretch;margin:0 0 6mm;padding:0 0 5mm;border-bottom:1.2pt solid var(--ch)}
-.cho img{width:62mm;height:44mm;object-fit:cover;border-radius:2.5mm;display:block}
-.cho .cn{font:700 8.5pt Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ch);margin:1mm 0 1.5mm}
-.cho h1{font:800 21pt/1.12 Inter,sans-serif;color:var(--ch-dark);margin:0 0 3mm}
-.cho ol{list-style:none;margin:0;padding:0;font:500 8.6pt/1.35 Inter,sans-serif;color:var(--ink-2)}
-.cho li{display:flex;gap:2.2mm;padding:1.1mm 0;border-top:.5pt solid var(--ch-line)}
-.cho li i{font-style:normal;font-weight:700;color:var(--ch);min-width:7mm}
-.cho li small{display:block;color:var(--muted);font-weight:400;font-size:7.6pt}
+/* chapter opening: the chapter picture with its title, then its topics */
+.cho{margin:0 0 6mm}
+.cho .pic{position:relative;height:60mm;border-radius:3mm;overflow:hidden}
+.cho .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cho .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.72) 0%,rgba(12,10,9,.35) 55%,rgba(12,10,9,0) 85%)}
+.cho .ttl{position:absolute;left:8mm;bottom:7mm;right:60mm;z-index:1;color:#fff}
+.cho .cn{font:700 8.5pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.cho h1{font:800 23pt/1.1 Inter,sans-serif;margin:1.5mm 0 0;color:#fff}
+.cho .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 5mm;margin-top:4mm}
+.cho .tl div{border-top:1.6pt solid var(--ch);padding-top:1.6mm;font:700 9pt/1.3 Inter,sans-serif;color:var(--ink)}
+.cho .tl i{font-style:normal;color:var(--ch);margin-right:1.6mm}
+.cho .tl small{display:block;font:400 7.8pt/1.35 Inter,sans-serif;color:var(--muted);margin-top:.7mm}
 /* topic */
-.topic{break-before:auto}
-.tt{column-span:all;display:flex;align-items:baseline;gap:3mm;margin:2mm 0 1mm;padding:2.2mm 3.2mm;background:var(--ch);color:#fff;border-radius:1.6mm;break-after:avoid}
-.tt b{font:800 13.5pt Inter,sans-serif}
-.tt span{font:800 13.5pt Inter,sans-serif;opacity:.75}
-.tsub{column-span:all;font:500 8pt Inter,sans-serif;color:var(--muted);margin:0 0 3mm;padding:0 1mm;break-after:avoid}
-.topic+.topic .tt{margin-top:6mm}
-.cols{column-count:2;column-gap:7mm;column-rule:.4pt solid var(--line);column-fill:balance}
+.tt{display:flex;margin:8mm 0 1.6mm;break-after:avoid}
+.cho+.topic .tt{margin-top:2mm}
+.tt span{background:var(--ch);color:#fff;font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 3.4mm;border-radius:1.6mm 0 0 1.6mm}
+.tt b{flex:1;background:var(--ch-tint);color:var(--ch-dark);font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 4mm;border-radius:0 1.6mm 1.6mm 0}
+.tsub{font:500 8.3pt Inter,sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
 /* sections */
-.sec,.xsec{margin:0 0 3.6mm}
-h2{font:700 10.6pt/1.25 Inter,sans-serif;color:var(--ch-dark);margin:1.4mm 0 1.8mm;padding:0 0 1mm;border-bottom:.8pt solid var(--ch-line);break-after:avoid;break-inside:avoid}
-h2 .sn{color:var(--ch);margin-right:2mm;font-weight:800}
-h2.wide{column-span:all}
-h3,h4{font:700 9.4pt Inter,sans-serif;color:var(--ch-dark);margin:2mm 0 1mm;break-after:avoid}
-ul,ol{margin:0 0 4pt;padding-left:4.2mm}
-li{margin:0 0 1.3pt}
-ul.b{list-style:none;padding-left:3.6mm}
+h2{font:700 11.4pt/1.3 Inter,sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
+h2 .sn{color:var(--ch);margin-right:2.2mm}
+.sec:first-child h2{margin-top:2mm}
+h3,h4{font:700 10pt Inter,sans-serif;color:var(--ch-dark);margin:3mm 0 1.2mm;break-after:avoid}
+ul,ol{margin:0 0 5pt;padding-left:5mm}
+li{margin:0 0 1.8pt}
+ul.b{list-style:none;padding-left:4.5mm}
 ul.b>li{position:relative}
-ul.b>li::before{content:'';position:absolute;left:-3mm;top:.52em;width:1.5mm;height:1.5mm;border-radius:50%;background:var(--ch-mid)}
-.small,p.small{font-size:8.6pt;color:var(--ink-2)}
-.dose{font-family:Inter,sans-serif;font-size:8.6pt;font-weight:600;white-space:nowrap}
+ul.b>li::before{content:'';position:absolute;left:-3.6mm;top:.55em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--ch)}
+.small,p.small{font-size:9pt;color:var(--ink-2)}
+.dose{font-family:Inter,sans-serif;font-size:9pt;font-weight:600}
 .abx small{font-size:inherit;font-weight:400}
-/* tables */
-table.t{width:100%;border-collapse:collapse;margin:1.5mm 0 3.4mm;font:400 8pt/1.32 Inter,sans-serif;break-inside:auto}
-table.t.wide{column-span:all;margin:2.5mm 0 4mm}
-table.t th{background:var(--ch);color:#fff;text-align:left;font-weight:700;padding:1.3mm 1.8mm;vertical-align:bottom}
-table.t td{padding:1.15mm 1.8mm;border-bottom:.45pt solid var(--ch-line);vertical-align:top}
-table.t tr:nth-child(even) td{background:var(--ch-wash)}
+/* tables: one colour, thin rules */
+table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,sans-serif;border-top:1.3pt solid var(--ch);border-bottom:1.3pt solid var(--ch)}
+table.t th{background:var(--ch-tint);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.6mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:bottom}
+table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
 table.t td.hl{font-weight:700;color:var(--ch-dark)}
 table.t thead{display:table-header-group}
 table.t tr{break-inside:avoid}
+table.t td[rowspan]{border-left:.4pt solid var(--line)}
 /* boxes: only the title tag is coloured */
-.box{margin:2mm 0 3.6mm;padding:2mm 2.6mm 1.6mm;border-left:1.3mm solid var(--bc,var(--ch));background:var(--bb,var(--ch-tint-2));border-radius:0 1.4mm 1.4mm 0;break-inside:avoid;font-size:9pt}
-.box .bh{font:800 7.4pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--ch));margin:0 0 1.2mm}
-.box p:last-child,.box ul:last-child{margin-bottom:0}
-.box.case{--bc:var(--case);--bb:var(--case-bg)}
-.box.pic{--bc:var(--pic);--bb:var(--pic-bg)}
-.box.dif{--bc:var(--dif);--bb:var(--dif-bg)}
-.box.trap{--bc:var(--trap);--bb:var(--trap-bg)}
-.box.guide{--bc:var(--guide);--bb:var(--guide-bg)}
-.box.next{--bc:var(--guide);--bb:var(--next-bg)}
-.box.loc{--bc:var(--loc);--bb:#f3f8ef;font-size:8.6pt}
-.box.core{--bc:var(--ch);--bb:var(--ch-tint-2)}
+.box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
+.box.brk{break-inside:auto}
+.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.box.case{--bc:#0f766e}.box.pic{--bc:#15803d}.box.dif{--bc:#6d28d9}.box.trap{--bc:#c2410c}.box.guide{--bc:#1d4ed8}.box.next{--bc:#0369a1}.box.loc{--bc:#4d7c0f}.box.core{--bc:var(--ch)}
+.box .box{margin:2.5mm 0 0;background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:3mm 0 4mm;align-items:stretch;break-inside:avoid}
+.pair>.box{margin:0}
+.unpair>.box{margin:3mm 0 4mm}
 .xrow,.two{display:block}
-.qa .q{margin:0 0 1mm}
-.qa .a{font-weight:600}
-.qa .a::before{content:'Answer: ';font:800 7.4pt Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--bc,var(--ch))}
-.fl>b{display:block;font:700 8.6pt Inter,sans-serif;margin:0 0 1mm}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 1.4mm;font:500 8.2pt Inter,sans-serif}
-.eq .c{background:#fff;border:.5pt solid var(--bc,var(--ch-line));border-radius:1mm;padding:.5mm 1.6mm}
+.qa .q{margin:0 0 1.2mm}
+.qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
+.qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bc,var(--ch))}
+.fl>b{display:block;font:700 9pt Inter,sans-serif;margin:0 0 1.5mm}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 1.5mm;font:500 8.6pt Inter,sans-serif}
+.eq .c{background:#fff;border:.5pt solid #d6d3d1;border-radius:1mm;padding:.6mm 1.8mm}
 .eq .p{font-weight:800;color:var(--muted)}
-.eq .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.5mm 1.8mm;font-weight:700}
-.rs .r{display:grid;grid-template-columns:1fr auto;gap:2mm;padding:.9mm 0;border-bottom:.45pt solid rgba(0,0,0,.08);font:400 8.2pt/1.3 Inter,sans-serif}
+.eq .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.6mm 2mm;font-weight:700}
+.rs .r{display:grid;grid-template-columns:1fr auto;gap:3mm;padding:1mm 0;border-bottom:.4pt solid #e7e5e4;font:400 8.6pt/1.35 Inter,sans-serif}
 .rs .r:last-child{border-bottom:0}
+.rs .r,.qa .q,.qa .a,.eq,.fl{break-inside:avoid}
+.box.brk>.bh+*{break-before:avoid}
 .rs .to{font-weight:700;color:var(--bc,var(--ch));text-align:right}
-.ladder{margin:1.5mm 0 2mm;font:400 8.2pt Inter,sans-serif}
-.ladder .st{display:flex;justify-content:space-between;gap:2mm;padding:1.2mm 2mm;margin:0 0 .8mm;border-radius:1mm;background:var(--ch-tint)}
-.ladder .st.dark{background:var(--ch);color:#fff}
-.ladder .st.gold{background:var(--ch-tint-2);border:.5pt solid var(--ch-line)}
+.ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,sans-serif;break-inside:avoid}
+.ladder .st{display:flex;justify-content:space-between;gap:3mm;padding:1.4mm 2.4mm;margin:0 0 1mm;border-radius:1mm;background:var(--ch-tint-2);border-left:1.2mm solid var(--ch-line)}
+.ladder .st.dark{border-left-color:var(--ch)}
+.ladder .st.gold{border-left-color:var(--ch-mid)}
 /* drawings and pictures */
-.fig{margin:2mm 0 3.4mm;break-inside:avoid}
-.fig svg{display:block;width:100%;height:auto;margin:0 auto}
-.fig.wide{column-span:all;margin:3mm 0 4mm}
-.cap{font:400 7.8pt/1.35 Inter,sans-serif;color:var(--ink-2);margin:1.2mm 0 0}
+.fig{margin:3mm 0 4.5mm;break-inside:avoid;text-align:center}
+.fig svg{display:block;height:auto;margin:0 auto;max-width:100%}
+.cap{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 .cap b{color:var(--ch-dark)}
-figure{margin:2mm 0 3.6mm;break-inside:avoid}
-figure.wide{column-span:all}
-figure .fps{display:flex;gap:2mm;justify-content:center;align-items:flex-end}
-figure .fp{position:relative;flex:1 1 0;min-width:0}
-figure .lbw{position:relative;width:100%;max-height:52mm;overflow:hidden;border-radius:1.2mm}
+figure{margin:3mm 0 4.5mm;break-inside:avoid}
+figure .fps{display:flex;gap:4mm;justify-content:center;align-items:flex-end}
+figure .fp{position:relative;flex:none}
+figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
-figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 6.6pt/1.15 Inter,sans-serif;color:#111;background:rgba(255,255,255,.88);padding:.4mm 1mm;border-radius:.8mm;white-space:nowrap}
-figure .fk{position:absolute;left:1mm;top:1mm;font:800 7pt Inter,sans-serif;background:var(--ch);color:#fff;border-radius:50%;width:4mm;height:4mm;display:grid;place-items:center}
-figure figcaption,figure .fc{font:400 7.8pt/1.35 Inter,sans-serif;color:var(--ink-2);margin-top:1.2mm}
+figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.4pt/1.15 Inter,sans-serif;color:#111;background:rgba(255,255,255,.9);padding:.5mm 1.2mm;border-radius:.8mm;white-space:nowrap}
+figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-serif;background:var(--ch);color:#fff;border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
+figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
+figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}
-/* end of chapter: abbreviations and glossary */
-.endm{column-span:all;margin-top:6mm;padding-top:3mm;border-top:1.2pt solid var(--ch)}
-.endm h2{font-size:12pt}
-.abl,.gll{column-count:3;column-gap:5mm;font:400 7.6pt/1.35 Inter,sans-serif;margin:0 0 5mm}
-.abl div,.gll div{break-inside:avoid;margin:0 0 .8mm}
-.abl b{color:var(--ch-dark);margin-right:1.2mm}
-.gll b{color:var(--ch-dark)}
-[dir=rtl],.ar{font-family:'Cairo',sans-serif}
+/* the hidden marks render.js reads to find blank page feet */
+[data-fl]{position:relative}
+.mk{position:absolute;left:0;font:3pt/1 Inter,sans-serif;color:#fff;white-space:nowrap}
+.mk.s{top:0}.mk.e{bottom:0}
+/* end of chapter */
+.endm{margin-top:8mm;padding-top:3mm;border-top:1.3pt solid var(--ch)}
+.endm h2{border:0;margin:2mm 0}
+.abl{column-count:3;column-gap:6mm;font:400 8pt/1.4 Inter,sans-serif;margin:0 0 5mm}
+.gll{column-count:2;column-gap:7mm;font:400 8.2pt/1.4 Inter,sans-serif}
+.abl div,.gll div{break-inside:avoid;margin:0 0 1mm}
+.abl b,.gll b{color:var(--ch-dark)}
+.abl b{display:inline-block;min-width:13mm}
+.ar,[dir=rtl]{font-family:'Cairo',sans-serif}
 """
 
 
@@ -393,6 +461,7 @@ def build(chs):
     M = meta()
     COL = chapter_colours()
     out = []
+    fl = 0
     for ch in chs:
         terms = Terms()
         info = next(c for c in M['chapters'] if c['n'] == ch)
@@ -401,9 +470,9 @@ def build(chs):
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
         h = ['<section class="chap c%d" style="%s">' % (ch, COL.get(str(ch), ''))]
-        h.append('<header class="cho"><img src="%s" alt=""><div><div class="cn">Chapter %d</div><h1>%s</h1><ol>%s</ol></div></header>' % (
-            cover, ch, html.escape(info['name']),
-            ''.join('<li><i>%s</i><span>%s<small>%s</small></span></li>' % (t['no'], html.escape(t['title']), html.escape(t.get('sub', ''))) for t in tps)))
+        h.append('<header class="cho"><div class="pic"><img src="%s" alt=""><div class="ttl"><div class="cn">Chapter %d</div><h1>%s</h1></div></div>'
+                 '<div class="tl">%s</div></header>' % (cover, ch, html.escape(info['name']),
+                 ''.join('<div><i>%s</i>%s<small>%s</small></div>' % (t['no'], html.escape(t['title']), html.escape(t.get('sub', ''))) for t in tps)))
         for t in tps:
             if t['id'] not in topics:
                 continue
@@ -411,16 +480,19 @@ def build(chs):
             for b in topics[t['id']]:
                 tidy(b, ch)
                 body.append(section_html(b, t['no'], ch))
-            soup = BeautifulSoup('<div class="cols">%s</div>' % ''.join(body), 'html.parser')
-            join_tables(soup)
-            keep_heads(soup)
-            terms.run(soup)
-            h.append('<article class="topic"><div class="cols"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</div></article>' % (
-                t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), soup.select_one('.cols').decode_contents()))
+            soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
+            root = soup.select_one('.tb')
+            join_tables(root)
+            pair_boxes(root)
+            size_pictures(root)
+            terms.run(root)
+            fl = mark_floats(root, fl)
+            h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
+                t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
         ab = sorted(terms.abbr.items(), key=lambda x: x[0].lower())
         gl = sorted(terms.gloss.items(), key=lambda x: x[0].lower())
-        h.append('<div class="endm"><h2>Abbreviations in Chapter %d</h2><div class="abl">%s</div><h2>Words explained (Chapter %d)</h2><div class="gll">%s</div></div>' % (
-            ch, ''.join('<div><b>%s</b>%s</div>' % (html.escape(k), html.escape(v)) for k, v in ab), ch,
+        h.append('<div class="endm"><h2>Abbreviations in Chapter %d</h2><div class="abl">%s</div><h2>Words explained</h2><div class="gll">%s</div></div>' % (
+            ch, ''.join('<div><b>%s</b>%s</div>' % (html.escape(k), html.escape(v)) for k, v in ab),
             ''.join('<div><b>%s</b>: %s</div>' % (html.escape(k[0].upper() + k[1:]), html.escape(v)) for k, v in gl)))
         h.append('</section>')
         out.append(''.join(h))
