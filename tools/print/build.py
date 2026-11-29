@@ -425,8 +425,8 @@ p{margin:0 0 5pt;text-align:justify}
 /* topic */
 .tt{display:flex;margin:8mm 0 1.6mm;break-after:avoid}
 .cov+.topic .tt{margin-top:0}
-.tt span{background:var(--ch);color:#fff;font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 3.4mm;border-radius:1.6mm 0 0 1.6mm}
-.tt b{flex:1;background:var(--ch-tint);color:var(--ch-dark);font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 4mm;border-radius:0 1.6mm 1.6mm 0}
+.tt span{background:#fff;color:var(--ch);font:800 13.5pt/1 Inter,sans-serif;padding:2.2mm 3.2mm;border:1pt solid var(--ch);border-radius:1.6mm 0 0 1.6mm}
+.tt b{flex:1;background:var(--ch-tint-2);color:var(--ch-dark);font:800 13.5pt/1 Inter,sans-serif;padding:2.2mm 4mm;border:1pt solid var(--ch);border-left:0;border-radius:0 1.6mm 1.6mm 0}
 .tsub{font:500 8.3pt Inter,sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
 /* sections */
 h2{font:700 11.4pt/1.3 Inter,sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
@@ -442,8 +442,8 @@ ul.b>li::before{content:'';position:absolute;left:-3.6mm;top:.55em;width:1.6mm;h
 .dose{font-family:Inter,sans-serif;font-size:9pt;font-weight:600}
 .abx small{font-size:inherit;font-weight:400}
 /* tables: one colour, thin rules */
-table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,sans-serif;border-top:1.3pt solid var(--ch);border-bottom:1.3pt solid var(--ch)}
-table.t th{background:var(--ch-tint);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.8mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:middle;line-height:1.25}
+table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,sans-serif;border-top:.9pt solid var(--ch);border-bottom:.9pt solid var(--ch)}
+table.t th{background:var(--ch-tint-2);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.8mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:middle;line-height:1.25}
 table.t th.nw{white-space:nowrap}
 table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
@@ -458,10 +458,13 @@ table.t tbody tr:last-child:not(:first-child),.rs .r:last-child:not(:first-child
 p:has(+table.t.long){break-after:avoid}
 .newpage{break-before:page}
 table.t td[rowspan]{border-left:.4pt solid var(--line)}
+/* light print (owner, 29 Nov 2026: the printer: fewer colours; «light colours, especially fewer solid bars and heavy areas, but keep the
+   design»): no solid colour fills; topic number, box title tags, answer tags and picture letters are outlined in their colour; picture
+   labels are white tags with dark text; table rules thinner, header rows the lightest tint */
 /* boxes: only the title tag is coloured */
 .box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
 .box.brk{break-inside:auto}
-.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
+.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--bc,var(--ch));background:#fff;border:.8pt solid var(--bc,var(--ch));padding:.8mm 2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
 .box.case{--bc:#0f766e}.box.pic{--bc:#15803d}.box.dif{--bc:#6d28d9}.box.trap{--bc:#c2410c}.box.guide{--bc:#1d4ed8}.box.next{--bc:#0369a1}.box.loc{--bc:#4d7c0f}.box.core{--bc:var(--ch)}
 .box .box{margin:2.5mm 0 0;background:#fff}
@@ -478,10 +481,10 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .eqv .er{display:flex;align-items:baseline;gap:2mm;padding:.7mm 0}
 .eqv .er i{flex:none;width:4mm;text-align:center;font:800 10pt/1 Inter,sans-serif;font-style:normal;color:var(--bc,var(--ch))}
 .eqv .ea{margin-top:1mm;padding-top:1.6mm;border-top:.5pt solid #e7e5e4}
-.eqv .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.6mm 2.2mm;font-weight:700}
+.eqv .ans{background:#fff;color:var(--bc,var(--ch));border:.8pt solid var(--bc,var(--ch));border-radius:1mm;padding:.5mm 2mm;font-weight:700}
 .eq .c{background:#fff;border:.5pt solid #d6d3d1;border-radius:1mm;padding:.6mm 1.8mm}
 .eq .p{font-weight:800;color:var(--muted)}
-.eq .ans{background:var(--bc,var(--ch));color:#fff;border-radius:1mm;padding:.6mm 2mm;font-weight:700}
+.eq .ans{background:#fff;color:var(--bc,var(--ch));border:.8pt solid var(--bc,var(--ch));border-radius:1mm;padding:.5mm 1.9mm;font-weight:700}
 .rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,sans-serif}
 .rs .r>span:first-child{flex:0 1 auto}
 .rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
@@ -505,11 +508,11 @@ figure .fp{position:relative;flex:none}
 figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
-figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,sans-serif;color:#fff;background:rgba(17,24,39,.88);border:.5pt solid rgba(255,255,255,.9);padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
+figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,sans-serif;color:#111;background:rgba(255,255,255,.92);border:.6pt solid #44403c;padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
 figure .lbs line{vector-effect:non-scaling-stroke;stroke-linecap:round}
-figure .lbs line.o{stroke:#fff;stroke-width:3.4px}
+figure .lbs line.o{stroke:#fff;stroke-width:2.6px}
 figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
-figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-serif;background:var(--ch);color:#fff;border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
+figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-serif;background:#fff;color:var(--ch-dark);border:.7pt solid var(--ch);border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
 figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}

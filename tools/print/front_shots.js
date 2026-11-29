@@ -33,6 +33,24 @@ const PAGES = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a
       return true;
     }, f);
     if (!ok) { console.log('missing', f); continue; }
+    // light print (owner, 29 Nov 2026: «fewer solid bars and heavy areas»): dark panels become a light navy tint with dark text; the book
+    // cover itself is left as it is
+    if (f !== 'a00_cover') await p.evaluate(() => {
+      const lum = c => { const m = (c || '').match(/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,\/]+([\d.]+))?/); if (!m) return null;
+        if (m[4] !== undefined && +m[4] < 0.5) return null; return (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) / 255; };
+      const shot = document.getElementById('shot');
+      const dark = [];
+      shot.querySelectorAll('*').forEach(el => {
+        const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+        if (r.width * r.height < 1500) return;
+        let L = lum(cs.backgroundColor);
+        if (/gradient/.test(cs.backgroundImage)) { const g = cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []; const ls = g.map(lum).filter(x => x !== null); if (ls.length) L = ls.reduce((a, b) => a + b) / ls.length; }
+        if (L !== null && L < 0.4) dark.push(el);
+      });
+      dark.forEach(el => { el.style.setProperty('background', '#eef1f7', 'important'); el.style.setProperty('box-shadow', 'none', 'important'); });
+      // pseudo-elements (the emblem in the banner) keep their picture; light text inside the lightened panels becomes dark navy
+      dark.forEach(el => [el, ...el.querySelectorAll('*')].forEach(x => { const L = lum(getComputedStyle(x).color); if (L !== null && L > 0.72) x.style.setProperty('color', '#1c2b4a', 'important'); }));
+    });
     await p.evaluate(() => Promise.all([...document.querySelectorAll('#shot img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
     await p.waitForTimeout(400);
     await (await p.$('#shot')).screenshot({ path: path.join(ROOT, 'build/print/front', f + '.png') });

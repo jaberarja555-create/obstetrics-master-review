@@ -797,4 +797,10 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
 - **Table headers (owner, 29 Nov 2026: «the table title bar text looks disorganised»):** the app's phone column widths are dropped, the
   table sizes its own columns, a header of up to 30 characters stays on one line (`th.nw`), headers are centred vertically; a table
   continued on the next page keeps the column widths of its first part (paginate.js sets a colgroup before splitting).
+- **Light print (owner, 29 Nov 2026: the printer asked for fewer colours; owner: «light colours, especially fewer solid bars and heavy
+  areas; do not reduce so much that the book loses its design»; a black-and-white edition was started and dropped):** no solid colour
+  fills: the topic number, box title tags, answer tags and picture letters are outlined in their colour on white; picture labels are white
+  tags with dark text; table rules thinner and header rows the lightest tint (`--ch-tint-2`). front_shots.js turns every dark panel of the
+  app's front pages (navy banners, «كلمة في حق المؤلفين», «شكر وتقدير», the authors' caption) into a light navy tint with dark text; the book
+  cover is left as it is.
 - Chapter 1: cover + 21 A4 pages, after 6 front pages (28 app pages).
