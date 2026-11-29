@@ -3085,32 +3085,72 @@ html body .bkp2 .bkp-bar{flex:1 1 90px;height:5px;border-radius:3px;background:#
 html body .bkp2 .bkp-bar i{display:block;height:100%;background:#0b346b;border-radius:3px}
 html body .bkp2 b{font-size:12px;color:#0b346b}html body .bkp2 small{flex-basis:100%;font-size:11.5px;color:#6c817c}
 html body .bk-card .bk-authors{font-size:12.5px!important}
-/* book cards laid out by the stylesheet only (owner, 29 Nov 2026: no empty rows; the first try moved elements and broke when the
-   like / comment bar was redrawn). The text column and the feedback bar dissolve into the card's grid: everything stays where the app draws it. */
-html body .bk-card{display:grid!important;grid-template-columns:minmax(92px,32%) minmax(0,1fr)!important;grid-template-areas:none!important;grid-template-rows:none!important;column-gap:12px!important;row-gap:3px!important;align-items:start!important;align-content:start!important}
-html body .bk-card>.bk-cv{grid-column:1!important;grid-row:1 / span 8!important;align-self:start;width:100%!important;height:auto!important;margin:0!important}
-html body .bk-card>.bk-cv img{width:100%!important;height:auto!important}
-html body .bk-card .bk-tx,html body .bk-card .bk-feedback,html body .bk-card .bk-feedback .feed-votes{display:contents!important}
-html body .bk-card .bk-tx>*,html body .bk-card .fv-rate{grid-area:auto;grid-column:2!important;margin:0!important;min-width:0}
-html body .bk-card .bk-subject{order:1;justify-self:start}
-html body .bk-card .bk-tx>h2{order:2}
-html body .bk-card .bk-authors{order:3}
-html body .bk-card .fv-rate{order:4;display:flex!important;padding:0!important;border:0!important;background:none!important;height:auto!important;justify-content:flex-start!important}
-html body .bk-card .fv-rate .library-rating{padding:0!important;background:none!important}
-html body .bk-card .bk-chips{order:5;flex-wrap:wrap;gap:4px}
-html body .bk-card .bk-chips span{font-size:10.5px;padding:1px 7px}
-html body .bk-card .bk-tx>[data-bk-progress],html body .bk-card .bk-tx>.bk-progress{order:6}
-html body .bk-card .bk-tx>[data-bk-progress]:empty{display:none}
-html body .bk-card .bk-progress.bkp2{margin:2px 0 0!important}
-html body .bk-card .bk-tx>.bk-read{order:7;justify-self:start;margin-top:4px!important;width:auto!important;white-space:nowrap}
-html body .bk-card .fv-stats{order:8;grid-column:1 / -1!important;margin:6px 0 0!important}
-html body .bk-card .fv-stats:not(:has(.rx-n:not(:empty))):not(:has(.feed-comment:not(.zero))){display:none!important}
-html body .bk-card .fv-acts{order:9;grid-column:1 / -1!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px!important;margin:10px 0 0!important;padding:10px 0 0!important;border-top:1px solid #e3e7eb!important}
-html body .bk-card .fv-acts .fv-btn{width:auto!important;min-width:0!important;height:40px;padding:0!important;justify-content:center}
-html body .bk-card .fv-acts .fv-btn>span,html body .bk-card .fv-acts .fv-btn .rx-l{display:none!important}
-html body .bk-card .feed-comment-panel{order:10;grid-column:1 / -1!important}
-html body .bk-card .bk-tx>div:empty{display:none}
-html body .bk-card .fv-rate,html body .bk-card .fv-rate>.library-rating{grid-column:2!important;grid-row:auto!important;order:4!important;justify-self:start}
-html body .bk-card .fv-stats{grid-row:auto!important}
-html body .bk-card .fv-acts,html body .bk-card .feed-comment-panel{grid-row:auto!important}
-html body .bk-card .fv-rate>.library-rating{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;margin:0!important}
+/* library cards, one layout for Master Review books, files and series (owner, 29 Nov 2026: "still bad empty spaces and distortion").
+   CSS only, so the live like / comment redraw cannot break it. Grid: cover | text | small tools. Rows 1-5 hold the text beside the cover,
+   row 6 (1fr) takes whatever height the cover has left and holds the counts at its foot, row 7 = open buttons (+ team tools),
+   row 8 = four equal action buttons, row 9 = comments. */
+html body .bk-card.bk-card,html body .fcard.fcard:is(.bcard,.scard){display:grid!important;grid-template-columns:clamp(84px,27%,128px) minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto auto 1fr!important;grid-template-areas:none!important;grid-auto-rows:auto!important;column-gap:12px!important;row-gap:0!important;align-items:start!important;align-content:start!important;padding:12px 12px 8px!important;container-type:inline-size}
+html body .bk-card.bk-card :is(.bk-tx,.bk-feedback,.feed-votes,.fv-rate),html body .fcard.fcard:is(.bcard,.scard) :is(.fb,.feed-votes){display:contents!important}
+/* cover */
+html body .bk-card.bk-card>.bk-cv,html body .fcard.fcard:is(.bcard,.scard)>.fimg{grid-column:1!important;grid-row:1 / 7!important;align-self:start!important;width:100%!important;height:auto!important;margin:0 0 4px!important;position:relative}
+html body .bk-card.bk-card>.bk-cv img{width:100%!important;height:auto!important;display:block}
+/* text beside the cover */
+html body .bk-card.bk-card :is(.bk-subject,.bk-tx>h2,.bk-authors,.library-rating,.bk-chips),
+html body .fcard.fcard:is(.bcard,.scard) :is(.fb>b,.fb>small,.ftags,.fv-rate){grid-column:2 / 4!important;margin:0 0 4px!important;min-width:0;justify-self:start!important;max-width:100%}
+html body .bk-card.bk-card .bk-subject{grid-row:1!important}
+html body .bk-card.bk-card .bk-tx>h2{grid-row:2!important;margin-bottom:2px!important}
+html body .bk-card.bk-card .bk-authors{grid-row:3!important}
+html body .bk-card.bk-card .library-rating{grid-row:4!important}
+html body .bk-card.bk-card .bk-chips{grid-row:5!important;display:flex!important;flex-wrap:wrap;gap:4px!important;margin:2px 0 4px!important}
+html body .bk-card.bk-card .bk-chips span{font-size:10.5px;padding:1px 7px}
+html body .fcard.fcard:is(.bcard,.scard) .ftype{grid-column:2!important;grid-row:1!important;margin:0 0 3px!important;align-self:center;min-width:0;font-size:12.5px!important;flex-wrap:wrap}
+html body .fcard.fcard:is(.bcard,.scard) .fcard-tools{grid-column:3!important;grid-row:1!important;position:static!important;display:flex!important;gap:4px!important;margin:0 0 3px!important;align-self:start;justify-self:end}
+html body .fcard.fcard:is(.bcard,.scard) .fcard-tools>*{width:30px!important;height:30px!important;min-width:0!important;padding:0!important}
+html body .fcard.fcard:is(.bcard,.scard) .fcard-tools .ico{width:14px;height:14px}
+html body .fcard.fcard:is(.bcard,.scard) .fb>b{grid-row:2!important;font-size:15.5px!important;line-height:1.3!important;margin-bottom:2px!important}
+html body .fcard.fcard:is(.bcard,.scard) .fb>small{grid-row:3!important;font-size:12.5px!important}
+html body .fcard.fcard:is(.bcard,.scard) .ftags{grid-row:4!important;display:flex!important;flex-wrap:wrap;gap:4px}
+html body .fcard.fcard:is(.bcard,.scard) .ftags .ftag{padding:1px 9px!important;font-size:11.5px!important;min-height:0!important;height:auto!important}
+html body .fcard.fcard:is(.bcard,.scard) .fv-rate{grid-row:5!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:0!important;border:0!important;background:none!important;height:auto!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .library-rating{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important}
+html body .fcard.fcard:is(.bcard,.scard) .fv-rate .ptag{height:24px!important;padding:0 9px!important;font-size:11.5px!important;margin:0!important}
+html body .fcard.fcard:is(.bcard,.scard) .fv-rate>*{margin:0!important}
+/* the counts sit at the foot of the cover's height */
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-stats{grid-column:2 / 4!important;grid-row:6!important;align-self:end!important;justify-self:start;display:flex!important;gap:12px!important;min-height:0!important;margin:0 0 4px!important;padding:0!important;border:0!important;background:none!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-stats:not(:has(.rx-sum:not([hidden]))):not(:has(.feed-comment:not(.zero))){display:none!important}
+/* row 7: progress + open (books), open + save offline + team tools (files, series) */
+html body .bk-card.bk-card .bk-tx>:is([data-bk-progress],.bk-progress){grid-column:1 / 3!important;grid-row:7!important;align-self:center;margin:8px 0 0!important;min-width:0}
+html body .bk-card.bk-card .bk-tx>:is([data-bk-progress],div):empty{display:none!important}
+html body .bk-card.bk-card .bk-progress.bkp2{margin:0!important;row-gap:0}
+html body .bk-card.bk-card .bk-tx>.bk-read{grid-column:3!important;grid-row:7!important;align-self:center;justify-self:end;margin:8px 0 0!important;width:auto!important;white-space:nowrap}
+html body .bk-card.bk-card:not(:has(.bk-progress)) .bk-tx>.bk-read{grid-column:1 / -1!important;width:100%!important;justify-content:center}
+html body .fcard.fcard:is(.bcard,.scard) .library-feed-actions{grid-column:1 / -1!important;grid-row:7!important;width:100%!important;margin:8px 0 0!important;display:flex!important;gap:8px!important}
+html body .fcard.fcard:is(.bcard,.scard):has(>.cm-tools) .library-feed-actions{grid-column:1 / 3!important}
+html body .fcard.fcard:is(.bcard,.scard) .library-feed-actions>*{flex:1 1 0!important;height:36px!important;min-height:0!important}
+html body .fcard.fcard:is(.bcard,.scard)>.cm-tools{grid-column:3!important;grid-row:7!important;position:static!important;align-self:center;justify-self:end;display:flex!important;gap:4px!important;margin:8px 0 0!important}
+html body .fcard.fcard:is(.bcard,.scard)>.cm-tools>*{width:30px!important;height:30px!important}
+/* row 8: four equal action buttons */
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts{grid-column:1 / -1!important;grid-row:8!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:10px 0 0!important;padding:8px 0 0!important;border-top:1px solid #e3e7eb!important;width:auto!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts>*{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;flex:none!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts .rx-wrap{display:block!important;padding:0!important;border:0!important;background:none!important;height:auto!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts :is(.fv-btn,.feed-report){width:100%!important;min-width:0!important;max-width:none!important;height:36px!important;padding:0 4px!important;justify-content:center!important;gap:5px!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts .fv-btn>span:not(.rx-l),html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts .rx-l{display:none!important}
+@container (min-width:430px){html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts .fv-btn>span:not(.rx-l),html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts .rx-l{display:inline!important;font-size:12.5px}}
+:root[data-theme=dark] html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-acts{border-top-color:#213546!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .feed-comment-panel{grid-column:1 / -1!important;grid-row:9!important}
+html body .fcard.fcard:is(.bcard,.scard) .ftype{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .fcard.fcard:is(.bcard,.scard) .ftype .ico{display:inline-block;vertical-align:-3px;margin-inline-end:5px}
+html body .fcard.fcard.scard .sstack .scount{top:6px!important;bottom:auto!important}
+html body .fcard.fcard:is(.bcard,.scard) .ftype{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35!important}
+/* wide cards (tablets, computers): the open row moves up beside the cover, where the cover leaves room; the counts get their own thin row */
+@container (min-width:520px){
+  html body .bk-card.bk-card .bk-tx>:is([data-bk-progress],.bk-progress){grid-column:2 / 3!important;grid-row:6!important;align-self:end!important;margin:6px 0 4px!important}
+  html body .bk-card.bk-card .bk-tx>.bk-read{grid-row:6!important;align-self:end!important;margin:6px 0 4px!important}
+  html body .bk-card.bk-card:not(:has(.bk-progress)) .bk-tx>.bk-read{grid-column:2 / 4!important;width:auto!important;justify-self:start!important}
+  html body .fcard.fcard:is(.bcard,.scard) .library-feed-actions{grid-column:2 / 4!important;grid-row:6!important;align-self:end;max-width:440px;margin:6px 0 4px!important}
+  html body .fcard.fcard:is(.bcard,.scard):has(>.cm-tools) .library-feed-actions{grid-column:2 / 3!important}
+  html body .fcard.fcard:is(.bcard,.scard)>.cm-tools{grid-row:6!important;align-self:end;margin:6px 0 4px!important}
+  html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-stats{grid-column:1 / -1!important;grid-row:7!important;margin:8px 0 0!important}
+}
+html body .fcard.fcard.scard .sstack .scount{top:5px!important;height:22px!important;min-height:0!important;padding:0 7px!important;font-size:12px!important;gap:3px!important;border-radius:999px!important}
+html body .fcard.fcard.scard .sstack .scount .ico{width:12px!important;height:12px!important}

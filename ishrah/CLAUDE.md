@@ -1936,3 +1936,11 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   .bk-feedback and .feed-votes are `display:contents`, so subject, title, authors, stars + Rate, chips, progress and «Open the book» sit beside the
   cover and Like · Comment · Share · Report are one icon row underneath. Do NOT move these elements with script: the live app redraws the feedback
   bar (a first try that moved them showed the stars twice and lost the open button). Older rules pin .library-rating to column 3 / row 1; overridden.
+- **One card layout for the library (owner, 29 Nov 2026: «still bad empty spaces and distortion»; replaces the block above):** Master Review
+  books (.bk-card), library files (.fcard.bcard) and series (.fcard.scard) share one grid, CSS only (css/mr.css «library cards, one layout»):
+  columns cover | text | small tools; rows 1-5 = type/subject, title, author, tags or stars, chips or Free + stars; row 6 (`1fr`) takes the
+  height the cover leaves and holds the counts at its foot; row 7 = progress + «Open the book» (books) or Open + Save offline + team tools
+  (pin / manage, no longer on the cover); row 8 = Like · Comment · Share · Report as four equal buttons (icons on phones, labels from a
+  430 px card); heart / collection buttons sit in column 3 of row 1. Wide cards (container ≥ 520 px) move row 7 up beside the cover. The
+  wrappers (.bk-tx, .bk-feedback, .feed-votes, .fv-rate of books, .fb of files) are `display:contents`; never move these elements with
+  script. Checked at 360 / 412 / 1366 px, Arabic and English, and after redrawing the feedback bars (heights unchanged).
