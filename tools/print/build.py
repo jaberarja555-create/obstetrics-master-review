@@ -384,7 +384,7 @@ CSS = r"""
 @font-face{font-family:'Inter';src:url(../../assets/fonts/inter-800.woff) format('woff');font-weight:800}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+FB50-FEFF}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+FB50-FEFF}
-@page{size:A4;margin:18mm 17mm 16mm 17mm}
+@page{size:A4;margin:0}
 :root{--ink:#1c1917;--muted:#57534e;--ink-2:#44403c;--rule:#d6d3d1;--line:#e7e5e4;--gold:#b7791f;--gold-soft:#fdf3dc;--hi:#fde68a;
   --trap:#c2410c;--trap-bg:#fff;--guide:#1d4ed8;--guide-bg:#fff;--next-bg:#fff}
 *{box-sizing:border-box}
@@ -509,8 +509,16 @@ figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}
 /* sheets made by paginate.js: one A4 text area each */
-.pg{width:176mm;height:262.6mm;overflow:hidden;position:relative;break-after:page}
-.pg:last-child{break-after:auto}
+.pg{width:176mm;height:262.6mm;overflow:hidden;position:relative}
+/* the printed sheet: running head (this page's own chapter), the text area, the page number */
+.sheet{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
+.sheet:last-child{break-after:auto}
+.sheet>.pg{position:absolute;top:18mm;left:17mm}
+.sheet .rh{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;padding-bottom:1.4mm;border-bottom:.5pt solid #d6d3d1;font:600 7.6pt Inter,sans-serif;color:#78716c}
+.sheet .rh b{color:#44403c}
+.sheet .rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,sans-serif;color:#78716c}
+.sheet .rf b{color:#44403c}
+.tt.bm b{border-radius:1.6mm}
 .pg>:first-child{margin-top:0!important}
 .pg .cov{height:100%}
 .splitA{text-align-last:justify}
@@ -536,6 +544,7 @@ def build(chs):
     COL = chapter_colours()
     out = []
     fl = 0
+    allab = {}          # every abbreviation of the book, listed once at the end (owner, 29 Nov 2026)
     for ch in chs:
         terms = Terms()
         info = next(c for c in M['chapters'] if c['n'] == ch)
@@ -543,7 +552,7 @@ def build(chs):
         order, topics = merge(ch)
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
-        h = ['<section class="chap c%d" style="%s">' % (ch, COL.get(str(ch), ''))]
+        h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, COL.get(str(ch), ''), ch, html.escape(info['name']))]
         many = len(tps) > 5
         h.append('<section class="cov"%s><div class="ctop"><img src="../../ishrah/img/mr/logo-smra.webp" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
@@ -568,13 +577,19 @@ def build(chs):
             fl = mark_floats(root, fl)
             h.append('<article class="topic"><div class="tt"><i class="tmk">qT%sq</i><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
                 t['no'], t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
-        ab = sorted(terms.abbr.items(), key=lambda x: x[0].lower())
+        for k, v in terms.abbr.items():
+            allab.setdefault(k, [])
+            if v.lower() not in (x.lower() for x in allab[k]):
+                allab[k].append(v)
         gl = sorted(terms.gloss.items(), key=lambda x: x[0].lower())
-        h.append('<div class="endm"><h2>Abbreviations in Chapter %d</h2><div class="abl">%s</div><h2>Words explained</h2><div class="gll">%s</div></div>' % (
-            ch, ''.join('<div><b>%s</b>%s</div>' % (html.escape(k), html.escape(v)) for k, v in ab),
+        h.append('<div class="endm"><h2>Words explained</h2><div class="gll">%s</div></div>' % (
             ''.join('<div><b>%s</b>: %s</div>' % (html.escape(k[0].upper() + k[1:]), html.escape(v)) for k, v in gl)))
         h.append('</section>')
         out.append(''.join(h))
+    ab = sorted(allab.items(), key=lambda x: x[0].lower())
+    out.append('<section class="chap bm" data-head="Abbreviations" style="--ch:#1f3a68;--ch-dark:#10203d;--ch-mid:#4a6aa5;--ch-tint:#e6ecf6;--ch-tint-2:#f3f6fb;--ch-line:#cdd8ea;--ch-line2:#e3e9f3;--ch-wash:#fafbfe">'
+               '<div class="tt bm"><b>Abbreviations</b></div><div class="tsub">Every abbreviation used in this book, in alphabetical order. Each one is also written in full the first time it appears in a chapter.</div>'
+               '<div class="abl">%s</div></section>' % ''.join('<div><b>%s</b>%s</div>' % (html.escape(k), html.escape('; '.join(v))) for k, v in ab))
     doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Obstetrics Master Review · print</title><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(out))
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'obs_print.html')

@@ -1,13 +1,10 @@
-// Print book → PDF (A4) with a running head and page numbers. Usage: node tools/print/render.js "<running head>"
+// Print book → PDF (A4): the running head of each page names its own chapter; page numbers. Usage: node tools/print/render.js
 // Reads build/print/obs_print.html (tools/print/build.py), lays the pages out with tools/print/paginate.js (our own page maker:
 // see that file), writes the topic pages into the chapter covers, then prints build/print/obs_print.pdf.
 const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'build/print');
-const title = process.argv[2] || 'Obstetrics Master Review';
-const head = `<div style="width:100%;margin:0 17mm;font:600 7.6pt Helvetica,Arial,sans-serif;color:#78716c;display:flex;justify-content:space-between;border-bottom:.5pt solid #d6d3d1;padding-bottom:1.4mm"><span><b style="color:#44403c">Obstetrics Master Review</b> · 4th edition</span><span>${title}</span></div>`;
-const foot = `<div style="width:100%;margin:0 17mm;font:600 7.6pt Helvetica,Arial,sans-serif;color:#78716c;display:flex;justify-content:space-between"><span>Student Master Note Series</span><span style="color:#44403c"><span class="pageNumber"></span></span></div>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 800, height: 1000 } });
@@ -18,13 +15,24 @@ const foot = `<div style="width:100%;margin:0 17mm;font:600 7.6pt Helvetica,Aria
   const n = await p.evaluate(() => window.paginate());
   const report = await p.evaluate(() => {
     const MM = 96 / 25.4, sh = [...document.querySelectorAll('.pg')], map = {};
-    sh.forEach((s, i) => s.querySelectorAll('.tt').forEach(t => { const no = t.querySelector('span').textContent; if (!map[no]) map[no] = i + 1; }));
+    sh.forEach((s, i) => s.querySelectorAll('.tt:not(.bm)').forEach(t => { const no = t.querySelector('span').textContent; if (!map[no]) map[no] = i + 1; }));
     document.querySelectorAll('em[data-pg]').forEach(e => { e.textContent = map[e.dataset.pg] || ''; });
     return sh.map((s, i) => { const l = s.lastElementChild; const u = l ? l.getBoundingClientRect().bottom - s.getBoundingClientRect().top : 0; return [i + 1, Math.round((s.clientHeight - u) / MM)]; })
       .filter(x => x[1] > 15).map(x => 'p' + x[0] + ':' + x[1] + 'mm').join(' ');
   });
-  await p.pdf({ path: path.join(OUT, 'body.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: head, footerTemplate: foot,
-    margin: { top: '18mm', bottom: '16mm', left: '17mm', right: '17mm' } });
+  // each text area goes on a sheet with its own running head (the chapter of that page) and its page number; covers have neither
+  await p.evaluate(() => {
+    let n = 0;
+    document.querySelectorAll('.pg').forEach(pg => {
+      n++;
+      const sh = document.createElement('div'); sh.className = 'sheet'; pg.before(sh); sh.appendChild(pg);
+      if (pg.querySelector('.cov')) return;
+      sh.insertAdjacentHTML('afterbegin', '<div class="rh"><span><b>Obstetrics Master Review</b> · 4th edition</span><span></span></div>');
+      sh.querySelector('.rh span:last-child').textContent = pg.dataset.head || '';
+      sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Note Series</span><b>' + n + '</b></div>');
+    });
+  });
+  await p.pdf({ path: path.join(OUT, 'body.pdf'), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   console.log('pages', n, '· page feet more than 15 mm short:', report || 'none');
 
   // front matter (owner, 29 Nov 2026: «where are the book cover, about the authors, the contents…»): the app's own front pages as
@@ -34,8 +42,10 @@ const foot = `<div style="width:100%;margin:0 17mm;font:600 7.6pt Helvetica,Aria
     [...document.querySelectorAll('.pg')].forEach((s, i) => {
       const cov = s.querySelector('.cov');
       if (cov) out.push({ n: cov.querySelector('.cno').textContent.replace(/\D/g, ''), name: cov.querySelector('h1').textContent, style: s.getAttribute('style') || '', page: i + 1, topics: [] });
-      s.querySelectorAll('.tt').forEach(t => { const c = out[out.length - 1]; if (c) c.topics.push({ no: t.querySelector('span').textContent, title: t.querySelector('b').textContent, page: i + 1 }); });
+      s.querySelectorAll('.tt:not(.bm)').forEach(t => { const c = out[out.length - 1]; if (c) c.topics.push({ no: t.querySelector('span').textContent, title: t.querySelector('b').textContent, page: i + 1 }); });
     });
+    const bm = [...document.querySelectorAll('.pg')].findIndex(s => s.querySelector('.tt.bm'));
+    if (bm >= 0) out.push({ n: '', name: 'Abbreviations', style: '--ch:#1f3a68;--ch-dark:#10203d;--ch-tint:#e6ecf6', page: bm + 1, topics: [], bm: 1 });
     return out;
   });
   const fs = require('fs'), FR = path.join(OUT, 'front');
@@ -55,7 +65,7 @@ const foot = `<div style="width:100%;margin:0 17mm;font:600 7.6pt Helvetica,Aria
     </style></head><body>` +
     shots.map(f => `<div class="fp"><img src="front/${f}.png"></div>`).join('') +
     `<section class="toc"><div class="th"><img src="../../ishrah/img/mr/logo-smra.webp"><b style="font:700 9pt Inter,sans-serif;color:#57534e;letter-spacing:.1em;text-transform:uppercase">Obstetrics Master Review · 4th edition</b></div><h1>Contents</h1>` +
-    toc.map(c => `<div class="ch" style="${c.style}"><div class="chh"><i>Chapter ${c.n}</i><b>${esc(c.name)}</b><em>${c.page}</em></div>` +
+    toc.map(c => `<div class="ch" style="${c.style}"><div class="chh"><i>${c.bm ? '' : 'Chapter ' + c.n}</i><b>${esc(c.name)}</b><em>${c.page}</em></div>` +
       c.topics.map(t => `<div class="tp"><i>${esc(t.no)}</i><span>${esc(t.title)}</span><span class="ld"></span><em>${t.page}</em></div>`).join('') + '</div>').join('') +
     `</section></body></html>`;
   fs.writeFileSync(path.join(OUT, 'front.html'), front);

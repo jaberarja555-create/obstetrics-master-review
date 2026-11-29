@@ -12,7 +12,7 @@ window.paginate = function () {
   const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 4 * MM;
   const sheets = [];
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
-  const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); holder.appendChild(p); sheets.push(p); return p; };
+  const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
   const used = (pg) => { const l = pg.lastElementChild; if (!l) return 0; return l.getBoundingClientRect().bottom + parseFloat(getComputedStyle(l).marginBottom || 0) - pg.getBoundingClientRect().top; };
   const fits = (pg) => pg.scrollHeight <= H + 1 && used(pg) <= H + 1;
   const isHead = (b) => b.matches('.tt,.tsub,h2,h3,h4');

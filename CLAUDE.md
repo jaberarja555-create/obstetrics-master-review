@@ -759,8 +759,10 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   teal, picture green, distinguishing purple, trap orange, protocol blue, local practice green), two short boxes of close height side by side
   (`.pair`), each picture row one height (≤ 52 mm, as wide as the text allows), drawings wide enough for 7 pt labels. Tap meanings become text:
   an abbreviation is written in full the first time in a chapter (not when the sentence already says it or it sits inside brackets); each
-  chapter ends with its abbreviations and «Words explained».
-- `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). The pages are made by
+  chapter ends with «Words explained»; ALL the abbreviations of the book are one alphabetical list at the end of the book (owner, 29 Nov 2026),
+  listed last in the Contents. Each page is printed on its own sheet (`.sheet`, @page margin 0) with a running head naming that page's own
+  chapter (`data-head`) and its page number; chapter covers have neither. `node tools/print/render.js` takes no argument any more.
+- `node tools/print/render.js` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). The pages are made by
   OUR OWN page maker `tools/print/paginate.js` (owner, 29 Nov 2026: «a main title starts at the end of a page; information starts on a new
   page as one line»; Chrome's own breaking ignored «keep with the next» and every CSS rule moved the blank space elsewhere): each chapter
   becomes `.pg` sheets of exactly one A4 text area. A paragraph is cut between lines (≥ 2 lines each side, caretRangeFromPoint + Range),
