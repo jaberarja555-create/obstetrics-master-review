@@ -9,7 +9,7 @@
 //    (never past a section title); a picture a little too tall is made up to 25 % smaller instead; two paired boxes may come apart;
 //  · what is still left at the foot of a page is shared out between the blocks of that page (at most SPREAD each), so pages end level.
 window.paginate = function () {
-  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 4 * MM;
+  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 9 * MM;
   const sheets = [];
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
   const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
@@ -55,13 +55,12 @@ window.paginate = function () {
   function split(b, pg) {
     let out = null;
     if (b.matches('p')) return splitText(b, pg);
-    if (b.matches('.abl,.gll')) {        // abbreviations and words explained: rows of the grid
-      const cols = b.matches('.abl') ? 3 : 2, items = [...b.children], rows = [];
-      for (let r = 0; r < items.length; r += cols) rows.push(items[r + cols - 1] || items[items.length - 1]);
-      const lim = pg.getBoundingClientRect().top + H;
-      let k = rows.length; while (k > 0 && rows[k - 1].getBoundingClientRect().bottom > lim) k--;
-      if (k < 2 || rows.length - k < 1) return null;
-      const c = b.cloneNode(false); items.slice(k * cols).forEach(x => c.appendChild(x)); out = c;
+    if (b.matches('.abl,.gll')) {        // abbreviations and words explained (columns): entries move to the next page from the end
+      const c = b.cloneNode(false);
+      while (!fits(pg) && b.children.length > 4) c.prepend(b.lastElementChild);
+      while (b.lastElementChild && b.lastElementChild.matches('.lt')) c.prepend(b.lastElementChild);
+      if (!fits(pg) || !c.children.length || b.children.length < 4) { while (c.firstChild) b.appendChild(c.firstChild); return null; }
+      out = c;
     } else if (b.matches('ul,ol')) {
       const items = [...b.children];
       out = splitRows(items, pg, rest => { const c = b.cloneNode(false); rest.forEach(x => c.appendChild(x)); if (b.matches('ol')) c.setAttribute('start', (+b.getAttribute('start') || 1) + items.length - rest.length); c.classList.add('splitB'); return c; });
@@ -115,7 +114,7 @@ window.paginate = function () {
     if (b.matches('p')) { const ls = lines(b); if (ls.length >= 4) h = ls[1].bottom - t; }
     else if (b.matches('ul,ol') && b.children.length >= 4) h = b.children[1].getBoundingClientRect().bottom - t;
     else if (b.matches('table') && b.tBodies[0] && b.tBodies[0].rows.length >= 4) h = b.tBodies[0].rows[1].getBoundingClientRect().bottom - t;
-    else if (b.matches('.abl,.gll') && b.children.length > 6) h = b.children[b.matches('.abl') ? 5 : 3].getBoundingClientRect().bottom - t;
+    else if (b.matches('.abl,.gll')) h = Math.min(h, 30 * MM);
     else if (b.matches('.box') && b.children.length >= 3) h = b.children[Math.min(2, b.children.length - 1)].getBoundingClientRect().bottom - t;
     return h;
   }
@@ -131,8 +130,10 @@ window.paginate = function () {
     const kids = [...pg.children]; if (kids.length < 3) return;
     const left = H - used(pg); if (left <= 2) return;
     const each = Math.min(SPREAD, left / (kids.length - 1));
-    kids.slice(1).forEach(k => { k.style.marginTop = (parseFloat(getComputedStyle(k).marginTop) + each) + 'px'; });
-    for (let n = 0; n < 40 && !fits(pg); n++) kids.slice(1).forEach(k => { k.style.marginTop = (parseFloat(k.style.marginTop) - 0.5) + 'px'; });
+    const base = kids.map(k => parseFloat(getComputedStyle(k).marginTop) || 0);
+    const set = d => kids.slice(1).forEach((k, i) => k.style.setProperty('margin-top', (base[i + 1] + d) + 'px', 'important'));
+    let d = each; set(d);
+    for (let n = 0; n < 60 && !fits(pg); n++) { d -= 0.5; set(d); }
   }
   function shrink(b, room) {
     const h = b.getBoundingClientRect().height; if (h <= room) return true;

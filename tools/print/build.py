@@ -349,8 +349,7 @@ def tidy_boxes(root):
     """distinguishing rows: clue · · · → answer; a clinical picture of more than three parts or long parts is a list"""
     for r in root.select('.rs .r'):
         to = r.find(class_='to')
-        if to is not None and not r.find(class_='ld'):
-            to.insert_before(BeautifulSoup('<i class="ld"></i>', 'html.parser'))
+        pass      # clue | → answer in two columns, no dotted leader (owner: «what are those lines»)
     # clinical picture (owner, 29 Nov 2026: the chips and lists looked distorted): one layout for every card: the findings as one
     # line of text joined by «+», the answer under them after an arrow, all in black
     for eq in root.select('.eq'):
@@ -590,11 +589,51 @@ figure figcaption .fn,.cap b{color:#1c1917}
   clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%)}
 .abl b,.gll b{color:#1c1917}
 .endm{border-top-color:#44403c}
+
+/* Words explained and Abbreviations: flowing newspaper columns under letter headings (owner, 29 Nov 2026: «the word definition page looks
+   disorganised») */
+.tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
+.gll,.abl{display:block!important;column-gap:9mm;column-rule:.5pt solid #dfe8f1;margin:2mm 0 0}
+.gll{column-count:2;font:400 8.7pt/1.5 Inter,sans-serif}
+.abl{column-count:3;font:400 8.4pt/1.45 Inter,sans-serif}
+.gll .ge,.abl .ge{break-inside:avoid;margin:0 0 1.7mm}
+.gll .ge b{color:#1c1917;font-weight:700}
+.abl .ge b{display:inline-block;min-width:14mm;color:#1c1917;font-weight:700}
+.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;font:800 10.5pt/1 Inter,sans-serif;color:var(--tb);padding:0 0 1mm;margin:3mm 0 1.6mm;border-bottom:.8pt solid var(--tbl)}
+.gll .lt:first-child,.abl .lt:first-child{margin-top:0}
+/* distinguishing rows: clue | → answer, no dotted leader (owner: «what are those lines in the orange table») */
+.rs .r{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:4mm;align-items:baseline;padding:1.6mm 0!important}
+.rs .r .ld{display:none}
+.rs .to{text-align:left!important;max-width:none!important}
+/* more air on every page (owner, same day: «this page and others look congested») */
+body{line-height:1.55}
+p{margin:0 0 6.5pt}
+li{margin:0 0 2.6pt}
+h2{margin:7mm 0 3mm!important}
+.sec:first-child h2{margin-top:3mm!important}
+.box{margin:4.5mm 0 5.5mm!important;line-height:1.55}
+.box>p,.box .qa .q{margin-bottom:2mm}
+table.t{margin:3.5mm 0 5.5mm!important;line-height:1.5}
+table.t td{padding:1.9mm 2.8mm!important}
+table.t th{padding:2mm 2.8mm!important}
+figure,.fig{margin:4.5mm 0 6mm!important}
 """
 
 
 # one colour scheme for the whole print book, from the cover's navy (owner, 29 Nov 2026: «all the chapters the same design, not like the app»)
 PRINT_PAL = '--ch:#1f3a5f;--ch-dark:#14263f;--ch-mid:#4a6a92;--ch-tint:#e6ecf4;--ch-tint-2:#f3f6fa;--ch-line:#c9d5e4;--ch-line2:#dfe6ef;--ch-wash:#fafbfd'
+
+
+def lettered(items, fmt):
+    """entries grouped under their first letter (A, B, C …)"""
+    out, cur = [], None
+    for k, v in items:
+        L = k[0].upper() if k[:1].isalpha() else '#'
+        if L != cur:
+            out.append('<div class="lt">%s</div>' % L)
+            cur = L
+        out.append(fmt(k, v))
+    return ''.join(out)
 
 
 def build(chs):
@@ -629,7 +668,7 @@ def build(chs):
             join_tables(root)
             tidy_labels(root)
             tidy_boxes(root)
-            pair_boxes(root)
+            # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
             size_pictures(root)
             terms.run(root)
             fl = mark_floats(root, fl)
@@ -640,14 +679,14 @@ def build(chs):
             if v.lower() not in (x.lower() for x in allab[k]):
                 allab[k].append(v)
         gl = sorted(terms.gloss.items(), key=lambda x: x[0].lower())
-        h.append('<div class="endm"><h2>Words explained</h2><div class="gll">%s</div></div>' % (
-            ''.join('<div><b>%s</b>: %s</div>' % (html.escape(k[0].upper() + k[1:]), html.escape(v)) for k, v in gl)))
+        h.append('<div class="tt bm"><b>Words explained · Chapter %d</b></div><div class="tsub">The medical words of this chapter in alphabetical order.</div><div class="gll">%s</div>' % (
+            ch, lettered(gl, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k[0].upper() + k[1:]), html.escape(v)))))
         h.append('</section>')
         out.append(''.join(h))
     ab = sorted(allab.items(), key=lambda x: x[0].lower())
     out.append('<section class="chap bm" data-head="Abbreviations" style="--ch:#1f3a68;--ch-dark:#10203d;--ch-mid:#4a6aa5;--ch-tint:#e6ecf6;--ch-tint-2:#f3f6fb;--ch-line:#cdd8ea;--ch-line2:#e3e9f3;--ch-wash:#fafbfe">'
                '<div class="tt bm"><b>Abbreviations</b></div><div class="tsub">Every abbreviation used in this book, in alphabetical order. Each one is also written in full the first time it appears in a chapter.</div>'
-               '<div class="abl">%s</div></section>' % ''.join('<div><b>%s</b>%s</div>' % (html.escape(k), html.escape('; '.join(v))) for k, v in ab))
+               '<div class="abl">%s</div></section>' % lettered(ab, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k), html.escape('; '.join(v)))))
     doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Obstetrics Master Review · print</title><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(out))
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'obs_print.html')
