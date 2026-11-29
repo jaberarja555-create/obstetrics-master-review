@@ -1932,3 +1932,6 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   one row of small chips (`IS.bkChips`) instead of the access tags and the tools line (Master Review: Free preview · MCQs · Flashcards · Rapid
   Review; HO Guide: Doses · Plans · Fluids · Prescription, «Clinical guide · SMRA»; Permanent Exam: 4,206 MCQs · Explanations · Mock exam, «Medical
   Council bank · SMRA»); progress = thin bar + % + «46/727 pages · 3 MCQs», nothing before the first opening.
+- **Book cards without empty rows (owner, 29 Nov 2026):** books.js (end) moves the stars + Rate under the authors and «Open the book / guide /
+  bank» into the action row beside icon-only Like · Comment · Share · Report (`.bk-tidy`, MutationObserver so it also catches cards drawn later);
+  chips on one line; the counts row shows only when there are reactions or comments. Cards are about a third shorter.
