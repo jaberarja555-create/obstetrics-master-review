@@ -467,8 +467,8 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
 /* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple»; then «the yellow one is bad»):
-   scenario navy, clinical picture maroon, distinguishing steel blue, trap rust, protocol slate, local practice taupe */
-.box.case{--bc:#1f3a5f}.box.pic{--bc:#8c2f39}.box.dif{--bc:#2f6690}.box.trap{--bc:#b4471f}.box.guide{--bc:#3f4d5f}.box.next{--bc:#2f6690}.box.loc{--bc:#6b5a48}.box.core{--bc:var(--ch-dark)}
+   scenario light green (owner, same day), clinical picture maroon, distinguishing steel blue, trap rust, protocol slate, local practice taupe */
+.box.case{--bc:#4caf6e}.box.pic{--bc:#8c2f39}.box.dif{--bc:#2f6690}.box.trap{--bc:#b4471f}.box.guide{--bc:#3f4d5f}.box.next{--bc:#2f6690}.box.loc{--bc:#6b5a48}.box.core{--bc:var(--ch-dark)}
 /* design A (owner, 29 Nov 2026: shown A band / B edge / C tag, chose A): a full-width colour band on top with the title in white, the
    box white with a fine border, the text inside black */
 .box{background:#fff!important;padding:0 0 2.2mm!important;border:.6pt solid #cfcac4;border-radius:2mm;overflow:hidden}
@@ -552,11 +552,13 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
    on the topic title bar, and the box title bars, now a light tint of their colour with the title in that colour. Headings, tables,
    bullets, rules, picture letters and captions are black and grey. */
+/* title bars light blue (owner, 29 Nov 2026: «for the title use light blue») */
+:root{--tb:#5b9bd5;--tbl:#e4f0fa}
 /* titles: the colour is in the bar shapes, the title text stays black (owner, 29 Nov 2026: «not text colour, I said bar design and shape») */
 h3,h4{color:#1c1917}
 h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-size:11.4pt;border-radius:1.2mm 0 0 1.2mm;
-  background:linear-gradient(90deg,var(--ch-tint) 0,var(--ch-tint) 40%,rgba(255,255,255,0) 100%)}
-h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--ch);color:#fff;
+  background:linear-gradient(90deg,var(--tbl) 0,var(--tbl) 40%,rgba(255,255,255,0) 100%)}
+h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--tb);color:#fff;
   border-radius:1.2mm 0 0 1.2mm;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
 ul.b>li::before{background:#57534e}
 table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
@@ -568,9 +570,9 @@ table.t td.hl{color:#1c1917}
 figure .fk{color:#1c1917;border-color:#44403c}
 figure figcaption .fn,.cap b{color:#1c1917}
 .tt{display:flex;align-items:stretch;gap:0;border:0;padding:0;background:none}
-.tt span{position:relative;z-index:1;display:flex;align-items:center;background:var(--ch);color:#fff;border:0;border-radius:1.6mm 0 0 1.6mm;
+.tt span{position:relative;z-index:1;display:flex;align-items:center;background:var(--tb);color:#fff;border:0;border-radius:1.6mm 0 0 1.6mm;
   padding:2.2mm 6mm 2.2mm 3.4mm;font:800 14pt/1 Inter,sans-serif;clip-path:polygon(0 0,calc(100% - 3.4mm) 0,100% 50%,calc(100% - 3.4mm) 100%,0 100%)}
-.tt b{flex:1;display:flex;align-items:center;margin-left:-3.4mm;padding:2.2mm 5mm 2.2mm 6.4mm;background:var(--ch-tint);color:#1c1917;border:0;
+.tt b{flex:1;display:flex;align-items:center;margin-left:-3.4mm;padding:2.2mm 5mm 2.2mm 6.4mm;background:var(--tbl);color:#1c1917;border:0;
   border-radius:0 6mm 6mm 0;font:800 15pt/1.15 Inter,sans-serif}
 .tsub{margin-top:1.6mm}
 /* box title bars: a light tint of the box colour with a small solid arrow of that colour at its start; black title */
