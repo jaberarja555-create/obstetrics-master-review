@@ -322,7 +322,7 @@ def section_html(b, tno, ch):
         mc = mb.select_one('.mc')
         body = mc.decode_contents() if mc else ''
         rest = ''.join(str(x) for x in b.select('.mrow > .mb ~ *'))
-        return '<section class="sec"><h2><i class="tmk">qH%s.%sq</i><span class="sn">%s.%s</span>%s</h2>%s%s</section>' % (tno, num, tno, num, title, body, rest)
+        return '<section class="sec"><h2><span class="sn">%s.%s</span>%s</h2>%s%s</section>' % (tno, num, title, body, rest)
     if mb is not None:
         mc = mb.select_one('.mc')
         return '<section class="sec cont">%s</section>' % (mc.decode_contents() if mc else mb.decode_contents())
@@ -552,9 +552,10 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
    on the topic title bar, and the box title bars, now a light tint of their colour with the title in that colour. Headings, tables,
    bullets, rules, picture letters and captions are black and grey. */
-h2,h3,h4{color:#1c1917}
-h2{border-bottom-color:#d6d3d1}
-h2 .sn{color:#57534e}
+/* titles keep a light, designed colour (owner, same day: «the titles can get nice design and somehow coloured») */
+h3,h4{color:#1c1917}
+h2{color:var(--ch-dark);border-bottom:0;padding-bottom:1.4mm;background:linear-gradient(90deg,var(--ch) 0,var(--ch-line) 45%,transparent 100%) left bottom/100% .8pt no-repeat}
+h2 .sn{color:var(--ch)}
 ul.b>li::before{background:#57534e}
 table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
 table.t th{background:#f2f1ef;color:#1c1917;border-bottom:.6pt solid #44403c}
@@ -564,7 +565,9 @@ table.t td.hl{color:#1c1917}
 .ladder .st.gold{border-left-color:#a8a29e}
 figure .fk{color:#1c1917;border-color:#44403c}
 figure figcaption .fn,.cap b{color:#1c1917}
-.tt b{background:#f5f5f4;color:#1c1917}
+.tt{align-items:center;gap:3mm;padding-bottom:1.8mm;border-bottom:1.2pt solid var(--ch)}
+.tt span{background:var(--ch);color:#fff;border:0;border-radius:1.4mm;padding:1.6mm 2.6mm;font-size:12.5pt}
+.tt b{background:none;border:0;padding:0;color:var(--ch-dark);font-size:15pt;letter-spacing:-.01em}
 .box{border-color:#d6d3d1!important}
 .box .bh{background:color-mix(in srgb,var(--bc,#44403c) 11%,#fff)!important;color:var(--bc,#44403c)!important;border-bottom:.6pt solid color-mix(in srgb,var(--bc,#44403c) 30%,#fff)!important;font-weight:800!important}
 .abl b,.gll b{color:#1c1917}
@@ -608,8 +611,8 @@ def build(chs):
             size_pictures(root)
             terms.run(root)
             fl = mark_floats(root, fl)
-            h.append('<article class="topic"><div class="tt"><i class="tmk">qT%sq</i><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
-                t['no'], t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
+            h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
+                t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
         for k, v in terms.abbr.items():
             allab.setdefault(k, [])
             if v.lower() not in (x.lower() for x in allab[k]):

@@ -816,7 +816,11 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   things coloured; reduce the density of the design-A bars»):** last CSS block of build.py: headings, section numbers, tables (dark grey
   rules, light grey header row), bullets, ladders, picture letters and captions are black / grey; colour stays only on the photos and
   drawings, the topic band's thin chapter-colour frame, and the box title bars, now a light tint of their colour (`color-mix` 11 %) with the
-  title in that colour. Chapter covers and the front pages keep their colours. A tap meaning
+  title in that colour. Chapter covers and the front pages keep their colours.
+  Titles keep a light designed colour (owner, same day: «the titles can get nice design and somehow coloured»): topic title = small filled
+  chapter-colour number tile + title in the chapter's dark colour + a 1.2 pt chapter-colour line under it; section titles = number in the
+  chapter colour, title in the dark chapter colour, a 0.8 pt line under it fading from the chapter colour to nothing. The hidden page marks
+  (qT / qH) are gone: render.js reads topic pages from the page DOM. A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
