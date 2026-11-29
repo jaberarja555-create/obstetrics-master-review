@@ -1953,3 +1953,7 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   Permanent Exam as these same book cards in one box `.ho-cards` (two columns from 900 px; a pinned card moves only inside it); the older
   feed-style cards (hoFeed / examFeed) are no longer drawn and are removed from saved copies of the page.
 
+- **Book chips fill their line (owner, 29 Nov 2026: «smaller; on one line or ordered in two lines; no empty spaces»):** chips are 10 px;
+  books.js `fitChips` measures each card's chips (ResizeObserver): all on one line when they fit (`.bk-chips.one`), otherwise two even rows
+  (`.two`, an odd last chip takes the whole row); every chip stretches so no line ends with a gap. The like / comment / share / report row
+  shares its width among the buttons present (a visitor has no Report button, so no empty slot).

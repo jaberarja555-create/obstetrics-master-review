@@ -3101,8 +3101,8 @@ html body .bk-card.bk-card .bk-subject{grid-row:1!important}
 html body .bk-card.bk-card .bk-tx>h2{grid-row:2!important;margin-bottom:2px!important}
 html body .bk-card.bk-card .bk-authors{grid-row:3!important}
 html body .bk-card.bk-card .fv-rate{grid-row:4!important}
-html body .bk-card.bk-card .bk-chips{grid-row:5!important;display:flex!important;flex-wrap:wrap;gap:4px!important;margin:2px 0 4px!important}
-html body .bk-card.bk-card .bk-chips span{font-size:10.5px;padding:1px 7px}
+html body .bk-card.bk-card .bk-tx>.bk-chips{grid-row:5!important;display:flex!important;flex-wrap:wrap;gap:4px!important;margin:2px 0 4px!important}
+html body .bk-card.bk-card .bk-tx>.bk-chips span{font-size:10.5px;padding:1px 7px}
 html body .fcard.fcard:is(.bcard,.scard) .ftype{grid-column:2!important;grid-row:1!important;margin:0 0 3px!important;align-self:center;min-width:0;font-size:12.5px!important;flex-wrap:wrap}
 html body .fcard.fcard:is(.bcard,.scard) .fcard-tools{grid-column:3!important;grid-row:1!important;position:static!important;display:flex!important;gap:4px!important;margin:0 0 3px!important;align-self:start;justify-self:end}
 html body .fcard.fcard:is(.bcard,.scard) .fcard-tools>*{width:30px!important;height:30px!important;min-width:0!important;padding:0!important}
@@ -3166,3 +3166,15 @@ html body .bk-card.bk-card .bk-about{display:-webkit-box;-webkit-box-orient:vert
 .ho-cards>.ho-card{margin:0 0 12px}
 @media (min-width:900px){.ho-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ho-cards>.ho-card{margin:0}}
 .ho-cards>.ho-card>.bk-card{height:100%;box-sizing:border-box}
+
+/* book chips: small, filling their line (owner, 29 Nov 2026); one = all on one line, two = two even rows (books.js fitChips) */
+html body .bk-card.bk-card .bk-tx>.bk-chips{justify-self:stretch!important;max-width:none!important;display:flex!important;flex-wrap:wrap!important;gap:4px!important}
+html body .bk-card.bk-card .bk-tx>.bk-chips span{flex:1 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px!important;line-height:1.5!important;padding:2px 6px!important;margin:0!important}
+html body .bk-card.bk-card .bk-tx>.bk-chips.meas{flex-wrap:nowrap!important;overflow:hidden}
+html body .bk-card.bk-card .bk-tx>.bk-chips.meas span{flex:none;overflow:visible}
+html body .bk-card.bk-card .bk-tx>.bk-chips.one{flex-wrap:nowrap!important}
+html body .bk-card.bk-card .bk-tx>.bk-chips.two{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .bk-card.bk-card .bk-tx>.bk-chips.two span:last-child:nth-child(odd){grid-column:1 / -1}
+/* the action row shares its width among the buttons there are (a visitor has no Report button: no empty slot) */
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .feed-votes>.fv-acts{display:flex!important;gap:6px!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .feed-votes>.fv-acts>*{flex:1 1 0!important;width:auto!important}

@@ -64,6 +64,22 @@
     syncEdit();
   };
   /* small chips instead of long lines (owner, 29 Nov 2026) */
+  /* the chips fill their line (owner, 29 Nov 2026: «smaller, on one line, or ordered in two lines; no empty spaces»): each card measures
+     its chips; if they fit beside the cover they stay on one line (class one), otherwise they make two even rows (class two); every chip
+     stretches, so no line ends with a gap. A ResizeObserver re-measures on a new width (rotation, side menu, language). */
+  function fitChips(el) {
+    if (!el.isConnected || !el.clientWidth) return;
+    el.classList.add('meas'); el.classList.toggle('one', false); el.classList.toggle('two', false);
+    var over = el.scrollWidth > el.clientWidth + 1;
+    el.classList.toggle('meas', false); el.classList.add(over ? 'two' : 'one');
+  }
+  var chipRO = window.ResizeObserver ? new ResizeObserver(function (list) { list.forEach(function (e) { fitChips(e.target); }); }) : null;
+  var chipT = 0;
+  function watchChips() {
+    IS.$$('.bk-chips:not([data-fit])').forEach(function (el) { el.setAttribute('data-fit', ''); if (chipRO) chipRO.observe(el); else fitChips(el); });
+  }
+  new MutationObserver(function () { clearTimeout(chipT); chipT = setTimeout(watchChips, 40); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { IS.$$('.bk-chips').forEach(fitChips); });
   IS.bkChips = function (list) { return '<div class="bk-chips">' + list.map(function (c) { return '<span class="' + (c[1] || '') + '">' + esc(c[0]) + '</span>'; }).join('') + '</div>'; };
   function card(b) {
     var href = '#book/' + b.id, row = bookFeedback.get(b.feedback);
