@@ -246,6 +246,7 @@ def mark_floats(root, start):
             continue
         if x.name == 'table':
             if len(x.find_all('tr')) > 7:
+                x['class'] = x.get('class', []) + ['long']
                 continue            # long tables break between rows
         elif x.name == 'div' and 'box' in x.get('class', []) and est_mm(x, TEXT_MM) > 80:
             x['class'] = x.get('class', []) + ['brk']     # a long box may break
@@ -316,7 +317,7 @@ def section_html(b, tno, ch):
         mc = mb.select_one('.mc')
         body = mc.decode_contents() if mc else ''
         rest = ''.join(str(x) for x in b.select('.mrow > .mb ~ *'))
-        return '<section class="sec"><h2><span class="sn">%s.%s</span>%s</h2>%s%s</section>' % (tno, num, title, body, rest)
+        return '<section class="sec"><h2><i class="tmk">qH%s.%sq</i><span class="sn">%s.%s</span>%s</h2>%s%s</section>' % (tno, num, tno, num, title, body, rest)
     if mb is not None:
         mc = mb.select_one('.mc')
         return '<section class="sec cont">%s</section>' % (mc.decode_contents() if mc else mb.decode_contents())
@@ -359,7 +360,7 @@ p{margin:0 0 5pt;text-align:justify}
 .chap:first-child{break-before:auto}
 /* chapter opening: the chapter picture with its title, then its topics */
 /* chapter cover: a page of its own (owner, 29 Nov 2026) */
-.cov{height:262mm;display:flex;flex-direction:column;break-after:page}
+.cov{height:262mm;display:flex;flex-direction:column}
 .cov .ctop{display:flex;align-items:center;justify-content:space-between;gap:5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
 .cov .ctop img{height:19mm;width:auto}
 .cov .ctop div{text-align:right}
@@ -380,7 +381,7 @@ p{margin:0 0 5pt;text-align:justify}
 .cov li em{font:700 10pt Inter,sans-serif;font-style:normal;color:var(--ch-dark);min-width:8mm;text-align:right}
 .cov .cbot{margin-top:6mm;padding-top:3mm;border-top:1.4pt solid var(--ch);display:flex;justify-content:space-between;font:600 8pt Inter,sans-serif;color:var(--muted)}
 .tmk{position:absolute;font:3pt/1 Inter,sans-serif;color:#fff}
-.tt{position:relative}
+.tt,h2{position:relative}
 /* topic */
 .tt{display:flex;margin:8mm 0 1.6mm;break-after:avoid}
 .cov+.topic .tt{margin-top:0}
@@ -408,6 +409,13 @@ table.t tr:last-child td{border-bottom:0}
 table.t td.hl{font-weight:700;color:var(--ch-dark)}
 table.t thead{display:table-header-group}
 table.t tr{break-inside:avoid}
+/* no lonely lines (owner, 29 Nov 2026: «relevant info starts on a new page as one line»): a table, a list and the rows of a box keep at least
+   two rows together at the start and at the end of a page; the sentence that introduces a long table stays with it
+   (only inside the piece: a rule on its first or last row would pass to the whole table and glue it to its neighbours) */
+table.t tbody tr:first-child:not(:last-child),.rs .r:first-child:not(:last-child),ul>li:first-child:not(:last-child),ol>li:first-child:not(:last-child){break-after:avoid}
+table.t tbody tr:last-child:not(:first-child),.rs .r:last-child:not(:first-child),ul>li:last-child:not(:first-child),ol>li:last-child:not(:first-child){break-before:avoid}
+p:has(+table.t.long){break-after:avoid}
+.newpage{break-before:page}
 table.t td[rowspan]{border-left:.4pt solid var(--line)}
 /* boxes: only the title tag is coloured */
 .box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
@@ -453,6 +461,13 @@ figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-seri
 figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}
+/* sheets made by paginate.js: one A4 text area each */
+.pg{width:176mm;height:262.6mm;overflow:hidden;position:relative;break-after:page}
+.pg:last-child{break-after:auto}
+.pg>:first-child{margin-top:0!important}
+.pg .cov{height:100%}
+.splitA{text-align-last:justify}
+.boxcont .bh{display:none}
 /* the hidden marks render.js reads to find blank page feet */
 [data-fl]{position:relative}
 .mk{position:absolute;left:0;font:3pt/1 Inter,sans-serif;color:#fff;white-space:nowrap}
@@ -460,8 +475,8 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 /* end of chapter */
 .endm{margin-top:8mm;padding-top:3mm;border-top:1.3pt solid var(--ch)}
 .endm h2{border:0;margin:2mm 0}
-.abl{column-count:3;column-gap:6mm;font:400 8pt/1.4 Inter,sans-serif;margin:0 0 5mm}
-.gll{column-count:2;column-gap:7mm;font:400 8.2pt/1.4 Inter,sans-serif}
+.abl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font:400 8pt/1.4 Inter,sans-serif;margin:0 0 5mm}
+.gll{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;font:400 8.2pt/1.4 Inter,sans-serif}
 .abl div,.gll div{break-inside:avoid;margin:0 0 1mm}
 .abl b,.gll b{color:var(--ch-dark)}
 .abl b{display:inline-block;min-width:13mm}

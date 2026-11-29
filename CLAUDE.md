@@ -760,11 +760,16 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   (`.pair`), each picture row one height (≤ 52 mm, as wide as the text allows), drawings wide enough for 7 pt labels. Tap meanings become text:
   an abbreviation is written in full the first time in a chapter (not when the sentence already says it or it sits inside brackets); each
   chapter ends with its abbreviations and «Words explained».
-- `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). Pictures, drawings,
-  short boxes and short tables are never cut, so one that does not fit leaves a blank page foot: render.js reads the PDF text positions
-  (pdftotext -bbox, hidden marks qS<n>q / qE<n>q on every such piece) and, for a piece that opens a page after a blank foot over 17 mm, moves
-  it down past the next paragraph; when it cannot (a heading follows) it splits a box pair, lets the box continue on the next page, lets a short
-  table break, or makes a picture up to 38 % smaller. It prints the pages that still end more than 17 mm short.
+- `node tools/print/render.js "<running head>"` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). The pages are made by
+  OUR OWN page maker `tools/print/paginate.js` (owner, 29 Nov 2026: «a main title starts at the end of a page; information starts on a new
+  page as one line»; Chrome's own breaking ignored «keep with the next» and every CSS rule moved the blank space elsewhere): each chapter
+  becomes `.pg` sheets of exactly one A4 text area. A paragraph is cut between lines (≥ 2 lines each side, caretRangeFromPoint + Range),
+  a list between items, a table between rows (header repeated), a long box between its parts (title + ≥ 2 rows stay), the abbreviation and
+  glossary grids between rows. Topic bands, section titles and a short sentence before a table/list go with the start of what follows
+  (a topic band needs 70 mm under it, else it opens the next page), and a block that opens the next page takes along titles left at the foot
+  (`turnFor`). A picture, drawing, short box or pair that does not fit lets the following paragraphs/lists/tables fill the page first (never
+  past a title), or a picture gets up to 25 % smaller, or a pair comes apart. Leftover room is shared between the blocks of the page (≤ 4 mm
+  each). render.js writes each topic's page into the chapter cover and prints the pages still ending more than 15 mm short.
 - `python3 tools/print/rrcheck.py <chapters…>` lists Rapid Review facts not found in the chapter text (build/print/rrmissing.json): the
   print book has no separate Rapid Review; anything missing must be written into its topic first (chapter 1: none missing).
 - Every chapter opens with a cover page of its own (owner, 29 Nov 2026: «cover page on its own page»): the SMRA logo (ishrah/img/mr/logo-smra.webp) + book name, Chapter N, title,
