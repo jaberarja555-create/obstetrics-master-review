@@ -552,11 +552,12 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
    on the topic title bar, and the box title bars, now a light tint of their colour with the title in that colour. Headings, tables,
    bullets, rules, picture letters and captions are black and grey. */
-/* titles: a two-tone rule (a short thick navy stroke running into a thin light line) (owner, 29 Nov 2026: «nice colours, better bars») */
-h3,h4{color:var(--ch-dark)}
-h2{color:var(--ch-dark);border-bottom:0;padding-bottom:1.6mm;font-size:11.6pt;
-  background:linear-gradient(var(--ch),var(--ch)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--ch-line),var(--ch-line)) left bottom/100% .6pt no-repeat}
-h2 .sn{color:var(--ch-mid)}
+/* titles: the colour is in the bar shapes, the title text stays black (owner, 29 Nov 2026: «not text colour, I said bar design and shape») */
+h3,h4{color:#1c1917}
+h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-size:11.4pt;border-radius:1.2mm 0 0 1.2mm;
+  background:linear-gradient(90deg,var(--ch-tint) 0,var(--ch-tint) 40%,rgba(255,255,255,0) 100%)}
+h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--ch);color:#fff;
+  border-radius:1.2mm 0 0 1.2mm;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
 ul.b>li::before{background:#57534e}
 table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
 table.t th{background:#f2f1ef;color:#1c1917;border-bottom:.6pt solid #44403c}
@@ -566,16 +567,18 @@ table.t td.hl{color:#1c1917}
 .ladder .st.gold{border-left-color:#a8a29e}
 figure .fk{color:#1c1917;border-color:#44403c}
 figure figcaption .fn,.cap b{color:#1c1917}
-.tt{align-items:baseline;gap:3.2mm;border:0;padding-bottom:2.4mm;
-  background:linear-gradient(var(--ch),var(--ch)) left bottom/26mm 2.4pt no-repeat,linear-gradient(var(--ch-line),var(--ch-line)) left bottom/100% .7pt no-repeat}
-.tt span{background:none;color:var(--ch-mid);border:0;border-radius:0;padding:0;font:800 19pt/1 Inter,sans-serif;letter-spacing:-.02em}
-.tt b{background:none;border:0;padding:0;color:var(--ch-dark);font:800 16.5pt/1.15 Inter,sans-serif;letter-spacing:-.01em}
-.tsub{margin-top:1.4mm}
-/* box title bars: a light tint of the box colour with a solid edge of that colour on the left, the title in the colour; a soft border */
-.box{border-color:color-mix(in srgb,var(--bc,#44403c) 28%,#fff)!important}
-.box .bh{background:color-mix(in srgb,var(--bc,#44403c) 9%,#fff)!important;color:var(--bc,#44403c)!important;border:0!important;
-  border-left:1.6mm solid var(--bc,#44403c)!important;border-bottom:.6pt solid color-mix(in srgb,var(--bc,#44403c) 22%,#fff)!important;
-  padding:1.5mm 3.2mm 1.5mm 2.4mm!important;font:800 7.7pt/1 Inter,sans-serif!important;letter-spacing:.1em!important}
+.tt{display:flex;align-items:stretch;gap:0;border:0;padding:0;background:none}
+.tt span{position:relative;z-index:1;display:flex;align-items:center;background:var(--ch);color:#fff;border:0;border-radius:1.6mm 0 0 1.6mm;
+  padding:2.2mm 6mm 2.2mm 3.4mm;font:800 14pt/1 Inter,sans-serif;clip-path:polygon(0 0,calc(100% - 3.4mm) 0,100% 50%,calc(100% - 3.4mm) 100%,0 100%)}
+.tt b{flex:1;display:flex;align-items:center;margin-left:-3.4mm;padding:2.2mm 5mm 2.2mm 6.4mm;background:var(--ch-tint);color:#1c1917;border:0;
+  border-radius:0 6mm 6mm 0;font:800 15pt/1.15 Inter,sans-serif}
+.tsub{margin-top:1.6mm}
+/* box title bars: a light tint of the box colour with a small solid arrow of that colour at its start; black title */
+.box{border-color:color-mix(in srgb,var(--bc,#44403c) 26%,#fff)!important}
+.box .bh{position:relative;background:color-mix(in srgb,var(--bc,#44403c) 13%,#fff)!important;color:#1c1917!important;border:0!important;
+  padding:1.5mm 3.2mm 1.5mm 7.4mm!important;font:800 7.7pt/1 Inter,sans-serif!important;letter-spacing:.1em!important}
+.box .bh::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5mm;background:var(--bc,#44403c);
+  clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%)}
 .abl b,.gll b{color:#1c1917}
 .endm{border-top-color:#44403c}
 """

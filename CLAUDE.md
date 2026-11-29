@@ -823,10 +823,11 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   (qT / qH) are gone: render.js reads topic pages from the page DOM.
 - **One design for every chapter (owner, 29 Nov 2026: «nice colours; all chapters the same design, not like the app; better bars»):** the
   print book no longer uses the app's chapter colours: every chapter gets `PRINT_PAL` (build.py; navy from the cover: --ch #1f3a5f,
-  --ch-dark #14263f, --ch-mid #4a6a92, light tints), also its cover page and Contents band. Titles: topic = large mid-navy number + dark navy
-  title over a two-tone rule (26 mm 2.4 pt navy stroke running into a 0.7 pt light line); section = the same rule, smaller (14 mm 1.6 pt).
-  Box title bars: light tint of the box colour, a 1.6 mm solid edge of that colour on the left, the title in the colour, a soft border in a
-  tint of the colour. A tap meaning
+  --ch-dark #14263f, --ch-mid #4a6a92, light tints), also its cover page and Contents band. The colour is in the BAR SHAPES, the title
+  text stays black (owner, same day: «not text colour, I said bar design and shape»): topic title = navy arrow-shaped number tab (white
+  number, clip-path) running into a light navy bar with a rounded end; section title = small navy arrow tab with the number, the title on a
+  light navy bar fading to the right; box title bars = a light tint of the box colour with a small solid arrow of that colour at the start
+  and the title in black; a soft border in a tint of the colour. A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
