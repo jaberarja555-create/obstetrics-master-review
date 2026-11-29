@@ -25,13 +25,49 @@
       '<small>' + counts.join(' · ') + '</small></div>';
   }
   function feedbackMarkup(b, row) {
-    return IS.feedVoteBar('file', row, true, 'books/' + b.id);
+    return IS.bkBar(row, 'books/' + b.id);
   }
+  /* every book card has the same small tools as the library files (owner, 29 Nov 2026: «all the books the same buttons: paid or free, the
+     pin, the admin and the edit button»): a Paid tag before the stars, 📌 for everyone, ✏️ and 🛡️ for the team. ✏️ edits the title, authors
+     and description the card shows (the book's files row, the same team edit as a library file; supabase/071_book_cards.sql). */
+  function teamEdit() { return !!(IS.ME && (IS.can('library', 'approve') || (IS.MFA_NEEDED && IS.team && IS.team()))); }
+  function editBtn(id) { return '<button type="button" class="cm-b cm-edit" data-act="bk-edit" data-k="file" data-id="' + esc(id) + '" aria-label="' + esc(A('تعديل', 'Edit')) + '" title="' + esc(A('تعديل', 'Edit')) + '">✏️</button>'; }
+  function addEdit(h, id) {
+    if (!teamEdit() || h.indexOf('cm-edit') >= 0) return h;
+    var at = h.indexOf('<button type="button" class="cm-b cm-mng1"');
+    return at >= 0 ? h.slice(0, at) + editBtn(id) + h.slice(at) : h.replace(/<\/span>$/, editBtn(id) + '</span>');
+  }
+  IS.bkTools = function (id) { return addEdit(IS.cardMenu ? IS.cardMenu('file', id) : '<span class="cm-tools"></span>', id); };
+  /* the tools follow the account (a card drawn before the account loaded, or redrawn by the pin button) */
+  function syncEdit() {
+    IS.$$('.bk-card>.cm-tools').forEach(function (t) {
+      var pb = t.querySelector('.cm-pinb'), has = t.querySelector('.cm-edit'); if (!pb) return;
+      if (teamEdit() && !has) t.outerHTML = addEdit(t.outerHTML, pb.dataset.id);
+      else if (!teamEdit() && has) has.parentNode.removeChild(has);
+    });
+  }
+  IS.bkSyncTools = syncEdit;
+  setInterval(syncEdit, 4000);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bk-card .cm-pinb')) setTimeout(syncEdit, 0); }, true);
+  IS.ACT['bk-edit'] = function (b) { return IS.MFA_NEEDED ? IS.ACT.manage(b) : IS.ACT['mng-edit'](b); };
+  IS.bkPaid = function () { return '<span class="ptag paid sm">' + ic('tag') + esc(A('مدفوع', 'Paid')) + '</span>'; };
+  IS.bkBar = function (row, route) { return IS.feedVoteBar('file', row, true, route).replace('<div class="fv-rate">', '<div class="fv-rate">' + IS.bkPaid()); };
+  /* what the team edited shows on the card: title, authors line, a short description */
+  IS.bkApply = function (card, row) {
+    if (!card || !row) return;
+    var t = card.querySelector('.bk-tx>h2 a'), a = card.querySelector('.bk-authors bdi'), p = card.querySelector('.bk-authors');
+    if (t && row.title && t.textContent !== row.title) t.textContent = row.title;
+    if (a && row.author && a.textContent !== row.author) a.textContent = row.author;
+    var ab = card.querySelector('.bk-about'), txt = String(row.about || '').trim();
+    if (txt && p) { if (!ab) { p.insertAdjacentHTML('beforeend', '<span class="bk-about" dir="auto"></span>'); ab = p.querySelector('.bk-about'); } ab.textContent = txt; }
+    else if (ab) ab.parentNode.removeChild(ab);
+    syncEdit();
+  };
   /* small chips instead of long lines (owner, 29 Nov 2026) */
   IS.bkChips = function (list) { return '<div class="bk-chips">' + list.map(function (c) { return '<span class="' + (c[1] || '') + '">' + esc(c[0]) + '</span>'; }).join('') + '</div>'; };
   function card(b) {
     var href = '#book/' + b.id, row = bookFeedback.get(b.feedback);
-    return '<article class="bk-card" data-master-book="' + b.id + '"><a href="' + href + '" class="bk-cv" aria-label="' + esc(b.en) +
+    return '<article class="bk-card" data-master-book="' + b.id + '">' + IS.bkTools(b.feedback) + '<a href="' + href + '" class="bk-cv" aria-label="' + esc(b.en) +
       '"><img src="' + IS.U('img/books/' + b.id + '.webp') + '" alt="" width="480" height="678" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A(b.ar, b.subject)) + '</span><h2 lang="en" dir="auto"><a href="' + href + '">' + esc(b.en) +
       '</a></h2><p class="bk-authors"><bdi lang="en" dir="ltr">' + esc(authors) + '</bdi></p>' +
@@ -222,6 +258,7 @@
       var b = IS.masterBook(row.id);
       var card = cards.find(function (el) { return el.dataset.masterBook === b.id; });
       if (!card.isConnected) return;
+      IS.bkApply(card, row);
       var feedback = card.querySelector('[data-bk-feedback]');
       if (feedback.querySelector('.feed-comment-panel:not([hidden]), .rx-pick:not([hidden]), .library-rating[aria-expanded="true"]')) return;
       feedback.innerHTML = feedbackMarkup(b, row);

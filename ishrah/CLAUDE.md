@@ -1944,3 +1944,12 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   430 px card); heart / collection buttons sit in column 3 of row 1. Wide cards (container ≥ 520 px) move row 7 up beside the cover. The
   wrappers (.bk-tx, .bk-feedback, .feed-votes, .fv-rate of books, .fb of files) are `display:contents`; never move these elements with
   script. Checked at 360 / 412 / 1366 px, Arabic and English, and after redrawing the feedback bars (heights unchanged).
+- **Same tools on every book card (owner, 29 Nov 2026: «make the House Officer cards the same; all the books the same buttons: paid or free,
+  pin, admin and edit»):** the three Master Review books, the HO Guide and the Permanent Exam (.bk-card) carry, like library files: a «Paid»
+  tag before the stars (`IS.bkBar` = the feedback bar + `IS.bkPaid`), and at the top right 📌 pin (everyone, `IS.cardMenu`), ✏️ edit and 🛡️
+  manage (team; `IS.bkTools`, ✏️ = `bk-edit` → the team edit form of the book's files row, two-step code first when needed; `IS.bkSyncTools`
+  keeps ✏️ in step with the account and after a pin). The card shows its row's title, authors line and description (`IS.bkApply`), so an edit
+  changes what students see; migration 071_book_cards.sql stored the short authors lines. The House Officer home shows the HO Guide and the
+  Permanent Exam as these same book cards in one box `.ho-cards` (two columns from 900 px; a pinned card moves only inside it); the older
+  feed-style cards (hoFeed / examFeed) are no longer drawn and are removed from saved copies of the page.
+

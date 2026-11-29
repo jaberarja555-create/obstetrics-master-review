@@ -35,7 +35,7 @@
   window.addEventListener('hashchange', function () { if (!/^#ho\b/.test(location.hash)) { hide(); FROM = location.hash.slice(1); } });
   /* the HO Guide as a book (owner, 27 Nov 2026: "it must appear as a book with a name like HO Guide app"; his picture is the cover) */
   function hoBook() {
-    return '<article class="bk-card ho-book"><a href="#ho" class="bk-cv" aria-label="HO Guide"><img src="' + IS.U('img/books/ho.webp') + '" alt="" width="600" height="800" loading="lazy" decoding="async"></a>' +
+    return '<article class="bk-card ho-book">' + IS.bkTools(HOID) + '<a href="#ho" class="bk-cv" aria-label="HO Guide"><img src="' + IS.U('img/books/ho.webp') + '" alt="" width="600" height="800" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A('طبيب الامتياز', 'House Officer')) + '</span><h2 lang="en" dir="auto"><a href="#ho">HO Guide</a></h2>' +
       '<p class="bk-authors"><bdi lang="en" dir="ltr">Clinical guide · SMRA</bdi></p>' +
       IS.bkChips([[A('الجرعات', 'Doses')], [A('خطط العلاج', 'Plans')], [A('السوائل', 'Fluids')], [A('الوصفة', 'Prescription')]]) +
@@ -60,12 +60,12 @@
   }
   async function hoFeedback(card) {
     try {
-      if (!DB.live && !(await DB.one('files', HOID))) await DB.ins('files', { id: HOID, kind: 'master_review', spec: 'master-review', cat: 'house', status: 'published', title: 'HO Guide', author: 'SMRA' });
+      if (!DB.live && !(await DB.one('files', HOID))) await DB.ins('files', { id: HOID, kind: 'master_review', spec: 'master-review', cat: 'house', status: 'published', title: 'HO Guide', author: 'Clinical guide · SMRA' });
       var row = (await DB.q('files', { in: { id: [HOID] }, eq: { status: 'published' } }))[0];
       if (!row || !card.isConnected) return;
       var fb = card.querySelector('[data-ho-fb]'); if (!fb) return;
       if (card.classList.contains('ho-book')) {   /* on the books shelf: the same bar as the other Master Review books */
-        fb.innerHTML = IS.feedVoteBar('file', row, true, 'ho'); fb.hidden = false;
+        fb.innerHTML = IS.bkBar(row, 'ho'); fb.hidden = false; IS.bkApply(card, row);
       } else {
         row = Object.assign({}, row, { _lay: 1 });
         var stars = card.querySelector('[data-ho-stars]'); if (stars) stars.innerHTML = IS.libraryRating(row, true, 'file');
@@ -94,11 +94,14 @@
     var tries = 0;
     (function put() {
       var m = document.getElementById('main'); if (!m) return;
-      /* a saved copy of the page may already hold the card: then only its stars and buttons are loaded again */
-      var have = m.querySelector('.ho-card .feed-ho'); if (have) { hoFeedback(have); return; }
-      var t = m.querySelector('.mh-title'); if (!t) { if (++tries < 20) setTimeout(put, 150); return; }
-      t.insertAdjacentHTML('afterend', '<div class="ho-card">' + hoFeed() + '</div>');
-      hoFeedback(m.querySelector('.ho-card .feed-ho'));
+      /* the same book card as the shelf (owner, 29 Nov 2026: «make the House Officer cards the same»), HO Guide first, in one box
+         (.ho-cards) so a pinned card moves only inside it; older saved copies of the page held a different card, which gives way */
+      IS.$$('.ho-card', m).forEach(function (c) { if (c.querySelector('.feed-ho') || !c.closest('.ho-cards')) c.parentNode.removeChild(c); });
+      var have = m.querySelector('.ho-cards .ho-book'); if (have) { hoFeedback(have); return; }
+      var w = m.querySelector('.ho-cards');
+      if (!w) { var t = m.querySelector('.mh-title'); if (!t) { if (++tries < 20) setTimeout(put, 150); return; } t.insertAdjacentHTML('afterend', '<div class="ho-cards"></div>'); w = m.querySelector('.ho-cards'); }
+      w.insertAdjacentHTML('afterbegin', '<div class="ho-card">' + hoBook() + '</div>');
+      hoFeedback(w.querySelector('.ho-book'));
     })();
   };
 })();

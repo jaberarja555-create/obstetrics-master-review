@@ -162,7 +162,7 @@
 
   /* on the books shelf — a book card like the Master Review books */
   function examBook() {
-    return '<article class="bk-card exam-book"><a href="#exam" class="bk-cv" aria-label="' + esc(TITLE) + '"><img src="' + IS.U(COVER) + '" alt="" width="600" height="900" loading="lazy" decoding="async"></a>' +
+    return '<article class="bk-card exam-book">' + IS.bkTools(EXID) + '<a href="#exam" class="bk-cv" aria-label="' + esc(TITLE) + '"><img src="' + IS.U(COVER) + '" alt="" width="600" height="900" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A('طبيب الامتياز', 'House Officer')) + '</span><h2 lang="en" dir="auto"><a href="#exam">' + esc(TITLE) + '</a></h2>' +
       '<p class="bk-authors"><bdi lang="en" dir="ltr">Medical Council bank · SMRA</bdi></p>' +
       IS.bkChips([[A('4,206 سؤال', '4,206 MCQs')], [A('الشرح', 'Explanations')], [A('امتحان تجريبي', 'Mock exam')]]) +
@@ -184,12 +184,12 @@
   }
   async function examFeedback(card) {
     try {
-      if (!DB.live && !(await DB.one('files', EXID))) await DB.ins('files', { id: EXID, kind: 'master_review', spec: 'master-review', cat: 'house', status: 'published', title: TITLE, author: 'SMRA' });
+      if (!DB.live && !(await DB.one('files', EXID))) await DB.ins('files', { id: EXID, kind: 'master_review', spec: 'master-review', cat: 'house', status: 'published', title: TITLE, author: 'Medical Council bank · SMRA' });
       var row = (await DB.q('files', { in: { id: [EXID] }, eq: { status: 'published' } }))[0];
       if (!row || !card.isConnected) return;
       var fb = card.querySelector('[data-ex-fb]'); if (!fb) return;
       if (card.classList.contains('exam-book')) {
-        fb.innerHTML = IS.feedVoteBar('file', row, true, 'exam'); fb.hidden = false;
+        fb.innerHTML = IS.bkBar(row, 'exam'); fb.hidden = false; IS.bkApply(card, row);
       } else {
         row = Object.assign({}, row, { _lay: 1 });
         var stars = card.querySelector('[data-ex-stars]'); if (stars) stars.innerHTML = IS.libraryRating(row, true, 'file');
@@ -219,12 +219,14 @@
     var tries = 0;
     (function put() {
       var m = document.getElementById('main'); if (!m) return;
-      var have = m.querySelector('.exam-card .feed-exam'); if (have) { examFeedback(have); return; }
-      var hoCard = m.querySelector('.ho-card');
-      if (hoCard) { hoCard.insertAdjacentHTML('afterend', '<div class="exam-card ho-card">' + examFeed() + '</div>'); examFeedback(m.querySelector('.exam-card .feed-exam')); return; }
-      var t = m.querySelector('.mh-title'); if (!t) { if (++tries < 25) setTimeout(put, 150); return; }
-      t.insertAdjacentHTML('afterend', '<div class="exam-card ho-card">' + examFeed() + '</div>');
-      examFeedback(m.querySelector('.exam-card .feed-exam'));
+      /* the same book card as the shelf, after the HO Guide, in the shared box (see hoapp.js) */
+      IS.$$('.ho-card', m).forEach(function (c) { if (c.querySelector('.feed-ho') || !c.closest('.ho-cards')) c.parentNode.removeChild(c); });
+      var have = m.querySelector('.ho-cards .exam-book'); if (have) { examFeedback(have); return; }
+      var w = m.querySelector('.ho-cards');
+      if (!w) { var t = m.querySelector('.mh-title'); if (!t) { if (++tries < 25) setTimeout(put, 150); return; } t.insertAdjacentHTML('afterend', '<div class="ho-cards"></div>'); w = m.querySelector('.ho-cards'); }
+      var ho = w.querySelector('.ho-card:not(.exam-card)'), html = '<div class="exam-card ho-card">' + examBook() + '</div>';
+      if (ho) ho.insertAdjacentHTML('afterend', html); else w.insertAdjacentHTML('beforeend', html);
+      examFeedback(w.querySelector('.exam-book'));
     })();
   };
 })();

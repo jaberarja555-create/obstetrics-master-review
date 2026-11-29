@@ -3090,17 +3090,17 @@ html body .bk-card .bk-authors{font-size:12.5px!important}
    row 6 (1fr) takes whatever height the cover has left and holds the counts at its foot, row 7 = open buttons (+ team tools),
    row 8 = four equal action buttons, row 9 = comments. */
 html body .bk-card.bk-card,html body .fcard.fcard:is(.bcard,.scard){display:grid!important;grid-template-columns:clamp(84px,27%,128px) minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto auto 1fr!important;grid-template-areas:none!important;grid-auto-rows:auto!important;column-gap:12px!important;row-gap:0!important;align-items:start!important;align-content:start!important;padding:12px 12px 8px!important;container-type:inline-size}
-html body .bk-card.bk-card :is(.bk-tx,.bk-feedback,.feed-votes,.fv-rate),html body .fcard.fcard:is(.bcard,.scard) :is(.fb,.feed-votes){display:contents!important}
+html body .bk-card.bk-card :is(.bk-tx,.bk-feedback,.feed-votes),html body .fcard.fcard:is(.bcard,.scard) :is(.fb,.feed-votes){display:contents!important}
 /* cover */
 html body .bk-card.bk-card>.bk-cv,html body .fcard.fcard:is(.bcard,.scard)>.fimg{grid-column:1!important;grid-row:1 / 7!important;align-self:start!important;width:100%!important;height:auto!important;margin:0 0 4px!important;position:relative}
 html body .bk-card.bk-card>.bk-cv img{width:100%!important;height:auto!important;display:block}
 /* text beside the cover */
-html body .bk-card.bk-card :is(.bk-subject,.bk-tx>h2,.bk-authors,.library-rating,.bk-chips),
+html body .bk-card.bk-card :is(.bk-subject,.bk-tx>h2,.bk-authors,.fv-rate,.bk-chips),
 html body .fcard.fcard:is(.bcard,.scard) :is(.fb>b,.fb>small,.ftags,.fv-rate){grid-column:2 / 4!important;margin:0 0 4px!important;min-width:0;justify-self:start!important;max-width:100%}
 html body .bk-card.bk-card .bk-subject{grid-row:1!important}
 html body .bk-card.bk-card .bk-tx>h2{grid-row:2!important;margin-bottom:2px!important}
 html body .bk-card.bk-card .bk-authors{grid-row:3!important}
-html body .bk-card.bk-card .library-rating{grid-row:4!important}
+html body .bk-card.bk-card .fv-rate{grid-row:4!important}
 html body .bk-card.bk-card .bk-chips{grid-row:5!important;display:flex!important;flex-wrap:wrap;gap:4px!important;margin:2px 0 4px!important}
 html body .bk-card.bk-card .bk-chips span{font-size:10.5px;padding:1px 7px}
 html body .fcard.fcard:is(.bcard,.scard) .ftype{grid-column:2!important;grid-row:1!important;margin:0 0 3px!important;align-self:center;min-width:0;font-size:12.5px!important;flex-wrap:wrap}
@@ -3111,10 +3111,11 @@ html body .fcard.fcard:is(.bcard,.scard) .fb>b{grid-row:2!important;font-size:15
 html body .fcard.fcard:is(.bcard,.scard) .fb>small{grid-row:3!important;font-size:12.5px!important}
 html body .fcard.fcard:is(.bcard,.scard) .ftags{grid-row:4!important;display:flex!important;flex-wrap:wrap;gap:4px}
 html body .fcard.fcard:is(.bcard,.scard) .ftags .ftag{padding:1px 9px!important;font-size:11.5px!important;min-height:0!important;height:auto!important}
-html body .fcard.fcard:is(.bcard,.scard) .fv-rate{grid-row:5!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:0!important;border:0!important;background:none!important;height:auto!important}
+html body .fcard.fcard:is(.bcard,.scard) .fv-rate{grid-row:5!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-rate{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:0!important;border:0!important;background:none!important;height:auto!important}
 html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .library-rating{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important}
-html body .fcard.fcard:is(.bcard,.scard) .fv-rate .ptag{height:24px!important;padding:0 9px!important;font-size:11.5px!important;margin:0!important}
-html body .fcard.fcard:is(.bcard,.scard) .fv-rate>*{margin:0!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-rate .ptag{height:24px!important;padding:0 9px!important;font-size:11.5px!important;margin:0!important}
+html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-rate>*{margin:0!important}
 /* the counts sit at the foot of the cover's height */
 html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-stats{grid-column:2 / 4!important;grid-row:6!important;align-self:end!important;justify-self:start;display:flex!important;gap:12px!important;min-height:0!important;margin:0 0 4px!important;padding:0!important;border:0!important;background:none!important}
 html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .fv-stats:not(:has(.rx-sum:not([hidden]))):not(:has(.feed-comment:not(.zero))){display:none!important}
@@ -3154,3 +3155,14 @@ html body .fcard.fcard:is(.bcard,.scard) .ftype{white-space:normal!important;tex
 }
 html body .fcard.fcard.scard .sstack .scount{top:5px!important;height:22px!important;min-height:0!important;padding:0 7px!important;font-size:12px!important;gap:3px!important;border-radius:999px!important}
 html body .fcard.fcard.scard .sstack .scount .ico{width:12px!important;height:12px!important}
+
+/* book cards: the same small tools as the library files (owner, 29 Nov 2026): 📌 ✏️ 🛡️ at the top right, beside the subject */
+html body .bk-card.bk-card>.cm-tools{grid-column:3!important;grid-row:1!important;position:static!important;display:flex!important;gap:4px!important;align-self:start;justify-self:end;margin:0 0 4px!important;inset:auto!important}
+html body .bk-card.bk-card>.cm-tools>*{width:30px!important;height:30px!important;min-width:0!important;padding:0!important;font-size:14px!important}
+html body .bk-card.bk-card:has(>.cm-tools) .bk-subject{grid-column:2!important;align-self:center}
+html body .bk-card.bk-card .bk-about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:2px;font-size:12px;line-height:1.45;color:var(--mut,#6c817c)}
+/* House Officer home: the HO Guide and the Permanent Exam as book cards, side by side on wide screens */
+.ho-cards{margin:0 0 12px}
+.ho-cards>.ho-card{margin:0 0 12px}
+@media (min-width:900px){.ho-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ho-cards>.ho-card{margin:0}}
+.ho-cards>.ho-card>.bk-card{height:100%;box-sizing:border-box}
