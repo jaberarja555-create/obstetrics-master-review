@@ -794,4 +794,7 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   parts) is a list with + before each part and = before the answer; picture labels use the app's dark tags with their pointer lines, and
   labels everyone knows (OBVIOUS in build.py: Umbilicus) are dropped with their lines; two boxes sit side by side only when their heights are
   within 25 %.
+- **Table headers (owner, 29 Nov 2026: «the table title bar text looks disorganised»):** the app's phone column widths are dropped, the
+  table sizes its own columns, a header of up to 30 characters stays on one line (`th.nw`), headers are centred vertically; a table
+  continued on the next page keeps the column widths of its first part (paginate.js sets a colgroup before splitting).
 - Chapter 1: cover + 21 A4 pages, after 6 front pages (28 app pages).

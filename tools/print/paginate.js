@@ -66,7 +66,16 @@ window.paginate = function () {
       out = splitRows(items, pg, rest => { const c = b.cloneNode(false); rest.forEach(x => c.appendChild(x)); if (b.matches('ol')) c.setAttribute('start', (+b.getAttribute('start') || 1) + items.length - rest.length); c.classList.add('splitB'); return c; });
     } else if (b.matches('table')) {
       const body = b.tBodies[0]; if (!body) return null;
-      out = splitRows([...body.rows], pg, rest => { const c = b.cloneNode(false); if (b.tHead) c.appendChild(b.tHead.cloneNode(true)); const tb = document.createElement('tbody'); rest.forEach(x => tb.appendChild(x)); c.appendChild(tb); c.removeAttribute('data-fl'); return c; });
+      // both parts keep the same column widths (a continued table must look like the same table)
+      if (!b.querySelector(':scope>colgroup')) {
+        const cells = [...(b.tHead ? b.tHead.rows[0] : body.rows[0]).cells];
+        if (cells.every(c => (c.colSpan || 1) === 1)) {
+          const W = b.getBoundingClientRect().width, cg = document.createElement('colgroup');
+          cells.forEach(c => { const col = document.createElement('col'); col.style.width = (100 * c.getBoundingClientRect().width / W).toFixed(2) + '%'; cg.appendChild(col); });
+          b.prepend(cg); b.style.tableLayout = 'fixed';
+        }
+      }
+      out = splitRows([...body.rows], pg, rest => { const c = b.cloneNode(false); const cg = b.querySelector(':scope>colgroup'); if (cg) c.appendChild(cg.cloneNode(true)); if (b.tHead) c.appendChild(b.tHead.cloneNode(true)); const tb = document.createElement('tbody'); rest.forEach(x => tb.appendChild(x)); c.appendChild(tb); c.removeAttribute('data-fl'); return c; });
     } else if (b.matches('.box')) {
       const kids = [...b.children], lim = pg.getBoundingClientRect().top + H;
       let k = kids.length;

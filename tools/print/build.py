@@ -185,9 +185,13 @@ def tidy(root, ch):
         tr = t.find('tr')
         if tr:
             cols = sum(int(c.get('colspan', 1)) for c in tr.find_all(['th', 'td'], recursive=False))
-        cg = t.find('colgroup')
-        if cg and cols < 3:
+        # the table sizes its own columns for paper (the app's column widths were made for a phone), and a short header stays on one
+        # line (owner, 29 Nov 2026: «the table title bar looks disorganised»: «Weeks from / LMP» broke while its neighbours did not)
+        for cg in t.find_all('colgroup'):
             cg.decompose()
+        for th in t.select('thead th'):
+            if len(th.get_text(' ', strip=True)) <= 30:
+                th['class'] = th.get('class', []) + ['nw']
 
 
 def est_mm(box, width_mm):
@@ -439,7 +443,8 @@ ul.b>li::before{content:'';position:absolute;left:-3.6mm;top:.55em;width:1.6mm;h
 .abx small{font-size:inherit;font-weight:400}
 /* tables: one colour, thin rules */
 table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,sans-serif;border-top:1.3pt solid var(--ch);border-bottom:1.3pt solid var(--ch)}
-table.t th{background:var(--ch-tint);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.6mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:bottom}
+table.t th{background:var(--ch-tint);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.8mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:middle;line-height:1.25}
+table.t th.nw{white-space:nowrap}
 table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
 table.t td.hl{font-weight:700;color:var(--ch-dark)}
