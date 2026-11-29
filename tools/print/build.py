@@ -552,10 +552,11 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
    on the topic title bar, and the box title bars, now a light tint of their colour with the title in that colour. Headings, tables,
    bullets, rules, picture letters and captions are black and grey. */
-/* titles keep a light, designed colour (owner, same day: «the titles can get nice design and somehow coloured») */
-h3,h4{color:#1c1917}
-h2{color:var(--ch-dark);border-bottom:0;padding-bottom:1.4mm;background:linear-gradient(90deg,var(--ch) 0,var(--ch-line) 45%,transparent 100%) left bottom/100% .8pt no-repeat}
-h2 .sn{color:var(--ch)}
+/* titles: a two-tone rule (a short thick navy stroke running into a thin light line) (owner, 29 Nov 2026: «nice colours, better bars») */
+h3,h4{color:var(--ch-dark)}
+h2{color:var(--ch-dark);border-bottom:0;padding-bottom:1.6mm;font-size:11.6pt;
+  background:linear-gradient(var(--ch),var(--ch)) left bottom/14mm 1.6pt no-repeat,linear-gradient(var(--ch-line),var(--ch-line)) left bottom/100% .6pt no-repeat}
+h2 .sn{color:var(--ch-mid)}
 ul.b>li::before{background:#57534e}
 table.t{border-top:.9pt solid #44403c;border-bottom:.9pt solid #44403c}
 table.t th{background:#f2f1ef;color:#1c1917;border-bottom:.6pt solid #44403c}
@@ -565,14 +566,23 @@ table.t td.hl{color:#1c1917}
 .ladder .st.gold{border-left-color:#a8a29e}
 figure .fk{color:#1c1917;border-color:#44403c}
 figure figcaption .fn,.cap b{color:#1c1917}
-.tt{align-items:center;gap:3mm;padding-bottom:1.8mm;border-bottom:1.2pt solid var(--ch)}
-.tt span{background:var(--ch);color:#fff;border:0;border-radius:1.4mm;padding:1.6mm 2.6mm;font-size:12.5pt}
-.tt b{background:none;border:0;padding:0;color:var(--ch-dark);font-size:15pt;letter-spacing:-.01em}
-.box{border-color:#d6d3d1!important}
-.box .bh{background:color-mix(in srgb,var(--bc,#44403c) 11%,#fff)!important;color:var(--bc,#44403c)!important;border-bottom:.6pt solid color-mix(in srgb,var(--bc,#44403c) 30%,#fff)!important;font-weight:800!important}
+.tt{align-items:baseline;gap:3.2mm;border:0;padding-bottom:2.4mm;
+  background:linear-gradient(var(--ch),var(--ch)) left bottom/26mm 2.4pt no-repeat,linear-gradient(var(--ch-line),var(--ch-line)) left bottom/100% .7pt no-repeat}
+.tt span{background:none;color:var(--ch-mid);border:0;border-radius:0;padding:0;font:800 19pt/1 Inter,sans-serif;letter-spacing:-.02em}
+.tt b{background:none;border:0;padding:0;color:var(--ch-dark);font:800 16.5pt/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.tsub{margin-top:1.4mm}
+/* box title bars: a light tint of the box colour with a solid edge of that colour on the left, the title in the colour; a soft border */
+.box{border-color:color-mix(in srgb,var(--bc,#44403c) 28%,#fff)!important}
+.box .bh{background:color-mix(in srgb,var(--bc,#44403c) 9%,#fff)!important;color:var(--bc,#44403c)!important;border:0!important;
+  border-left:1.6mm solid var(--bc,#44403c)!important;border-bottom:.6pt solid color-mix(in srgb,var(--bc,#44403c) 22%,#fff)!important;
+  padding:1.5mm 3.2mm 1.5mm 2.4mm!important;font:800 7.7pt/1 Inter,sans-serif!important;letter-spacing:.1em!important}
 .abl b,.gll b{color:#1c1917}
 .endm{border-top-color:#44403c}
 """
+
+
+# one colour scheme for the whole print book, from the cover's navy (owner, 29 Nov 2026: «all the chapters the same design, not like the app»)
+PRINT_PAL = '--ch:#1f3a5f;--ch-dark:#14263f;--ch-mid:#4a6a92;--ch-tint:#e6ecf4;--ch-tint-2:#f3f6fa;--ch-line:#c9d5e4;--ch-line2:#dfe6ef;--ch-wash:#fafbfd'
 
 
 def build(chs):
@@ -588,7 +598,7 @@ def build(chs):
         order, topics = merge(ch)
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
-        h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, COL.get(str(ch), ''), ch, html.escape(info['name']))]
+        h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, PRINT_PAL, ch, html.escape(info['name']))]
         many = len(tps) > 5
         h.append('<section class="cov"%s><div class="ctop"><img src="../../ishrah/img/mr/logo-smra.webp" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
