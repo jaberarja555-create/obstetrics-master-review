@@ -808,9 +808,10 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   with white text, everything inside a box black (answers, arrows grey). Print box colours come from the cover's navy and gold: clinical
   scenario navy #1f3a5f, clinical picture maroon #8c2f39, distinguishing features steel blue #2f6690, exam trap / caution rust #b4471f,
   hospital protocol slate #3f4d5f, next step #2f6690, local practice taupe #6b5a48, core boxes the chapter's dark colour (owner rejected
-  green, purple, then «the yellow one»; the app keeps its own colours). Box design B (owner shown A band / B edge / C tag): white box, a
-  coloured edge on the left, the title in its colour with a fine line after it. Every clinical picture card has ONE layout (`.eqs`): the
-  findings as a short list (capital first letter) on the left, «→ answer» on the right; beside another box the answer goes under the list. A tap meaning
+  green, purple, then «the yellow one»; the app keeps its own colours). Box design A (owner chose it from A band / B edge / C tag):
+  white box with a fine border, a full-width colour band on top with the title in white, the text inside black. Every clinical picture
+  card is ONE flowing line (`p.eqs`): «finding + finding + finding = **answer**» (owner: «no need to put each small text on its own line
+  and then all of them equals Dilution»: no list, no separate answer panel, no wasted space). A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
