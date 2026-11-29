@@ -89,6 +89,11 @@ function readPages(pdf) {
     moved += did.length;
     console.log('try', k + 1, 'moved', did.join(', '));
   }
+  // the page of every topic, written into the chapter cover's list (the cover's height is fixed, so nothing moves)
+  await p.pdf(Object.assign({ path: tmp }, opts));
+  const tp = {};
+  readPages(tmp).forEach((ws, i) => ws.forEach(w => { const m = /^qT([\d.]+)q$/.exec(w.w); if (m && !tp[m[1]]) tp[m[1]] = i + 1; }));
+  await p.evaluate(tp => document.querySelectorAll('em[data-pg]').forEach(e => { e.textContent = tp[e.dataset.pg] || ''; }), tp);
   await p.pdf(Object.assign({ path: path.join(OUT, 'obs_print.pdf') }, opts));
   const pages = readPages(path.join(OUT, 'obs_print.pdf'));
   const gaps = pages.map((ws, i) => { const c = ws.filter(w => w.y0 > TOP - 2 && w.y1 < BOT + 2); return [i + 1, Math.round(BOT - (c.length ? Math.max(...c.map(w => w.y1)) : TOP))]; })

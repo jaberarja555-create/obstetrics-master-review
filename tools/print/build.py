@@ -358,20 +358,31 @@ p{margin:0 0 5pt;text-align:justify}
 .chap{break-before:page}
 .chap:first-child{break-before:auto}
 /* chapter opening: the chapter picture with its title, then its topics */
-.cho{margin:0 0 6mm}
-.cho .pic{position:relative;height:60mm;border-radius:3mm;overflow:hidden}
-.cho .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.cho .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.72) 0%,rgba(12,10,9,.35) 55%,rgba(12,10,9,0) 85%)}
-.cho .ttl{position:absolute;left:8mm;bottom:7mm;right:60mm;z-index:1;color:#fff}
-.cho .cn{font:700 8.5pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
-.cho h1{font:800 23pt/1.1 Inter,sans-serif;margin:1.5mm 0 0;color:#fff}
-.cho .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 5mm;margin-top:4mm}
-.cho .tl div{border-top:1.6pt solid var(--ch);padding-top:1.6mm;font:700 9pt/1.3 Inter,sans-serif;color:var(--ink)}
-.cho .tl i{font-style:normal;color:var(--ch);margin-right:1.6mm}
-.cho .tl small{display:block;font:400 7.8pt/1.35 Inter,sans-serif;color:var(--muted);margin-top:.7mm}
+/* chapter cover: a page of its own (owner, 29 Nov 2026) */
+.cov{height:262mm;display:flex;flex-direction:column;break-after:page}
+.cov .ctop{display:flex;align-items:center;gap:3.5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
+.cov .ctop img{width:15mm;height:15mm}
+.cov .ctop b{font:800 11pt/1.1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.cov .ctop span{display:block;font:500 8pt Inter,sans-serif;color:var(--muted);margin-top:.8mm;letter-spacing:.04em}
+.cov .cno{margin:11mm 0 0;font:800 10pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ch)}
+.cov .cno::after{content:'';display:block;width:16mm;height:1.6pt;background:var(--ch);margin-top:3mm}
+.cov h1{font:800 31pt/1.08 Inter,sans-serif;color:var(--ch-dark);margin:5mm 0 8mm;letter-spacing:-.01em}
+.cov .cpic{flex:1;min-height:70mm;border-radius:3mm;overflow:hidden;background:var(--ch-tint)}
+.cov .cpic img{display:block;width:100%;height:100%;object-fit:cover}
+.cov .cin{margin-top:8mm}
+.cov .cin h3{font:800 8.5pt Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ch);margin:0 0 2mm}
+.cov ol{list-style:none;margin:0;padding:0;columns:var(--cc,1);column-gap:8mm}
+.cov li{display:flex;align-items:baseline;gap:3mm;padding:2.2mm 0;border-top:.5pt solid var(--ch-line);break-inside:avoid;font:600 10.5pt/1.3 Inter,sans-serif}
+.cov li i{font-style:normal;font-weight:800;color:var(--ch);min-width:9mm}
+.cov li span{flex:1}
+.cov li small{display:block;font:400 8.2pt/1.35 Inter,sans-serif;color:var(--muted);margin-top:.6mm}
+.cov li em{font:700 10pt Inter,sans-serif;font-style:normal;color:var(--ch-dark);min-width:8mm;text-align:right}
+.cov .cbot{margin-top:6mm;padding-top:3mm;border-top:1.4pt solid var(--ch);display:flex;justify-content:space-between;font:600 8pt Inter,sans-serif;color:var(--muted)}
+.tmk{position:absolute;font:3pt/1 Inter,sans-serif;color:#fff}
+.tt{position:relative}
 /* topic */
 .tt{display:flex;margin:8mm 0 1.6mm;break-after:avoid}
-.cho+.topic .tt{margin-top:2mm}
+.cov+.topic .tt{margin-top:0}
 .tt span{background:var(--ch);color:#fff;font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 3.4mm;border-radius:1.6mm 0 0 1.6mm}
 .tt b{flex:1;background:var(--ch-tint);color:var(--ch-dark);font:800 13.5pt/1 Inter,sans-serif;padding:2.4mm 4mm;border-radius:0 1.6mm 1.6mm 0}
 .tsub{font:500 8.3pt Inter,sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
@@ -470,9 +481,12 @@ def build(chs):
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
         h = ['<section class="chap c%d" style="%s">' % (ch, COL.get(str(ch), ''))]
-        h.append('<header class="cho"><div class="pic"><img src="%s" alt=""><div class="ttl"><div class="cn">Chapter %d</div><h1>%s</h1></div></div>'
-                 '<div class="tl">%s</div></header>' % (cover, ch, html.escape(info['name']),
-                 ''.join('<div><i>%s</i>%s<small>%s</small></div>' % (t['no'], html.escape(t['title']), html.escape(t.get('sub', ''))) for t in tps)))
+        many = len(tps) > 5
+        h.append('<section class="cov"%s><div class="ctop"><img src="%slogo3.webp" alt=""><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
+                 '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
+                 '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
+                 ' style="--cc:2"' if many else '', IMG, ch, html.escape(info['name']), cover,
+                 ''.join('<li><i>%s</i><span>%s<small>%s</small></span><em data-pg="%s"></em></li>' % (t['no'], html.escape(t['title']), '' if many else html.escape(t.get('sub', '')), t['no']) for t in tps), ch))
         for t in tps:
             if t['id'] not in topics:
                 continue
@@ -487,8 +501,8 @@ def build(chs):
             size_pictures(root)
             terms.run(root)
             fl = mark_floats(root, fl)
-            h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
-                t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
+            h.append('<article class="topic"><div class="tt"><i class="tmk">qT%sq</i><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
+                t['no'], t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
         ab = sorted(terms.abbr.items(), key=lambda x: x[0].lower())
         gl = sorted(terms.gloss.items(), key=lambda x: x[0].lower())
         h.append('<div class="endm"><h2>Abbreviations in Chapter %d</h2><div class="abl">%s</div><h2>Words explained</h2><div class="gll">%s</div></div>' % (
