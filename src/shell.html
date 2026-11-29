@@ -1540,9 +1540,9 @@ table.numt + table.numt tr:first-child td { border-top: 1px solid var(--ch-line2
 .bar .blogo{width:34px;height:34px;flex:none;margin-right:3px;border-radius:50%;box-shadow:0 0 0 1px rgba(230,195,120,.35)}
 #backBtn:not([hidden]) ~ .blogo{display:none}
 .bar h1{letter-spacing:1.2px}
-.toc-h::after{content:'';position:absolute;right:16px;top:50%;width:62px;height:62px;transform:translateY(-50%);background:url(img/logo3.webp) center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.toc-h::after{content:'';position:absolute;right:16px;top:50%;width:62px;height:62px;transform:translateY(-50%);background:url(img/smra-mark.webp) center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .au-ban{position:relative;padding-right:104px!important}
-.au-ban::after{content:'';position:absolute;right:18px;top:50%;width:70px;height:70px;transform:translateY(-50%);background:url(img/logo3.webp) center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.au-ban::after{content:'';position:absolute;right:18px;top:50%;width:70px;height:70px;transform:translateY(-50%);background:url(img/smra-mark.webp) center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .mz h1.mzt .rrlogo{width:54px;height:54px;margin:-6px 12px -6px -4px;flex:none;vertical-align:middle;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .subx .sublogo,.subin .sublogo{display:block;width:92px;height:92px;margin:0 auto 10px;filter:drop-shadow(0 3px 8px rgba(14,37,71,.3))}
 /* spare room used inside the boxes (fillPage sets --ft from 0 to 2.2) */
@@ -1561,6 +1561,8 @@ table.numt + table.numt tr:first-child td { border-top: 1px solid var(--ch-line2
 .chcov .cvtop{position:relative;flex:none;height:226px;color:#fff;background:radial-gradient(120% 140% at 50% 0,#2f5886 0,#172e48 62%,#0e1f33 100%);
   border-bottom-left-radius:50% 44px;border-bottom-right-radius:50% 44px;box-shadow:0 5px 0 #c8963c,0 10px 24px rgba(14,37,71,.25)}
 .chcov .cvseal{position:absolute;top:38px;left:52px;width:148px;height:148px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+/* the SMRA emblem in place of the old round OB seal (owner, 29 Nov 2026) keeps its own shape */
+img.cvseal,img.smseal,img.blogo,img.rrlogo{object-fit:contain}
 .chcov .cvbook{position:absolute;top:52px;left:210px;right:30px;text-align:center}
 .chcov .cvbook b{display:block;font:900 46pt/1 Inter;letter-spacing:5px}
 .chcov .cvbook span{display:block;margin-top:8px;font:700 24pt/1.1 'Source Serif 4',Georgia,serif;color:#e8c36a;letter-spacing:1px}
@@ -2360,7 +2362,7 @@ section[data-file^="x9"] .frow .ans{background:none;color:#172e48;font-weight:75
 </head><body><div class="app" id="app">
   <header class="bar">
     <button class="ib" id="backBtn" type="button" aria-label="Home" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <img class="blogo" src="img/logo3.webp" alt="">
+    <img class="blogo" src="img/smra-mark.webp" alt="">
     <h1 id="title">Obstetrics <b>Master Review</b><small id="subtitle">4th edition</small></h1>
     <button class="ib rbshow" id="rbShow" type="button" hidden aria-label="إظهار الأدوات" title="إظهار الأدوات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v16h-6"/><path d="M10 8l-4 4 4 4"/></svg></button>
     <button class="ib" id="hmMode" type="button" aria-label="Day or night colours"></button>
@@ -2369,7 +2371,7 @@ section[data-file^="x9"] .frow .ans{background:none;color:#172e48;font-weight:75
 
   <section class="view" id="home"><div class="wrap hm">
     <div class="hm-card">
-    <div class="smlogo" aria-label="Student Master Note Series"><img class="smseal" src="img/logo3.webp" alt=""><span class="a">Student Master</span><i></i><span class="b">Note Series</span></div>
+    <div class="smlogo" aria-label="Student Master Note Series"><img class="smseal" src="img/smra-mark.webp" alt=""><span class="a">Student Master</span><i></i><span class="b">Note Series</span></div>
     <div class="hm-top">
       <div class="cv" id="hmCover"><div class="bk" id="coverMini"></div></div>
       <div class="hm-ti"><h2>Obstetrics<span>Master Review</span></h2><span class="pill" id="pill">{{PILL}}</span>
