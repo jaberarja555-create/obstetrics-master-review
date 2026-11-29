@@ -770,4 +770,4 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
 - Every chapter opens with a cover page of its own (owner, 29 Nov 2026: «cover page on its own page»): emblem + book name, Chapter N, title,
   the chapter picture filling the page, «In this chapter» with each topic's page (render.js reads the hidden mark qT<no>q of every topic band
   and writes the page numbers in; two columns when there are more than 5 topics).
-- Chapter 1: 22 A4 pages: cover, 19 pages of text, its abbreviations and glossary (28 app pages).
+- Chapter 1: 21 A4 pages: cover, then text, abbreviations and glossary (28 app pages).
