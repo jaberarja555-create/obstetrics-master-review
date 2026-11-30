@@ -831,7 +831,7 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   Owner's colour choice (same day): title bars light blue (tab #5b9bd5 with a white number, bar #e4f0fa; `--tb` / `--tbl`), clinical scenario
   light green (#4caf6e: light green bar, green arrow). Then (owner: «distinguishing, pseudocyesis, hospital protocol bar colours I didn't
   like»): distinguishing apricot #e8892b, key-point boxes (core, e.g. Pseudocyesis) periwinkle #5a6fd6, hospital protocol teal #1a9a9a,
-  exam trap / caution light red #d64545, next step sky #2b8fd6; clinical picture maroon #8c2f39 and local practice taupe #6b5a48 unchanged.
+  exam trap / caution light red #d64545, next step sky #2b8fd6; clinical picture maroon #8c2f39; local practice rose #e0528f (owner: the taupe looked greyish).
 - **Less congested, cleaner lists (owner, 29 Nov 2026: «what are those lines in the orange table; the word definition page looks
   disorganised; this page and others look congested»):** boxes are never put side by side any more (`pair_boxes` not called);
   distinguishing rows are two columns, clue | → answer, no dotted leader; «Words explained · Chapter N» (topic-style bar) and the book's
