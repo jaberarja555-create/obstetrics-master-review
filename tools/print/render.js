@@ -11,8 +11,19 @@ const OUT = path.join(ROOT, 'build/print');
   await p.goto('file://' + path.join(OUT, 'obs_print.html'), { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
-  await p.addScriptTag({ path: path.join(__dirname, 'paginate.js') });
-  const n = await p.evaluate(() => window.paginate());
+  // a topic whose last page holds only a few lines is set a little tighter so it ends on its own page (owner, 29 Nov 2026)
+  let tight = [], n = 0;
+  for (let pass = 0; pass < 2; pass++) {
+    if (pass) { await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); }
+    await p.evaluate(t => { window.__tight = t; }, tight);
+    await p.addScriptTag({ path: path.join(__dirname, 'paginate.js') });
+    n = await p.evaluate(() => window.paginate());
+    const ends = await p.evaluate(() => window.__topicEnds || []);
+    const add = ends.filter(e => e.pages > 1 && e.fill < 35 && !tight.includes(e.tp)).map(e => e.tp);
+    console.log('pass', pass, 'topic ends:', ends.map(e => e.tp + ' ' + e.pages + 'p last ' + e.fill + '%').join(' · '));
+    if (!add.length) break;
+    tight = tight.concat(add); console.log('tighter:', add.join(', '));
+  }
   const report = await p.evaluate(() => {
     const MM = 96 / 25.4, sh = [...document.querySelectorAll('.pg')], map = {};
     sh.forEach((s, i) => s.querySelectorAll('.tt:not(.bm)').forEach(t => { const no = t.querySelector('span').textContent; if (!map[no]) map[no] = i + 1; }));

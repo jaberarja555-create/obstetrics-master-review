@@ -9,7 +9,7 @@
 //    (never past a section title); a picture a little too tall is made up to 25 % smaller instead; two paired boxes may come apart;
 //  · what is still left at the foot of a page is shared out between the blocks of that page (at most SPREAD each), so pages end level.
 window.paginate = function () {
-  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 9 * MM;
+  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 3 * MM;
   const sheets = [];
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
   const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
@@ -119,11 +119,14 @@ window.paginate = function () {
     return h;
   }
   function blocksOf(chap) {
-    const out = [];
-    const walk = (el) => [...el.children].forEach(c => {
-      if (c.matches('article.topic,section.sec,.fwrap,div.xsec,div.xrow,div.two,.unpair,.tb,.endm')) walk(c); else out.push(c);
+    const out = [], tight = window.__tight || [];
+    const walk = (el, tp) => [...el.children].forEach(c => {
+      let t2 = tp;
+      if (c.matches('article.topic')) { const s = c.querySelector('.tt span'); t2 = s ? s.textContent.trim() : tp; }
+      if (c.matches('article.topic,section.sec,.fwrap,div.xsec,div.xrow,div.two,.unpair,.tb,.endm')) walk(c, t2);
+      else { if (t2) { c.dataset.tp = t2; if (tight.includes(t2)) c.classList.add('tg'); } out.push(c); }
     });
-    walk(chap);
+    walk(chap, '');
     return out;
   }
   function spread(pg) {
@@ -161,6 +164,7 @@ window.paginate = function () {
       const b = bl[i];
       if (keepNext(b, bl[i + 1])) {
         let j = i; while (j < bl.length && keepNext(bl[j], bl[j + 1])) j++;
+        if (b.matches('.tt') && pg.children.length) pg = newPage(chap);     // every topic starts on a new page (owner, 29 Nov 2026)
         const chain = bl.slice(i, j), next = bl[j], before = pg.children.length;
         chain.forEach(c => pg.appendChild(c));
         let ok = fits(pg);
@@ -205,5 +209,9 @@ window.paginate = function () {
     }
   });
   document.querySelectorAll('section.chap').forEach(c => c.remove());
+  const last = {}, count = {};
+  sheets.forEach(s => { const tps = new Set([...s.children].map(c => c.dataset.tp).filter(Boolean));
+    tps.forEach(tp => { last[tp] = Math.round(100 * used(s) / H); count[tp] = (count[tp] || 0) + 1; }); });
+  window.__topicEnds = Object.keys(last).map(tp => ({ tp, pages: count[tp], fill: last[tp] }));
   return sheets.length;
 };

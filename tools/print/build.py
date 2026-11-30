@@ -611,12 +611,21 @@ p{margin:0 0 6.5pt}
 li{margin:0 0 2.6pt}
 h2{margin:7mm 0 3mm!important}
 .sec:first-child h2{margin-top:3mm!important}
-.box{margin:4.5mm 0 5.5mm!important;line-height:1.55}
+.box{margin:4mm 0 4.5mm!important;line-height:1.55}
 .box>p,.box .qa .q{margin-bottom:2mm}
 table.t{margin:3.5mm 0 5.5mm!important;line-height:1.5}
 table.t td{padding:1.9mm 2.8mm!important}
 table.t th{padding:2mm 2.8mm!important}
 figure,.fig{margin:4.5mm 0 6mm!important}
+
+/* a topic set a little tighter so its last few lines do not take a page of their own (render.js passes the topics, paginate.js marks .tg) */
+.pg p.tg{margin-bottom:4.5pt!important;line-height:1.47}
+.pg h2.tg{margin:5mm 0 2.4mm!important}
+.pg .box.tg{margin:3mm 0 3.4mm!important;line-height:1.47}
+.pg table.t.tg{margin:2.6mm 0 4mm!important;line-height:1.42}
+.pg table.t.tg td{padding:1.4mm 2.4mm!important}.pg table.t.tg th{padding:1.5mm 2.4mm!important}
+.pg figure.tg,.pg .fig.tg{margin:3mm 0 4mm!important}
+.pg ul.tg li,.pg ol.tg li{margin-bottom:1.6pt}
 """
 
 

@@ -838,7 +838,13 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   Abbreviations flow in newspaper columns (2 and 3) under letter headings A, B, C (`lettered()` in build.py; paginate.js moves entries to the
   next page from the end); more air everywhere (line height 1.55, wider margins around boxes, tables, figures and section titles; table
   cells 1.9 × 2.8 mm). paginate.js `spread` sets the extra space with `!important` (the airy CSS uses !important) and up to 9 mm per gap, so
-  pages end level. Chapter 1: cover + 26 pages. Table header rows are in the same light blue (`--tbl`, blue top rule 1.4 pt, owner: «the table bars
+  pages end level. Chapter 1: cover + 26 pages.
+- **Topics start on a new page; no stretched gaps (owner, 30 Nov 2026: «the spaces between boxes are big; some big titles start badly, some
+  text ends on another page and then a big title begins»):** paginate.js opens a new page for every topic band (`.tt`, also «Words
+  explained» and Abbreviations) and does NOT spread space on the page a topic ends on; elsewhere at most 3 mm extra per gap (SPREAD); box
+  margins 4 / 4.5 mm. A topic whose last page would be less than 35 % full is laid out again a little tighter (render.js second pass:
+  `window.__tight` → class `.tg` on that topic's blocks: smaller paragraph, box, table and figure margins, line height 1.47), so it ends on
+  its own page (chapter 1: 1.2 went from 7 pages, the last 15 % full, to 6). render.js prints each topic's pages and last-page fill. Table header rows are in the same light blue (`--tbl`, blue top rule 1.4 pt, owner: «the table bars
   look grey»); every cell has a visible 0.55 pt blue-grey grid line (#a9bccf; owner: «lines inside tables must be visible»). A tap meaning
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
