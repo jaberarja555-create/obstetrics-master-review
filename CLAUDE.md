@@ -880,3 +880,13 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   «Words explained» counts as a topic (W<n>). Dense paragraphs of 3+ labelled parts became bullet lists (tools/print/listify.py); the
   thromboprophylaxis risk tiers are a table. Whole book 201 PDF pages (7 front + 194); every topic's last page is 66 % full or more.
   Full print: front_shots → `python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/render.js`. Check after writing a topic: python3 <scratch>/numcheck.py style (every number of the app topic present in the short text, except worked examples and section numbers).
+- **Plain language for first-time readers (owner, 1 Dec 2026: «aspirin if one … not everyone is able to understand such things, especially
+  if it is the first time … in the book I want to avoid such confusions»):** every print topic (chapters 1–7, content/print/short) was
+  rewritten so that a student reading it for the first time understands it: no clipped phrases («aspirin if one», «X → Y», «e.g.» chains,
+  lines of items joined by « · »); complete sentences («give aspirin if she has one major risk factor»), tables with header rows for
+  schedules, doses, severity and «ask → points to» (pairs split into their own rows), numbered steps for sequences (no list inside a
+  numbered step: `.steps li` would number it), bullet lists for causes and findings, abbreviations written out in tables, «for example»
+  instead of «e.g.», «partogram» everywhere. Facts and numbers unchanged (numcheck before and after the pass the same for every topic); the
+  7.10 spotter cards were reworded in place (tools/print/mkosp.py would overwrite them and the hand-written «How to answer a spotter»), and
+  the SFH card now says «more than 2 cm off the dates → scan» as in 7.3 (the app's card still says 3 cm). Whole book **248 PDF pages**
+  (7 front + 241; it was 201): clearer wording takes room. Last pages under 66 %: the chapter word lists W1 and W2, and 7.11 (46 %).
