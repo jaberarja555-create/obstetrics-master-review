@@ -869,4 +869,13 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   to about 83 % (footer at 81 % of the height, side margins 14 mm). The cause was three pictures without label boxes (`.fp > img`: McRoberts,
   the four grips, the mechanism of labour) shown at their natural size; build.py `size_pictures` now sizes them too (`.fpi`, ratio read from
   the file). render.js STOPS with an error when anything on a sheet is wider than the page, and prints with preferCSSPageSize + scale 1; check: `pdftotext -bbox` of a page puts «Student» (footer) at about y 810 pt and the text at x 48 pt.
+- **Bigger text, room used inside the text (owner, 1 Dec 2026: «in general the text is small»; «why is the text forced up there, small and
+  congested, while there is empty space on the same page»):** body 10 → 10.8 pt, tables 8.8 → 9.7 pt, boxes 9.4 → 10.3 pt, section titles
+  12.4 pt, captions 9.1 pt. Every block carries `--lx` (CSS block at the end of build.py's CSS: line, paragraph, list, table-row, box and title
+  spacing grow with it). render.js lays the book out up to 7 times: a topic whose last page holds only a few lines is tried tighter (.tg,
+  kept only when it saves the page), a topic whose last page is under 85 % full is loosened one step at a time (--lx 1–3) as long as it
+  keeps its number of pages; then paginate.js raises --lx on every page (up to +2.5, binary search) to fill what is left, and spreads the
+  rest between blocks on pages inside a topic. A chapter's «Words explained» counts as a topic (W<n>) for the tight trial. Dense
+  paragraphs of 3+ labelled parts became bullet lists (tools/print/listify.py); the thromboprophylaxis risk tiers are a table. Whole book
+  205 PDF pages (7 front + 198); almost every topic's last page is 70 % full or more.
   Full print: front_shots → `python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/render.js`. Check after writing a topic: python3 <scratch>/numcheck.py style (every number of the app topic present in the short text, except worked examples and section numbers).

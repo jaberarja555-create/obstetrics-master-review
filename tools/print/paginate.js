@@ -9,7 +9,7 @@
 //    (never past a section title); a picture a little too tall is made up to 25 % smaller instead; two paired boxes may come apart;
 //  · what is still left at the foot of a page is shared out between the blocks of that page (at most SPREAD each), so pages end level.
 window.paginate = function () {
-  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 3 * MM;
+  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 3 * MM, LXPAGE = 2.5, LXMAX = 4.5;
   const sheets = [];
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
   const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
@@ -119,14 +119,16 @@ window.paginate = function () {
     return h;
   }
   function blocksOf(chap) {
-    const out = [], tight = window.__tight || [];
+    const out = [], tight = window.__tight || [], loose = window.__loose || {};
     const walk = (el, tp) => [...el.children].forEach(c => {
       let t2 = tp;
       if (c.matches('article.topic')) { const s = c.querySelector('.tt span'); t2 = s ? s.textContent.trim() : tp; }
       if (c.matches('article.topic,section.sec,.fwrap,div.xsec,div.xrow,div.two,.unpair,.tb,.endm')) walk(c, t2);
-      else { if (t2) { c.dataset.tp = t2; if (tight.includes(t2)) c.classList.add('tg'); } out.push(c); }
+      else { if (t2) { c.dataset.tp = t2; if (tight.includes(t2)) c.classList.add('tg'); if (loose[t2]) c.style.setProperty('--lx', loose[t2]); } out.push(c); }
     });
-    walk(chap, '');
+    // a chapter's «Words explained» (and the book's abbreviations) count as a topic of their own, so they too may be set tighter
+    const cm = chap.className.match(/\bc(\d+)\b/);
+    walk(chap, cm ? 'W' + cm[1] : (chap.classList.contains('bm') ? 'AB' : ''));
     return out;
   }
   function spread(pg) {
@@ -151,7 +153,7 @@ window.paginate = function () {
     if (cov) newPage(chap).appendChild(cov);
     const bl = blocksOf(chap);
     let pg = newPage(chap);
-    const turn = () => { spread(pg); pg = newPage(chap); };
+    const turn = () => { pg.dataset.mid = '1'; pg = newPage(chap); };     // filled and spread when every page is made
     // the block that opens the next page takes along the titles (and introducing sentence) left at the foot of this one
     const turnFor = () => {
       const tail = []; let l = pg.lastElementChild;
@@ -213,5 +215,16 @@ window.paginate = function () {
   sheets.forEach(s => { const tps = new Set([...s.children].map(c => c.dataset.tp).filter(Boolean));
     tps.forEach(tp => { last[tp] = Math.round(100 * used(s) / H); count[tp] = (count[tp] || 0) + 1; }); });
   window.__topicEnds = Object.keys(last).map(tp => ({ tp, pages: count[tp], fill: last[tp] }));
+  // the room left on a page goes into the text first (line spacing, paragraph and list spacing, table rows, box padding: --lx, owner,
+  // 1 Dec 2026: «why is the text forced up there, small and congested, while there is empty space»), then between the blocks
+  sheets.forEach(pg => {
+    if (!pg.querySelector('.cov,.gll,.abl') && pg.children.length) {
+      const kids = [...pg.children], base = kids.map(k => parseFloat(k.style.getPropertyValue('--lx')) || 0);
+      const set = d => kids.forEach((k, i) => k.style.setProperty('--lx', Math.min(LXMAX, base[i] + d)));
+      let lo = 0, hi = LXPAGE;
+      set(hi); if (!fits(pg)) { for (let n = 0; n < 8; n++) { const m = (lo + hi) / 2; set(m); if (fits(pg)) lo = m; else hi = m; } set(lo); }
+    }
+    if (pg.dataset.mid) spread(pg);
+  });
   return sheets.length;
 };

@@ -12,24 +12,44 @@ const OUT = path.join(ROOT, 'build/print');
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
   // a topic whose last page holds only a few lines is set a little tighter so it ends on its own page (owner, 29 Nov 2026)
-  // (owner, 1 Dec 2026: a tighter topic that keeps its page count but ends emptier, 2.3 went from 29 % to 5 %, is set normally again)
-  let tight = [], n = 0, first = {}, tried = new Set();
-  for (let pass = 0; pass < 4; pass++) {
+  // Each topic starts on a new page, so topics are laid out independently. A topic whose last page holds only a few lines is set a little
+  // tighter (.tg) when that saves the page; a topic whose last page is part-empty is set looser (--lx 1, 2, 3: more line, paragraph and
+  // table spacing) as long as it keeps its number of pages, so its text spreads down its pages (owner, 1 Dec 2026: «why is the text
+  // forced up there, small and congested, while there is empty space on the same page»).
+  let n = 0;
+  const lv = {}, base = {}, done = new Set(), tried = new Set();
+  for (let pass = 0; pass < 7; pass++) {
     if (pass) { await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); }
-    await p.evaluate(t => { window.__tight = t; }, tight);
+    const tight = Object.keys(lv).filter(t => lv[t] < 0), loose = {};
+    Object.keys(lv).forEach(t => { if (lv[t] > 0) loose[t] = lv[t]; });
+    await p.evaluate(([t, l]) => { window.__tight = t; window.__loose = l; }, [tight, loose]);
     await p.addScriptTag({ path: path.join(__dirname, 'paginate.js') });
     n = await p.evaluate(() => window.paginate());
     const ends = await p.evaluate(() => window.__topicEnds || []);
-    console.log('pass', pass, 'topic ends:', ends.map(e => e.tp + ' ' + e.pages + 'p last ' + e.fill + '%').join(' · '));
-    ends.forEach(e => { if (!tight.includes(e.tp)) first[e.tp] = e; });
-    const worse = ends.filter(e => tight.includes(e.tp) && first[e.tp] && e.pages >= first[e.tp].pages && e.fill < first[e.tp].fill).map(e => e.tp);
-    const add = ends.filter(e => e.pages > 1 && e.fill < 35 && !tried.has(e.tp)).map(e => e.tp);
-    if (!add.length && !worse.length) break;
-    if (pass === 3) break;
-    add.forEach(t => tried.add(t));
-    tight = tight.filter(t => !worse.includes(t)).concat(add);
-    if (worse.length) console.log('normal again:', worse.join(', '));
-    if (add.length) console.log('tighter:', add.join(', '));
+    console.log('pass', pass, 'pages', n, '·', ends.map(e => e.tp + ' ' + e.pages + 'p ' + e.fill + '%' + (lv[e.tp] ? ' L' + lv[e.tp] : '')).join(' · '));
+    let changed = false;
+    ends.forEach(e => {
+      const t = e.tp, l = lv[t] || 0;
+      if (!(t in base)) base[t] = e.pages;
+      if (done.has(t)) return;
+      if (l < 0) {                                   // tight tried: keep it only when it saved a page
+        if (e.pages < base[t]) { base[t] = e.pages; done.add(t); } else { lv[t] = 1; changed = true; }
+        return;
+      }
+      if (l > 0 && e.pages > base[t]) { lv[t] = l - 1; done.add(t); changed = true; return; }   // one step too loose: back
+      if (l === 0 && e.pages > 1 && e.fill < 35 && !tried.has(t)) { tried.add(t); lv[t] = -1; changed = true; return; }
+      if (e.fill < 85 && l < 3) { lv[t] = l + 1; changed = true; return; }
+      done.add(t);
+    });
+    if (!changed) break;
+    if (pass === 6) {                                // last pass: undo any step not yet checked
+      Object.keys(lv).forEach(t => { if (!done.has(t) && lv[t] > 0) lv[t] -= 1; if (!done.has(t) && lv[t] < 0) lv[t] = 0; });
+      await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+      const t2 = Object.keys(lv).filter(t => lv[t] < 0), l2 = {}; Object.keys(lv).forEach(t => { if (lv[t] > 0) l2[t] = lv[t]; });
+      await p.evaluate(([t, l]) => { window.__tight = t; window.__loose = l; }, [t2, l2]);
+      await p.addScriptTag({ path: path.join(__dirname, 'paginate.js') });
+      n = await p.evaluate(() => window.paginate());
+    }
   }
   const report = await p.evaluate(() => {
     const MM = 96 / 25.4, sh = [...document.querySelectorAll('.pg')], map = {};

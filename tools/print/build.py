@@ -416,7 +416,7 @@ CSS = r"""
   --trap:#c2410c;--trap-bg:#fff;--guide:#1d4ed8;--guide-bg:#fff;--next-bg:#fff}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:'Src','Inter','Cairo',serif;font-size:10pt;line-height:1.45;color:var(--ink);font-variant-numeric:lining-nums;hyphens:manual;orphans:3;widows:3}
+body{margin:0;font-family:'Src','Inter','Cairo',serif;font-size:10.8pt;line-height:1.45;color:var(--ink);font-variant-numeric:lining-nums;hyphens:manual;orphans:3;widows:3}
 b,strong{font-weight:650}
 p{margin:0 0 5pt;text-align:justify}
 .chap{break-before:page}
@@ -450,27 +450,27 @@ p{margin:0 0 5pt;text-align:justify}
 .cov+.topic .tt{margin-top:0}
 .tt span{background:#fff;color:var(--ch);font:800 13.5pt/1 Inter,'Cairo',sans-serif;padding:2.2mm 3.2mm;border:1pt solid var(--ch);border-radius:1.6mm 0 0 1.6mm}
 .tt b{flex:1;background:var(--ch-tint-2);color:var(--ch-dark);font:800 13.5pt/1 Inter,'Cairo',sans-serif;padding:2.2mm 4mm;border:1pt solid var(--ch);border-left:0;border-radius:0 1.6mm 1.6mm 0}
-.tsub{font:500 8.3pt Inter,'Cairo',sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
+.tsub{font:500 9pt Inter,'Cairo',sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
 /* sections */
-h2{font:700 11.4pt/1.3 Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
+h2{font:700 12.4pt/1.3 Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
 h2 .sn{color:var(--ch);margin-right:2.2mm}
 .sec:first-child h2{margin-top:2mm}
-h3,h4{font:700 10pt Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:3mm 0 1.2mm;break-after:avoid}
+h3,h4{font:700 11pt Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:3mm 0 1.2mm;break-after:avoid}
 ul,ol{margin:0 0 5pt;padding-left:5mm}
 li{margin:0 0 1.8pt}
 ul.b{list-style:none;padding-left:4.5mm}
 ul.b>li{position:relative}
 ul.b>li::before{content:'';position:absolute;left:-3.6mm;top:.55em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--ch)}
-.small,p.small{font-size:9pt;color:var(--ink-2)}
-.dose{font-family:Inter,'Cairo',sans-serif;font-size:9pt;font-weight:600}
+.small,p.small{font-size:9.8pt;color:var(--ink-2)}
+.dose{font-family:Inter,'Cairo',sans-serif;font-size:9.8pt;font-weight:600}
 .abx small{font-size:inherit;font-weight:400}
 /* tables: one colour, thin rules */
-table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,'Cairo',sans-serif;border-top:.9pt solid var(--ch);border-bottom:.9pt solid var(--ch)}
+table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 9.7pt/1.4 Inter,'Cairo',sans-serif;border-top:.9pt solid var(--ch);border-bottom:.9pt solid var(--ch)}
 table.t th{background:var(--ch-tint-2);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.8mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:middle;line-height:1.25}
 table.t th.nw{white-space:nowrap}
 table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
-table.t.spt{font-size:8.3pt;line-height:1.3}table.t.spt td{padding:1.2mm 1.6mm}table.t.spt td.sp{width:20mm;padding:1.2mm 0 1.2mm 0;vertical-align:middle}table.t.spt td.sp img{display:block;width:20mm;height:17mm;object-fit:contain}table.t.spt .ar{font-size:7.6pt;color:var(--muted,#555);font-weight:400}
+table.t.spt{font-size:9.1pt;line-height:1.3}table.t.spt td{padding:1.2mm 1.6mm}table.t.spt td.sp{width:20mm;padding:1.2mm 0 1.2mm 0;vertical-align:middle}table.t.spt td.sp img{display:block;width:20mm;height:17mm;object-fit:contain}table.t.spt .ar{font-size:7.6pt;color:var(--muted,#555);font-weight:400}
 table.t td.hl{font-weight:700;color:var(--ch-dark)}
 table.t thead{display:table-header-group}
 table.t tr{break-inside:avoid}
@@ -486,7 +486,7 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
    design»): topic number and picture letters outlined, picture labels white with dark text, table rules thinner, header rows the lightest
    tint; box title bars stay filled in their colour (owner: «leave these in nice design»), everything inside a box is black */
 /* boxes: only the title tag is coloured */
-.box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
+.box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:10.3pt;line-height:1.42;break-inside:avoid}
 .box.brk{break-inside:auto}
 .box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,'Cairo',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
@@ -498,7 +498,7 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
    box white with a fine border, the text inside black */
 .box{background:#fff!important;padding:0 0 2.2mm!important;border:.6pt solid #cfcac4;border-radius:2mm;overflow:hidden}
 .box>*:not(.bh):not(.mk){margin-left:3.2mm!important;margin-right:3.2mm!important}
-.box .bh{display:block!important;width:auto!important;margin:0 0 2mm!important;padding:1.4mm 3.2mm!important;border-radius:0!important;background:var(--bc,var(--ch))!important;color:#fff!important;font-size:7.6pt!important;border:0!important}
+.box .bh{display:block!important;width:auto!important;margin:0 0 2mm!important;padding:1.4mm 3.2mm!important;border-radius:0!important;background:var(--bc,var(--ch))!important;color:#fff!important;font-size:8.2pt!important;border:0!important}
 .box.boxcont{padding-top:2.2mm!important}
 .box .box{margin-top:2mm!important}
 .box .box{margin:2.5mm 0 0;background:#fff}
@@ -509,11 +509,11 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .qa .q{margin:0 0 1.2mm}
 .qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
 .qa .a::before{content:'Answer  ';font:800 7.2pt Inter,'Cairo',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#57534e}
-.fl>b{display:block;font:700 9pt Inter,'Cairo',sans-serif;margin:0 0 1.5mm}
-.eqs{margin:0;font:400 9pt/1.55 Inter,'Cairo',sans-serif;color:#1c1917;text-align:left}
+.fl>b{display:block;font:700 9.8pt Inter,'Cairo',sans-serif;margin:0 0 1.5mm}
+.eqs{margin:0;font:400 9.8pt/1.55 Inter,'Cairo',sans-serif;color:#1c1917;text-align:left}
 .eqs i{font-style:normal;font-weight:800;color:#78716c;margin:0 1.3mm}
 .eqs b{font-weight:800}
-.rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,'Cairo',sans-serif}
+.rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 9.5pt/1.35 Inter,'Cairo',sans-serif}
 .rs .r>span:first-child{flex:0 1 auto}
 .rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
 .rs .r .to::before{content:'→';margin-right:1.4mm;font-weight:800;color:#78716c}
@@ -521,14 +521,14 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .rs .r,.qa .q,.qa .a,.eq,.fl{break-inside:avoid}
 .box.brk>.bh+*{break-before:avoid}
 .rs .to{flex:0 0 auto;max-width:52%;font-weight:700;color:#1c1917;text-align:right}
-.ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,'Cairo',sans-serif;break-inside:avoid}
+.ladder{margin:2mm 0 2.5mm;font:400 9.6pt Inter,'Cairo',sans-serif;break-inside:avoid}
 .ladder .st{display:flex;justify-content:space-between;gap:3mm;padding:1.4mm 2.4mm;margin:0 0 1mm;border-radius:1mm;background:var(--ch-tint-2);border-left:1.2mm solid var(--ch-line)}
 .ladder .st.dark{border-left-color:var(--ch)}
 .ladder .st.gold{border-left-color:var(--ch-mid)}
 /* drawings and pictures */
 .fig{margin:3mm 0 4.5mm;break-inside:avoid;text-align:center}
 .fig svg{display:block;height:auto;margin:0 auto;max-width:100%}
-.cap{font:400 8.4pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
+.cap{font:400 9.1pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 .cap b{color:var(--ch-dark)}
 figure{margin:3mm 0 4.5mm;break-inside:avoid}
 figure .fps{display:flex;gap:4mm;justify-content:center;align-items:flex-end}
@@ -543,7 +543,7 @@ figure .lbs line{vector-effect:non-scaling-stroke;stroke-linecap:round}
 figure .lbs line.o{stroke:#fff;stroke-width:2.6px}
 figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
 figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,'Cairo',sans-serif;background:#fff;color:var(--ch-dark);border:.7pt solid var(--ch);border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
-figure figcaption{font:400 8.4pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
+figure figcaption{font:400 9.1pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}
 /* sheets made by paginate.js: one A4 text area each */
@@ -583,7 +583,7 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 :root{--tb:#5b9bd5;--tbl:#e4f0fa}
 /* titles: the colour is in the bar shapes, the title text stays black (owner, 29 Nov 2026: «not text colour, I said bar design and shape») */
 h3,h4{color:#1c1917}
-h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-size:11.4pt;border-radius:1.2mm 0 0 1.2mm;
+h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-size:12.4pt;border-radius:1.2mm 0 0 1.2mm;
   background:linear-gradient(90deg,var(--tbl) 0,var(--tbl) 40%,rgba(255,255,255,0) 100%)}
 h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--tb);color:#fff;
   border-radius:1.2mm 0 0 1.2mm;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
@@ -621,8 +621,8 @@ figure figcaption .fn,.cap b{color:#1c1917}
    disorganised») */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
 .gll,.abl{display:block!important;column-gap:9mm;column-rule:.5pt solid #dfe8f1;margin:2mm 0 0}
-.gll{column-count:2;font:400 8.7pt/1.5 Inter,'Cairo',sans-serif}
-.abl{column-count:3;font:400 8.4pt/1.45 Inter,'Cairo',sans-serif}
+.gll{column-count:2;font:400 9.2pt/1.5 Inter,'Cairo',sans-serif}
+.abl{column-count:3;font:400 8.9pt/1.45 Inter,'Cairo',sans-serif}
 .gll .ge,.abl .ge{break-inside:avoid;margin:0 0 1.7mm}
 .gll .ge b{color:#1c1917;font-weight:700}
 .abl .ge b{display:inline-block;min-width:14mm;color:#1c1917;font-weight:700}
@@ -653,6 +653,26 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 .pg table.t.tg td{padding:1.4mm 2.4mm!important}.pg table.t.tg th{padding:1.5mm 2.4mm!important}
 .pg figure.tg,.pg .fig.tg{margin:3mm 0 4mm!important}
 .pg ul.tg li,.pg ol.tg li{margin-bottom:1.6pt}
+
+/* bigger text (owner, 1 Dec 2026: «in general the text is small») and spare room spent inside the text (same day: «why is the text forced up
+   there, small and congested, while there is empty space on the same page»): every block carries --lx (0 = normal … about 4 = loosest);
+   render.js raises it for a whole topic whose last page would be part-empty, and paginate.js raises it per page to fill the room left */
+.pg>p{line-height:calc(1.55 + .075*var(--lx,0))!important;margin-bottom:calc(6.5pt + 2.4pt*var(--lx,0))!important}
+.pg>ul,.pg>ol{line-height:calc(1.55 + .075*var(--lx,0));margin-bottom:calc(6.5pt + 2.4pt*var(--lx,0))}
+.pg>ul>li,.pg>ol>li{margin-bottom:calc(2.6pt + 1.8pt*var(--lx,0))!important}
+.pg>table.t{line-height:calc(1.5 + .06*var(--lx,0))!important;margin-top:calc(3.5mm + .8mm*var(--lx,0))!important;margin-bottom:calc(5.5mm + 1.2mm*var(--lx,0))!important}
+.pg>table.t td{padding:calc(1.9mm + .55mm*var(--lx,0)) calc(2.8mm + .25mm*var(--lx,0))!important}
+.pg>table.t th{padding:calc(2mm + .45mm*var(--lx,0)) calc(2.8mm + .25mm*var(--lx,0))!important}
+.pg>.box{line-height:calc(1.55 + .07*var(--lx,0))!important;margin-top:calc(4mm + 1mm*var(--lx,0))!important;margin-bottom:calc(4.5mm + 1.2mm*var(--lx,0))!important}
+.pg>.box>p,.pg>.box>ul>li,.pg>.box>ol>li{margin-bottom:calc(2mm + .7mm*var(--lx,0))}
+.pg>.box .rs .r{padding-top:calc(1.6mm + .45mm*var(--lx,0))!important;padding-bottom:calc(1.6mm + .45mm*var(--lx,0))!important}
+.pg>h2{margin-top:calc(7mm + 1.6mm*var(--lx,0))!important;margin-bottom:calc(3mm + .8mm*var(--lx,0))!important}
+.pg.pg>:first-child{margin-top:0!important}
+.pg>figure,.pg>.fig{margin-top:calc(4.5mm + 1.2mm*var(--lx,0))!important;margin-bottom:calc(6mm + 1.2mm*var(--lx,0))!important}
+.pg .gll.tg,.pg .abl.tg{line-height:1.36!important}
+.pg .gll.tg .ge,.pg .abl.tg .ge{margin-bottom:.9mm!important}
+.pg .gll.tg .lt,.pg .abl.tg .lt{margin:2.2mm 0 1.2mm!important}
+
 """
 
 
