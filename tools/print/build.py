@@ -363,16 +363,37 @@ def tidy_boxes(root):
         eq.replace_with(BeautifulSoup('<p class="eqs">%s <i>=</i> <b>%s</b></p>' % (line, ans.decode_contents().strip()), 'html.parser'))
 
 
+def img_ratio(src):
+    """width / height of a picture file of assets/img"""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, 'assets', 'img', os.path.basename(src))) as im:
+            return im.width / im.height
+    except Exception:
+        return 1.4
+
+
 def size_pictures(root):
-    """every picture row is one height, as tall as the text width allows (at most PIC_MM)"""
+    """every picture row is one height, as tall as the text width allows (at most PIC_MM).
+    Pictures without label boxes (.fp > img) get their size too (owner, 1 Dec 2026: three of them came out wider than the page, cut off,
+    and made Chrome shrink every page of the book to about 83 %)."""
     for fig in root.select('figure'):
         boxes = fig.select('.lbw')
+        if not boxes:
+            boxes = [fp for fp in fig.select('.fp') if fp.find('img', recursive=False) is not None]
+            for fp in boxes:
+                fp['class'] = fp.get('class', []) + ['fpi']
         if not boxes:
             continue
         ars = []
         for b in boxes:
             m = re.search(r'aspect-ratio:(\d+)/(\d+)', b.get('style', ''))
-            ars.append(int(m.group(1)) / int(m.group(2)) if m else 1.4)
+            if m:
+                ars.append(int(m.group(1)) / int(m.group(2)))
+            elif b.find('img', recursive=False) is not None:
+                ars.append(img_ratio(b.find('img', recursive=False).get('src', '')))
+            else:
+                ars.append(1.4)
         h = min(PIC_MM, (TEXT_MM - 4 * (len(boxes) - 1)) / sum(ars))
         for b, ar in zip(boxes, ars):
             b['style'] = 'width:%.1fmm;height:%.1fmm' % (h * ar, h)
@@ -512,6 +533,8 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 figure{margin:3mm 0 4.5mm;break-inside:avoid}
 figure .fps{display:flex;gap:4mm;justify-content:center;align-items:flex-end}
 figure .fp{position:relative;flex:none}
+figure .fp.fpi>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:1.6mm}
+.pg img{max-width:100%}
 figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
