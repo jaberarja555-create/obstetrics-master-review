@@ -9,7 +9,7 @@
 //    (never past a section title); a picture a little too tall is made up to 25 % smaller instead; two paired boxes may come apart;
 //  · what is still left at the foot of a page is shared out between the blocks of that page (at most SPREAD each), so pages end level.
 window.paginate = function () {
-  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 3 * MM, LXPAGE = 2.5, LXMAX = 4.5;
+  const MM = 96 / 25.4, H = Math.floor(262.6 * MM), MINTOPIC = 70 * MM, SPREAD = 1.5 * MM, LXPAGE = 2.5;
   const sheets = [];
   const holder = document.createElement('div'); holder.id = 'sheets'; document.body.appendChild(holder);
   const newPage = (chap) => { const p = document.createElement('div'); p.className = 'pg ' + chap.className; p.setAttribute('style', chap.getAttribute('style') || ''); p.dataset.head = chap.dataset.head || ''; holder.appendChild(p); sheets.push(p); return p; };
@@ -215,12 +215,13 @@ window.paginate = function () {
   sheets.forEach(s => { const tps = new Set([...s.children].map(c => c.dataset.tp).filter(Boolean));
     tps.forEach(tp => { last[tp] = Math.round(100 * used(s) / H); count[tp] = (count[tp] || 0) + 1; }); });
   window.__topicEnds = Object.keys(last).map(tp => ({ tp, pages: count[tp], fill: last[tp] }));
-  // the room left on a page goes into the text first (line spacing, paragraph and list spacing, table rows, box padding: --lx, owner,
-  // 1 Dec 2026: «why is the text forced up there, small and congested, while there is empty space»), then between the blocks
+  // the room left on a page goes into the text first (line spacing, a little paragraph, list and table-row spacing: --px, owner, 1 Dec 2026:
+  // «why is the text forced up there, small and congested, while there is empty space»), then a little between the blocks (at most
+  // SPREAD each: the owner finds big gaps between boxes and under titles annoying)
   sheets.forEach(pg => {
     if (!pg.querySelector('.cov,.gll,.abl') && pg.children.length) {
-      const kids = [...pg.children], base = kids.map(k => parseFloat(k.style.getPropertyValue('--lx')) || 0);
-      const set = d => kids.forEach((k, i) => k.style.setProperty('--lx', Math.min(LXMAX, base[i] + d)));
+      const kids = [...pg.children];
+      const set = d => kids.forEach(k => k.style.setProperty('--px', d));
       let lo = 0, hi = LXPAGE;
       set(hi); if (!fits(pg)) { for (let n = 0; n < 8; n++) { const m = (lo + hi) / 2; set(m); if (fits(pg)) lo = m; else hi = m; } set(lo); }
     }

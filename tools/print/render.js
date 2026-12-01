@@ -13,12 +13,12 @@ const OUT = path.join(ROOT, 'build/print');
   await p.waitForTimeout(300);
   // a topic whose last page holds only a few lines is set a little tighter so it ends on its own page (owner, 29 Nov 2026)
   // Each topic starts on a new page, so topics are laid out independently. A topic whose last page holds only a few lines is set a little
-  // tighter (.tg) when that saves the page; a topic whose last page is part-empty is set looser (--lx 1, 2, 3: more line, paragraph and
-  // table spacing) as long as it keeps its number of pages, so its text spreads down its pages (owner, 1 Dec 2026: «why is the text
+  // tighter (.tg) when that saves the page; a topic whose last page is part-empty is set looser (--lx 1–5: text up to 11 % larger, a little more line
+  // spacing) as long as it keeps its number of pages, so its text spreads down its pages (owner, 1 Dec 2026: «why is the text
   // forced up there, small and congested, while there is empty space on the same page»).
   let n = 0;
   const lv = {}, base = {}, done = new Set(), tried = new Set();
-  for (let pass = 0; pass < 7; pass++) {
+  for (let pass = 0; pass < 9; pass++) {
     if (pass) { await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); }
     const tight = Object.keys(lv).filter(t => lv[t] < 0), loose = {};
     Object.keys(lv).forEach(t => { if (lv[t] > 0) loose[t] = lv[t]; });
@@ -38,11 +38,11 @@ const OUT = path.join(ROOT, 'build/print');
       }
       if (l > 0 && e.pages > base[t]) { lv[t] = l - 1; done.add(t); changed = true; return; }   // one step too loose: back
       if (l === 0 && e.pages > 1 && e.fill < 35 && !tried.has(t)) { tried.add(t); lv[t] = -1; changed = true; return; }
-      if (e.fill < 85 && l < 3) { lv[t] = l + 1; changed = true; return; }
+      if (e.fill < 85 && l < 5) { lv[t] = l + 1; changed = true; return; }
       done.add(t);
     });
     if (!changed) break;
-    if (pass === 6) {                                // last pass: undo any step not yet checked
+    if (pass === 8) {                                // last pass: undo any step not yet checked
       Object.keys(lv).forEach(t => { if (!done.has(t) && lv[t] > 0) lv[t] -= 1; if (!done.has(t) && lv[t] < 0) lv[t] = 0; });
       await p.reload({ waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
       const t2 = Object.keys(lv).filter(t => lv[t] < 0), l2 = {}; Object.keys(lv).forEach(t => { if (lv[t] > 0) l2[t] = lv[t]; });

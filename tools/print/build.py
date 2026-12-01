@@ -654,21 +654,22 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 .pg figure.tg,.pg .fig.tg{margin:3mm 0 4mm!important}
 .pg ul.tg li,.pg ol.tg li{margin-bottom:1.6pt}
 
-/* bigger text (owner, 1 Dec 2026: «in general the text is small») and spare room spent inside the text (same day: «why is the text forced up
-   there, small and congested, while there is empty space on the same page»): every block carries --lx (0 = normal … about 4 = loosest);
-   render.js raises it for a whole topic whose last page would be part-empty, and paginate.js raises it per page to fill the room left */
-.pg>p{line-height:calc(1.55 + .075*var(--lx,0))!important;margin-bottom:calc(6.5pt + 2.4pt*var(--lx,0))!important}
-.pg>ul,.pg>ol{line-height:calc(1.55 + .075*var(--lx,0));margin-bottom:calc(6.5pt + 2.4pt*var(--lx,0))}
-.pg>ul>li,.pg>ol>li{margin-bottom:calc(2.6pt + 1.8pt*var(--lx,0))!important}
-.pg>table.t{line-height:calc(1.5 + .06*var(--lx,0))!important;margin-top:calc(3.5mm + .8mm*var(--lx,0))!important;margin-bottom:calc(5.5mm + 1.2mm*var(--lx,0))!important}
-.pg>table.t td{padding:calc(1.9mm + .55mm*var(--lx,0)) calc(2.8mm + .25mm*var(--lx,0))!important}
-.pg>table.t th{padding:calc(2mm + .45mm*var(--lx,0)) calc(2.8mm + .25mm*var(--lx,0))!important}
-.pg>.box{line-height:calc(1.55 + .07*var(--lx,0))!important;margin-top:calc(4mm + 1mm*var(--lx,0))!important;margin-bottom:calc(4.5mm + 1.2mm*var(--lx,0))!important}
-.pg>.box>p,.pg>.box>ul>li,.pg>.box>ol>li{margin-bottom:calc(2mm + .7mm*var(--lx,0))}
-.pg>.box .rs .r{padding-top:calc(1.6mm + .45mm*var(--lx,0))!important;padding-bottom:calc(1.6mm + .45mm*var(--lx,0))!important}
-.pg>h2{margin-top:calc(7mm + 1.6mm*var(--lx,0))!important;margin-bottom:calc(3mm + .8mm*var(--lx,0))!important}
+/* bigger text (owner, 1 Dec 2026: «in general the text is small») and spare room spent in the text itself (same day: «why is the text forced
+   up there, small and congested, while there is empty space»; then «annoying space between boxes or between a title and the first line»):
+   the gaps between blocks and under titles stay small and FIXED; spare room makes the text a little larger and its lines a little more open.
+   --lx (whole topic, render.js, 0–3): text up to +2.2 % per step, line spacing; --px (one page, paginate.js, 0–2.5): line spacing only. */
+.pg>p{font-size:calc(10.8pt*(1 + .022*var(--lx,0)))!important;line-height:calc(1.52 + .03*var(--lx,0) + .04*var(--px,0))!important;margin:0 0 calc(5.5pt + .6pt*var(--lx,0) + .8pt*var(--px,0))!important}
+.pg>ul,.pg>ol{font-size:calc(10.8pt*(1 + .022*var(--lx,0)));line-height:calc(1.52 + .03*var(--lx,0) + .04*var(--px,0));margin:0 0 5.5pt}
+.pg>ul>li,.pg>ol>li{margin-bottom:calc(2pt + .4pt*var(--lx,0) + .6pt*var(--px,0))!important}
+.pg>table.t{font-size:calc(9.7pt*(1 + .022*var(--lx,0)))!important;line-height:calc(1.45 + .03*var(--lx,0) + .04*var(--px,0))!important;margin:2.4mm 0 4mm!important}
+.pg>table.t.spt{font-size:calc(9.1pt*(1 + .022*var(--lx,0)))!important}
+.pg>table.t td{padding:calc(1.6mm + .2mm*var(--lx,0) + .3mm*var(--px,0)) 2.6mm!important}
+.pg>table.t th{padding:calc(1.7mm + .15mm*var(--lx,0) + .2mm*var(--px,0)) 2.6mm!important}
+.pg>.box{font-size:calc(10.3pt*(1 + .022*var(--lx,0)))!important;line-height:calc(1.5 + .03*var(--lx,0) + .04*var(--px,0))!important;margin:3.4mm 0 4mm!important}
+.pg>.box>p,.pg>.box>ul>li,.pg>.box>ol>li{margin-bottom:calc(1.6mm + .2mm*var(--lx,0) + .3mm*var(--px,0))}
+.pg>h2{margin:6mm 0 2.4mm!important}
+.pg>figure,.pg>.fig{margin:3.4mm 0 4.6mm!important}
 .pg.pg>:first-child{margin-top:0!important}
-.pg>figure,.pg>.fig{margin-top:calc(4.5mm + 1.2mm*var(--lx,0))!important;margin-bottom:calc(6mm + 1.2mm*var(--lx,0))!important}
 .pg .gll.tg,.pg .abl.tg{line-height:1.36!important}
 .pg .gll.tg .ge,.pg .abl.tg .ge{margin-bottom:.9mm!important}
 .pg .gll.tg .lt,.pg .abl.tg .lt{margin:2.2mm 0 1.2mm!important}
