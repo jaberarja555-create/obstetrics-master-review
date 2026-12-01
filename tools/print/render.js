@@ -50,7 +50,13 @@ const OUT = path.join(ROOT, 'build/print');
       sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Note Series</span><b>' + n + '</b></div>');
     });
   });
-  await p.pdf({ path: path.join(OUT, 'body.pdf'), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+  // anything wider than the sheet made Chrome shrink EVERY page to fit (about 83 %: the footer sat at 81 % of the page, owner 1 Dec 2026:
+  // «text doesn't fit the page»): list it, clip it, and print at the CSS page size with no shrinking
+  const wide = await p.evaluate(() => { const W = document.querySelector('.sheet').getBoundingClientRect().width, out = [];
+    document.querySelectorAll('body *').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > W + 2 && out.length < 8) out.push((e.className || e.tagName) + ' ' + Math.round(r.right)); });
+    document.documentElement.style.cssText += ';width:210mm;overflow:hidden'; document.body.style.cssText += ';width:210mm;overflow:hidden;margin:0'; return out; });
+  if (wide.length) console.log('wider than the page (clipped):', wide.join(' · '));
+  await p.pdf({ path: path.join(OUT, 'body.pdf'), preferCSSPageSize: true, scale: 1, format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   console.log('pages', n, '· page feet more than 15 mm short:', report || 'none');
 
   // front matter (owner, 29 Nov 2026: «where are the book cover, about the authors, the contents…»): the app's own front pages as
@@ -89,7 +95,7 @@ const OUT = path.join(ROOT, 'build/print');
   fs.writeFileSync(path.join(OUT, 'front.html'), front);
   const f = await b.newPage();
   await f.goto('file://' + path.join(OUT, 'front.html'), { waitUntil: 'load' }); await f.evaluate(() => document.fonts.ready);
-  await f.pdf({ path: path.join(OUT, 'front.pdf'), format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+  await f.pdf({ path: path.join(OUT, 'front.pdf'), format: 'A4', preferCSSPageSize: true, scale: 1, printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   require('child_process').execFileSync('python3', [path.join(__dirname, 'merge.py')], { stdio: 'inherit' });
   await b.close();
 })();

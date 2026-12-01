@@ -865,4 +865,7 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   `pdffonts build/print/obs_print.pdf` must list only «CID TrueType». The front pages are pictures that must be made first, or the PDF starts
   at the Contents: `OBS_KEY_FILE=<a random 32-byte base64 key file, checking only> python3 build.py && node tools/print/front_shots.js`
   (now in the navy palette, the original cover). render.js sets a tightened topic back to normal when tightening left its last page emptier.
+  **Page size (owner, 1 Dec 2026: «text doesn't fit the page»):** something wider than A4 on the page made Chrome shrink every printed page
+  to about 83 % (footer at 81 % of the height, side margins 14 mm). render.js now clips html/body to 210 mm and prints with
+  preferCSSPageSize + scale 1; check: `pdftotext -bbox` of a page puts «Student» (footer) at about y 810 pt and the text at x 48 pt.
   Full print: front_shots → `python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/render.js`. Check after writing a topic: python3 <scratch>/numcheck.py style (every number of the app topic present in the short text, except worked examples and section numbers).
