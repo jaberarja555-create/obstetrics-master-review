@@ -446,6 +446,7 @@ table.t th{background:var(--ch-tint-2);color:var(--ch-dark);text-align:left;font
 table.t th.nw{white-space:nowrap}
 table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
+table.t.spt{font-size:8.3pt;line-height:1.3}table.t.spt td{padding:1.2mm 1.6mm}table.t.spt td.sp{width:20mm;padding:1.2mm 0 1.2mm 0;vertical-align:middle}table.t.spt td.sp img{display:block;width:20mm;height:17mm;object-fit:contain}table.t.spt .ar{font-size:7.6pt;color:var(--muted,#555);font-weight:400}
 table.t td.hl{font-weight:700;color:var(--ch-dark)}
 table.t thead{display:table-header-group}
 table.t tr{break-inside:avoid}
