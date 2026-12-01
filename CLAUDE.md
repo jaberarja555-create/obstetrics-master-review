@@ -849,3 +849,12 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   that has its own brackets is written with a comma («SpO₂ (oxygen saturation, pulse oximetry)»). paginate.js `fits` ignores the last
   block's bottom margin (a table that fitted was sent to the next page and left 7.5 cm empty).
 - Chapter 1: cover + 22 A4 pages (with «Words explained» and the abbreviations list), after 6 front pages (28 app pages).
+- **About 200 pages (owner, 1 Dec 2026: «make it about 200 pages or a little more; keep the facts as much as possible, reduce the wording,
+  the unnecessary pictures and other things»; the app keeps its full text).** The whole book in print was about 460 A4 pages (ch1 26, ch2 68,
+  ch3 53, ch4 55, ch5 29, ch6 32, OSCE 191, abbreviations 2). A shortened text per topic lives in `content/print/short/<topic id>.html`
+  (print only; build.py `short_blocks` uses it instead of the app pages): `<sec t="Title">` sections (numbered in order), plain p / ul.b /
+  table.t (td.hl row labels) and app boxes; `<fig n="k"/>` copies the k-th figure of the app topic. Abbreviations and the app's word meanings
+  are marked again from the app text of the topic, so first-use spelling out, «Words explained» and the abbreviation list still work.
+  Rules used: every fact and number kept; Clinical picture and Clinical scenario boxes dropped (a fact found only there goes into the text);
+  distinguishing rows folded into the text or tables; intros cut to the essentials; drawings that repeat a table or the text dropped (the
+  eight-contact and Td schedules written as sentences); photos only where they teach. Chapter 1 done: 26 → 16 pages (8,200 → 4,000 words).

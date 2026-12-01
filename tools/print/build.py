@@ -645,6 +645,71 @@ def lettered(items, fmt):
     return ''.join(out)
 
 
+# ---------------------------------------------------------------- shorter print text (owner, 1 Dec 2026)
+# «make the print book about 200 pages or a little more: keep the facts, reduce the wording and the unnecessary pictures».
+# content/print/short/<topic id>.html is a shortened text of one topic, used ONLY by the print book (the app keeps its full text).
+# It is written in simple markup: <sec t="Section title"> … </sec> (numbered in order), ordinary <p>, <ul class="b">, <table class="t">
+# (row labels td.hl), boxes as in the app (<div class="box dif|trap|core|guide|loc|next"><div class="bh">Title</div>…</div>,
+# distinguishing rows <div class="rs"><div class="r"><span>clue</span><span class="to">answer</span></div></div>), and <fig n="k"/> =
+# the k-th figure of the app's topic, copied as it is. Abbreviations and the words the app explains are marked again from the app's
+# own text of that topic, so the print book still writes each abbreviation in full once and lists the words at the chapter end.
+SHORT = os.path.join(ROOT, 'content', 'print', 'short')
+
+
+def short_blocks(tid, orig):
+    path = os.path.join(SHORT, tid + '.html')
+    if not os.path.exists(path):
+        return None
+    ab, gl, figs = {}, {}, []
+    for b in orig:
+        for sp in b.select('span.ab'):
+            ab.setdefault(sp.get_text().strip(), sp.get('data-a'))
+        for sp in b.select('span.gl'):
+            t = sp.get_text().strip()
+            if t:
+                gl.setdefault(t.lower(), sp.get('data-a'))
+        for f in b.select('figure, div.fig'):
+            if f.find_parent(['figure']) is None and f.find_parent(class_='fig') is None:
+                figs.append(f)
+    soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
+    for f in list(soup.find_all('fig')):
+        k = int(f.get('n', 0))
+        if not 1 <= k <= len(figs):
+            raise SystemExit('%s: there is no figure %d (the topic has %d)' % (tid, k, len(figs)))
+        f.replace_with(BeautifulSoup(str(figs[k - 1]), 'html.parser'))
+    alts = []
+    if gl:
+        alts.append('(?P<g>(?i:%s))' % '|'.join(re.escape(w) for w in sorted(gl, key=len, reverse=True)))
+    if ab:
+        alts.append('(?P<a>%s)' % '|'.join(re.escape(w) for w in sorted(ab, key=len, reverse=True)))
+    pat = re.compile(r'(?<![\w\-])(?:%s)(?![\w\-])' % '|'.join(alts)) if alts else None
+
+    def rep(m):
+        if m.group('g') if gl else None:
+            t = m.group('g')
+            return '<span class="gl" data-a="%s">%s</span>' % (html.escape(gl[t.lower()]), html.escape(t, quote=False))
+        t = m.group('a')
+        return '<span class="ab" data-a="%s">%s</span>' % (html.escape(ab[t]), html.escape(t, quote=False))
+    for node in list(soup.find_all(string=True)) if pat else []:
+        if node.find_parent(['svg', 'figure', 'script', 'style']) is not None or node.find_parent(class_=['ab', 'gl', 'fig', 'bh']) is not None:
+            continue
+        s, out, last = str(node), [], 0
+        for m in pat.finditer(s):
+            out.append(html.escape(s[last:m.start()], quote=False))
+            out.append(rep(m))
+            last = m.end()
+        if not out:
+            continue
+        out.append(html.escape(s[last:], quote=False))
+        node.replace_with(BeautifulSoup(''.join(out), 'html.parser'))
+    blks = []
+    for i, sec in enumerate(soup.find_all('sec', recursive=False), 1):
+        b = BeautifulSoup('<div class="blk" data-id="%s:s%d"><div class="mrow c1"><div class="mb"><div class="mh"><span class="mhn">%d</span>%s</div>'
+                          '<div class="mc">%s</div></div></div></div>' % (tid, i, i, sec.get('t', ''), sec.decode_contents()), 'html.parser').div
+        blks.append(b)
+    return blks
+
+
 def build(chs):
     M = meta()
     COL = chapter_colours()
@@ -669,7 +734,8 @@ def build(chs):
             if t['id'] not in topics:
                 continue
             body = []
-            for b in topics[t['id']]:
+            short = short_blocks(t['id'], topics[t['id']])
+            for b in (short if short is not None else topics[t['id']]):
                 tidy(b, ch)
                 body.append(section_html(b, t['no'], ch))
             soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
