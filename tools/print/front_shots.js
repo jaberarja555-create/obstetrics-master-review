@@ -7,6 +7,8 @@ const PAGES = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 900, height: 1300 }, deviceScaleFactor: 3 });
+  // navy = the original cover and the print book's colour (the app opens in lavender by default)
+  await p.addInitScript(() => { try { localStorage.setItem('orr-pal', 'navy'); localStorage.setItem('orr-mode', 'day'); } catch (e) {} });
   await p.goto('file://' + path.join(ROOT, 'build/review/index.html')); await p.waitForTimeout(2500);
   await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => 0))));
   // the new SMRA emblem in place of the old round OB seal (owner, 29 Nov 2026: «I see the old logo on pages such as the authors»)

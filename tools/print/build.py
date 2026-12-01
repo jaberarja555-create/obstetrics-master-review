@@ -379,20 +379,23 @@ def size_pictures(root):
 
 
 CSS = r"""
-@font-face{font-family:'Src';src:url(../../assets/fonts/sourceserif4-latin.woff2) format('woff2');font-weight:200 900;font-style:normal}
-@font-face{font-family:'Inter';src:url(../../assets/fonts/inter-400.woff) format('woff');font-weight:400}
-@font-face{font-family:'Inter';src:url(../../assets/fonts/inter-500.woff) format('woff');font-weight:500}
-@font-face{font-family:'Inter';src:url(../../assets/fonts/inter-600.woff) format('woff');font-weight:600}
-@font-face{font-family:'Inter';src:url(../../assets/fonts/inter-700.woff) format('woff');font-weight:700}
-@font-face{font-family:'Inter';src:url(../../assets/fonts/inter-800.woff) format('woff');font-weight:800}
-@font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+FB50-FEFF}
-@font-face{font-family:'Cairo';src:url(../../assets/fonts/cairo-arabic-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+FB50-FEFF}
+/* static TrueType fonts (tools/print/fonts_ttf.py): Chromium embeds the app's CFF / variable fonts as Type 3, which looks distorted on phones and printers */
+@font-face{font-family:'Src';src:url(../../assets/fonts/print/sourceserif4-400.ttf) format('truetype');font-weight:100 500;font-style:normal}
+@font-face{font-family:'Src';src:url(../../assets/fonts/print/sourceserif4-600.ttf) format('truetype');font-weight:550 650;font-style:normal}
+@font-face{font-family:'Src';src:url(../../assets/fonts/print/sourceserif4-700.ttf) format('truetype');font-weight:651 900;font-style:normal}
+@font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-400.ttf) format('truetype');font-weight:400}
+@font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-500.ttf) format('truetype');font-weight:500}
+@font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-600.ttf) format('truetype');font-weight:600}
+@font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-700.ttf) format('truetype');font-weight:700}
+@font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-800.ttf) format('truetype');font-weight:800}
+@font-face{font-family:'Cairo';src:url(../../assets/fonts/print/cairo-400.ttf) format('truetype');font-weight:100 500;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:'Cairo';src:url(../../assets/fonts/print/cairo-700.ttf) format('truetype');font-weight:501 900;unicode-range:U+0600-06FF,U+FB50-FEFF}
 @page{size:A4;margin:0}
 :root{--ink:#1c1917;--muted:#57534e;--ink-2:#44403c;--rule:#d6d3d1;--line:#e7e5e4;--gold:#b7791f;--gold-soft:#fdf3dc;--hi:#fde68a;
   --trap:#c2410c;--trap-bg:#fff;--guide:#1d4ed8;--guide-bg:#fff;--next-bg:#fff}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:'Src',Georgia,serif;font-size:10pt;line-height:1.45;color:var(--ink);font-variant-numeric:lining-nums;hyphens:manual;orphans:3;widows:3}
+body{margin:0;font-family:'Src','Inter','Cairo',serif;font-size:10pt;line-height:1.45;color:var(--ink);font-variant-numeric:lining-nums;hyphens:manual;orphans:3;widows:3}
 b,strong{font-weight:650}
 p{margin:0 0 5pt;text-align:justify}
 .chap{break-before:page}
@@ -403,45 +406,45 @@ p{margin:0 0 5pt;text-align:justify}
 .cov .ctop{display:flex;align-items:center;justify-content:space-between;gap:5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
 .cov .ctop img{height:19mm;width:auto}
 .cov .ctop div{text-align:right}
-.cov .ctop b{font:800 11pt/1.1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.cov .ctop span{display:block;font:500 8pt Inter,sans-serif;color:var(--muted);margin-top:.8mm;letter-spacing:.04em}
-.cov .cno{margin:11mm 0 0;font:800 10pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ch)}
+.cov .ctop b{font:800 11pt/1.1 Inter,'Cairo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.cov .ctop span{display:block;font:500 8pt Inter,'Cairo',sans-serif;color:var(--muted);margin-top:.8mm;letter-spacing:.04em}
+.cov .cno{margin:11mm 0 0;font:800 10pt Inter,'Cairo',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ch)}
 .cov .cno::after{content:'';display:block;width:16mm;height:1.6pt;background:var(--ch);margin-top:3mm}
-.cov h1{font:800 31pt/1.08 Inter,sans-serif;color:var(--ch-dark);margin:5mm 0 8mm;letter-spacing:-.01em}
+.cov h1{font:800 31pt/1.08 Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:5mm 0 8mm;letter-spacing:-.01em}
 .cov .cpic{flex:1;min-height:70mm;border-radius:3mm;overflow:hidden;background:var(--ch-tint)}
 .cov .cpic img{display:block;width:100%;height:100%;object-fit:cover}
 .cov .cin{margin-top:8mm}
-.cov .cin h3{font:800 8.5pt Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ch);margin:0 0 2mm}
+.cov .cin h3{font:800 8.5pt Inter,'Cairo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ch);margin:0 0 2mm}
 .cov ol{list-style:none;margin:0;padding:0;columns:var(--cc,1);column-gap:8mm}
-.cov li{display:flex;align-items:baseline;gap:3mm;padding:2.2mm 0;border-top:.5pt solid var(--ch-line);break-inside:avoid;font:600 10.5pt/1.3 Inter,sans-serif}
+.cov li{display:flex;align-items:baseline;gap:3mm;padding:2.2mm 0;border-top:.5pt solid var(--ch-line);break-inside:avoid;font:600 10.5pt/1.3 Inter,'Cairo',sans-serif}
 .cov li i{font-style:normal;font-weight:800;color:var(--ch);min-width:9mm}
 .cov li span{flex:1}
-.cov li small{display:block;font:400 8.2pt/1.35 Inter,sans-serif;color:var(--muted);margin-top:.6mm}
-.cov li em{font:700 10pt Inter,sans-serif;font-style:normal;color:var(--ch-dark);min-width:8mm;text-align:right}
-.cov .cbot{margin-top:6mm;padding-top:3mm;border-top:1.4pt solid var(--ch);display:flex;justify-content:space-between;font:600 8pt Inter,sans-serif;color:var(--muted)}
-.tmk{position:absolute;font:3pt/1 Inter,sans-serif;color:#fff}
+.cov li small{display:block;font:400 8.2pt/1.35 Inter,'Cairo',sans-serif;color:var(--muted);margin-top:.6mm}
+.cov li em{font:700 10pt Inter,'Cairo',sans-serif;font-style:normal;color:var(--ch-dark);min-width:8mm;text-align:right}
+.cov .cbot{margin-top:6mm;padding-top:3mm;border-top:1.4pt solid var(--ch);display:flex;justify-content:space-between;font:600 8pt Inter,'Cairo',sans-serif;color:var(--muted)}
+.tmk{position:absolute;font:3pt/1 Inter,'Cairo',sans-serif;color:#fff}
 .tt,h2{position:relative}
 /* topic */
 .tt{display:flex;margin:8mm 0 1.6mm;break-after:avoid}
 .cov+.topic .tt{margin-top:0}
-.tt span{background:#fff;color:var(--ch);font:800 13.5pt/1 Inter,sans-serif;padding:2.2mm 3.2mm;border:1pt solid var(--ch);border-radius:1.6mm 0 0 1.6mm}
-.tt b{flex:1;background:var(--ch-tint-2);color:var(--ch-dark);font:800 13.5pt/1 Inter,sans-serif;padding:2.2mm 4mm;border:1pt solid var(--ch);border-left:0;border-radius:0 1.6mm 1.6mm 0}
-.tsub{font:500 8.3pt Inter,sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
+.tt span{background:#fff;color:var(--ch);font:800 13.5pt/1 Inter,'Cairo',sans-serif;padding:2.2mm 3.2mm;border:1pt solid var(--ch);border-radius:1.6mm 0 0 1.6mm}
+.tt b{flex:1;background:var(--ch-tint-2);color:var(--ch-dark);font:800 13.5pt/1 Inter,'Cairo',sans-serif;padding:2.2mm 4mm;border:1pt solid var(--ch);border-left:0;border-radius:0 1.6mm 1.6mm 0}
+.tsub{font:500 8.3pt Inter,'Cairo',sans-serif;color:var(--muted);margin:0 0 3mm 1mm;break-after:avoid}
 /* sections */
-h2{font:700 11.4pt/1.3 Inter,sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
+h2{font:700 11.4pt/1.3 Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:5mm 0 2mm;padding:0 0 1.2mm;border-bottom:.6pt solid var(--ch-line);break-after:avoid}
 h2 .sn{color:var(--ch);margin-right:2.2mm}
 .sec:first-child h2{margin-top:2mm}
-h3,h4{font:700 10pt Inter,sans-serif;color:var(--ch-dark);margin:3mm 0 1.2mm;break-after:avoid}
+h3,h4{font:700 10pt Inter,'Cairo',sans-serif;color:var(--ch-dark);margin:3mm 0 1.2mm;break-after:avoid}
 ul,ol{margin:0 0 5pt;padding-left:5mm}
 li{margin:0 0 1.8pt}
 ul.b{list-style:none;padding-left:4.5mm}
 ul.b>li{position:relative}
 ul.b>li::before{content:'';position:absolute;left:-3.6mm;top:.55em;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--ch)}
 .small,p.small{font-size:9pt;color:var(--ink-2)}
-.dose{font-family:Inter,sans-serif;font-size:9pt;font-weight:600}
+.dose{font-family:Inter,'Cairo',sans-serif;font-size:9pt;font-weight:600}
 .abx small{font-size:inherit;font-weight:400}
 /* tables: one colour, thin rules */
-table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,sans-serif;border-top:.9pt solid var(--ch);border-bottom:.9pt solid var(--ch)}
+table.t{width:100%;border-collapse:collapse;margin:2.5mm 0 4.5mm;font:400 8.8pt/1.4 Inter,'Cairo',sans-serif;border-top:.9pt solid var(--ch);border-bottom:.9pt solid var(--ch)}
 table.t th{background:var(--ch-tint-2);color:var(--ch-dark);text-align:left;font-weight:700;padding:1.8mm 2.4mm;border-bottom:.7pt solid var(--ch);vertical-align:middle;line-height:1.25}
 table.t th.nw{white-space:nowrap}
 table.t td{padding:1.4mm 2.4mm;border-bottom:.4pt solid var(--line);vertical-align:top}
@@ -464,7 +467,7 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 /* boxes: only the title tag is coloured */
 .box{margin:3mm 0 4mm;padding:2.6mm 3.4mm 2.2mm;background:#faf9f7;border:.5pt solid #e7e5e4;border-radius:2mm;font-size:9.4pt;line-height:1.42;break-inside:avoid}
 .box.brk{break-inside:auto}
-.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
+.box .bh{display:block;width:fit-content;break-after:avoid;font:800 7.2pt/1 Inter,'Cairo',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--bc,var(--ch));padding:1mm 2.2mm;border-radius:1mm;margin:0 0 2mm}
 .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
 /* box colours from the book cover's navy and gold (owner, 29 Nov 2026: «use better colours than these greens and purple»; then «the yellow one is bad»):
    (owner, same day: «distinguishing, pseudocyesis, hospital protocol bar colours I didn't like»): scenario light green, clinical picture maroon, distinguishing apricot, trap light red, protocol teal, key points periwinkle;
@@ -484,12 +487,12 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .xrow,.two{display:block}
 .qa .q{margin:0 0 1.2mm}
 .qa .a{font-weight:650;border-top:.5pt dashed #d6d3d1;padding-top:1.2mm}
-.qa .a::before{content:'Answer  ';font:800 7.2pt Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#57534e}
-.fl>b{display:block;font:700 9pt Inter,sans-serif;margin:0 0 1.5mm}
-.eqs{margin:0;font:400 9pt/1.55 Inter,sans-serif;color:#1c1917;text-align:left}
+.qa .a::before{content:'Answer  ';font:800 7.2pt Inter,'Cairo',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#57534e}
+.fl>b{display:block;font:700 9pt Inter,'Cairo',sans-serif;margin:0 0 1.5mm}
+.eqs{margin:0;font:400 9pt/1.55 Inter,'Cairo',sans-serif;color:#1c1917;text-align:left}
 .eqs i{font-style:normal;font-weight:800;color:#78716c;margin:0 1.3mm}
 .eqs b{font-weight:800}
-.rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,sans-serif}
+.rs .r{display:flex;align-items:flex-end;gap:1.6mm;padding:1.1mm 0;border-bottom:.4pt solid #ece8e4;font:400 8.7pt/1.35 Inter,'Cairo',sans-serif}
 .rs .r>span:first-child{flex:0 1 auto}
 .rs .r .ld{flex:1 1 6mm;min-width:6mm;border-bottom:1.1pt dotted #a8a29e;margin-bottom:1.1mm}
 .rs .r .to::before{content:'→';margin-right:1.4mm;font-weight:800;color:#78716c}
@@ -497,14 +500,14 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .rs .r,.qa .q,.qa .a,.eq,.fl{break-inside:avoid}
 .box.brk>.bh+*{break-before:avoid}
 .rs .to{flex:0 0 auto;max-width:52%;font-weight:700;color:#1c1917;text-align:right}
-.ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,sans-serif;break-inside:avoid}
+.ladder{margin:2mm 0 2.5mm;font:400 8.8pt Inter,'Cairo',sans-serif;break-inside:avoid}
 .ladder .st{display:flex;justify-content:space-between;gap:3mm;padding:1.4mm 2.4mm;margin:0 0 1mm;border-radius:1mm;background:var(--ch-tint-2);border-left:1.2mm solid var(--ch-line)}
 .ladder .st.dark{border-left-color:var(--ch)}
 .ladder .st.gold{border-left-color:var(--ch-mid)}
 /* drawings and pictures */
 .fig{margin:3mm 0 4.5mm;break-inside:avoid;text-align:center}
 .fig svg{display:block;height:auto;margin:0 auto;max-width:100%}
-.cap{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
+.cap{font:400 8.4pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 .cap b{color:var(--ch-dark)}
 figure{margin:3mm 0 4.5mm;break-inside:avoid}
 figure .fps{display:flex;gap:4mm;justify-content:center;align-items:flex-end}
@@ -512,12 +515,12 @@ figure .fp{position:relative;flex:none}
 figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
-figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,sans-serif;color:#111;background:rgba(255,255,255,.92);border:.6pt solid #44403c;padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
+figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,'Cairo',sans-serif;color:#111;background:rgba(255,255,255,.92);border:.6pt solid #44403c;padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
 figure .lbs line{vector-effect:non-scaling-stroke;stroke-linecap:round}
 figure .lbs line.o{stroke:#fff;stroke-width:2.6px}
 figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
-figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,sans-serif;background:#fff;color:var(--ch-dark);border:.7pt solid var(--ch);border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
-figure figcaption{font:400 8.4pt/1.4 Inter,sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
+figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,'Cairo',sans-serif;background:#fff;color:var(--ch-dark);border:.7pt solid var(--ch);border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
+figure figcaption{font:400 8.4pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .fwrap{display:block}
 /* sheets made by paginate.js: one A4 text area each */
@@ -526,9 +529,9 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .sheet{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
 .sheet:last-child{break-after:auto}
 .sheet>.pg{position:absolute;top:18mm;left:17mm}
-.sheet .rh{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;padding-bottom:1.4mm;border-bottom:.5pt solid #d6d3d1;font:600 7.6pt Inter,sans-serif;color:#78716c}
+.sheet .rh{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;padding-bottom:1.4mm;border-bottom:.5pt solid #d6d3d1;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
 .sheet .rh b{color:#44403c}
-.sheet .rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,sans-serif;color:#78716c}
+.sheet .rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
 .sheet .rf b{color:#44403c}
 .tt.bm b{border-radius:1.6mm}
 .pg>:first-child{margin-top:0!important}
@@ -537,17 +540,17 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 .boxcont>.bh{display:none}
 /* the hidden marks render.js reads to find blank page feet */
 [data-fl]{position:relative}
-.mk{position:absolute;left:0;font:3pt/1 Inter,sans-serif;color:#fff;white-space:nowrap}
+.mk{position:absolute;left:0;font:3pt/1 Inter,'Cairo',sans-serif;color:#fff;white-space:nowrap}
 .mk.s{top:0}.mk.e{bottom:0}
 /* end of chapter */
 .endm{margin-top:8mm;padding-top:3mm;border-top:1.3pt solid var(--ch)}
 .endm h2{border:0;margin:2mm 0}
-.abl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font:400 8pt/1.4 Inter,sans-serif;margin:0 0 5mm}
-.gll{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;font:400 8.2pt/1.4 Inter,sans-serif}
+.abl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font:400 8pt/1.4 Inter,'Cairo',sans-serif;margin:0 0 5mm}
+.gll{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;font:400 8.2pt/1.4 Inter,'Cairo',sans-serif}
 .abl div,.gll div{break-inside:avoid;margin:0 0 1mm}
 .abl b,.gll b{color:var(--ch-dark)}
 .abl b{display:inline-block;min-width:13mm}
-.ar,[dir=rtl]{font-family:'Cairo',sans-serif}
+.ar,[dir=rtl]{font-family:'Cairo','Src',sans-serif}
 
 /* black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured: keep the chapter pages white and black, only specific
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
@@ -578,14 +581,14 @@ figure .fk{color:#1c1917;border-color:#44403c}
 figure figcaption .fn,.cap b{color:#1c1917}
 .tt{display:flex;align-items:stretch;gap:0;border:0;padding:0;background:none}
 .tt span{position:relative;z-index:1;display:flex;align-items:center;background:var(--tb);color:#fff;border:0;border-radius:1.6mm 0 0 1.6mm;
-  padding:2.2mm 6mm 2.2mm 3.4mm;font:800 14pt/1 Inter,sans-serif;clip-path:polygon(0 0,calc(100% - 3.4mm) 0,100% 50%,calc(100% - 3.4mm) 100%,0 100%)}
+  padding:2.2mm 6mm 2.2mm 3.4mm;font:800 14pt/1 Inter,'Cairo',sans-serif;clip-path:polygon(0 0,calc(100% - 3.4mm) 0,100% 50%,calc(100% - 3.4mm) 100%,0 100%)}
 .tt b{flex:1;display:flex;align-items:center;margin-left:-3.4mm;padding:2.2mm 5mm 2.2mm 6.4mm;background:var(--tbl);color:#1c1917;border:0;
-  border-radius:0 6mm 6mm 0;font:800 15pt/1.15 Inter,sans-serif}
+  border-radius:0 6mm 6mm 0;font:800 15pt/1.15 Inter,'Cairo',sans-serif}
 .tsub{margin-top:1.6mm}
 /* box title bars: a light tint of the box colour with a small solid arrow of that colour at its start; black title */
 .box{border-color:color-mix(in srgb,var(--bc,#44403c) 26%,#fff)!important}
 .box .bh{position:relative;background:color-mix(in srgb,var(--bc,#44403c) 13%,#fff)!important;color:#1c1917!important;border:0!important;
-  padding:1.5mm 3.2mm 1.5mm 7.4mm!important;font:800 7.7pt/1 Inter,sans-serif!important;letter-spacing:.1em!important}
+  padding:1.5mm 3.2mm 1.5mm 7.4mm!important;font:800 7.7pt/1 Inter,'Cairo',sans-serif!important;letter-spacing:.1em!important}
 .box .bh::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5mm;background:var(--bc,#44403c);
   clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%)}
 .abl b,.gll b{color:#1c1917}
@@ -595,12 +598,12 @@ figure figcaption .fn,.cap b{color:#1c1917}
    disorganised») */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
 .gll,.abl{display:block!important;column-gap:9mm;column-rule:.5pt solid #dfe8f1;margin:2mm 0 0}
-.gll{column-count:2;font:400 8.7pt/1.5 Inter,sans-serif}
-.abl{column-count:3;font:400 8.4pt/1.45 Inter,sans-serif}
+.gll{column-count:2;font:400 8.7pt/1.5 Inter,'Cairo',sans-serif}
+.abl{column-count:3;font:400 8.4pt/1.45 Inter,'Cairo',sans-serif}
 .gll .ge,.abl .ge{break-inside:avoid;margin:0 0 1.7mm}
 .gll .ge b{color:#1c1917;font-weight:700}
 .abl .ge b{display:inline-block;min-width:14mm;color:#1c1917;font-weight:700}
-.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;font:800 10.5pt/1 Inter,sans-serif;color:var(--tb);padding:0 0 1mm;margin:3mm 0 1.6mm;border-bottom:.8pt solid var(--tbl)}
+.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;font:800 10.5pt/1 Inter,'Cairo',sans-serif;color:var(--tb);padding:0 0 1mm;margin:3mm 0 1.6mm;border-bottom:.8pt solid var(--tbl)}
 .gll .lt:first-child,.abl .lt:first-child{margin-top:0}
 /* distinguishing rows: clue | → answer, no dotted leader (owner: «what are those lines in the orange table») */
 .rs .r{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:4mm;align-items:baseline;padding:1.6mm 0!important}
