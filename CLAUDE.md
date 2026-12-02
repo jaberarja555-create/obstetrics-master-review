@@ -899,13 +899,16 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   lacks; a print spelling such as aPTT is also written in full in the text), and `gl`: one entry per glossary term (app term in lower case
   → [printed term, plain definition]: merged pairs such as mole/molar, praevia/placenta praevia, full eponyms such as Hegar's sign,
   definitions as sentences with «for example», «more than», «weeks»); a term not in `gl` gets an automatic tidy. paginate.js `columns()`
-  lays out the columns itself (CSS columns lost entries H–M when Chrome printed them inside a fixed page): Abbreviations in THREE compact
-  columns (8.3 pt, 14.6 mm short-form column, no rules between rows) = 233 entries on 2 pages; Glossary in two columns (9.6 pt, bold term,
-  definition after it, later lines indented) = 180 entries on 5 pages; full pages fill every column, a letter heading never ends a
-  column, the last page uses the lowest column height that holds its entries. β-hCG is filed under B (`sortkey`).
-- **Contents = one page in the app's design (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
-  page»):** render.js builds it (front.html `.ctc`): a light header like the other front pages (Contents, «Obstetrics Master Review · 7
-  chapters · 49 topics», SMRA mark, gold line), «A Abbreviations» row, per chapter the app's band (chapter colour fading into ban<n>.jpg,
-  «Chapter N», title, «n topics · p a–b») over its topics as tiles three to a row (badge, title, page), «G Glossary» row, footer. Colours and
-  pictures are read from content/pages/*_a01_contents.html; the list is scaled (transform) to end 3 mm above the footer. Whole book
-  **240 PDF pages** (6 front + 234).
+  lays out the columns itself (CSS columns lost entries H–M when Chrome printed them inside a fixed page): both lists in two columns,
+  full pages fill both columns, a letter heading never ends a column, the last page uses the lowest column height that holds its entries.
+  Owner, 2 Dec 2026 («the abbreviations look bad in organisation and tidiness»; three narrow columns wrapped most meanings): Abbreviations =
+  a two-column table, 8.6 pt, 17 mm bold short-form column, one line per entry where it fits, a hairline under each row = 233 entries on 3
+  pages; Glossary 9.6 pt, bold term, definition after it, later lines indented = 180 entries on 5 pages. Letter headings of both are light
+  blue bars like the table headers (var(--tbl), blue left edge), text black. β-hCG is filed under B (`sortkey`).
+- **Contents = one page laid out as in the app (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
+  page»; then «the colours are bad for printing»: the app's photo bands came out pink and heavy):** render.js builds it (front.html
+  `.ctc`): a light header like the other front pages, an «Abbreviations» row, per chapter a heading bar in the print book's own colours
+  (blue «CHAPTER N» tab with an arrow point + light blue bar with the title and «n topics · pages a–b», like the topic titles) over its
+  topics as white tiles three to a row with a thin border (number on a light blue badge, title, page; all text black), a «Glossary» row,
+  footer. No photographs, no colour gradients. The list is scaled (transform) to end 3 mm above the footer. Whole book
+  **241 PDF pages** (6 front + 235).

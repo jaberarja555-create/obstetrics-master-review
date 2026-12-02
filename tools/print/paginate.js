@@ -102,14 +102,14 @@ window.paginate = function () {
     } else { while (b.firstChild) a.appendChild(b.firstChild); a.normalize(); a.classList.remove('splitA'); }
     b.remove();
   }
-  // the book's Abbreviations (three columns) and Glossary (two): columns laid out here, entry by entry (owner, 2 Dec 2026). CSS columns
+  // the book's Abbreviations and Glossary (two columns each): columns laid out here, entry by entry (owner, 2 Dec 2026). CSS columns
   // lost entries when Chrome printed them inside a fixed page. A page that is not the list's last fills its columns to the foot one after
   // the other; a letter heading never ends a column; the list's last page uses the lowest column height that still holds its entries,
   // so its columns end about level.
   function columns(b, room) {
     const kids = [...b.children]; kids.forEach(k => k.remove());
     const wrap = document.createElement('div'); wrap.className = 'lcs';
-    const cols = [...Array(b.matches('.abl') ? 3 : 2)].map(() => { const c = document.createElement('div'); c.className = 'lc'; wrap.appendChild(c); return c; });
+    const cols = [...Array(2)].map(() => { const c = document.createElement('div'); c.className = 'lc'; wrap.appendChild(c); return c; });
     b.appendChild(wrap);
     // the height of a column's entries (the columns are stretched to the tallest one for their dividing lines)
     const h = c => { const l = c.lastElementChild; return l ? l.getBoundingClientRect().bottom - c.getBoundingClientRect().top : 0; };

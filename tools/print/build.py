@@ -614,27 +614,28 @@ figure figcaption .fn,.cap b{color:#1c1917}
 .endm{border-top-color:#44403c}
 
 /* the book's lists (owner, 2 Dec 2026: «organise all the abbreviations in one place at the beginning … like a professional book; the word
-   definition place I don't like its organisation»; then «the abbreviations take a lot of pages: organise and tidy them»): Abbreviations
-   before chapter 1 in three compact columns (short form in its own column, the meaning beside it), one Glossary after the last chapter in
-   two columns (bold term, its explanation after it, later lines indented under the term); letter headings A, B, C. paginate.js lays out
+   definition place I don't like its organisation»; then «the abbreviations take a lot of pages … look bad in organisation and
+   tidiness»): Abbreviations before chapter 1 as a two-column table (short form bold in its own column, one line per entry where it
+   fits, a hairline under each row), one Glossary after the last chapter in two columns (bold term, its explanation after it, later lines
+   indented under the term); letter headings are light blue bars like the book's table headers, text black. paginate.js lays out
    the columns (.lcs > .lc): full pages fill every column, the last page is balanced. */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
 .gll,.abl{display:block!important;margin:3mm 0 0}
 .lcs{display:flex;align-items:flex-start}
 .lcs>.lc{flex:1 1 0;min-width:0;display:flow-root}
-.lcs>.lc+.lc{margin-left:5mm;padding-left:5mm;border-left:.5pt solid #dfe3e8;align-self:stretch}
-.abl{font:400 8.3pt/1.25 Inter,'Cairo',sans-serif;color:#1c1917}
-.abl .ge{display:grid;grid-template-columns:14.6mm minmax(0,1fr);column-gap:1.2mm;break-inside:avoid;padding:.2mm 0}
-.abl .ge b{font-weight:800;color:var(--ch-dark)}
-.abl .lt{font-size:10pt!important;margin:1.9mm 0 .7mm!important}
-.abl .lt:first-child{margin-top:0!important}
-.abl .lcs>.lc+.lc{margin-left:3mm;padding-left:3mm}
+.lcs>.lc+.lc{margin-left:5mm;padding-left:5mm;border-left:.5pt solid #d5e2f0;align-self:stretch}
+/* abbreviations: a two-column table, one line per entry where it fits; short form bold in its own column, a hairline under each row */
+.abl{font:400 8.6pt/1.32 Inter,'Cairo',sans-serif;color:#1c1917}
+.abl .ge{display:grid;grid-template-columns:17mm minmax(0,1fr);column-gap:2mm;break-inside:avoid;padding:.5mm 1mm;border-bottom:.35pt solid #e2e8ef}
+.abl .ge b{font-weight:800;color:#1c1917}
+/* glossary: bold term, its explanation after it, later lines indented under the term */
 .gll{font:400 9.6pt/1.5 Inter,'Cairo',sans-serif;color:#1c1917}
 .gll .ge{break-inside:avoid;margin:0 0 2.2mm;padding-left:4mm;text-indent:-4mm}
-.gll .ge b{font-weight:800;color:var(--ch-dark);margin-right:1.2mm}
-.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;display:flex;align-items:center;gap:2.5mm;font:800 12pt/1 'Src',serif;color:var(--ch);
-  margin:3.6mm 0 1.8mm;padding:0}
-.gll .lt::after,.abl .lt::after{content:'';flex:1;border-bottom:.9pt solid var(--ch-line)}
+.gll .ge b{font-weight:800;color:#1c1917;margin-right:1.2mm}
+/* letter headings: a light blue bar like the table headers of the book */
+.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;display:block;font:800 9.4pt/1 Inter,'Cairo',sans-serif;color:#1c1917;
+  background:var(--tbl);border-left:1.2mm solid var(--tb);padding:1.1mm 2.2mm;margin:2.6mm 0 .8mm}
+.gll .lt{margin-bottom:1.6mm}
 .gll .lt:first-child,.abl .lt:first-child{margin-top:0}
 /* distinguishing rows: clue | → answer, no dotted leader (owner: «what are those lines in the orange table») */
 .rs .r{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:4mm;align-items:baseline;padding:1.6mm 0!important}

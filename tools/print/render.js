@@ -99,44 +99,40 @@ const OUT = path.join(ROOT, 'build/print');
   const shots = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a00e_refs'].filter(f => fs.existsSync(path.join(FR, f + '.png')));
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const css = fs.readFileSync(path.join(OUT, 'obs_print.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
-  // Contents = ONE page in the app's design (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
-  // page»): a header like the other front pages, then per chapter the app's band (chapter colour fading into its picture, «Chapter N»,
-  // title, «n topics · p a–b») over its topics as tiles three to a row (number badge, title, page). Colours and pictures come from the
-  // app's own contents page (content/pages/*_a01_contents.html); the page numbers are this print's. The whole list is scaled
-  // to fill the page down to its footer (transform, measured as drawn).
-  const appToc = fs.readFileSync(path.join(ROOT, 'content/pages', fs.readdirSync(path.join(ROOT, 'content/pages')).find(x => /_a01_contents\.html$/.test(x))), 'utf8');
-  const look = {};
-  for (const m of appToc.matchAll(/style="--c:([^;"]+);--cd:([^;"]+)"><div class="tc-b"[^>]*style="--img:url\(img\/([^)]+)\)"><span class="ey">Chapter (\d+)/g)) look[m[4]] = { c: m[1], cd: m[2], img: m[3] };
+  // Contents = ONE page laid out as in the app (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
+  // page»; then «the colours are bad for printing»): per chapter a heading bar, its topics as tiles three to a row (number, title, page),
+  // Abbreviations first and Glossary last; in the print book's own colours (the light blue and black of the topic titles: a blue number
+  // tab and a light blue bar, white tiles with a thin border; no photographs, no colour gradients). The list is scaled to fill the page
+  // down to its footer (transform, measured as drawn).
   const chs = toc.filter(c => !c.bm), lists = toc.filter(c => c.bm);
   const glo = lists.find(c => c.name === 'Glossary');
   chs.forEach((c, i) => { c.end = i + 1 < chs.length ? chs[i + 1].page - 1 : (glo ? glo.page - 1 : c.page); });
   const ntop = chs.reduce((a, c) => a + c.topics.length, 0);
-  const listCard = c => `<div class="tc-c tc-x" style="--c:#1f3a68;--cd:#10203d"><div class="tc-t"><i>${c.name === 'Glossary' ? 'G' : 'A'}</i><b>${esc(c.name)}</b><span class="ld"></span><em>${c.page}</em></div></div>`;
-  const chapCard = c => { const L = look[c.n] || { c: '#1f3a68', cd: '#10203d', img: '' };
-    return `<div class="tc-c" style="--c:${L.c};--cd:${L.cd}"><div class="tc-b" style="--img:url(../../assets/img/${L.img})"><span class="ey">Chapter ${c.n}</span><b>${esc(c.name)}</b><span class="mt">${c.topics.length} topics · p ${c.page}–${c.end}</span></div>` +
-      `<div class="tc-g">${c.topics.map(t => `<div class="tc-t"><i>${esc(t.no)}</i><b>${esc(t.title)}</b><em>${t.page}</em></div>`).join('')}</div></div>`; };
+  const listCard = c => `<div class="tc-c tc-x"><div class="tc-t"><b>${esc(c.name)}</b><span class="ld"></span><em>${c.page}</em></div></div>`;
+  const chapCard = c => `<div class="tc-c"><div class="tc-b"><span class="ey">Chapter ${c.n}</span><div class="bt"><b>${esc(c.name)}</b><span class="mt">${c.topics.length} topics · pages ${c.page}–${c.end}</span></div></div>` +
+      `<div class="tc-g">${c.topics.map(t => `<div class="tc-t"><i>${esc(t.no)}</i><b>${esc(t.title)}</b><em>${t.page}</em></div>`).join('')}</div></div>`;
   const front = `<!doctype html><html><head><meta charset="utf-8"><style>${css}
     .fp{width:210mm;height:297mm;break-after:page;overflow:hidden}.fp img{width:100%;height:100%;object-fit:cover;display:block}
     .ctc{position:relative;width:210mm;height:297mm;padding:9mm 12.5mm 0;break-after:page;overflow:hidden;background:#fff}
     .ctc-h{position:relative;height:21mm;border-radius:2.6mm;background:#eef1f7;border-bottom:.8mm solid #c99a3b;display:flex;align-items:center;padding:0 6mm}
     .ctc-h b{display:block;font:700 25pt/1 'Src',serif;color:#1c2b4a}
-    .ctc-h span{display:block;margin-top:1.6mm;font:700 7.4pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8a6a1f}
+    .ctc-h span{display:block;margin-top:1.6mm;font:700 7.4pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#4b5563}
     .ctc-h img{position:absolute;right:5mm;top:50%;height:16mm;transform:translateY(-50%)}
-    .ctc-l{margin-top:4mm;display:flex;flex-direction:column;gap:5px;transform-origin:0 0}
-    .tc-c{border-radius:10px;overflow:hidden;background:#fff;border:1px solid #e3e8ef}
-    .tc-b{position:relative;height:33px;padding:0 14px;display:flex;align-items:center;gap:10px;color:#fff;background:var(--img) right center/cover,var(--c)}
-    .tc-b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cd) 0,var(--c) 45%,transparent 92%)}
-    .tc-b>*{position:relative}
-    .tc-b .ey{font:800 6.85pt Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#f3d488}
-    .tc-b b{font:800 11.5pt Inter,sans-serif;letter-spacing:-.1px}
-    .tc-b .mt{margin-left:auto;font:700 7.3pt Inter,sans-serif;color:#fff;background:rgba(0,0,0,.3);padding:3px 8px;border-radius:20px}
-    .tc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px 5px 5px;background:#fafbfd}
-    .tc-t{display:flex;align-items:center;gap:6px;padding:3px 7px 3px 3px;border-radius:6px;background:#fff;border:1px solid #e6ebf1;min-height:21px}
-    .tc-t i{flex:none;font:800 7pt Inter,sans-serif;font-style:normal;color:#fff;background:var(--c);border-radius:4px;padding:2px 4px;min-width:24px;text-align:center}
-    .tc-t b{flex:1;font:700 7.9pt/1.2 Inter,sans-serif;color:#152a42}
-    .tc-t em{font:800 7.5pt Inter,sans-serif;font-style:normal;color:var(--c)}
-    .tc-x{border-color:#dfe5ee}.tc-x .tc-t{border:0;border-radius:0;padding:4px 10px 4px 5px;background:#f6f8fb}
-    .tc-x .tc-t b{flex:none;font-size:8.6pt}.tc-x .ld{flex:1;border-bottom:1pt dotted #b8c0cc;margin:0 2px 3px}
+    .ctc-l{margin-top:5mm;display:flex;flex-direction:column;gap:9px;transform-origin:0 0}
+    .tc-b{display:flex;align-items:stretch;color:#1c1917}
+    .tc-b .ey{position:relative;z-index:1;display:flex;align-items:center;background:var(--tb);color:#fff;border-radius:6px 0 0 6px;
+      padding:5px 18px 5px 10px;font:800 7.6pt Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;
+      clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+    .tc-b .bt{flex:1;display:flex;align-items:center;gap:10px;margin-left:-11px;padding:5px 14px 5px 20px;background:var(--tbl);border-radius:0 18px 18px 0}
+    .tc-b b{flex:1;font:800 11.5pt Inter,sans-serif;color:#1c1917}
+    .tc-b .mt{font:600 7.4pt Inter,sans-serif;color:#3f4b5b}
+    .tc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px 0 0 4px}
+    .tc-t{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 4px;border-radius:5px;background:#fff;border:.6pt solid #cfdceb;min-height:21px}
+    .tc-t i{flex:none;font:800 7.4pt Inter,sans-serif;font-style:normal;color:#1c1917;background:var(--tbl);border-radius:3px;padding:2px 4px;min-width:25px;text-align:center}
+    .tc-t b{flex:1;font:600 8pt/1.2 Inter,sans-serif;color:#1c1917}
+    .tc-t em{font:700 7.8pt Inter,sans-serif;font-style:normal;color:#1c1917}
+    .tc-x .tc-t{border:0;border-radius:0 18px 18px 0;background:var(--tbl);border-left:4px solid var(--tb);padding:5px 14px 5px 10px}
+    .tc-x .tc-t b{flex:none;font:800 10pt Inter,sans-serif}.tc-x .ld{flex:1;border-bottom:1pt dotted #8ea4bd;margin:0 4px 3px}.tc-x em{font-size:9pt}
     .ctc-f{position:absolute;left:12.5mm;right:12.5mm;bottom:7mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
       font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
     </style></head><body>` +
