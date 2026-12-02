@@ -889,17 +889,23 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   the SFH card now says «more than 2 cm off the dates → scan» as in 7.3 (the app's card still says 3 cm). Whole book **248 PDF pages**
   (7 front + 241; it was 201): clearer wording takes room. Last pages under 66 %: the chapter word lists W1 and W2, and 7.11 (46 %).
 - **The book's lists (owner, 2 Dec 2026: «organise all the abbreviations in one place at the beginning and tidy them, like a professional
-  book; the word definition place I don't like its organisation»):** **Abbreviations** is the first body section (before the chapter 1
-  cover, first line of the Contents) and **Glossary** the last (after chapter 7, last line of the Contents); the seven «Words explained ·
-  Chapter N» lists are gone. Abbreviations = every abbreviation the PRINT text uses (build.py `ab_scan`: the topic's final text, figures
-  and tables too, matched against content/terms.json; plural folded into the singular, «HIV-positive» counts, «DOPE-A» does not), its
-  meaning in that topic (`by_topic`: AF = atrial fibrillation and, in the skull drawing, anterior fontanelle; PE = pulmonary embolism and
-  pre-eclampsia, numbered when there are two). `content/print/lists.json` holds the tidy wording: `ab_fix` (meanings rewritten: no
-  explanations after the name, en dashes, mnemonics spelled out), `ab_extra` (RCOG, NICE, U&E, hPL, aPTT, sFlt-1, PAPP-A … that terms.json
+  book; the word definition place I don't like its organisation»; then «the abbreviations take a lot of pages, organise and tidy them»):**
+  **Abbreviations** is the first body section (before the chapter 1 cover) and **Glossary** the last (after chapter 7); the seven «Words
+  explained · Chapter N» lists are gone. Abbreviations = every abbreviation the PRINT text uses (build.py `ab_scan`: the topic's final
+  text, figures and tables too, matched against content/terms.json; plural folded into the singular, «HIV-positive» counts, «DOPE-A» does
+  not), with its meaning in that topic (`by_topic`: AF = atrial fibrillation and, in the skull drawing, anterior fontanelle; PE =
+  pulmonary embolism and pre-eclampsia, numbered when there are two). `content/print/lists.json` holds the tidy wording: `ab_fix`
+  (short meanings, en dashes, mnemonics spelled out briefly), `ab_extra` (RCOG, NICE, U&E, hPL, aPTT, sFlt-1, PAPP-A … that terms.json
   lacks; a print spelling such as aPTT is also written in full in the text), and `gl`: one entry per glossary term (app term in lower case
   → [printed term, plain definition]: merged pairs such as mole/molar, praevia/placenta praevia, full eponyms such as Hegar's sign,
-  definitions as sentences with «for example», «more than», «weeks»); a term not in `gl` gets an automatic tidy. Two columns laid out by
-  paginate.js `columns()` (CSS columns lost entries H–M when Chrome printed them inside a fixed page): full pages fill both columns to the
-  foot, a letter heading never ends a column, the last page is balanced; abbreviation rows = 21 mm short-form column + meaning with a thin
-  rule; glossary = bold term in the colour, definition after it, later lines indented. Abbreviations 233 entries on 4 pages, Glossary 180
-  on 5. Whole book **243 PDF pages** (7 front + 236). β-hCG is filed under B (`sortkey`).
+  definitions as sentences with «for example», «more than», «weeks»); a term not in `gl` gets an automatic tidy. paginate.js `columns()`
+  lays out the columns itself (CSS columns lost entries H–M when Chrome printed them inside a fixed page): Abbreviations in THREE compact
+  columns (8.3 pt, 14.6 mm short-form column, no rules between rows) = 233 entries on 2 pages; Glossary in two columns (9.6 pt, bold term,
+  definition after it, later lines indented) = 180 entries on 5 pages; full pages fill every column, a letter heading never ends a
+  column, the last page uses the lowest column height that holds its entries. β-hCG is filed under B (`sortkey`).
+- **Contents = one page in the app's design (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
+  page»):** render.js builds it (front.html `.ctc`): a light header like the other front pages (Contents, «Obstetrics Master Review · 7
+  chapters · 49 topics», SMRA mark, gold line), «A Abbreviations» row, per chapter the app's band (chapter colour fading into ban<n>.jpg,
+  «Chapter N», title, «n topics · p a–b») over its topics as tiles three to a row (badge, title, page), «G Glossary» row, footer. Colours and
+  pictures are read from content/pages/*_a01_contents.html; the list is scaled (transform) to end 3 mm above the footer. Whole book
+  **240 PDF pages** (6 front + 234).

@@ -102,29 +102,31 @@ window.paginate = function () {
     } else { while (b.firstChild) a.appendChild(b.firstChild); a.normalize(); a.classList.remove('splitA'); }
     b.remove();
   }
-  // the book's Abbreviations and Glossary: two columns laid out here, entry by entry (owner, 2 Dec 2026). CSS columns lost entries when
-  // Chrome printed them inside a fixed page. A page that is not the list's last fills the first column to the foot, then the second; a
-  // letter heading never ends a column; the list's last page shares its entries so that the two columns end about level.
+  // the book's Abbreviations (three columns) and Glossary (two): columns laid out here, entry by entry (owner, 2 Dec 2026). CSS columns
+  // lost entries when Chrome printed them inside a fixed page. A page that is not the list's last fills its columns to the foot one after
+  // the other; a letter heading never ends a column; the list's last page uses the lowest column height that still holds its entries,
+  // so its columns end about level.
   function columns(b, room) {
     const kids = [...b.children]; kids.forEach(k => k.remove());
     const wrap = document.createElement('div'); wrap.className = 'lcs';
-    const c1 = document.createElement('div'), c2 = document.createElement('div'); c1.className = 'lc'; c2.className = 'lc';
-    wrap.append(c1, c2); b.appendChild(wrap);
-    // the height of a column's entries (the second column is stretched to the first one's height for its dividing line)
+    const cols = [...Array(b.matches('.abl') ? 3 : 2)].map(() => { const c = document.createElement('div'); c.className = 'lc'; wrap.appendChild(c); return c; });
+    b.appendChild(wrap);
+    // the height of a column's entries (the columns are stretched to the tallest one for their dividing lines)
     const h = c => { const l = c.lastElementChild; return l ? l.getBoundingClientRect().bottom - c.getBoundingClientRect().top : 0; };
-    let i = 0;
-    for (const col of [c1, c2]) {
-      while (i < kids.length) { col.appendChild(kids[i]); if (h(col) > room) { kids[i].remove(); break; } i++; }
-      while (col.lastElementChild && col.lastElementChild.matches('.lt')) { col.lastElementChild.remove(); i--; }
-    }
+    const fill = T => {
+      cols.forEach(c => c.replaceChildren());
+      let i = 0;
+      for (const col of cols) {
+        while (i < kids.length) { col.appendChild(kids[i]); if (h(col) > T) { kids[i].remove(); break; } i++; }
+        while (col.lastElementChild && col.lastElementChild.matches('.lt')) { col.lastElementChild.remove(); i--; }
+      }
+      return i;
+    };
+    const i = fill(room);
     if (i < kids.length) { const rest = b.cloneNode(false); kids.slice(i).forEach(k => rest.appendChild(k)); return rest; }
-    [...c2.children].forEach(k => c1.appendChild(k));
-    while (c1.children.length > 1 && h(c1) > h(c2)) c2.prepend(c1.lastElementChild);
-    if (c2.children.length > 1) {
-      const before = Math.max(h(c1), h(c2)); c1.appendChild(c2.firstElementChild);
-      if (Math.max(h(c1), h(c2)) > before) c2.prepend(c1.lastElementChild);
-    }
-    while (c1.lastElementChild && c1.lastElementChild.matches('.lt')) c2.prepend(c1.lastElementChild);
+    let lo = 0, hi = room;
+    for (let n = 0; n < 16; n++) { const m = (lo + hi) / 2; if (fill(m) >= kids.length) hi = m; else lo = m; }
+    fill(hi);
     return null;
   }
   // the least of a block that must come right after a title

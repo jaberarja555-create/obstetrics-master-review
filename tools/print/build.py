@@ -614,18 +614,21 @@ figure figcaption .fn,.cap b{color:#1c1917}
 .endm{border-top-color:#44403c}
 
 /* the book's lists (owner, 2 Dec 2026: «organise all the abbreviations in one place at the beginning … like a professional book; the word
-   definition place I don't like its organisation»): Abbreviations before chapter 1, one Glossary after the last chapter, both in two columns
-   under letter headings. Abbreviation = a fixed column for the short form, the meaning beside it; glossary = bold term, its explanation
-   after it, later lines indented under the term. paginate.js lays out the two columns (.lcs > .lc): full pages keep both columns full,
-   the last page is balanced. */
+   definition place I don't like its organisation»; then «the abbreviations take a lot of pages: organise and tidy them»): Abbreviations
+   before chapter 1 in three compact columns (short form in its own column, the meaning beside it), one Glossary after the last chapter in
+   two columns (bold term, its explanation after it, later lines indented under the term); letter headings A, B, C. paginate.js lays out
+   the columns (.lcs > .lc): full pages fill every column, the last page is balanced. */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
 .gll,.abl{display:block!important;margin:3mm 0 0}
 .lcs{display:flex;align-items:flex-start}
 .lcs>.lc{flex:1 1 0;min-width:0;display:flow-root}
 .lcs>.lc+.lc{margin-left:5mm;padding-left:5mm;border-left:.5pt solid #dfe3e8;align-self:stretch}
-.abl{font:400 9.6pt/1.42 Inter,'Cairo',sans-serif;color:#1c1917}
-.abl .ge{display:grid;grid-template-columns:21mm minmax(0,1fr);column-gap:2mm;break-inside:avoid;padding:.7mm 0 .7mm;border-bottom:.4pt solid #edf0f3}
+.abl{font:400 8.3pt/1.25 Inter,'Cairo',sans-serif;color:#1c1917}
+.abl .ge{display:grid;grid-template-columns:14.6mm minmax(0,1fr);column-gap:1.2mm;break-inside:avoid;padding:.2mm 0}
 .abl .ge b{font-weight:800;color:var(--ch-dark)}
+.abl .lt{font-size:10pt!important;margin:1.9mm 0 .7mm!important}
+.abl .lt:first-child{margin-top:0!important}
+.abl .lcs>.lc+.lc{margin-left:3mm;padding-left:3mm}
 .gll{font:400 9.6pt/1.5 Inter,'Cairo',sans-serif;color:#1c1917}
 .gll .ge{break-inside:avoid;margin:0 0 2.2mm;padding-left:4mm;text-indent:-4mm}
 .gll .ge b{font-weight:800;color:var(--ch-dark);margin-right:1.2mm}
@@ -772,8 +775,7 @@ def ab_section(used):
         mean = v[0] if len(v) == 1 else '; '.join('%d. %s' % (i, x) for i, x in enumerate(v, 1))
         return '<div class="ge"><b>%s</b><span>%s</span></div>' % (html.escape(k), html.escape(mean))
     return ('<section class="chap bm" data-head="Abbreviations" style="%s"><div class="tt bm"><b>Abbreviations</b></div>'
-            '<div class="tsub">The abbreviations used in this book, in alphabetical order. Each one is also written in full the first time it '
-            'appears in a chapter.</div><div class="abl">%s</div></section>' % (BM_STYLE, lettered(items, fmt)))
+            '<div class="tsub">Each abbreviation is also written in full the first time it appears in a chapter.</div><div class="abl">%s</div></section>' % (BM_STYLE, lettered(items, fmt)))
 
 
 def gl_section(gloss):
