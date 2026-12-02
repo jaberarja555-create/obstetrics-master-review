@@ -762,9 +762,8 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   (1.1.2), tables with chapter-colour rules and a tinted header row, boxes with a light background and only their title tag coloured (scenario
   teal, picture green, distinguishing purple, trap orange, protocol blue, local practice green), two short boxes of close height side by side
   (`.pair`), each picture row one height (≤ 52 mm, as wide as the text allows), drawings wide enough for 7 pt labels. Tap meanings become text:
-  an abbreviation is written in full the first time in a chapter (not when the sentence already says it or it sits inside brackets); each
-  chapter ends with «Words explained»; ALL the abbreviations of the book are one alphabetical list at the end of the book (owner, 29 Nov 2026),
-  listed last in the Contents. Each page is printed on its own sheet (`.sheet`, @page margin 0) with a running head naming that page's own
+  an abbreviation is written in full the first time in a chapter (not when the sentence already says it or it sits inside brackets); the
+  book's Abbreviations list comes before chapter 1 and one Glossary after the last chapter (owner, 2 Dec 2026; see «The book's lists» below). Each page is printed on its own sheet (`.sheet`, @page margin 0) with a running head naming that page's own
   chapter (`data-head`) and its page number; chapter covers have neither. `node tools/print/render.js` takes no argument any more.
 - `node tools/print/render.js` → build/print/obs_print.pdf (Chromium, A4, running head, page numbers). The pages are made by
   OUR OWN page maker `tools/print/paginate.js` (owner, 29 Nov 2026: «a main title starts at the end of a page; information starts on a new
@@ -834,9 +833,8 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   exam trap / caution light red #d64545, next step sky #2b8fd6; clinical picture maroon #8c2f39; local practice rose #e0528f (owner: the taupe looked greyish).
 - **Less congested, cleaner lists (owner, 29 Nov 2026: «what are those lines in the orange table; the word definition page looks
   disorganised; this page and others look congested»):** boxes are never put side by side any more (`pair_boxes` not called);
-  distinguishing rows are two columns, clue | → answer, no dotted leader; «Words explained · Chapter N» (topic-style bar) and the book's
-  Abbreviations flow in newspaper columns (2 and 3) under letter headings A, B, C (`lettered()` in build.py; paginate.js moves entries to the
-  next page from the end); more air everywhere (line height 1.55, wider margins around boxes, tables, figures and section titles; table
+  distinguishing rows are two columns, clue | → answer, no dotted leader; the book's lists are under letter headings A, B, C (`lettered()` in
+  build.py; layout since 2 Dec 2026 in «The book's lists» below); more air everywhere (line height 1.55, wider margins around boxes, tables, figures and section titles; table
   cells 1.9 × 2.8 mm). paginate.js `spread` sets the extra space with `!important` (the airy CSS uses !important) and up to 9 mm per gap, so
   pages end level. Chapter 1: cover + 26 pages.
 - **Topics start on a new page; no stretched gaps (owner, 30 Nov 2026: «the spaces between boxes are big; some big titles start badly, some
@@ -890,3 +888,18 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   7.10 spotter cards were reworded in place (tools/print/mkosp.py would overwrite them and the hand-written «How to answer a spotter»), and
   the SFH card now says «more than 2 cm off the dates → scan» as in 7.3 (the app's card still says 3 cm). Whole book **248 PDF pages**
   (7 front + 241; it was 201): clearer wording takes room. Last pages under 66 %: the chapter word lists W1 and W2, and 7.11 (46 %).
+- **The book's lists (owner, 2 Dec 2026: «organise all the abbreviations in one place at the beginning and tidy them, like a professional
+  book; the word definition place I don't like its organisation»):** **Abbreviations** is the first body section (before the chapter 1
+  cover, first line of the Contents) and **Glossary** the last (after chapter 7, last line of the Contents); the seven «Words explained ·
+  Chapter N» lists are gone. Abbreviations = every abbreviation the PRINT text uses (build.py `ab_scan`: the topic's final text, figures
+  and tables too, matched against content/terms.json; plural folded into the singular, «HIV-positive» counts, «DOPE-A» does not), its
+  meaning in that topic (`by_topic`: AF = atrial fibrillation and, in the skull drawing, anterior fontanelle; PE = pulmonary embolism and
+  pre-eclampsia, numbered when there are two). `content/print/lists.json` holds the tidy wording: `ab_fix` (meanings rewritten: no
+  explanations after the name, en dashes, mnemonics spelled out), `ab_extra` (RCOG, NICE, U&E, hPL, aPTT, sFlt-1, PAPP-A … that terms.json
+  lacks; a print spelling such as aPTT is also written in full in the text), and `gl`: one entry per glossary term (app term in lower case
+  → [printed term, plain definition]: merged pairs such as mole/molar, praevia/placenta praevia, full eponyms such as Hegar's sign,
+  definitions as sentences with «for example», «more than», «weeks»); a term not in `gl` gets an automatic tidy. Two columns laid out by
+  paginate.js `columns()` (CSS columns lost entries H–M when Chrome printed them inside a fixed page): full pages fill both columns to the
+  foot, a letter heading never ends a column, the last page is balanced; abbreviation rows = 21 mm short-form column + meaning with a thin
+  rule; glossary = bold term in the colour, definition after it, later lines indented. Abbreviations 233 entries on 4 pages, Glossary 180
+  on 5. Whole book **243 PDF pages** (7 front + 236). β-hCG is filed under B (`sortkey`).

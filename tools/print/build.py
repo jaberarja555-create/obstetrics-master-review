@@ -100,7 +100,9 @@ class Terms:
         self.gloss = {}
 
     def full(self, data):
-        t = (data or '').split(':')[0].strip()
+        # the meaning ends at «: » (an explanation follows); «Protein:creatinine ratio» keeps both words (owner saw «PCR (protein)»)
+        t = re.split(r':\s', data or '')[0].strip()
+        t = re.sub(r'(?<=\w):(?=\w)', '–', t)
         # a meaning that has its own brackets is written with a comma, so the text never shows «((…))»
         return re.sub(r'\s*\(([^()]*)\)', r', \1', t)
 
@@ -568,11 +570,6 @@ figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
 /* end of chapter */
 .endm{margin-top:8mm;padding-top:3mm;border-top:1.3pt solid var(--ch)}
 .endm h2{border:0;margin:2mm 0}
-.abl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6mm;font:400 8pt/1.4 Inter,'Cairo',sans-serif;margin:0 0 5mm}
-.gll{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;font:400 8.2pt/1.4 Inter,'Cairo',sans-serif}
-.abl div,.gll div{break-inside:avoid;margin:0 0 1mm}
-.abl b,.gll b{color:var(--ch-dark)}
-.abl b{display:inline-block;min-width:13mm}
 .ar,[dir=rtl]{font-family:'Cairo','Src',sans-serif}
 
 /* black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured: keep the chapter pages white and black, only specific
@@ -614,19 +611,27 @@ figure figcaption .fn,.cap b{color:#1c1917}
   padding:1.5mm 3.2mm 1.5mm 7.4mm!important;font:800 7.7pt/1 Inter,'Cairo',sans-serif!important;letter-spacing:.1em!important}
 .box .bh::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5mm;background:var(--bc,#44403c);
   clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%)}
-.abl b,.gll b{color:#1c1917}
 .endm{border-top-color:#44403c}
 
-/* Words explained and Abbreviations: flowing newspaper columns under letter headings (owner, 29 Nov 2026: «the word definition page looks
-   disorganised») */
+/* the book's lists (owner, 2 Dec 2026: «organise all the abbreviations in one place at the beginning … like a professional book; the word
+   definition place I don't like its organisation»): Abbreviations before chapter 1, one Glossary after the last chapter, both in two columns
+   under letter headings. Abbreviation = a fixed column for the short form, the meaning beside it; glossary = bold term, its explanation
+   after it, later lines indented under the term. paginate.js lays out the two columns (.lcs > .lc): full pages keep both columns full,
+   the last page is balanced. */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
-.gll,.abl{display:block!important;column-gap:9mm;column-rule:.5pt solid #dfe8f1;margin:2mm 0 0}
-.gll{column-count:2;font:400 9.2pt/1.5 Inter,'Cairo',sans-serif}
-.abl{column-count:3;font:400 8.9pt/1.45 Inter,'Cairo',sans-serif}
-.gll .ge,.abl .ge{break-inside:avoid;margin:0 0 1.7mm}
-.gll .ge b{color:#1c1917;font-weight:700}
-.abl .ge b{display:inline-block;min-width:14mm;color:#1c1917;font-weight:700}
-.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;font:800 10.5pt/1 Inter,'Cairo',sans-serif;color:var(--tb);padding:0 0 1mm;margin:3mm 0 1.6mm;border-bottom:.8pt solid var(--tbl)}
+.gll,.abl{display:block!important;margin:3mm 0 0}
+.lcs{display:flex;align-items:flex-start}
+.lcs>.lc{flex:1 1 0;min-width:0;display:flow-root}
+.lcs>.lc+.lc{margin-left:5mm;padding-left:5mm;border-left:.5pt solid #dfe3e8;align-self:stretch}
+.abl{font:400 9.6pt/1.42 Inter,'Cairo',sans-serif;color:#1c1917}
+.abl .ge{display:grid;grid-template-columns:21mm minmax(0,1fr);column-gap:2mm;break-inside:avoid;padding:.7mm 0 .7mm;border-bottom:.4pt solid #edf0f3}
+.abl .ge b{font-weight:800;color:var(--ch-dark)}
+.gll{font:400 9.6pt/1.5 Inter,'Cairo',sans-serif;color:#1c1917}
+.gll .ge{break-inside:avoid;margin:0 0 2.2mm;padding-left:4mm;text-indent:-4mm}
+.gll .ge b{font-weight:800;color:var(--ch-dark);margin-right:1.2mm}
+.gll .lt,.abl .lt{break-after:avoid;break-inside:avoid;display:flex;align-items:center;gap:2.5mm;font:800 12pt/1 'Src',serif;color:var(--ch);
+  margin:3.6mm 0 1.8mm;padding:0}
+.gll .lt::after,.abl .lt::after{content:'';flex:1;border-bottom:.9pt solid var(--ch-line)}
 .gll .lt:first-child,.abl .lt:first-child{margin-top:0}
 /* distinguishing rows: clue | → answer, no dotted leader (owner: «what are those lines in the orange table») */
 .rs .r{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:4mm;align-items:baseline;padding:1.6mm 0!important}
@@ -681,16 +686,101 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 PRINT_PAL = '--ch:#1f3a5f;--ch-dark:#14263f;--ch-mid:#4a6a92;--ch-tint:#e6ecf4;--ch-tint-2:#f3f6fa;--ch-line:#c9d5e4;--ch-line2:#dfe6ef;--ch-wash:#fafbfd'
 
 
+GREEK = {'α': 'a', 'β': 'b', 'γ': 'g', 'δ': 'd', 'µ': 'm', 'μ': 'm'}
+
+
+def sortkey(k):
+    """alphabetical order that files β-hCG under B and ignores case, hyphens and brackets"""
+    k = ''.join(GREEK.get(c, c) for c in k)
+    return re.sub(r'[^a-z0-9 ]', '', k.lower())
+
+
 def lettered(items, fmt):
     """entries grouped under their first letter (A, B, C …)"""
     out, cur = [], None
     for k, v in items:
-        L = k[0].upper() if k[:1].isalpha() else '#'
+        f = sortkey(k)[:1]
+        L = f.upper() if f.isalpha() else '#'
         if L != cur:
             out.append('<div class="lt">%s</div>' % L)
             cur = L
         out.append(fmt(k, v))
     return ''.join(out)
+
+
+# ---------------------------------------------------------------- the book's lists (owner, 2 Dec 2026)
+# «organise all the abbreviations in one place at the beginning and tidy them, like a professional book; and the word definition place
+# I don't like its organisation»: ONE list of abbreviations before chapter 1 (every abbreviation the print text uses, found in the text
+# itself, with its meaning in that topic) and ONE glossary after the last chapter (instead of a «Words explained» list after each chapter).
+# content/print/lists.json holds the tidy wording: ab_fix / ab_extra for abbreviations, gl for the glossary (merged terms, full eponyms).
+LISTS = json.load(open(os.path.join(ROOT, 'content', 'print', 'lists.json'), encoding='utf-8'))
+_TJ = json.load(open(os.path.join(ROOT, 'content', 'terms.json'), encoding='utf-8'))
+AB_ALL = dict(_TJ['abbreviations'])
+AB_ALL.update({k: v for k, v in LISTS['ab_extra'].items() if k not in AB_ALL})
+AB_TOPIC = _TJ['by_topic']
+_abkeys = sorted(set(AB_ALL) | set(AB_TOPIC), key=len, reverse=True)
+AB_RE = re.compile(r'(?<![\w\-–])(%s)(s?)(?![\w])(?!-[A-Z](?![a-z]))' % '|'.join(re.escape(k) for k in _abkeys))
+
+
+def ab_meaning(tok, tid):
+    if tok in AB_TOPIC:
+        return AB_TOPIC[tok].get(tid, AB_TOPIC[tok]['*'])
+    if tok in LISTS['ab_fix']:
+        return LISTS['ab_fix'][tok]
+    m = AB_ALL[tok]
+    m = re.split(r':\s', m)[0].strip()                     # «PE: a clot …» → the name only
+    m = re.sub(r'(?<=\w):(?=\w)', '–', m)
+    return m[:1].upper() + m[1:]
+
+
+def ab_scan(root, tid, used):
+    """every abbreviation in a topic's printed text (figures and tables too); a plural (LFTs) is filed under its singular. A hyphen may
+    follow (HIV-positive, OPV-0) but not a single capital letter: «DOPE-A» is another mnemonic, «PAPP-A» its own abbreviation"""
+    for m in AB_RE.finditer(root.get_text(' ')):
+        tok = m.group(1)
+        if m.group(2) and not tok[-1].isupper():
+            continue
+        if tok.endswith('s') and (tok[:-1] in AB_ALL or tok[:-1] in LISTS['ab_fix']):
+            tok = tok[:-1]
+        mean = ab_meaning(tok, tid)
+        used.setdefault(tok, [])
+        if mean.lower() not in (x.lower() for x in used[tok]):
+            used[tok].append(mean)
+
+
+def gl_entry(term, mean):
+    """the glossary's wording of one term: the tidy entry of lists.json, or the app's meaning made into a plain sentence"""
+    k = term.lower()
+    if k in LISTS['gl']:
+        return LISTS['gl'][k]
+    d = mean.strip()
+    for a, b in ((r'\be\.g\.,?\s*', 'for example '), (r'\bi\.e\.,?\s*', 'that is, '), (r'\s*>\s*', ' more than '), (r'\s*<\s*', ' below '),
+                 (r'(\d)\s*wk\b', r'\1 weeks'), (r'\bwk\b', 'weeks'), (r'\s*=\s*', ': ')):
+        d = re.sub(a, b, d)
+    d = d[:1].upper() + d[1:]
+    if not d.endswith('.'):
+        d += '.'
+    return [term[:1].upper() + term[1:], d]
+
+
+BM_STYLE = '--ch:#1f3a68;--ch-dark:#10203d;--ch-mid:#4a6aa5;--ch-tint:#e6ecf6;--ch-tint-2:#f3f6fb;--ch-line:#cdd8ea;--ch-line2:#e3e9f3;--ch-wash:#fafbfe'
+
+
+def ab_section(used):
+    items = sorted(used.items(), key=lambda x: (sortkey(x[0]), x[0]))
+    def fmt(k, v):
+        mean = v[0] if len(v) == 1 else '; '.join('%d. %s' % (i, x) for i, x in enumerate(v, 1))
+        return '<div class="ge"><b>%s</b><span>%s</span></div>' % (html.escape(k), html.escape(mean))
+    return ('<section class="chap bm" data-head="Abbreviations" style="%s"><div class="tt bm"><b>Abbreviations</b></div>'
+            '<div class="tsub">The abbreviations used in this book, in alphabetical order. Each one is also written in full the first time it '
+            'appears in a chapter.</div><div class="abl">%s</div></section>' % (BM_STYLE, lettered(items, fmt)))
+
+
+def gl_section(gloss):
+    items = sorted(gloss.items(), key=lambda x: sortkey(x[0]))
+    return ('<section class="chap bm" data-head="Glossary" style="%s"><div class="tt bm"><b>Glossary</b></div>'
+            '<div class="tsub">The medical words used in this book, each with a short explanation, in alphabetical order.</div>'
+            '<div class="gll">%s</div></section>' % (BM_STYLE, lettered(items, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k), html.escape(v)))))
 
 
 # ---------------------------------------------------------------- shorter print text (owner, 1 Dec 2026)
@@ -719,6 +809,10 @@ def short_blocks(tid, orig):
         for f in b.select('figure, div.fig'):
             if f.find_parent(['figure']) is None and f.find_parent(class_='fig') is None:
                 figs.append(f)
+    for k in LISTS['ab_extra']:                   # the print spelling of an abbreviation the app writes otherwise (APTT → aPTT)
+        same = next((a for a in ab if a.lower() == k.lower() and a != k), None)
+        if same:
+            ab.setdefault(k, ab[same])
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     for f in list(soup.find_all('fig')):
         k = int(f.get('n', 0))
@@ -763,7 +857,7 @@ def build(chs):
     COL = chapter_colours()
     out = []
     fl = 0
-    allab = {}          # every abbreviation of the book, listed once at the end (owner, 29 Nov 2026)
+    used, gloss = {}, {}        # every abbreviation (listed at the front) and every explained word (one glossary at the back)
     for ch in chs:
         terms = Terms()
         info = next(c for c in M['chapters'] if c['n'] == ch)
@@ -794,22 +888,17 @@ def build(chs):
             # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
             size_pictures(root)
             terms.run(root)
+            ab_scan(root, t['id'], used)
             fl = mark_floats(root, fl)
             h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
                 t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
-        for k, v in terms.abbr.items():
-            allab.setdefault(k, [])
-            if v.lower() not in (x.lower() for x in allab[k]):
-                allab[k].append(v)
-        gl = sorted(terms.gloss.items(), key=lambda x: x[0].lower())
-        h.append('<div class="tt bm"><b>Words explained · Chapter %d</b></div><div class="tsub">The medical words of this chapter in alphabetical order.</div><div class="gll">%s</div>' % (
-            ch, lettered(gl, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k[0].upper() + k[1:]), html.escape(v)))))
+        for term, mean in terms.gloss.items():
+            name, d = gl_entry(term, mean)
+            gloss.setdefault(name, d)
         h.append('</section>')
         out.append(''.join(h))
-    ab = sorted(allab.items(), key=lambda x: x[0].lower())
-    out.append('<section class="chap bm" data-head="Abbreviations" style="--ch:#1f3a68;--ch-dark:#10203d;--ch-mid:#4a6aa5;--ch-tint:#e6ecf6;--ch-tint-2:#f3f6fb;--ch-line:#cdd8ea;--ch-line2:#e3e9f3;--ch-wash:#fafbfe">'
-               '<div class="tt bm"><b>Abbreviations</b></div><div class="tsub">Every abbreviation used in this book, in alphabetical order. Each one is also written in full the first time it appears in a chapter.</div>'
-               '<div class="abl">%s</div></section>' % lettered(ab, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k), html.escape('; '.join(v)))))
+    out.insert(0, ab_section(used))
+    out.append(gl_section(gloss))
     doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Obstetrics Master Review · print</title><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(out))
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'obs_print.html')

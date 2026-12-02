@@ -88,8 +88,11 @@ const OUT = path.join(ROOT, 'build/print');
       if (cov) out.push({ n: cov.querySelector('.cno').textContent.replace(/\D/g, ''), name: cov.querySelector('h1').textContent, style: s.getAttribute('style') || '', page: i + 1, topics: [] });
       s.querySelectorAll('.tt:not(.bm)').forEach(t => { const c = out[out.length - 1]; if (c) c.topics.push({ no: t.querySelector('span').textContent, title: t.querySelector('b').textContent, page: i + 1 }); });
     });
-    const bm = [...document.querySelectorAll('.pg')].findIndex(s => s.dataset.head === 'Abbreviations');   // not a chapter's «Words explained» (also .tt.bm)
-    if (bm >= 0) out.push({ n: '', name: 'Abbreviations', style: '--ch:#1f3a68;--ch-dark:#10203d;--ch-tint:#e6ecf6', page: bm + 1, topics: [], bm: 1 });
+    // the book's lists (owner, 2 Dec 2026): Abbreviations before chapter 1, the Glossary after the last chapter
+    const at = h => [...document.querySelectorAll('.pg')].findIndex(s => s.dataset.head === h);
+    const st = '--ch:#1f3a68;--ch-dark:#10203d;--ch-tint:#e6ecf6';
+    if (at('Abbreviations') >= 0) out.unshift({ n: '', name: 'Abbreviations', style: st, page: at('Abbreviations') + 1, topics: [], bm: 1 });
+    if (at('Glossary') >= 0) out.push({ n: '', name: 'Glossary', style: st, page: at('Glossary') + 1, topics: [], bm: 1 });
     return out;
   });
   const fs = require('fs'), FR = path.join(OUT, 'front');

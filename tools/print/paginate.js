@@ -55,13 +55,8 @@ window.paginate = function () {
   function split(b, pg) {
     let out = null;
     if (b.matches('p')) return splitText(b, pg);
-    if (b.matches('.abl,.gll')) {        // abbreviations and words explained (columns): entries move to the next page from the end
-      const c = b.cloneNode(false);
-      while (!fits(pg) && b.children.length > 4) c.prepend(b.lastElementChild);
-      while (b.lastElementChild && b.lastElementChild.matches('.lt')) c.prepend(b.lastElementChild);
-      if (!fits(pg) || !c.children.length || b.children.length < 4) { while (c.firstChild) b.appendChild(c.firstChild); return null; }
-      out = c;
-    } else if (b.matches('ul,ol')) {
+    if (b.matches('.abl,.gll')) return null;      // laid out by columns()
+    if (b.matches('ul,ol')) {
       const items = [...b.children];
       out = splitRows(items, pg, rest => { const c = b.cloneNode(false); rest.forEach(x => c.appendChild(x)); if (b.matches('ol')) c.setAttribute('start', (+b.getAttribute('start') || 1) + items.length - rest.length); c.classList.add('splitB'); return c; });
     } else if (b.matches('table')) {
@@ -107,6 +102,31 @@ window.paginate = function () {
     } else { while (b.firstChild) a.appendChild(b.firstChild); a.normalize(); a.classList.remove('splitA'); }
     b.remove();
   }
+  // the book's Abbreviations and Glossary: two columns laid out here, entry by entry (owner, 2 Dec 2026). CSS columns lost entries when
+  // Chrome printed them inside a fixed page. A page that is not the list's last fills the first column to the foot, then the second; a
+  // letter heading never ends a column; the list's last page shares its entries so that the two columns end about level.
+  function columns(b, room) {
+    const kids = [...b.children]; kids.forEach(k => k.remove());
+    const wrap = document.createElement('div'); wrap.className = 'lcs';
+    const c1 = document.createElement('div'), c2 = document.createElement('div'); c1.className = 'lc'; c2.className = 'lc';
+    wrap.append(c1, c2); b.appendChild(wrap);
+    // the height of a column's entries (the second column is stretched to the first one's height for its dividing line)
+    const h = c => { const l = c.lastElementChild; return l ? l.getBoundingClientRect().bottom - c.getBoundingClientRect().top : 0; };
+    let i = 0;
+    for (const col of [c1, c2]) {
+      while (i < kids.length) { col.appendChild(kids[i]); if (h(col) > room) { kids[i].remove(); break; } i++; }
+      while (col.lastElementChild && col.lastElementChild.matches('.lt')) { col.lastElementChild.remove(); i--; }
+    }
+    if (i < kids.length) { const rest = b.cloneNode(false); kids.slice(i).forEach(k => rest.appendChild(k)); return rest; }
+    [...c2.children].forEach(k => c1.appendChild(k));
+    while (c1.children.length > 1 && h(c1) > h(c2)) c2.prepend(c1.lastElementChild);
+    if (c2.children.length > 1) {
+      const before = Math.max(h(c1), h(c2)); c1.appendChild(c2.firstElementChild);
+      if (Math.max(h(c1), h(c2)) > before) c2.prepend(c1.lastElementChild);
+    }
+    while (c1.lastElementChild && c1.lastElementChild.matches('.lt')) c2.prepend(c1.lastElementChild);
+    return null;
+  }
   // the least of a block that must come right after a title
   function minStart(b) {
     const t = b.getBoundingClientRect().top;
@@ -126,9 +146,8 @@ window.paginate = function () {
       if (c.matches('article.topic,section.sec,.fwrap,div.xsec,div.xrow,div.two,.unpair,.tb,.endm')) walk(c, t2);
       else { if (t2) { c.dataset.tp = t2; if (tight.includes(t2)) c.classList.add('tg'); if (loose[t2]) c.style.setProperty('--lx', loose[t2]); } out.push(c); }
     });
-    // a chapter's «Words explained» (and the book's abbreviations) count as a topic of their own, so they too may be set tighter
-    const cm = chap.className.match(/\bc(\d+)\b/);
-    walk(chap, cm ? 'W' + cm[1] : (chap.classList.contains('bm') ? 'AB' : ''));
+    // the book's Abbreviations and Glossary are not topics (they are never set tighter or looser)
+    walk(chap, '');
     return out;
   }
   function spread(pg) {
@@ -183,6 +202,14 @@ window.paginate = function () {
         if (!ok && before) { chain.forEach(c => c.remove()); turn(); chain.forEach(c => pg.appendChild(c)); }
         chain.forEach(c => { c.dataset.keep = '1'; });
         i = j; continue;
+      }
+      if (b.matches('.abl,.gll')) {
+        pg.appendChild(b);
+        const room = H - (b.getBoundingClientRect().top - pg.getBoundingClientRect().top) - 2;
+        if (room < 25 * MM && pg.children.length > 1) { b.remove(); turnFor(); continue; }
+        const rest = columns(b, room);
+        if (rest) { turn(); bl[i] = rest; continue; }
+        i++; continue;
       }
       pg.appendChild(b);
       if (fits(pg)) { i++; continue; }
