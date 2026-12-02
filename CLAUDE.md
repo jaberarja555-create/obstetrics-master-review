@@ -912,3 +912,11 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   topics as white tiles three to a row with a thin border (number on a light blue badge, title, page; all text black), a «Glossary» row,
   footer. No photographs, no colour gradients. The list is scaled (transform) to end 3 mm above the footer. Whole book
   **241 PDF pages** (6 front + 235).
+- **Collages cut into labelled panels (owner, 2 Dec 2026: «such pictures are not visible well, you can cut them into parts and put them in
+  a clear and nice order»):** build.py `SPLIT` lists the multi-panel pictures of the print book with a box per panel (in the original
+  picture, leaving out the tiny labels and letters printed in it) and a label: ond_mechanism.jpg (8 stages of the mechanism of labour, 4 per
+  row, its light blue background made white), ui_degrees.jpg (four degrees of inversion in one row; caption «Degrees of uterine
+  inversion»), br_types.jpg (frank, complete, footling; the «© Pregmed» mark wiped). `split_pictures` (before `size_pictures`) writes the
+  panels to build/print/img/ at every build and replaces the picture with rows of panels (thin frame) each with a numbered label under it
+  (blue number disc + name); `size_pictures` skips these figures (`fsplit`). The other print pictures are single pictures (spotters, Leopold
+  grips already separate, McRoberts). Whole book 242 PDF pages.

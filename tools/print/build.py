@@ -375,11 +375,94 @@ def img_ratio(src):
         return 1.4
 
 
+# ---------------------------------------------------------------- pictures made of several panels (owner, 2 Dec 2026)
+# «such pictures are not visible well: cut them into parts and put them in a clear and nice order». A collage is cut into its panels
+# (boxes in the original picture, without the tiny labels printed in it) and printed as a row (or rows) of larger panels, each with its
+# own label under it (number + name). bg = the collage's background colour, made white so the panels sit on the page. The cut panels are
+# written to build/print/img/ at every build.
+SPLIT = {
+    'ond_mechanism.jpg': {'per_row': 4, 'bg': (237, 247, 255), 'panels': [
+        ((30 + 244 * (k % 4), 20 if k < 4 else 308, 30 + 244 * (k % 4) + 245, 210 if k < 4 else 500), t) for k, t in enumerate([
+            'Head floating before engagement', 'Engagement, flexion, descent', 'Further descent, internal rotation',
+            'Complete rotation, beginning extension', 'Complete extension', 'Restitution (external rotation)',
+            'Delivery of the anterior shoulder', 'Delivery of the posterior shoulder'])]},
+    'ui_degrees.jpg': {'per_row': 4, 'cap': '<b>Degrees of uterine inversion</b>', 'panels': [
+        ((26, 34, 233, 226), 'First degree'), ((248, 34, 490, 226), 'Second degree'),
+        ((26, 265, 233, 458), 'Third degree'), ((248, 265, 490, 458), 'Fourth degree')]},
+    'br_types.jpg': {'per_row': 3, 'wipe': [(0, 276, 90, 290)], 'panels': [
+        ((0, 30, 200, 290), 'Frank breech'), ((200, 30, 410, 290), 'Complete breech'), ((410, 30, 600, 290), 'Footling breech')]},
+}
+
+
+def cut_panels(name, sp):
+    from PIL import Image
+    im = Image.open(os.path.join(ROOT, 'assets', 'img', name)).convert('RGB')
+    px = im.load()
+    for (x0, y0, x1, y1) in sp.get('wipe', []):          # a mark printed on the picture (not part of the drawing)
+        for y in range(y0, min(y1, im.height)):
+            for x in range(x0, min(x1, im.width)):
+                px[x, y] = (255, 255, 255)
+    os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
+    out = []
+    for k, (box, label) in enumerate(sp['panels'], 1):
+        c = im.crop(box)
+        if sp.get('bg'):
+            bg = sp['bg']
+            cp = c.load()
+            for y in range(c.height):
+                for x in range(c.width):
+                    r, g, b = cp[x, y]
+                    if abs(r - bg[0]) + abs(g - bg[1]) + abs(b - bg[2]) < 30:
+                        cp[x, y] = (255, 255, 255)
+        f = '%s_%d.jpg' % (name.rsplit('.', 1)[0], k)
+        c.save(os.path.join(OUT, 'img', f), quality=93)
+        out.append(('img/' + f, c.width / c.height, label))
+    return out
+
+
+def split_pictures(root):
+    for fig in root.select('figure'):
+        imgs = fig.select('img')
+        if len(imgs) != 1:
+            continue
+        name = os.path.basename(imgs[0].get('src', ''))
+        sp = SPLIT.get(name)
+        if not sp:
+            continue
+        panels = cut_panels(name, sp)
+        n = sp['per_row']
+        rows = [panels[i:i + n] for i in range(0, len(panels), n)]
+        html_rows = []
+        for row in rows:
+            h = min(PIC_MM, (TEXT_MM - 4 * (n - 1)) / sum(ar for _, ar, _ in row))
+            html_rows.append('<div class="fsr">%s</div>' % ''.join(
+                '<div class="fsc" style="width:%.1fmm"><div class="fp fsi" style="width:%.1fmm;height:%.1fmm"><img alt="" src="%s"></div>'
+                '<div class="fsl"><b>%d</b><span>%s</span></div></div>' % (h * ar, h * ar, h, src, panels.index((src, ar, lab)) + 1, html.escape(lab))
+                for src, ar, lab in row))
+        fps = fig.select_one('.fps')
+        new = BeautifulSoup('<div class="fsp">%s</div>' % ''.join(html_rows), 'html.parser')
+        if fps is not None:
+            fps.replace_with(new)
+        else:
+            imgs[0].replace_with(new)
+        fig['class'] = fig.get('class', []) + ['fsplit']
+        cap = fig.select_one('figcaption')
+        if sp.get('cap') and cap is not None:
+            fn = cap.select_one('.fn')
+            cap.clear()
+            if fn is not None:
+                cap.append(fn)
+                cap.append(' ')
+            cap.append(BeautifulSoup(sp['cap'], 'html.parser'))
+
+
 def size_pictures(root):
     """every picture row is one height, as tall as the text width allows (at most PIC_MM).
     Pictures without label boxes (.fp > img) get their size too (owner, 1 Dec 2026: three of them came out wider than the page, cut off,
     and made Chrome shrink every page of the book to about 83 %)."""
     for fig in root.select('figure'):
+        if 'fsplit' in fig.get('class', []):
+            continue
         boxes = fig.select('.lbw')
         if not boxes:
             boxes = [fp for fp in fig.select('.fp') if fp.find('img', recursive=False) is not None]
@@ -534,6 +617,15 @@ table.t td[rowspan]{border-left:.4pt solid var(--line)}
 .cap b{color:var(--ch-dark)}
 figure{margin:3mm 0 4.5mm;break-inside:avoid}
 figure .fps{display:flex;gap:4mm;justify-content:center;align-items:flex-end}
+/* a collage cut into its panels (split_pictures): rows of panels, each with a numbered label under it */
+figure .fsp{display:flex;flex-direction:column;align-items:center;gap:3.2mm}
+figure .fsr{display:flex;gap:4mm;justify-content:center;align-items:flex-start}
+figure .fsc{display:flex;flex-direction:column;align-items:center}
+figure .fp.fsi{border:.5pt solid #d6dee8;border-radius:1.6mm;overflow:hidden;background:#fff}
+figure .fp.fsi>img{display:block;width:100%;height:100%;object-fit:contain}
+figure .fsl{display:flex;gap:1.4mm;align-items:flex-start;justify-content:center;margin-top:1.3mm;font:600 8.2pt/1.25 Inter,'Cairo',sans-serif;
+  color:#1c1917;text-align:center}
+figure .fsl b{flex:none;width:4.3mm;height:4.3mm;border-radius:50%;background:var(--tb);color:#fff;font:800 7pt/4.3mm Inter,sans-serif;text-align:center}
 figure .fp{position:relative;flex:none}
 figure .fp.fpi>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:1.6mm}
 .pg img{max-width:100%}
@@ -889,6 +981,7 @@ def build(chs):
             tidy_labels(root)
             tidy_boxes(root)
             # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
+            split_pictures(root)
             size_pictures(root)
             terms.run(root)
             ab_scan(root, t['id'], used)
