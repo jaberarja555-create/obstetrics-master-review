@@ -920,3 +920,13 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   panels to build/print/img/ at every build and replaces the picture with rows of panels (thin frame) each with a numbered label under it
   (blue number disc + name); `size_pictures` skips these figures (`fsplit`). The other print pictures are single pictures (spotters, Leopold
   grips already separate, McRoberts). Whole book 242 PDF pages.
+- **The owner's chosen pictures back in the print book (owner, 3 Dec 2026: «a lot of the pictures we removed are important; I want them in
+  the book with the new organised way», 27 screenshots of app figures):** `<fig n="k"/>` lines placed in the section each picture explains
+  (pc 3, dx 2, an 4, vt 2, dm 3, ht 5, eb 2/4/5, ap 2/3/4/6, pph 4/5, mp 2, nl 3, prom 1, cp 3, sd 1, oa 2/3, oe 2/3, ov 1–4; k counts every
+  top-level `figure` and `div.fig` of the app topic, SVG boxes too: list them with a small script before choosing). New tag `<spots n="k"/>` =
+  the k-th instrument row (`div.spots`) of the topic as one lettered figure (7.5: Cusco, Sims, speculum tray). A copied `div.fig` that wraps a
+  captioned picture keeps only the picture (its note repeated the text). Figures are **numbered again in reading order per topic** (Figure
+  7.3.1, 7.3.2 …; the app's numbers would skip). `size_pictures` sizes plain and labelled pictures of one figure together, and a picture row
+  narrower than the text minus 62 mm gets its **caption beside it** (`fside`: number on its own line, thin rule, left-aligned), so single
+  pictures no longer sit in a wide white band. `PIC_TALL` lets a picture with its own small labels print taller (ap_vasa_ill.jpg 80 mm).
+  nl_mechanism.jpg (cardinal movements) is cut into its 7 labelled panels (`SPLIT`). Whole book 250 PDF pages; fonts still only CID TrueType.

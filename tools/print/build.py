@@ -19,6 +19,7 @@ OUT = os.path.join(ROOT, 'build', 'print')
 IMG = '../../assets/img/'
 TEXT_MM = 176.0          # the text width on A4 with 17 mm side margins
 PIC_MM = 52.0            # tallest picture row
+PIC_TALL = {'ap_vasa_ill.jpg': 80.0}   # pictures whose own labels need more height to be read (owner's pictures, 3 Dec 2026)
 MIN_PT = 7.0             # smallest label size allowed in a drawing
 
 
@@ -391,6 +392,11 @@ SPLIT = {
         ((26, 265, 233, 458), 'Third degree'), ((248, 265, 490, 458), 'Fourth degree')]},
     'br_types.jpg': {'per_row': 3, 'wipe': [(0, 276, 90, 290)], 'panels': [
         ((0, 30, 200, 290), 'Frank breech'), ((200, 30, 410, 290), 'Complete breech'), ((410, 30, 600, 290), 'Footling breech')]},
+    # owner, 3 Dec 2026: the cardinal movements (4.1) were seven small drawings with tiny labels
+    'nl_mechanism.jpg': {'per_row': 4, 'cap': '<b>Cardinal movements of labour</b>', 'panels': [
+        ((2, 4, 137, 146), 'Engagement'), ((140, 4, 275, 146), 'Descent'), ((276, 4, 406, 146), 'Flexion'),
+        ((406, 4, 547, 146), 'Internal rotation'), ((2, 192, 170, 322), 'Extension'), ((172, 192, 335, 322), 'External rotation'),
+        ((335, 192, 547, 322), 'Expulsion')]},
 }
 
 
@@ -463,11 +469,15 @@ def size_pictures(root):
     for fig in root.select('figure'):
         if 'fsplit' in fig.get('class', []):
             continue
-        boxes = fig.select('.lbw')
-        if not boxes:
-            boxes = [fp for fp in fig.select('.fp') if fp.find('img', recursive=False) is not None]
-            for fp in boxes:
-                fp['class'] = fp.get('class', []) + ['fpi']
+        # one box per picture, in order: a labelled picture (.lbw) or a plain one (.fp > img); a figure may mix both
+        # (owner's pictures of 3 Dec 2026: 2.4.1 has two plain photos and a labelled drawing)
+        boxes = []
+        for el in fig.select('.lbw, .fp'):
+            if 'lbw' in el.get('class', []):
+                boxes.append(el)
+            elif el.find('img', recursive=False) is not None and el.select_one('.lbw') is None:
+                el['class'] = el.get('class', []) + ['fpi']
+                boxes.append(el)
         if not boxes:
             continue
         ars = []
@@ -479,9 +489,16 @@ def size_pictures(root):
                 ars.append(img_ratio(b.find('img', recursive=False).get('src', '')))
             else:
                 ars.append(1.4)
-        h = min(PIC_MM, (TEXT_MM - 4 * (len(boxes) - 1)) / sum(ars))
+        top = max([PIC_TALL.get(os.path.basename(i.get('src', '')), PIC_MM) for i in fig.select('img')] or [PIC_MM])
+        h = min(top, (TEXT_MM - 4 * (len(boxes) - 1)) / sum(ars))
         for b, ar in zip(boxes, ars):
             b['style'] = 'width:%.1fmm;height:%.1fmm' % (h * ar, h)
+        # a narrow picture row takes its caption beside it, so the row has no empty space on both sides
+        # (owner, 3 Dec 2026: the single pictures sat in the middle of a wide white band)
+        wide = h * sum(ars) + 4 * (len(boxes) - 1)
+        cap = fig.find('figcaption', recursive=False)
+        if cap is not None and wide <= TEXT_MM - 62:
+            fig['class'] = fig.get('class', []) + ['fside']
 
 
 CSS = r"""
@@ -639,6 +656,11 @@ figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
 figure .fk{position:absolute;left:1.2mm;top:1.2mm;font:800 7.4pt Inter,'Cairo',sans-serif;background:#fff;color:var(--ch-dark);border:.7pt solid var(--ch);border-radius:50%;width:4.4mm;height:4.4mm;display:grid;place-items:center}
 figure figcaption{font:400 9.1pt/1.4 Inter,'Cairo',sans-serif;color:var(--ink-2);margin:2mm auto 0;max-width:160mm;text-align:center}
 figure figcaption .fn{font-weight:700;color:var(--ch-dark)}
+/* a narrow picture with its caption beside it (size_pictures: fside) */
+figure.fside{display:flex;align-items:center;justify-content:center;gap:6mm}
+figure.fside>.fps{flex:none;justify-content:flex-start}
+figure.fside>figcaption{flex:0 1 auto;max-width:82mm;margin:0;text-align:left;padding-left:4mm;border-left:1.2pt solid var(--ch-line)}
+figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 .fwrap{display:block}
 /* sheets made by paginate.js: one A4 text area each */
 .pg{width:176mm;height:262.6mm;overflow:hidden;position:relative}
@@ -913,7 +935,30 @@ def short_blocks(tid, orig):
         k = int(f.get('n', 0))
         if not 1 <= k <= len(figs):
             raise SystemExit('%s: there is no figure %d (the topic has %d)' % (tid, k, len(figs)))
-        f.replace_with(BeautifulSoup(str(figs[k - 1]), 'html.parser'))
+        g = figs[k - 1]
+        inner = g.select_one('figure') if g.name == 'div' else None
+        if inner is not None and inner.select_one('figcaption') is not None:
+            g = inner       # a picture with its own caption: the app's note under it repeats the text (3.2.1 grading of praevia)
+        f.replace_with(BeautifulSoup(str(g), 'html.parser'))
+    # <spots n="k"/> = the k-th row of instrument cards (div.spots) of the app's topic, printed as one figure: the pictures in a row
+    # lettered a, b, c, and the caption gives each name and its use (owner, 3 Dec 2026: the speculum instruments of 7.5).
+    spots = [s for b in orig for s in b.select('div.spots')]
+    for f in list(soup.find_all('spots')):
+        k = int(f.get('n', 0))
+        if not 1 <= k <= len(spots):
+            raise SystemExit('%s: there is no instrument row %d (the topic has %d)' % (tid, k, len(spots)))
+        pics, caps = [], []
+        for i, sp in enumerate(spots[k - 1].select('div.spot')):
+            img, nm, us = sp.find('img'), sp.select_one('.nm'), sp.select_one('.us')
+            if img is None:
+                continue
+            for a in nm.select('.ar'):
+                a.decompose()
+            ltr = 'abcdefgh'[i]
+            pics.append('<div class="fp"><img alt="" src="%s"><span class="fk">%s</span></div>' % (img.get('src', ''), ltr))
+            caps.append('(%s) <b>%s</b>: %s' % (ltr, nm.get_text(' ', strip=True), us.decode_contents() if us else ''))
+        f.replace_with(BeautifulSoup('<figure class="bf frow fwide"><div class="fps">%s</div><figcaption><span class="fn">Figure</span> %s</figcaption></figure>'
+                                     % (''.join(pics), ' '.join(caps)), 'html.parser'))
     alts = []
     if gl:
         alts.append('(?P<g>(?i:%s))' % '|'.join(re.escape(w) for w in sorted(gl, key=len, reverse=True)))
@@ -983,6 +1028,10 @@ def build(chs):
             # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
             split_pictures(root)
             size_pictures(root)
+            # figures are numbered again in reading order within each topic (the print book keeps only some of the app's figures,
+            # so the app's numbers would skip: owner, 3 Dec 2026 «in the organized way we did»)
+            for k, fn in enumerate(root.select('figure figcaption .fn'), 1):
+                fn.string = 'Figure %s.%d' % (t['no'], k)
             terms.run(root)
             ab_scan(root, t['id'], used)
             fl = mark_floats(root, fl)
