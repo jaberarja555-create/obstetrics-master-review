@@ -1982,3 +1982,16 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   Android/computer page shows no card, except with ?install=1 (then the ⋮ steps).
 - Tested in Chromium with iPhone / Android / computer user agents (scratchpad ipop_test.js): welcome first, then the card; steps on iPhone;
   a simulated install event opens the window and records «installed»; HO / Exam / book pages show their own card; English in English.
+
+## Posts like Facebook (owner, 3 Dec 2026: «I want also a feature in the app to be able to make a post like Facebook»)
+- `js/fbpost.js` + `css/fbpost.css`. A «بماذا تفكر يا د. …؟» bar (`IS.fbBar`) under the Home feed toolbar and at the top of Community
+  (with «🖼️ صورة · ❓ سؤال · ➕ المزيد»); `#community/new/post` also opens the composer.
+- Composer `#fbc` (full screen on phones, a dialog on computers): picture + name + «🌐 <section>», large text (22 px while short), up to 10
+  pictures (each ≤ 1600 px JPEG, uploaded one by one with «الصور 2/4»), 8 coloured backgrounds for a short text without pictures (g1–g8),
+  a YouTube / Drive link. Saves `post_kind 'post'` with `images[]`, `bg`, `preview_image` = first picture (older screens, profile tiles).
+- Card `IS.fbCard` (the feed uses it for every plain post): picture · name · time · 🌐 section · own/team buttons, text (big when short,
+  «عرض المزيد» after 6 lines, links clickable) or the coloured box, Facebook picture grid (1 / 2 / 3 / 4 / 5+ with «+N»), then the usual
+  reactions · comments · share (no stars on a person's post). The post page uses `IS.fbBody`. Pictures open full screen (`#fbv`, swipe).
+- Database `supabase/072_fb_posts.sql` (listed in .github/workflows/ishrah.yml as `fb_posts`, applied before the deploy on the live branch):
+  `posts.images text[]` (≤ 10, https only), `posts.bg` (g1–g8), trigger `ish_guard_post_media` clears both on other kinds of post and drops
+  a background when there are pictures or more than 200 characters. Tested on a local Postgres (twice-run, bad colour, bad address, 11 pictures).
