@@ -4454,7 +4454,7 @@
    [
     "Screening",
     "Which symphysis–fundal height finding should prompt a growth scan?",
-    "A fundal height more than 3 cm below that expected for dates.",
+    "A fundal height more than 2 cm below that expected for dates.",
     1,
     "ph9kzq"
    ],
@@ -5987,7 +5987,7 @@
    [
     "Dating",
     "Most accurate dating method?",
-    "Crown-rump length scan at 11–14 weeks: accurate to about with or without 5 days.",
+    "Crown-rump length scan at 11–14 weeks: accurate to within about 5 days.",
     1,
     "fblq48"
    ],
@@ -6001,7 +6001,7 @@
    [
     "Dating",
     "Can a third-trimester scan re-date a pregnancy?",
-    "No: error about with or without 3 weeks.",
+    "No: its error is about plus or minus 3 weeks.",
     2,
     "n59qh4"
    ],
@@ -9200,7 +9200,7 @@
    [
     "Fundal height",
     "Symphysis–fundal height rule?",
-    "From 24 to 36 weeks, symphysis–fundal height in cm = weeks with or without 2. More than 2 cm off: scan.",
+    "From 24 to 36 weeks, symphysis–fundal height in cm = weeks, plus or minus 2. More than 2 cm off: scan.",
     1,
     "162cta0"
    ],
@@ -10600,7 +10600,7 @@
    [
     "Examination",
     "Symphysis–fundal height tape rule?",
-    "From 24 weeks, fundal height in cm = weeks with or without 2; more than 3 cm off → scan.",
+    "From 24 weeks, fundal height in cm = weeks, plus or minus 2; more than 2 cm off → scan.",
     1,
     "1abha7k"
    ],
