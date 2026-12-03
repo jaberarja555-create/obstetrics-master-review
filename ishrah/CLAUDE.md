@@ -1957,3 +1957,28 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
   books.js `fitChips` measures each card's chips (ResizeObserver): all on one line when they fit (`.bk-chips.one`), otherwise two even rows
   (`.two`, an odd last chip takes the whole row); every chip stretches so no line ends with a gap. The like / comment / share / report row
   shares its width among the buttons present (a visitor has no Report button, so no empty slot).
+
+## Medicine only (owner, 3 Dec 2026: «we are working only on medicine; the first page of the specialities I don't want for now, that will be in the future»)
+- `IS.ONE_SPEC = 'medicine'` (js/core.js, top of the state): every device is in Medicine (`IS.SPEC`, `IS.setSpec` always give it), `#pick`,
+  `#specialties` and `#specialties-old` open `#pick-section` (the address is rewritten), `#spec/<other>` shows Medicine. Nothing links to the
+  speciality page: the top-bar chip is hidden on the section page, the More sheet has no «تخصصك» box, the SMRA brand goes to `#home`, the
+  section page's back goes to `#home`, Settings shows «قسمك» with only the Section pill, the start guide says «اختر قسمك وكورسك».
+  **To bring the specialities back:** set `IS.ONE_SPEC = ''`; the `#pick` page (js/mr.js) and its locks are unchanged.
+
+## Install pop-up in every app (owner, 3 Dec 2026, from a shop site's «تثبيت التطبيق» card: «I want it in my app: the main app, the Master Review books, the House Officer guide and the Permanent Exam app»)
+- One file `js/instpop.js`, loaded by index.html (stamped), `ho/index.html` and `exam/index.html` (`../js/instpop.js?v=N`: bump N by hand
+  when the file changes; both service workers save it). It finds its app from the address: `/` = SMRA, `/?app=<book>` = that book,
+  `/ho/` = HO Guide, `/exam/` = Permanent Exam (table `APPS`: name, icon, colour, install address).
+- A card at the bottom (above a bottom bar; bottom corner on computers): icon, «تثبيت التطبيق», «ثبّت … على هاتفك للوصول السريع بملء
+  الشاشة», «تثبيت الآن», «لاحقًا», ✕. «تثبيت الآن» = the browser's own install window (`beforeinstallprompt`: Android Chrome, Chrome/Edge on
+  computers; the page keeps the event, so Chrome's own small bar no longer shows), Safari steps on an iPhone, «افتح في Chrome» (intent) in an
+  Android in-app browser. Shown 5 s after opening in a browser tab only (never in the installed app or inside a frame), and only when no
+  welcome, sheet or dialog is on the screen (it steps aside while one opens). «لاحقًا» / ✕ = not again for 3 days (`ipop-later-<id>`), once
+  per visit (`ipop-seen-<id>`), installed = never again (`ipop-done-<id>`, also set when that app runs installed: the four apps share one
+  localStorage because they share the address).
+- Inside SMRA, staying 6 s on `#ho`, `#exam` or `#book/<book>` offers that one as its own app; «تثبيت الآن» opens its address with
+  `?install=1` in a new tab, where its own card shows at once (books.js «ثبّت» buttons also go to `/?app=<book>&install=1`; HO no longer opens
+  its own install sheet for ?install=1 when the pop-up is there). Without the browser's install event (already installed, or not possible) an
+  Android/computer page shows no card, except with ?install=1 (then the ⋮ steps).
+- Tested in Chromium with iPhone / Android / computer user agents (scratchpad ipop_test.js): welcome first, then the card; steps on iPhone;
+  a simulated install event opens the window and records «installed»; HO / Exam / book pages show their own card; English in English.

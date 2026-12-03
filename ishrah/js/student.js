@@ -121,6 +121,7 @@
   function feats() { return '<section class="feats">' + FEATS.map(function (f) { return '<div class="feat">' + ic(f[0]) + '<b>' + IS.T(f[1], f[2]) + '</b><small>' + esc(A(f[3], f[4])) + '</small></div>'; }).join('') + '</section>'; }
   IS.feats = feats;
   var STEPS = [['user', 'أنشئ حسابك', 'Create your account', 'بحساب Google أو برقم هاتفك خلال دقيقة.', 'With Google or your phone number in a minute.'],
+    IS.ONE_SPEC ? ['grid', 'اختر قسمك وكورسك', 'Choose your section and course', 'تصفّح الكورسات حسب القسم والمادة والمحاضر.', 'Browse by section, subject and lecturer.'] :
     ['grid', 'اختر تخصصك وكورسك', 'Choose your speciality and course', 'تصفّح الكورسات حسب التخصص والمادة والمحاضر.', 'Browse by speciality, subject and lecturer.'],
     ['receipt', 'ادفع عبر بنكك', 'Pay with Bankak', 'حوّل المبلغ وارفع صورة الإيصال؛ يفتح الكورس بعد المراجعة.', 'Transfer, upload the receipt; the course opens after review.'],
     ['cert', 'تعلّم واحصل على شهادتك', 'Learn and earn your certificate', 'دروس، اختبارات، ملاحظات، ثم شهادة إتمام.', 'Lessons, quizzes and notes, then a certificate.']];
@@ -429,8 +430,8 @@
     var sp = IS.mySpec(), sec = IS.mySection && IS.mySection(), curPal = IS.PALS.filter(function (p) { return p[0] === pal; })[0];
     var h = IS.banner(IS.T('الإعدادات', 'Settings'), esc(A('اللغة والمظهر وحسابك في مكان واحد.', 'Language, appearance and your account in one place.')), 'gear', '', 'gold') + '<div class="st2">';
     if (sp) h += '<section class="st-card st-space"><span class="st-thumb"' + (sp.img ? ' style="background-image:url(' + IS.U(sp.img) + ')"' : '') + '>' + (sp.img ? '' : ic(sp.icon)) + '</span>' +
-      '<span class="st-sp"><small>' + esc(A('تخصصك وقسمك', 'Your speciality and section')) + '</small><b lang="en" dir="ltr">' + esc(sp.en) + (sec ? ' · ' + esc(sec.en) : '') + '</b></span>' +
-      '<span class="st-two"><a class="st-pill" href="#pick">' + esc(A('التخصص', 'Speciality')) + '</a><a class="st-pill" href="#pick-section">' + esc(A('القسم', 'Section')) + '</a></span></section>';
+      '<span class="st-sp"><small>' + esc(IS.ONE_SPEC ? A('قسمك', 'Your section') : A('تخصصك وقسمك', 'Your speciality and section')) + '</small><b lang="en" dir="ltr">' + esc(sp.en) + (sec ? ' · ' + esc(sec.en) : '') + '</b></span>' +
+      '<span class="st-two">' + (IS.ONE_SPEC ? '' : '<a class="st-pill" href="#pick">' + esc(A('التخصص', 'Speciality')) + '</a>') + '<a class="st-pill" href="#pick-section">' + esc(A('القسم', 'Section')) + '</a></span></section>';
     h += '<section class="st-card"><h2>' + esc(A('اللغة والمظهر', 'Language and look')) + '</h2>' +
       row('globe', A('اللغة', 'Language'), seg('setlang', IS.lang, [['ar', 'العربية'], ['en', 'English']])) +
       row('sun', A('المظهر', 'Appearance'), seg('settheme', th, [['light', A('نهاري', 'Light'), '☀️'], ['dark', A('ليلي', 'Dark'), '🌙'], ['eye', A('مريح', 'Eye'), '👁️'], ['auto', A('تلقائي', 'Auto'), '⚙️']]),

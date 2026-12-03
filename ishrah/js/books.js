@@ -169,7 +169,7 @@
   window.addEventListener('beforeinstallprompt', function (e) { if (window.ISH_APP) { e.preventDefault(); BIP = e; } });
   IS.ACT['bk-install'] = function (b) {
     var id = b.getAttribute('data-v'); if (!book(id)) return;
-    if (window.ISH_APP !== id) { try { sessionStorage.setItem('ish-inst', id); } catch (e) {} location.href = '/?app=' + id + '#book/' + id; return; }
+    if (window.ISH_APP !== id) { location.href = '/?app=' + id + (window.InstPop ? '&install=1' : '') + '#book/' + id; if (!window.InstPop) try { sessionStorage.setItem('ish-inst', id); } catch (e) {} return; }   /* ?install=1: the install pop-up (js/instpop.js) shows at once */
     instSheet(id);
   };
   function instSheet(id) {
