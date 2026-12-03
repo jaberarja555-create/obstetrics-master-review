@@ -1310,7 +1310,7 @@
     sheet('<h2 class="ch"><span class="chi">' + ic('install') + '</span>' + T('Install as app') + '</h2><ol class="steps"><li>' + (ios ? A('افتح هذه الصفحة في Safari.', 'Open this page in Safari.') : A('افتح هذه الصفحة في Chrome.', 'Open this page in Chrome.')) + '</li><li>' +
       (ios ? A('اضغط زر المشاركة ⬆️ أسفل الشاشة.', 'Tap Share ⬆️ at the bottom.') : A('اضغط ⋮ أعلى الشاشة.', 'Tap ⋮ at the top.')) + '</li><li>' + (ios ? A('اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».', 'Choose «Add to Home Screen», then «Add».') : A('اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'Choose «Install app» or «Add to Home screen».')) + '</li></ol><button class="btn pri wide" data-act="shclose">' + A('حسنًا', 'OK') + '</button>');
   };
-  if (/[?&]install=1/.test(location.search)) setTimeout(function () { ACT.install(); }, 1500);
+  if (/[?&]install=1/.test(location.search) && !window.InstPop) setTimeout(function () { ACT.install(); }, 1500);   /* the install pop-up (../js/instpop.js) offers it */
 
   function notFound() { head('Not found', ''); return '<p class="empty">' + A('الصفحة غير موجودة.', 'Page not found.') + '</p>'; }
 

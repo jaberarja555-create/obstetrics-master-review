@@ -130,7 +130,11 @@
   };
 
   /* ---------- signed-in user, lecturer record, team roles ---------- */
-  IS.ME = null; IS.LEC = null; IS.SET = {}; IS.CATS = []; IS.SUBJ = []; IS.SPECS = []; IS.SPEC = LS.get('spec', '');
+  /* Medicine only for now (owner, 3 Dec 2026: «we are working only on medicine; the first page of the specialities I don't want for now, that
+     will be in the future»): every student is in Medicine, the speciality page (#pick) is skipped and nothing links to it. Set ONE_SPEC to ''
+     to bring the speciality page back. */
+  IS.ONE_SPEC = 'medicine';
+  IS.ME = null; IS.LEC = null; IS.SET = {}; IS.CATS = []; IS.SUBJ = []; IS.SPECS = []; IS.SPEC = IS.ONE_SPEC || LS.get('spec', '');
   /* the platform's administrative structure (owner's chart, 17 Nov 2026). Each role has, per section, the actions it may do:
      view · add · edit · delete · approve. The owner edits this matrix in the control app (the general manager for roles below him); the
      database applies the same matrix (supabase role_perms + ish_can), so hiding a button is never the only protection.
@@ -221,7 +225,7 @@
     return reading.promise;
   };
   /* the student's speciality space: kept on the device and in the profile, so it follows the account to every device */
-  IS.setSpec = function (id) { IS.SPEC = id || ''; LS.set('spec', IS.SPEC); if (IS.ME && IS.ME.spec !== IS.SPEC) { IS.ME.spec = IS.SPEC; DB.upd('profiles', IS.ME.id, { spec: IS.SPEC }).catch(function () {}); }
+  IS.setSpec = function (id) { IS.SPEC = IS.ONE_SPEC || id || ''; LS.set('spec', IS.SPEC); if (IS.ME && IS.ME.spec !== IS.SPEC) { IS.ME.spec = IS.SPEC; DB.upd('profiles', IS.ME.id, { spec: IS.SPEC }).catch(function () {}); }
     IS.LSPEC = ''; document.dispatchEvent(new Event('ish-spec')); };
   IS.mySpec = function () { return IS.spec(IS.SPEC); };
   var studySections = LS.get('study-sections', {});
@@ -389,6 +393,10 @@
   }
   IS.route = async function () {
     var h = decodeURIComponent(location.hash.slice(1)) || 'home', m = h.match(/^([a-z-]+?)(?:\/(.*))?$/), name = m ? m[1] : 'home', arg = m ? m[2] : '';
+    if (IS.ONE_SPEC) {        /* one speciality: the speciality page and old speciality links open the section chooser of Medicine */
+      if (/^(pick|specialties|specialties-old)$/.test(name)) { name = 'pick-section'; arg = ''; try { history.replaceState(history.state, '', '#pick-section'); } catch (e) {} }
+      else if (name === 'spec' && arg && arg !== IS.ONE_SPEC) arg = IS.ONE_SPEC;
+    }
     var P = PAGES[name] || PAGES.home, o = P.o, my = ++SEQ, main = IS.$('#main');
     var previous = main.querySelector(':scope > .page'), account = IS.ME ? IS.ME.id : '';
     main.removeAttribute('aria-busy');
@@ -785,7 +793,7 @@
       return '<a href="#' + (x[0] === 'student' ? 'home' : x[0]) + '" class="' + (area === x[0] ? 'on' : '') + '">' + ic(x[1]) + '<span>' + esc(x[2]) + '</span></a>'; }).join('') + '</div>';
     var studySpec = area === 'student' && IS.mySpec(), studySection = studySpec && IS.mySection();
     var choosingSection = page === 'pick-section';
-    var topScope = choosingSection ? studySpec : studySection || studySpec;
+    var topScope = choosingSection ? (IS.ONE_SPEC ? null : studySpec) : studySection || studySpec;
     var topScopeName = topScope && topScope.en;
     var scopeLabel = choosingSection ? A('تغيير التخصص', 'Change speciality') : A('تغيير القسم', 'Change section');
     IS.$('#top').innerHTML = '<div class="tin"><a class="brand" href="#home"><img src="' + IS.logo() + '" alt="" width="46" height="40"><span><b>' + esc(IS.brandName()) + '</b><small>' + esc(area === 'control' ? A('تطبيق التحكم', 'Control app') : area === 'studio' ? A('استوديو المحاضر', 'Lecturer studio') : A('منصة تعليمية متكاملة لطلاب الكليات الصحية', 'Learning platform for health sciences students')) + '</small></span></a>' +
@@ -824,7 +832,7 @@
   IS.ACT.more = function () {
     var items = navItems(IS.area), extra = IS.area === 'student' ? [['pick-section', 'layers', 'تغيير القسم', 'Change section'], ['notifications', 'bell', 'الإشعارات', 'Notifications'], ['account', 'user', 'حسابي', 'My account'], ['search', 'search', 'البحث', 'Search']] : [['security', 'shield', 'الأمان والتحقق', 'Security']];
     var areas = [['home', 'home', 'المنصة', 'Platform', true, 'student'], ['studio', 'studio', 'استوديو المحاضر', 'Lecturer studio', !!IS.LEC, 'studio'], ['control', 'crown', 'التحكم', 'Control', IS.team(), 'control']].filter(function (x) { return x[4] && x[5] !== IS.area; });
-    var ms = IS.area === 'student' && IS.mySpec();
+    var ms = IS.area === 'student' && !IS.ONE_SPEC && IS.mySpec();
     IS.sheet(A('المزيد', 'More'), (ms ? '<a class="myspec big" href="#pick"' + (ms.img ? ' style="--sp:url(' + IS.U(ms.img) + ')"' : '') + '><span class="msi">' + ic(ms.icon) + '</span><span class="msn"><b lang="en">' + esc(ms.en) + '</b><small>' + esc(A('تخصصك', 'Your speciality')) + '</small></span><em>' + esc(A('تغيير', 'Change')) + '</em></a>' : '') + '<div class="mgrid">' + items.concat(extra).map(function (n) { return '<a href="#' + n[0] + '">' + ic(n[1]) + '<span>' + esc(A(n[2], n[3])) + '</span></a>'; }).join('') + '</div>' +
       (areas.length ? '<h3 class="sub">' + esc(A('الانتقال إلى', 'Switch to')) + '</h3><div class="mgrid">' + areas.map(function (n) { return '<a href="#' + n[0] + '" class="alt">' + ic(n[1]) + '<span>' + esc(A(n[2], n[3])) + '</span></a>'; }).join('') + '</div>' : ''), { nofocus: 1 });
   };
