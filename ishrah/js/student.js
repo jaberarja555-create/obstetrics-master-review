@@ -315,7 +315,7 @@
         ['best', 'الأعلى تقييمًا', 'Best rated'], ['most-rated', 'الأكثر تقييمًا', 'Most rated']]) + '</select></label>' +
       '<label><span>' + esc(A('نوع المنشور', 'Post type')) + '</span><select class="sel" id="feed-type" data-feed="type">' +
       options('type', [['all', 'الكل', 'All posts']].concat(Object.keys(FEED_TYPES).map(function (type) { return [type].concat(FEED_TYPES[type]); }))) +
-      '</select></label></div></header><div class="feed-items">' + list() + '</div></section>';
+      '</select></label></div></header>' + (IS.fbBar ? IS.fbBar() : '') + '<div class="feed-items">' + list() + '</div></section>';
     return { html: html, mount: mount };
   }
   function feedScore(item) {
@@ -337,6 +337,8 @@
   IS.feedPostCard = function (row) { return feedCard({ type: postKind(row), row: row }); };
   function feedCard(item) {
     if (item.type === 'library' && item.row._parts && IS.seriesCard) return IS.seriesCard(item.row, true);
+    /* a person's post looks like a Facebook post (js/fbpost.js, owner, 3 Dec 2026) */
+    if (item.type === 'post' && item.row.room && IS.fbCard) return IS.fbCard(item.row, 'post', 'post/' + item.row.id);
     var row = item.row, type = item.type, label = FEED_TYPES[type], when = row.published_at || row.created_at;
     var isPost = !!row.room && Object.prototype.hasOwnProperty.call(POST_KINDS, type), library = type === 'library';
     var feedback = feedTarget(item);
@@ -1223,6 +1225,7 @@
       '<label class="fl"><span>' + esc(A('رابط فيديو المعاينة', 'Preview video link')) + '</span><input type="url" name="preview_video" dir="ltr" placeholder="YouTube / Google Drive"></label></div>' +
       '<label class="fl"><span>' + esc(A('مميزات الكورس (سطر لكل نقطة)', 'Course highlights (one per line)')) + '</span><textarea name="highlights" maxlength="600" rows="2"></textarea></label></fieldset>';
   }
+  IS.postPreview = function (row, imageShown) { return postPreview(row, imageShown); };
   function postPreview(row, imageShown) {
     var video = IS.extEmbed(row.preview_video), highlights = row.highlights || [];
     if (!video && !row.preview_image && !highlights.length && !row.course_id) return '';
@@ -1264,8 +1267,10 @@
     ps = ps.filter(function (p) { return IS.inSpec(p) && (IS.publicPost(p) || (privateQuestion(p) && p.user_id === uid())); });
     var own = ps.filter(privateQuestion);
     ps = ps.filter(IS.publicPost);
+    /* «بماذا تفكر؟» opens the Facebook-style composer (js/fbpost.js); #community/new/post opens it too */
+    if (writing && kind === 'post' && IS.fbCompose) { writing = false; IS.after = function () { IS.fbCompose(); }; }
     var composer = me() && writing ? (kind ? await postComposer(kind) : postChoices(section)) :
-      me() ? '<a class="btn pri" href="#community/new">' + ic('pen') + esc(A('اكتب منشورًا', 'Create a post')) + '</a>' : '';
+      me() ? (IS.fbBar ? IS.fbBar() : '<a class="btn pri" href="#community/new">' + ic('pen') + esc(A('اكتب منشورًا', 'Create a post')) + '</a>') : '';
     if (writing && composer) IS.after = function (main) {
       var heading = main.querySelector('[data-post-composer]');
       if (!heading) return;
@@ -1390,7 +1395,7 @@
     return '<nav class="crumb"><a href="#' + (p.room === 'qa' ? 'course/' + p.course_id : 'community') + '">' + esc(p.room === 'qa' ? A('الكورس', 'Course') : A('المجتمع', 'Community')) + '</a>' + ic('chev', 'fl') + '<span dir="auto">' + esc(p.title || (postKind(p) === 'post' ? String(p.body || '').slice(0, 40) : A('سؤال', 'Question'))) + '</span></nav>' +
       /* a post reads like a post (owner, 21 Nov 2026: "the question and its description and all the other things are misplaced"):
          picture · name · time · kind, the writer's / team's small tools at the end of that line, then the title, the text and the footer */
-      '<article class="box thread pthread">' +
+      '<article class="box thread pthread' + (postKind(p) === 'post' && IS.fbBody ? ' fbp' : '') + '">' +
         '<header class="pth">' + IS.av({ name: p.name, photo: p.photo }, 'md', p.user_id) + '<div class="pthn"><b dir="auto">' + esc(p.name || '') + '</b><small>' + esc(IS.ago(p.created_at)) +
           ((({ post: ['منشور', 'Post'], question: ['سؤال', 'Question'], discussion: ['نقاش', 'Discussion'], announcement: ['إعلان', 'Announcement'], course_preview: ['معاينة كورس', 'Course preview'] })[postKind(p)] || null) ?
             ' · <span class="pthk">' + esc(A.apply(null, ({ post: ['منشور', 'Post'], question: ['سؤال', 'Question'], discussion: ['نقاش', 'Discussion'], announcement: ['إعلان', 'Announcement'], course_preview: ['معاينة كورس', 'Course preview'] })[postKind(p)])) + '</span>' : '') +
@@ -1401,9 +1406,10 @@
               '<button type="button" class="own-b" data-act="rmpost" data-id="' + p.id + '" title="' + esc(A('حذف', 'Remove')) + '" aria-label="' + esc(A('حذف', 'Remove')) + '">🗑️</button>' :
               p.user_id === uid() ? '<button type="button" class="own-b" data-act="own-del" data-k="post" data-id="' + esc(p.id) + '" title="' + esc(A('حذف', 'Delete')) + '" aria-label="' + esc(A('حذف منشورك', 'Delete your post')) + '">🗑️</button>' : '') +
           '</span></header>' +
-        (postKind(p) === 'post' && !p.title ? '<h1 class="sr" tabindex="-1">' + esc(A('منشور', 'Post')) + ' · ' + esc(p.name || '') + '</h1><p class="pre ppost" dir="auto">' + esc(p.body || '') + '</p>' :
+        (postKind(p) === 'post' && IS.fbBody ? '<h1 class="sr" tabindex="-1">' + esc(A('منشور', 'Post')) + ' · ' + esc(p.name || '') + '</h1>' + IS.fbBody(p, true) :
+        postKind(p) === 'post' && !p.title ? '<h1 class="sr" tabindex="-1">' + esc(A('منشور', 'Post')) + ' · ' + esc(p.name || '') + '</h1><p class="pre ppost" dir="auto">' + esc(p.body || '') + '</p>' :
         '<h1 tabindex="-1" dir="auto">' + esc(p.title || p.body.slice(0, 80)) + '</h1>' + (p.title && p.body ? '<p class="pre" dir="auto">' + esc(p.body) + '</p>' : '')) +
-        (p.room !== 'qa' ? postPreview(p, false) + IS.feedVoteBar('post', p, false, postKind(p) === 'announcement' ? '' : 'post/' + p.id) : '') +
+        (p.room !== 'qa' ? postPreview(p, postKind(p) === 'post' && !!IS.fbBody) + IS.feedVoteBar('post', p, false, postKind(p) === 'announcement' ? '' : 'post/' + p.id) : '') +
         (p.room === 'qa' ? '<div class="row">' + IS.postActions('post', p.id, 'post/' + p.id) + '</div>' : '') + '</article>' +
       '<section class="box post-comments"><h2 tabindex="-1" data-post-comments>' +
       (p.room === 'qa' ? IS.T('الردود', 'Replies') : IS.T('التعليقات', 'Comments')) + '</h2>' + composer + '<div class="cthreads" data-pcm="' + esc(p.id) + '">' + (rs ? threadHtml(rs, lecs) : '<div class="pcm-wait" aria-busy="true"><i></i><i></i><i></i></div>') + '</div>' +
