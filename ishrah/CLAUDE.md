@@ -2015,3 +2015,19 @@ English mode. Fixed:
   the authenticator label, the page description and the install description: now SMRA / أكاديمية السودان للمراجعة الطبية.
 - Stray screenshots and two Python installer files were removed from ishrah/; the deploy step no longer publishes CLAUDE.md, the plans,
   supabase/ and the exam build tools (they stay in the repository).
+
+## Second whole-app check (owner, 4 Dec 2026: «Look if there is any other bugs»)
+Every button was tapped once on each screen (visitor and owner, Arabic and English; HO Guide and Permanent Exam on their own: 715 and 194
+taps), links to things that do not exist (deleted course, old post, unknown page) were opened, night mode was read for low contrast, and
+every screen was opened at 320 px (small phone) and 820×1180 (tablet). Fixed:
+- Copy buttons (share link, copy text, copy a study-group message) failed silently and threw an error when the browser refused the clipboard
+  (an app inside another app, an old browser, no permission): `IS.copyText(t)` tries the clipboard, then the old copy command, and
+  `IS.copyOrShow(t, done, label)` shows the text in a box to copy by hand when both fail. A cancelled share no longer copies.
+- A not-found page (deleted course, old link) no longer shows the team's edit buttons for the missing item (the page gets class `nf`;
+  `IS.onRoute` in manage.js stops there).
+- Night mode: text that was dark on dark (course "what you get" list, small lines under questions and lessons, community space counts,
+  contact lines, the empty state of the reports, numbers on the banners, the selected tab and step, tags) now uses the night text colours
+  (#cfe3dd main, #a9c4bd muted; block at the end of css/mr.css, then `python3 tools/ishrah/palettes.py`).
+- Small phones (320 px): the lecturer guide's step cards and lists asked for at least 280–300 px and ran 5–10 px past the screen edge. Every
+  `repeat(auto-fill|auto-fit, minmax(Npx, …))` of 230 px or more in css/app.css is now `minmax(min(Npx,100%), …)`, so a card never asks for
+  more than its box. Write new grids that way.

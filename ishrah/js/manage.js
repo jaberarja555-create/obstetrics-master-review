@@ -177,6 +177,7 @@
     var kind = PAGEKIND[name], parts = String(arg || '').split('/'), id = parts[0];
     if (name === 'news' && parts[0] === 'ann') { kind = 'notice'; id = parts[1]; }
     if (!kind || !id || /^(all|ann)$/.test(id)) return;
+    var pg0 = main.querySelector('.page'); if (pg0 && pg0.classList.contains('nf')) return;   /* «not found»: nothing to pin or manage */
     if (IS.ME && /^(course|event|file|series|request)$/.test(kind) && !/^(control|studio)-/.test(name)) load(kind, id).then(function (row) {
       var page = main.querySelector('.page'), own = row && IS.ownBtns(kind, row, row._parts && row._parts[0] && row._parts[0].id);
       if (!own || !page || page.querySelector('.ownbar')) return;
