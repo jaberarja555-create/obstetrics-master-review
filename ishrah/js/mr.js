@@ -765,7 +765,7 @@
       html = (d.l.quals || []).length ? '<div class="lp-list">' + d.l.quals.map(function (q) { return '<span><i class="lp-emo">🎓</i><b dir="auto">' + esc(q) + '</b></span>'; }).join('') + '</div>' : empty(A('لم تُضف المؤهلات بعد.', 'No qualifications added yet.'));
     } else if (key === 'about') {
       title = A('عن المحاضر', 'About the lecturer');
-      html = d.l.bio ? '<div class="rich lp-about">' + IS.clean(d.l.bio) + '</div>' : empty(A('لم يكتب المحاضر نبذة بعد.', 'The lecturer has not written about himself yet.'));
+      html = d.l.bio ? '<div class="rich lp-about" dir="auto">' + IS.clean(d.l.bio) + '</div>' : empty(A('لم يكتب المحاضر نبذة بعد.', 'The lecturer has not written about himself yet.'));
     }
     IS.sheet(esc(title), '<div class="lp-sheet">' + html + '</div>');
   };

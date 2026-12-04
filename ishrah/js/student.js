@@ -634,14 +634,14 @@
     var promo = IS.extEmbed(c.promo) ? c.promo : IS.extVideo(c.promo);
     var liveLink = act ? r[6] : '';
     var overview = ((c.learn || []).length ? '<section class="course-overview-item"><h2>' + IS.T('ماذا ستتعلم', 'What you’ll learn') + '</h2><ul class="learn">' + c.learn.map(function (x) { return '<li>' + ic('check') + esc(x) + '</li>'; }).join('') + '</ul></section>' : '') +
-      (c.about ? '<section class="course-overview-item"><h2>' + IS.T('عن الكورس', 'About this course') + '</h2><div class="rich">' + IS.clean(c.about) + '</div></section>' : '') +
+      (c.about ? '<section class="course-overview-item"><h2>' + IS.T('عن الكورس', 'About this course') + '</h2><div class="rich" dir="auto">' + IS.clean(c.about) + '</div></section>' : '') +
       ((c.reqs || []).length ? '<section class="course-overview-item"><h2>' + IS.T('المتطلبات', 'Requirements') + '</h2><ul class="learn dot">' + c.reqs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' : '');
     var schedule = courseInfo(c, liveLink);
     h += '<div class="pane" data-p="about">' + (promo ? '<section class="box"><h2>' + IS.T('معاينة الكورس', 'Course preview') + '</h2>' + postPreview({ preview_video: promo }) + '</section>' : '') +
       schedule + (overview ? '<div class="box course-overview">' + overview + '</div>' : '') +
       (!promo && !schedule && !overview ? IS.empty('layers', A('لم تُضف تفاصيل بعد', 'No course details yet')) : '') + '</div>';
     h += '<div class="pane" data-p="cur" hidden>' + curriculum(c, secs, P, null, act) + '</div>';
-    h += '<div class="pane" data-p="lec" hidden><section class="box lecbox">' + IS.av(l, 'lg') + '<div><h2><a href="#lecturer/' + l.id + '">' + esc(l.name || '') + '</a></h2><p class="mut">' + esc(l.title || '') + '</p><div class="rich">' + IS.clean(l.bio || '') + '</div><a class="btn ghost sm" href="#lecturer/' + l.id + '">' + esc(A('عرض الملف الكامل', 'Full profile')) + '</a></div></section></div>';
+    h += '<div class="pane" data-p="lec" hidden><section class="box lecbox">' + IS.av(l, 'lg') + '<div><h2><a href="#lecturer/' + l.id + '">' + esc(l.name || '') + '</a></h2><p class="mut">' + esc(l.title || '') + '</p><div class="rich" dir="auto">' + IS.clean(l.bio || '') + '</div><a class="btn ghost sm" href="#lecturer/' + l.id + '">' + esc(A('عرض الملف الكامل', 'Full profile')) + '</a></div></section></div>';
     var canRev = e && e.status === 'active' && !rv.some(function (x) { return x.user_id === uid(); });
     h += '<div class="pane" data-p="rev" hidden>' + (canRev ? '<form class="box form" data-form="review"><input type="hidden" name="course" value="' + id + '"><h2>' + IS.T('قيّم الكورس', 'Rate this course') + '</h2><div class="rate">' + [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" name="stars" id="st' + n + '" value="' + n + '" required><label for="st' + n + '" aria-label="' + n + '">' + ic('star') + '</label>'; }).join('') + '</div>' +
       '<textarea name="body" rows="3" placeholder="' + esc(A('اكتب رأيك بإيجاز (اختياري)', 'A short comment (optional)')) + '"></textarea><button class="btn pri">' + esc(A('إرسال التقييم', 'Submit review')) + '</button></form>' : '') +
@@ -812,14 +812,14 @@
     else if (x.kind === 'video') h += '<div class="player" id="player" aria-label="' + esc(A('فيديو الدرس', 'Lesson video')) +
       '"><div class="loading"><span class="spin"></span></div></div>';
     else if (x.kind === 'audio') h += '<div class="aplayer-wrap" id="player" aria-label="' + esc(A('التسجيل الصوتي للدرس', 'Lesson recording')) +
-      '"><div class="loading"><span class="spin"></span></div></div>' + (x.body ? '<article class="box lesson-reading"><div class="rich">' + IS.clean(x.body) + '</div></article>' : '');
+      '"><div class="loading"><span class="spin"></span></div></div>' + (x.body ? '<article class="box lesson-reading"><div class="rich" dir="auto">' + IS.clean(x.body) + '</div></article>' : '');
     else if (x.kind === 'quiz') h += '<section class="box quiz" id="quiz" aria-label="' + esc(A('أسئلة الاختبار', 'Quiz questions')) + '">' +
       (x.quiz || []).map(function (q, k) { return '<fieldset class="qq" data-a="' + q.a + '"><legend>' + N(k + 1) + '. ' + esc(q.q) +
         '</legend>' + (q.o || []).map(function (o, j) { return '<label class="qo"><input type="radio" name="q' + k + '" value="' + j +
           '"><span>' + esc(o) + '</span></label>'; }).join('') + (q.e ? '<p class="qe" hidden>' + ic('info') + esc(q.e) + '</p>' : '') +
         '</fieldset>'; }).join('') + '<div class="row"><button class="btn pri" data-act="quizcheck" data-l="' + esc(x.id) + '" data-c="' +
       esc(cid) + '">' + esc(A('تحقق من الإجابات', 'Check answers')) + '</button><span id="qscore" class="qs" aria-live="polite"></span></div></section>';
-    else h += '<article class="box lesson-reading"><div class="rich">' + IS.clean(x.body || '') + '</div></article>';
+    else h += '<article class="box lesson-reading"><div class="rich" dir="auto">' + IS.clean(x.body || '') + '</div></article>';
 
     var download = canStudy && !IS.extEmbed(x.video_id) ? IS.dlBtn('lesson', x.id, ' data-c="' + esc(cid) + '" data-v="' + esc(x.kind || 'video') + '"', true) : '';
     var mark = active ? '<button class="btn sm ' + (done ? 'ok' : 'pri') + '" data-act="done" data-l="' + esc(x.id) + '" data-c="' +
@@ -863,7 +863,7 @@
       esc(A('عن الكورس', 'About the course')) + '</h2><a class="link" href="' + courseUrl + '"><bdi>' + esc(c.title) + '</bdi></a>' +
       (lecturer ? '<a class="who" href="#lecturer/' + esc(lecturer.id) + '">' + IS.av(lecturer, 'sm') + '<span><b><bdi>' +
         esc(lecturer.name || '') + '</bdi></b><small><bdi>' + esc(lecturer.title || '') + '</bdi></small></span></a>' : '') +
-      (c.about ? '<div class="rich">' + IS.clean(c.about) + '</div>' : '') + '</section></div></section>';
+      (c.about ? '<div class="rich" dir="auto">' + IS.clean(c.about) + '</div>' : '') + '</section></div></section>';
 
     IS.after = function (main) {
       if (resume && location.hash === '#lesson/' + cid + '/resume') {
@@ -1058,12 +1058,12 @@
     return h + (ls.length ? '<div class="grid g4">' + ls.map(function (l) { return lecCard(l, cs.filter(function (c) { return c.lecturer_id === l.id; }).length); }).join('') + joinCard() + '</div>' :
       IS.empty('users', A('لا يوجد محاضرون في هذا القسم بعد', 'No lecturers in this section yet'),
         A('تظهر هنا ملفات المحاضرين المعتمدين في هذا التخصص.', 'Approved lecturers teaching in this speciality appear here.'),
-        '<a class="btn pri" href="#' + (IS.LEC ? 'studio' : 'studio-apply') + '">' + ic('studio') + esc(IS.LEC ? A('افتح الاستوديو', 'Open the studio') : A('انضم كمحاضر', 'Teach on Ishrah Li')) + '</a>'));
+        '<a class="btn pri" href="#' + (IS.LEC ? 'studio' : 'studio-apply') + '">' + ic('studio') + esc(IS.LEC ? A('افتح الاستوديو', 'Open the studio') : A('انضم كمحاضر', 'Teach on SMRA')) + '</a>'));
   });
-  function joinCard() { if (IS.LEC) return '<article class="lcard join"><span class="av lg"><b>' + ic('studio') + '</b></span><h3>' + esc(A('استوديو المحاضر', 'Lecturer studio')) + '</h3><p>' + esc(A('أنشئ كورساتك وتابع طلابك بسهولة.', 'You are a lecturer on Ishrah Li: create your courses and follow your students.')) + '</p><div class="row"><a class="btn sm gold" href="#studio">' + ic('studio') + esc(A('افتح الاستوديو', 'Open the studio')) + '</a></div></article>';
+  function joinCard() { if (IS.LEC) return '<article class="lcard join"><span class="av lg"><b>' + ic('studio') + '</b></span><h3>' + esc(A('استوديو المحاضر', 'Lecturer studio')) + '</h3><p>' + esc(A('أنشئ كورساتك وتابع طلابك بسهولة.', 'Create your courses and follow your students easily.')) + '</p><div class="row"><a class="btn sm gold" href="#studio">' + ic('studio') + esc(A('افتح الاستوديو', 'Open the studio')) + '</a></div></article>';
     /* owner's Lecturers picture (20 Nov 2026): a lecturer sees «استوديو المحاضر · افتح الاستوديو», everyone else «انضم كمحاضر · قدّم طلبك» */
     var L0 = !!IS.LEC;
-    return '<article class="lcard join" style="--jimg:url(' + IS.U('img/collection/studio.webp') + ')"><span class="av lg"><b>' + ic(L0 ? 'studio' : 'plus') + '</b></span><h3>' + esc(L0 ? A('استوديو المحاضر', 'Lecturer studio') : A('انضم كمحاضر', 'Teach on Ishrah Li')) + '</h3><p>' +
+    return '<article class="lcard join" style="--jimg:url(' + IS.U('img/collection/studio.webp') + ')"><span class="av lg"><b>' + ic(L0 ? 'studio' : 'plus') + '</b></span><h3>' + esc(L0 ? A('استوديو المحاضر', 'Lecturer studio') : A('انضم كمحاضر', 'Teach on SMRA')) + '</h3><p>' +
       esc(L0 ? A('أنشئ كورساتك وتابع طلابك بسهولة.', 'Create your courses and follow your students with ease.') : A('قدّم كورساتك وصمّم صفحتك واربح من كل طالب.', 'Teach your courses, design your page and earn from every student.')) +
       '</p><div class="row"><a class="btn sm jbtn" href="#' + (L0 ? 'studio' : 'studio-apply') + '">' + ic(L0 ? 'video' : 'send') + esc(L0 ? A('افتح الاستوديو', 'Open the studio') : A('قدّم طلبك', 'Apply')) + '</a></div></article>'; }
   IS.page('lecturer', async function (id) {
@@ -1089,7 +1089,7 @@
     var h = '<nav class="crumb"><a href="#lecturers">' + esc(A('المحاضرون', 'Lecturers')) + '</a>' + ic('chev', 'fl') + '<span>' + esc(l.name) + '</span></nav>' +
       '<section class="lhero" style="--cc:' + esc(l.color || 'var(--pri)') + (l.cover ? ';--ci:url(' + IS.U(l.cover) + ')' : '') + '">' + IS.av(l, 'xl', id) + '<div class="lht"><h1 tabindex="-1">' + IS.lecName(l.name) + ' ' + ic('checkc', 'verified') + '</h1>' + IS.lecStars(id, courses) + '<p>' + esc(l.title || '') + '</p>' + IS.seen(id) +
       (l.specialty ? '<p class="mut2">' + esc(l.specialty) + '</p>' : '') + '<div class="tags lt">' + (l.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div><div class="row">' + (!(me() && me().id === id) ? '<a class="btn sm gold" href="#course-requests/new/' + esc(id) + '">' + ic('mail') + esc(A('اطلب كورسًا أو محاضرة', 'Request a course or lecture')) + '</a>' : '') + IS.favBtn('t:' + id) + '<button class="fav" data-act="share-link" data-h="lecturer/' + id + '" aria-label="share">' + ic('share') + '</button></div></section>';
-    h += '<div class="cols"><div class="main">' + (l.bio ? '<section class="box"><h2>' + ic('user') + IS.T('نبذة عن المحاضر', 'About the lecturer') + '</h2><div class="rich">' + IS.clean(l.bio) + '</div></section>' : '') +
+    h += '<div class="cols"><div class="main">' + (l.bio ? '<section class="box"><h2>' + ic('user') + IS.T('نبذة عن المحاضر', 'About the lecturer') + '</h2><div class="rich" dir="auto">' + IS.clean(l.bio) + '</div></section>' : '') +
       ((l.quals || []).length ? '<section class="box"><h2>' + ic('cert') + IS.T('المؤهلات والخبرة', 'Qualifications and experience') + '</h2><ul class="learn">' + l.quals.map(function (q) { return '<li>' + ic('checkc') + esc(q) + '</li>'; }).join('') + '</ul></section>' : '') +
       '<section class="sec"><header class="sh"><h2>' + ic('layers') + IS.T('الكورسات', 'Courses') + ' (' + N(cs.length) + ')</h2></header>' + (cs.length ? '<div class="grid g3">' + cs.map(function (c) { return IS.courseCard(c, L, r[1]); }).join('') + '</div>' : '<p class="mut">' + esc(A('لا توجد كورسات منشورة بعد.', 'No published courses yet.')) + '</p>') + '</section>' +
       (ev.length ? '<section class="sec"><header class="sh"><h2>' + ic('cal') + IS.T('الفعاليات', 'Events') + '</h2></header><div class="box">' + ev.map(evRow).join('') + '</div></section>' : '') + '</div>' +
@@ -1120,7 +1120,7 @@
       '<section class="box buy event-registration">' +
       (mine ? '<p class="note ok">' + ic('checkc') + esc(A('أنت مسجّل في هذه الفعالية', 'You are registered')) + '</p>' + (e.link && live ? '<a class="btn pri" target="_blank" rel="noopener" href="' + esc(e.link) + '">' + ic('live') + esc(A('انضم الآن', 'Join now')) + '</a>' : '<p class="mut">' + esc(A('يظهر رابط الانضمام هنا قبل البدء بربع ساعة.', 'The joining link shows here 15 minutes before the start.')) + '</p>') +
         '<button class="btn ghost" data-act="unreg" data-id="' + id + '">' + esc(A('إلغاء التسجيل', 'Cancel registration')) + '</button>' : '<button class="btn pri" data-act="reg" data-id="' + id + '">' + ic('cal') + esc(A('سجّل في الفعالية', 'Register')) + '</button>') + '</section>' +
-      (e.about ? '<section class="box"><h2>' + IS.T('عن الفعالية', 'About the event') + '</h2><div class="rich">' + IS.clean(e.about) + '</div></section>' : '') +
+      (e.about ? '<section class="box"><h2>' + IS.T('عن الفعالية', 'About the event') + '</h2><div class="rich" dir="auto">' + IS.clean(e.about) + '</div></section>' : '') +
       '<section class="box feedback-detail">' + IS.feedVoteBar('event', e, true) + '</section>';
   });
   async function eventCount(id) {
@@ -1700,7 +1700,7 @@
   IS.page('cert', async function (cid) {
     var c = await DB.one('courses', cid); if (!c) return null; if (!IS.inStudySpace(c)) return IS.outsideStudySpace(c); var P = await IS.myProgress(cid), n = Object.keys(P).length;
     if (c.cert === false) return IS.empty('cert', A('لا توجد شهادة لهذا الكورس', 'This course has no certificate'), A('اختار المحاضر ألا تُمنح شهادة إتمام لهذا الكورس.', 'The lecturer chose not to give a certificate for this course.'), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('العودة للكورس', 'Back to the course')) + '</a>');
-    if (!c.n_lessons || n < c.n_lessons) return IS.empty('lock', A('لم يكتمل الكورس بعد', 'The course is not complete yet'), N(n) + ' / ' + N(c.n_lessons || 0), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('تابع الكورس', 'Continue')) + '</a>');
+    if (!c.n_lessons || n < c.n_lessons) return IS.empty('lock', A('لم يكتمل الكورس بعد', 'The course is not complete yet'), n + ' / ' + (c.n_lessons || 0), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('تابع الكورس', 'Continue')) + '</a>');
     var l = await DB.one('lecturers', c.lecturer_id) || {}, dt = Object.keys(P).map(function (k) { return P[k].done_at; }).sort().pop();
     var code = (cid.slice(0, 4) + uid().slice(0, 4)).toUpperCase();
     return '<div class="certp"><div class="cert"><img src="' + IS.logo() + '" alt="" class="cl"><small class="cb">' + esc(IS.brandName()) + '</small><h1 tabindex="-1">' + IS.T('شهادة إتمام', 'Certificate of Completion') + '</h1><p>' + esc(A('تشهد منصة أكاديمية السودان للمراجعة بأن', 'Sudan Master Review Academy certifies that')) + '</p><h2>' + esc(me().name) + '</h2>' +

@@ -91,7 +91,7 @@
   }
   function date(value) {
     if (!value) return A('يُتفق عليه لاحقًا', 'To be agreed');
-    return new Intl.DateTimeFormat(IS.lang === 'ar' ? 'ar' : 'en-GB', {
+    return new Intl.DateTimeFormat(IS.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Khartoum'
     }).format(new Date(value)) + ' · ' + A('بتوقيت السودان', 'Sudan time');
   }
@@ -364,7 +364,7 @@
      facts (joined · price · date); in Control the decision buttons sit on the card */
   function requestCard(row, prefix) {
     var price = row.budget_min != null && Number(row.budget_min) === Number(row.budget_max) ? IS.priceTag({ price: row.budget_min }) : '';
-    var when = row.proposed_at ? new Intl.DateTimeFormat(IS.lang === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Khartoum' }).format(new Date(row.proposed_at)) : '';
+    var when = row.proposed_at ? new Intl.DateTimeFormat(IS.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Khartoum' }).format(new Date(row.proposed_at)) : '';
     var decide = prefix === 'control-course-request' && row.status === 'pending' && IS.can('review', 'approve');
     return '<article class="box cr-card cr2" data-go="' + esc(href(row, prefix)) + '">' +
       (row.cover ? '<span class="cr2-cover">' + IS.poster(row.cover) + '<span class="cr2-st">' + status(row) + '</span></span>' : '') +

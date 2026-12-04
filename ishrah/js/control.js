@@ -929,7 +929,7 @@
     return '<div class="rp-bars">' + rows.slice().reverse().map(function (r) {
       return '<div class="rp-bar' + (r[1] ? '' : ' z') + '"><span class="rp-m">' + esc(r[0]) + '</span><span class="rp-t"><i style="width:' + (r[1] ? Math.max(3, r[1] / max * 100) : 0) + '%"></i></span><b>' + (fmt ? fmt(r[1]) : N(r[1])) + '</b></div>'; }).join('') + '</div>';
   }
-  function mlabel(k) { try { return new Date(k + '-15T12:00:00').toLocaleDateString(IS.lang === 'ar' ? 'ar-SD' : 'en-GB', { month: 'long', year: 'numeric' }); } catch (e) { return k; } }
+  function mlabel(k) { try { return new Date(k + '-15T12:00:00').toLocaleDateString(IS.lang === 'ar' ? 'ar-SD-u-nu-latn' : 'en-GB', { month: 'long', year: 'numeric' }); } catch (e) { return k; } }
   IS.page('control-reports', async function (tab) {
     tab = tab || 'revenue'; var r = await Promise.all([DB.q('enrollments'), DB.q('courses'), DB.q('profiles'), DB.q('progress'), DB.q('events'), DB.q('event_regs'), IS.lecMap()]);
     var en = r[0], cs = r[1], us = r[2], pr = r[3], ev = r[4], rg = r[5], L = r[6], ms = months(12), act = en.filter(function (e) { return e.status === 'active'; });

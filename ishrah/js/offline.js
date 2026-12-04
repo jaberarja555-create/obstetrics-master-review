@@ -304,10 +304,10 @@
     var info = await readInfo(it), h = '<nav class="crumb"><a href="#downloads">' + esc(A('تنزيلاتي', 'My downloads')) + '</a>' + ic('chev', 'fl') + '<span>' + esc(it.title) + '</span></nav>';
     var head = '<header class="dlvh"><span class="chip">' + ic('download') + esc(A('دون إنترنت', 'Offline')) + '</span><h1 tabindex="-1">' + esc(it.title) + '</h1><p class="mut">' + esc(it.sub || '') + '</p></header>';
     if (it.kind === 'lesson' && info.kind === 'video') h += head + '<div class="player" id="dlview"><div class="loading"><span class="spin"></span></div></div>';
-    else if (it.kind === 'lesson' && info.kind === 'audio') h += head + '<div class="aplayer-wrap" id="dlview"><div class="loading"><span class="spin"></span></div></div>' + (info.body ? '<article class="box lesson-reading"><div class="rich">' + IS.clean(info.body) + '</div></article>' : '');
+    else if (it.kind === 'lesson' && info.kind === 'audio') h += head + '<div class="aplayer-wrap" id="dlview"><div class="loading"><span class="spin"></span></div></div>' + (info.body ? '<article class="box lesson-reading"><div class="rich" dir="auto">' + IS.clean(info.body) + '</div></article>' : '');
     else if (it.kind === 'lesson' && info.kind === 'quiz') h += '<div class="box quiz" id="quiz">' + head + (info.quiz || []).map(function (q, k) { return '<fieldset class="qq" data-a="' + q.a + '"><legend>' + N(k + 1) + '. ' + esc(q.q) + '</legend>' + (q.o || []).map(function (o, j) { return '<label class="qo"><input type="radio" name="q' + k + '" value="' + j + '"><span>' + esc(o) + '</span></label>'; }).join('') + (q.e ? '<p class="qe" hidden>' + ic('info') + esc(q.e) + '</p>' : '') + '</fieldset>'; }).join('') +
       '<div class="row"><button class="btn pri" data-act="dlquiz">' + esc(A('تحقق من الإجابات', 'Check answers')) + '</button><span id="qscore" class="qs"></span></div></div>';
-    else if (it.kind === 'lesson') h += '<article class="box article">' + head + '<div class="rich">' + IS.clean(info.body || '') + '</div></article>';
+    else if (it.kind === 'lesson') h += '<article class="box article">' + head + '<div class="rich" dir="auto">' + IS.clean(info.body || '') + '</div></article>';
     else h += '<section class="box">' + head + (info.about ? '<p>' + esc(info.about) + '</p>' : '') + '<div class="viewer" id="dlview" oncontextmenu="return false"><div class="loading"><span class="spin"></span></div></div></section>';
     IS.after = async function () {
       var v = $('#dlview'); if (!v) return; if (URLNOW) { URL.revokeObjectURL(URLNOW); URLNOW = null; }

@@ -31,7 +31,7 @@
     if (d < 86400) return A(ar(hr, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'), hr + ' h ago'); if (d < 86400 * 30) return A(ar(dy, 'يوم', 'يومين', 'أيام', 'يومًا'), dy === 1 ? '1 day ago' : dy + ' days ago');
     return IS.date(ts);
   };
-  IS.date = function (ts, o) { try { return new Date(ts).toLocaleDateString(IS.lang === 'en' ? 'en-GB' : 'ar-SD', o || { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+  IS.date = function (ts, o) { try { return new Date(ts).toLocaleDateString(IS.lang === 'en' ? 'en-GB' : 'ar-SD-u-nu-latn', o || { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
   IS.norm = function (s) { return String(s || '').toLowerCase().replace(/[ً-ٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
 
   /* ---------- icons ---------- */
@@ -356,7 +356,10 @@
     (function walk(n) { Array.prototype.slice.call(n.childNodes).forEach(function (c) {
       if (c.nodeType === 1) { var t = c.tagName.toLowerCase();
         if (['b', 'strong', 'i', 'em', 'u', 'p', 'br', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote', 'mark', 'span', 'div'].indexOf(t) < 0) { c.replaceWith(document.createTextNode(c.textContent)); return; }
-        Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); }); walk(c); }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
+        /* each paragraph, list and heading takes the direction of its own words, so an English lesson reads left to right inside the Arabic app */
+        if (['p', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote', 'div'].indexOf(t) >= 0) c.setAttribute('dir', 'auto');
+        walk(c); }
       else if (c.nodeType !== 3) c.remove(); }); })(d);
     return d.innerHTML;
   };

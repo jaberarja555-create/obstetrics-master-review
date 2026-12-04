@@ -540,3 +540,11 @@ body.hmpage #ph .pbar{margin:0 0 calc(6*var(--u)*var(--hk))}
 .qpanel>.qcard{margin-bottom:0}
 body.running{padding-bottom:0!important}
 body.running #hb{display:none}
+
+/* computer: the menu is a column on the left again (the newer phone-bar rules above had turned it into a squeezed row; scan, 3 Dec 2026) */
+@media(min-width:1024px){
+  .bn,body.hmpage .bn{display:flex;flex-direction:column;top:0;bottom:0;left:0;right:auto;width:248px;max-width:none;margin:0;border-radius:0;gap:4px;padding:18px 14px;background:linear-gradient(180deg,var(--p2),var(--p));box-shadow:4px 0 24px rgba(10,30,60,.18);overflow-y:auto}
+  .bn button,body.hmpage .bn button{flex-direction:row;justify-content:flex-start;height:auto;margin:0;gap:12px;padding:11px 14px;border-radius:13px;color:rgba(255,255,255,.85);font-size:14px;font-weight:600;line-height:1.2}
+  .bn button .ic{width:22px;height:22px}
+  .bn button.on{background:#fff;color:var(--p);box-shadow:none;font-weight:700}
+}

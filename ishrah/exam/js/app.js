@@ -41,7 +41,7 @@
     SUBN = {}; (E.subjects || []).forEach(function (s) { SUBN[s[0]] = s[1]; });
   }
   setData(E);
-  function money(n) { try { return (+n).toLocaleString(AR() ? 'ar-EG' : 'en') + (AR() ? ' ج.س' : ' SDG'); } catch (e) { return n + (AR() ? ' ج.س' : ' SDG'); } }
+  function money(n) { try { return (+n).toLocaleString(AR() ? 'ar-EG-u-nu-latn' : 'en') + (AR() ? ' ج.س' : ' SDG'); } catch (e) { return n + (AR() ? ' ج.س' : ' SDG'); } }
   var SICO = { MED: 'book', SURG: 'flask', PAED: 'user', OBG: 'user', COMM: 'chart', OTHER: 'layers' };
 
   /* ---- answered history / marks ---- */
@@ -75,7 +75,7 @@
     }).join('');
     $('#ph').innerHTML = back ? '<div class="pbar"><button class="sqb sm" data-act="back">' + ic('back') + '</button><div class="pbar-t"><h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></div>' : '';
     document.body.classList.remove('running');
-    document.title = title + ' · SMRA Permanent Exam';
+    document.title = (!title || title === 'SMRA Permanent Exam') ? 'SMRA Permanent Exam' : title + ' · SMRA Permanent Exam';
   }
 
   function ring(pct, size) {
@@ -115,7 +115,7 @@
       '<p>' + A('أسئلة الدورات والشيتات السابقة<br>مع الشرح.', 'Practice questions from past<br>papers and sheets with explanations.') + '</p></div>' +
       /* two small circles (owner, 28 Nov 2026): % of answers right, and how many questions answered (the circle fills over the whole bank) */
       '<div class="hrings">' + miniRing(pc, pc + '%', A('صحيح', 'Correct')) +
-        miniRing(ntotal() ? Math.max(st.answered ? 2 : 0, Math.round(100 * st.answered / ntotal())) : 0, st.answered.toLocaleString(AR() ? 'ar-EG' : 'en'), A('سؤال مُجاب', 'Answered')) + '</div>' + heroArt() + '</section></div><div class="hgp">';
+        miniRing(ntotal() ? Math.max(st.answered ? 2 : 0, Math.round(100 * st.answered / ntotal())) : 0, st.answered.toLocaleString(AR() ? 'ar-EG-u-nu-latn' : 'en'), A('سؤال مُجاب', 'Answered')) + '</div>' + heroArt() + '</section></div><div class="hgp">';
     h += '<button class="mock" data-act="mock"><span class="mock-play"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4a1.1 1.1 0 0 0 1.7.93l11-7.2a1.1 1.1 0 0 0 0-1.86l-11-7.2A1.1 1.1 0 0 0 8 4.8z" fill="#fff"/></svg></span><i class="mock-div"></i>' +
       '<span class="mock-t"><b>' + A('امتحان تجريبي', 'Mock Exam') + '</b><small>' + A('200 سؤال عشوائي \u2022 بوقت محدد', '200 random questions \u2022 timed') + '</small></span>' + ic('fwd', 'mock-ch') + '</button>';
     h += '</div><div class="hgp"><h2 class="st hst">' + A('ابدأ المذاكرة', 'Start Practising') + '</h2><div class="qt hq">' +
@@ -132,7 +132,7 @@
     /* owner, 28 Nov 2026: «why down there is empty space» — Home goes on with practice by level and the newest papers */
     var cnt = { 1: 0, 2: 0, 3: 0 }; E.questions.forEach(function (q) { if (!q.b) cnt[level(q)]++; });
     h += '</div><div class="hgp"><h2 class="st hst">' + A('تدرّب حسب المستوى', 'Practise by Level') + '</h2><div class="lvrow">' + [1, 2, 3].map(function (l) {
-      return '<button class="lvt lv' + l + '" data-act="lvstart" data-lv="' + l + '"' + (cnt[l] ? '' : ' disabled') + '><span class="lvt-d">' + ic('bars') + '</span><span class="lvt-t"><b>' + A(LVN[l][0], LVN[l][1]) + '</b><small>' + cnt[l].toLocaleString(AR() ? 'ar-EG' : 'en') + ' ' + A('سؤال', 'questions') + '</small></span></button>';
+      return '<button class="lvt lv' + l + '" data-act="lvstart" data-lv="' + l + '"' + (cnt[l] ? '' : ' disabled') + '><span class="lvt-d">' + ic('bars') + '</span><span class="lvt-t"><b>' + A(LVN[l][0], LVN[l][1]) + '</b><small>' + cnt[l].toLocaleString(AR() ? 'ar-EG-u-nu-latn' : 'en') + ' ' + A('سؤال', 'questions') + '</small></span></button>';
     }).join('') + '</div></div>';
     var s = seen(), latest = (E.exams || []).filter(function (x) { return x.group === 'Past papers' && /^perm/i.test(x.id); }).slice(-3).reverse();
     if (latest.length) h += '<div class="hgp"><h2 class="st hst">' + A('أحدث الامتحانات', 'Latest Papers') + '</h2><section class="card list hpl">' + latest.map(function (x) {
@@ -405,7 +405,7 @@
      to a row, and one card switching between Weak areas and Previous tests (top 3 each, `ex-prtab`); fitted to the phone like Home. */
   function progress() {
     head('Progress', A('تقييم أدائك', 'Your performance'), true);
-    var s = seen(), st = stats(), streak = get('streak', { n: 0 }), N = function (x) { return (+x || 0).toLocaleString(AR() ? 'ar-EG' : 'en'); };
+    var s = seen(), st = stats(), streak = get('streak', { n: 0 }), N = function (x) { return (+x || 0).toLocaleString(AR() ? 'ar-EG-u-nu-latn' : 'en'); };
     var h = '<div class="fitw prw"><div class="hgp"><section class="prs">' + miniRing(st.pct, st.pct + '%', A('الدقة', 'Accuracy')) +
       '<div class="prs-g">' + [[N(st.answered), A('مُجاب', 'Answered'), ''], [N(st.correct), A('صحيح', 'Correct'), 'ok'], [N(st.answered - st.correct), A('خطأ', 'Wrong'), 'bad'], [N(streak.n), A('يوم متتالٍ', 'Day streak'), '']].map(function (x) {
         return '<span class="prs-t ' + x[2] + '"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>'; }).join('') + '</div>' +
@@ -421,7 +421,7 @@
     /* a subject is weak once 3 or more of its questions are answered and under 60 % of them are right; a tap practises that subject */
     var body = tab === 'tests' ? (tests.length ? tests.slice(0, 3).map(function (t) {
         var name = t.kind === 'mock' ? A('امتحان تجريبي', 'Mock exam') : t.kind === 'exam' ? shortTitle((EXM[t.id] || {}).title || '', '') : t.kind === 'subject' ? SUBN[t.id] : t.kind === 'all' ? A('كل الأسئلة', 'All questions') : t.kind;
-        return '<div class="prr"><span class="ext-i">' + ic('chart') + '</span><span class="prr-t"><b dir="auto">' + esc(name || t.kind) + '</b><small>' + new Date(t.t).toLocaleDateString(A('ar-EG', 'en-GB'), { day: 'numeric', month: 'short' }) + ' · ' + t.ans + '/' + t.n + '</small></span><span class="prr-p ' + (t.pct >= 60 ? 'ok' : 'bad') + '">' + t.pct + '%</span></div>';
+        return '<div class="prr"><span class="ext-i">' + ic('chart') + '</span><span class="prr-t"><b dir="auto">' + esc(name || t.kind) + '</b><small>' + new Date(t.t).toLocaleDateString(A('ar-EG-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'short' }) + ' · ' + t.ans + '/' + t.n + '</small></span><span class="prr-p ' + (t.pct >= 60 ? 'ok' : 'bad') + '">' + t.pct + '%</span></div>';
       }).join('') : '<p class="prx">' + A('لم تُنهِ أي اختبار بعد.', 'You have not finished a test yet.') + '</p>')
       : (weak.length ? weak.slice(0, 3).map(function (w) {
         return '<button class="prr" data-act="start" data-k="subject" data-i="' + esc(w.id) + '"><span class="ext-i wk">' + ic('target') + '</span><span class="prr-t"><b>' + esc(w.n) + '</b><small>' + A(w.p + '% صحيح من ' + w.a + ' · اضغط للتدرّب', w.p + '% correct of ' + w.a + ' · tap to practise') + '</small></span>' + ic('chv') + '</button>';
@@ -435,7 +435,7 @@
   /* More on one screen (owner, 28 Nov 2026): six study tiles two to a row (they take the spare height) and a compact account card */
   function more() {
     head('More', A('كل ما في التطبيق', 'Everything in the app'), true);
-    var st = stats(), N = function (x) { return (+x || 0).toLocaleString(AR() ? 'ar-EG' : 'en'); };
+    var st = stats(), N = function (x) { return (+x || 0).toLocaleString(AR() ? 'ar-EG-u-nu-latn' : 'en'); };
     var tiles = [['data-act="mock"', 'play', A('امتحان تجريبي', 'Mock exam'), A('200 سؤال بوقت', '200 timed')],
       ['data-go="exams"', 'list', A('كل الامتحانات', 'All exams'), N((E.exams || []).length) + ' ' + A('امتحان', 'papers')],
       ['data-go="subjects"', 'layers', A('المواد', 'Subjects'), N(nsub()) + ' ' + A('مواد', 'subjects')],
@@ -554,7 +554,7 @@
   function subBanner() {
     return '<div class="prev-card"><img class="prev-img" src="img/steth.webp" alt="" width="96" height="87" decoding="async">' +
       '<div class="prev-h"><span class="prev-crown"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M2.6 7.6 7.6 11.4 12 4.6l4.4 6.8 5-3.8-1.9 9.6H4.5z"/><rect x="4.6" y="18.6" width="14.8" height="2.4" rx="1.1"/></svg></span><b>' + A('النسخة التجريبية المجانية', 'Free Preview') + '</b></div>' +
-      '<p>' + A('جرّب ' + E.questions.length + ' سؤالًا. اشترك لفتح ' + ntotal().toLocaleString('ar-EG') + ' سؤالًا مع الشرح والامتحان التجريبي وتقييم التقدم.',
+      '<p>' + A('جرّب ' + E.questions.length + ' سؤالًا. اشترك لفتح ' + ntotal().toLocaleString('ar-EG-u-nu-latn') + ' سؤالًا مع الشرح والامتحان التجريبي وتقييم التقدم.',
         'Try ' + E.questions.length + ' questions. Subscribe to unlock ' + ntotal().toLocaleString('en') + ' questions, explanations, mock exam and progress.') + '</p>' +
       (PRICE ? '<p class="sb-from"><b>' + A('الاشتراك من ' + money(PRICE) + ' شهريًا', 'Plans from ' + money(PRICE) + ' a month') + '</b> · ' + A('3 أشهر · سنة · مدى الحياة', '3 months · 1 year · lifetime') + '</p>' : '') +
       (PENDING ? '<span class="sb-pend">' + ic('timer') + A('إيصالك قيد المراجعة…', 'Your receipt is under review…') + '</span>'
@@ -597,7 +597,7 @@
   }
   function ago(at) {
     var m = Math.max(1, Math.round((Date.now() - new Date(at)) / 60000));
-    return m < 60 ? A('قبل ' + m + ' د', m + ' min ago') : m < 1440 ? A('قبل ' + Math.round(m / 60) + ' س', Math.round(m / 60) + ' h ago') : new Date(at).toLocaleDateString(A('ar-EG', 'en-GB'), { day: 'numeric', month: 'short' });
+    return m < 60 ? A('قبل ' + m + ' د', m + ' min ago') : m < 1440 ? A('قبل ' + Math.round(m / 60) + ' س', Math.round(m / 60) + ' h ago') : new Date(at).toLocaleDateString(A('ar-EG-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'short' });
   }
   function notesSheet() {
     var s = seenAt(), list = NOTES || [];
@@ -616,7 +616,7 @@
         '<button class="btn pri wide" data-act="signin">' + A('تسجيل الدخول', 'Sign in') + '</button></div>' + menuRows());
       return;
     }
-    var until = SUB.expires ? new Date(SUB.expires).toLocaleDateString(A('ar-EG', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    var until = SUB.expires ? new Date(SUB.expires).toLocaleDateString(A('ar-EG-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     var subTxt = !LOCKED ? (until ? A('مشترك حتى ' + until, 'Subscribed until ' + until) : A('مشترك', 'Subscribed')) : PENDING ? A('إيصالك قيد المراجعة', 'Receipt under review') : A('غير مشترك', 'Not subscribed');
     sheet('<form class="pf" data-form="pf"><div class="pf-top"><label class="av big pf-av">' + avatar() + '<span class="pf-cam">' + ic('cam') + '</span><input type="file" accept="image/*" id="pfPhoto" hidden></label>' +
       '<h2 dir="auto">' + esc(ME.name || '') + '</h2><span class="pf-sub ' + (!LOCKED ? 'ok' : '') + '">' + ic(!LOCKED ? 'checkc' : 'crown') + subTxt + '</span></div>' +
@@ -656,7 +656,7 @@
     if (SAVING) { SAVING = false; PHOTO = ''; toast(s.saved ? A('حُفظ ملفك', 'Your profile was saved') : s.err === 'phone' ? A('رقم الهاتف غير صحيح', 'The phone number is not valid') : A('تعذّر الحفظ. حاول مرة أخرى.', 'Could not save. Try again.')); if (s.saved) closeSheet(); }
     var asked = RECHK; RECHK = false; clearTimeout(RECHK_T);
     if (asked && !s.key && WHY[s.why]) toast(A(WHY[s.why][0], WHY[s.why][1]));
-    if (asked && s.key) { var until = s.expires ? new Date(s.expires).toLocaleDateString(A('ar-EG', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    if (asked && s.key) { var until = s.expires ? new Date(s.expires).toLocaleDateString(A('ar-EG-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' }) : '';
       toast(until ? A('اشتراكك مفعّل حتى ' + until, 'Your subscription is active until ' + until) : A('تم التحقق: اشتراكك مفعّل', 'Checked: your subscription is active')); }
     PRICE = s.price || PRICE; BANKAK = s.bankak || BANKAK; PENDING = !!s.pending;
     if (s.key) { unlock(s.key); return; }

@@ -26,11 +26,15 @@
   w.innerHTML = '<div class="sw-in"><span class="sw-ring r1"></span><span class="sw-ring r2"></span><img class="sw-logo" src="' + IS.U('img/mr/logo-smra.webp') + '" alt="Sudan Master Review Academy">' +
     '<h1 class="sw-t" dir="auto">' + who() + '</h1><p class="sw-s">' + esc(A('ابدأ رحلتك مع أكاديمية السودان للمراجعة الطبية', 'Start your journey with Sudan Master Review Academy')) + '</p>' +
     '<button type="button" class="sw-go">' + esc(A('ابدأ', 'Start')) + '</button></div>';
+  var shut = false;
   function close() {
+    if (shut) return; shut = true; document.removeEventListener('keydown', onKey);
     try { sessionStorage.setItem('ish-wel', '1'); } catch (e) {}
     snd(); w.classList.add('go'); setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1100);
   }
+  function onKey(e) { if (e.key === 'Escape') close(); }
   w.querySelector('.sw-go').addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
   document.body.appendChild(w);
   /* the name arrives once the account is read */
   var tries = 0, nt = setInterval(function () { tries++; var h = w.querySelector('.sw-t'); if (h && IS.ME) { h.innerHTML = who(); clearInterval(nt); } if (tries > 40) clearInterval(nt); }, 250);
