@@ -808,9 +808,8 @@
   IS.ACT['study-copy-text']=async function (b) {
     var message=active && active.rows.get(Number(b.dataset.id));
     if (!message || !message.body) return;
-    await navigator.clipboard.writeText(message.body);
     IS.closeSheet();
-    IS.toast(A('نُسخت الرسالة','Message copied'));
+    await IS.copyOrShow(message.body,A('نُسخت الرسالة','Message copied'),A('انسخ الرسالة','Copy the message'));
   };
   for (const action of ['react','vote','delete','pin']) {
     IS.ACT['study-'+action]=async function (b) {

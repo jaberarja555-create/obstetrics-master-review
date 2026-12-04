@@ -3178,3 +3178,15 @@ html body .bk-card.bk-card .bk-tx>.bk-chips.two span:last-child:nth-child(odd){g
 /* the action row shares its width among the buttons there are (a visitor has no Report button: no empty slot) */
 html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .feed-votes>.fv-acts{display:flex!important;gap:6px!important}
 html body :is(.bk-card.bk-card,.fcard.fcard:is(.bcard,.scard)) .feed-votes>.fv-acts>*{flex:1 1 0!important;width:auto!important}
+
+/* night mode: text that kept its day colour (dark on dark), and white text on a selected item whose background turns light at night
+   (second scan, 4 Dec 2026: course «what's included», lecturer and community counters, contact number, reports note, banner counts, selected
+   tabs and steps, news tag) */
+html[data-theme="dark"] body .mra .buy-includes .inc li{color:var(--pm70,#cfe3dd)}
+html[data-theme="dark"] body .lp-q small,html[data-theme="dark"] body .lp-m small{color:var(--pm162,#a9c4bd)}
+html[data-theme="dark"] body .mra[data-pg="community"] .spacebox .stx small{color:var(--pm162,#a9c4bd)!important}
+html[data-theme="dark"] body .lp-ct small{color:var(--pm70,#cfe3dd)}
+html[data-theme="dark"] body .rp-empty{background:rgba(255,255,255,.05);color:var(--pm162,#a9c4bd)}
+html[data-theme="dark"] body .mrx :is(.ob-extra,.ban-x) .bnums :is(span,b,small){color:var(--pm70,#cfe3dd)!important}
+html[data-theme="dark"] body :is(.tabs>button[aria-selected="true"],.tabs>a.on,.steps3 .on,.ntag){color:var(--pm249,#0b1a16)}
+html[data-theme="dark"] body .steps3 .on>span{background:var(--pm249,#0b1a16);color:#fff}

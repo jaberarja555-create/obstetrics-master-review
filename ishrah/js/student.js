@@ -664,7 +664,8 @@
   }
   IS.ACT.tab = function (b) { var bar = b.parentNode; bar.querySelectorAll('[data-act=tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
     IS.$$(':scope > .pane', bar.parentNode).forEach(function (p) { p.hidden = p.getAttribute('data-p') !== b.getAttribute('data-t'); }); };
-  IS.ACT["share-link"] = function (b) { var u = location.origin + location.pathname + '#' + b.getAttribute('data-h'); if (navigator.share) navigator.share({ title: 'SMRA', url: u }).catch(function () {}); else { try { navigator.clipboard.writeText(u); IS.toast(A('نُسخ الرابط', 'Link copied')); } catch (e) {} } };
+  IS.ACT["share-link"] = function (b) { var u = location.origin + location.pathname + '#' + b.getAttribute('data-h'); var copy = function () { IS.copyOrShow(u, A('نُسخ الرابط', 'Link copied'), A('انسخ الرابط', 'Copy the link')); };
+    if (navigator.share) navigator.share({ title: 'SMRA', url: u }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); }); else copy(); };
   IS.SUB.review = async function (d) {
     var c = await DB.one('courses', d.course); await DB.ins('reviews', { course_id: d.course, user_id: uid(), name: me().name, stars: +d.stars, body: d.body || '' });
     await IS.recount(d.course); IS.toast(A('شكرًا على تقييمك', 'Thank you for your review')); if (c) IS.notify(c.lecturer_id, A('تقييم جديد لكورسك', 'New review of your course'), c.title + ' · ' + d.stars + '★', '#course/' + c.id); IS.refresh();
@@ -742,7 +743,7 @@
       '<button class="btn pri wide">' + ic('send') + esc(A('أرسل الإيصال للمراجعة', 'Send receipt for review')) + '</button></form></li>' +
       '<li><b>' + esc(A('انتظر تأكيد الدفع', 'Wait for payment confirmation')) + '</b><p class="mut">' + esc(A('يصلك إشعار بعد مراجعة التحويل وتأكيد انضمامك.', 'You’ll receive a notification once the transfer is verified and your enrolment is confirmed.')) + '</p></li></ol>');
   };
-  IS.ACT.copy = function (b) { try { navigator.clipboard.writeText(b.getAttribute('data-c')); IS.toast(A('نُسخ', 'Copied')); } catch (e) {} };
+  IS.ACT.copy = function (b) { IS.copyOrShow(b.getAttribute('data-c'), A('نُسخ', 'Copied'), A('انسخ', 'Copy')); };
   IS.SUB.pay = async function (d, f) {
     if (!me()) return IS.ACT.login();
     if (!d.payer || !d.phone) return IS.toast(A('أدخل اسمك ورقم هاتفك.', 'Enter your name and phone number.'), true);

@@ -349,6 +349,18 @@
     return '<span class="pick"><select name="' + name + '" data-pick' + (req ? ' required' : '') + '><option value="">' + esc(A('اختر…', 'Choose…')) + '</option>' + opts.map(function (o) { return o.g ? '<optgroup label="' + esc(o.g) + '">' + o.o.map(one).join('') + '</optgroup>' : one(o); }).join('') +
       '<option value="__o"' + (other ? ' selected' : '') + '>' + esc(A('أخرى (اكتب)', 'Other (type it)')) + '</option></select><input name="' + name + '__o" class="pko"' + (other ? '' : ' hidden') + ' value="' + esc(other ? v : '') + '" placeholder="' + esc(ph || A('اكتب هنا', 'Type here')) + '"></span>'; };
   document.addEventListener('change', function (e) { var s = e.target.closest && e.target.closest('select[data-pick]'); if (!s) return; var i = s.parentNode.querySelector('.pko'); if (!i) return; i.hidden = s.value !== '__o'; i.required = s.value === '__o'; if (!i.hidden) i.focus(); });
+  /* copy text: the clipboard, else the older way; true when it worked. IS.copyOrShow says «copied» only when it really was, otherwise it shows
+     the text in a box so the student can copy it by hand (the clipboard can be refused inside a frame, on older phones or without https) */
+  IS.copyText = function (t) {
+    t = String(t == null ? '' : t);
+    function legacy() { try { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); var ok = document.execCommand('copy'); a.remove(); return !!ok; } catch (e) { return false; } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacy(); }); } catch (e) {}
+    return Promise.resolve(legacy());
+  };
+  IS.copyOrShow = function (t, done, label) {
+    return IS.copyText(t).then(function (ok) { if (ok) IS.toast(done || A('نُسخ', 'Copied')); else { try { window.prompt(label || A('انسخ النص', 'Copy the text'), t); } catch (e) {} } return ok; });
+  };
   IS.lines = function (s) { return String(s || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); };
   /* rich text: only these tags survive (lecturers write formatted text; students never get scripts) */
   IS.clean = function (html) {
@@ -484,7 +496,7 @@
     main.dataset.pageArea = IS.area;
     if (html && canSave && !failed && !offline && (name !== 'home' || !kept)) pageSave(copyKey, html);
     var savedScroll = quick ? window.scrollY : null;
-    main.innerHTML = '<div class="page">' + (html || IS.empty('search', A('غير موجود', 'Not found'), A('ربما حُذف أو لم يُنشر بعد.', 'It may have been removed or not published yet.'))) + '</div>';
+    main.innerHTML = '<div class="page' + (html ? '' : ' nf') + '">' + (html || IS.empty('search', A('غير موجود', 'Not found'), A('ربما حُذف أو لم يُنشر بعد.', 'It may have been removed or not published yet.'))) + '</div>';
     if (savedScroll !== null) window.scrollTo(0, savedScroll);
     else if (!IS.keepScroll) window.scrollTo(0, 0);
     IS.keepScroll = false;
