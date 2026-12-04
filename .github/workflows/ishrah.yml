@@ -1,5 +1,6 @@
 # اشرح لي (owner, 17 Nov 2026): the new learning platform in ishrah/ deploys to its OWN Cloudflare Pages project "ishrah".
-# The working branch ccr-38b3f943-ba1ode is published as the live site (https://ishrah.pages.dev, domain ishrahli.org);
+# The working branch ccr-38b3f943-ba1ode is published as the live site (https://ishrah.pages.dev, domain https://studentmasterreview.com;
+# the old domain ishrahli.org redirects there, 301, since 22 Nov 2026);
 # push to main → https://ishrah.pages.dev (add a custom domain in Cloudflare when ready). Any other branch → https://<branch>.ishrah.pages.dev (preview).
 # It does not touch the three books, Student Master Review or their database. Uses the same Cloudflare secrets as the other workflows.
 # The manual database job applies all numbered files. Recent migrations also run on the production
