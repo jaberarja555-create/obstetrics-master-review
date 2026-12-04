@@ -43,7 +43,7 @@ export async function onRequestGet({ request, env }) {
     const rows = await fetch(`${env.SUPABASE_URL}/rest/v1/push_subs?select=last_title,last_body,last_link&endpoint=eq.${encodeURIComponent(ep)}&limit=1`, { headers: svc(env) })
       .then(r => r.ok ? r.json() : []);
     const r = rows[0] || {};
-    return J({ title: r.last_title || 'اشرح لي', body: r.last_body || '', link: r.last_link || '#notifications' });
+    return J({ title: (r.last_title && r.last_title !== 'اشرح لي') ? r.last_title : 'SMRA', body: r.last_body || '', link: r.last_link || '#notifications' });
   }
   return J({ error: 'bad request' }, 400);
 }

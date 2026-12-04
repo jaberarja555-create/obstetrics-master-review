@@ -51,7 +51,7 @@
     } catch (error) { return ''; }
   }
   function when(lecture) {
-    var date=new Intl.DateTimeFormat(IS.lang,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    var date=new Intl.DateTimeFormat(IS.lang === 'ar' ? 'ar-u-nu-latn' : IS.lang,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
     return '<time datetime="' + esc(lecture.starts_at) + '">' + esc(date.format(new Date(lecture.starts_at))) + '</time> · ' +
       esc(A(IS.N(lecture.duration) + ' دقيقة',IS.N(lecture.duration) + ' min'));
   }

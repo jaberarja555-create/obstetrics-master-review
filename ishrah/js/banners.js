@@ -37,6 +37,8 @@
   /* the first banner of the page (drawn panel `.mh-ban` or the older `.ban … bpic`) becomes the picture; any figures it carried stay under it */
   function swap(name, html) {
     var key = keyOf(name); if (!key || typeof html !== 'string') return html;
+    /* the pictures carry their Arabic title painted in, so English keeps the drawn banner with the English title (only «Clinical» is written in English) */
+    if (IS.lang === 'en' && key !== 'clinical') return html;
     var m = /<section class="mh-ban[^"]*">[\s\S]*?<\/section>/.exec(html);
     if (m) return html.slice(0, m.index) + IS.ownerBanner(key) + html.slice(m.index + m[0].length);
     m = /<section class="ban [^"]*bpic"[^>]*>/.exec(html);

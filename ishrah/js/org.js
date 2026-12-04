@@ -249,7 +249,7 @@
   IS.auditRow = function (x) {
     var t = audTarget(x.target), when = x.created_at ? new Date(x.created_at) : null;
     return '<div class="aud">' + IS.av({ name: x.name || '?', photo: x.photo }, 'sm') + '<span class="aud-t"><span class="aud-top"><b dir="auto">' + IS.esc(x.name || IS.A('النظام', 'System')) + '</b>' +
-      '<time' + (when ? ' title="' + IS.esc(when.toLocaleString(IS.lang === 'ar' ? 'ar-SD' : 'en-GB')) + '"' : '') + '>' + IS.esc(x.created_at ? IS.ago(x.created_at) : '') + '</time></span>' +
+      '<time' + (when ? ' title="' + IS.esc(when.toLocaleString(IS.lang === 'ar' ? 'ar-SD-u-nu-latn' : 'en-GB')) + '"' : '') + '>' + IS.esc(x.created_at ? IS.ago(x.created_at) : '') + '</time></span>' +
       '<span class="aud-a" dir="auto">' + IS.esc(audAction(x.action)) + '</span>' + (t ? '<small class="aud-d" dir="auto">' + IS.esc(t) + '</small>' : '') + '</span></div>';
   };
   IS.auditList = function (rows) { return '<div class="audl">' + rows.map(IS.auditRow).join('') + '</div>'; };
@@ -462,11 +462,11 @@
     state: async function () { var sb = DB.sb, a = (await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data || {}, ses = ((await sb.auth.getSession()).data || {}).session;
       var f = ((ses && ses.user && ses.user.factors) || []).filter(function (x) { return x.status === 'verified' && (x.factor_type || 'totp') === 'totp'; })[0];
       return { on: a.nextLevel === 'aal2' || !!f, factor: f && f.id, aal2: a.currentLevel === 'aal2' }; },
-    enroll: async function () { var r = await DB.sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Ishrah Li ' + Date.now() }); if (r.error) throw r.error; return { id: r.data.id, qr: r.data.totp.qr_code, secret: r.data.totp.secret }; },
+    enroll: async function () { var r = await DB.sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'SMRA ' + Date.now() }); if (r.error) throw r.error; return { id: r.data.id, qr: r.data.totp.qr_code, secret: r.data.totp.secret }; },
     verify: async function (factor, code) { if (!factor) { var lf = ((await DB.sb.auth.mfa.listFactors()).data || {}).totp || []; factor = (lf.filter(function (x) { return x.status === 'verified'; })[0] || {}).id; } var c = await DB.sb.auth.mfa.challenge({ factorId: factor }); if (c.error) throw c.error; var v = await DB.sb.auth.mfa.verify({ factorId: factor, challengeId: c.data.id, code: code }); if (v.error) throw v.error; return true; }
   } : {
     state: async function () { var p = await DB.one('profiles', uid()); return { on: !!(p && p.mfa_on), factor: 'local', aal2: sessionStorage.getItem('ish-aal2-' + uid()) === '1' }; },
-    enroll: async function () { var a = new Uint8Array(20); crypto.getRandomValues(a); var s = ''; a.forEach(function (x) { s += B32[x & 31]; }); await DB.upd('profiles', uid(), { mfa_secret: s }); return { id: 'local', secret: s, uri: 'otpauth://totp/Ishrah%20Li:' + encodeURIComponent(me().name) + '?secret=' + s + '&issuer=Ishrah%20Li' }; },
+    enroll: async function () { var a = new Uint8Array(20); crypto.getRandomValues(a); var s = ''; a.forEach(function (x) { s += B32[x & 31]; }); await DB.upd('profiles', uid(), { mfa_secret: s }); return { id: 'local', secret: s, uri: 'otpauth://totp/SMRA:' + encodeURIComponent(me().name) + '?secret=' + s + '&issuer=SMRA' }; },
     verify: async function (factor, code) { var p = await DB.one('profiles', uid()); if (!(await totpOk(p.mfa_secret, code))) throw new Error('bad'); sessionStorage.setItem('ish-aal2-' + uid(), '1'); return true; }
   };
   IS.MFA = MFA;

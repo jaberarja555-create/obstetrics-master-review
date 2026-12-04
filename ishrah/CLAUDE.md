@@ -1995,3 +1995,23 @@ reusing `ish_file_open` / `file_buys` — NOT the books' separate Supabase. One-
 - Database `supabase/072_fb_posts.sql` (listed in .github/workflows/ishrah.yml as `fb_posts`, applied before the deploy on the live branch):
   `posts.images text[]` (≤ 10, https only), `posts.bg` (g1–g8), trigger `ish_guard_post_media` clears both on other kinds of post and drops
   a background when there are pictures or more than 200 characters. Tested on a local Postgres (twice-run, bad colour, bad address, 11 pictures).
+
+## Whole-app check (owner, 3 Dec 2026: «scan for SMRA app and see any bugs or error or text issue or organize issue»)
+117 screens opened in a Chromium preview as a visitor and as the owner (phone Arabic, phone English, computer Arabic): every screen was
+checked for script errors, failed files, sideways scrolling, text past the edge, broken pictures, raw code shown as text and Arabic left in
+English mode. Fixed:
+- Lessons, course descriptions and lecturer bios: each paragraph and list takes the direction of its own words (`IS.clean` adds
+  `dir="auto"` to p / ul / ol / li / h2 / h3 / blockquote / div; `.rich` boxes are `dir="auto"`), so an English lesson no longer puts the full
+  stop at the start of the line.
+- Certificate page of an unfinished course showed «<bdi>0</bdi> / <bdi>2</bdi>»: `IS.empty` escapes its text, so plain numbers go there.
+- One digit style: dates and times now use the same digits as the counts (`ar-SD-u-nu-latn`, `ar-u-nu-latn`, Exam / HO `ar-EG-u-nu-latn`);
+  month and day names stay Arabic («السبت، 5 ديسمبر»).
+- English mode: the owner's picture banners have their Arabic title painted in, so English shows the drawn banner with the English title
+  (js/banners.js; «Clinical» keeps its picture).
+- Permanent Exam on computers: the newer phone-bar rules had turned the side menu into a squeezed row; a rule at the end of exam.css makes
+  it a column again. The exam no longer asks for `js/data.js` on the live site (only on localhost).
+- HO Guide / Permanent Exam tab titles no longer read «HO Guide · HO Guide» on Home. The welcome screen also closes with Escape.
+- The old name «اشرح لي / Ishrah Li» was still in the English lecturer card, the phone-notification fallback title (sw.js, functions/api/push.js),
+  the authenticator label, the page description and the install description: now SMRA / أكاديمية السودان للمراجعة الطبية.
+- Stray screenshots and two Python installer files were removed from ishrah/; the deploy step no longer publishes CLAUDE.md, the plans,
+  supabase/ and the exam build tools (they stay in the repository).

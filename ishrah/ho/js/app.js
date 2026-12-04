@@ -263,7 +263,7 @@
       '<button class="dk bn-back" data-act="toSMRA">' + ic('back') + '<span>' + A('العودة إلى منصة SMRA', 'Back to SMRA') + '</span></button>';
     $('#ph').innerHTML = home ? '' : '<div class="pbar"><button class="sqb sm" data-act="back" aria-label="' + A('رجوع', 'Back') + '">' + ic('back') + '</button><div class="pbar-t"><h1>' + T(title) + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>' +
       (opt.strip !== false && !/^(patient|settings)$/.test(r) ? ptStrip() : '');
-    document.title = title + ' · HO Guide';
+    document.title = (!title || title === 'HO Guide') ? 'HO Guide' : title + ' · HO Guide';
   }
   function ptStrip() {
     var c = P.dx && byId[P.dx];
@@ -328,7 +328,7 @@
   }
   window.addEventListener('message', function (ev) { var d = ev.data; if (d && d.ho === 'notes') gotNotes(d.list || []); });
   if (INFRAME) setTimeout(function () { toTop({ ho: 'notes' }); }, 1500);
-  function agoT(at) { var m = Math.max(1, Math.round((Date.now() - new Date(at)) / 60000)); return m < 60 ? A('قبل ' + m + ' د', m + ' min ago') : m < 1440 ? A('قبل ' + Math.round(m / 60) + ' س', Math.round(m / 60) + ' h ago') : new Date(at).toLocaleDateString(A('ar-EG', 'en-GB'), { day: 'numeric', month: 'short' }); }
+  function agoT(at) { var m = Math.max(1, Math.round((Date.now() - new Date(at)) / 60000)); return m < 60 ? A('قبل ' + m + ' د', m + ' min ago') : m < 1440 ? A('قبل ' + Math.round(m / 60) + ' س', Math.round(m / 60) + ' h ago') : new Date(at).toLocaleDateString(A('ar-EG-u-nu-latn', 'en-GB'), { day: 'numeric', month: 'short' }); }
   ACT.notes = function (keep) {
     if (keep !== true) toTop({ ho: 'notes' });
     var s = seenAt(), list = NOTES || [];

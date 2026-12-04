@@ -1,5 +1,5 @@
 /* The app shell stays available offline. Database, video and API requests stay on the network. */
-var SHELL = 'ish-v347', CDN = 'ish-cdn', MEDIA = 'ish-media';
+var SHELL = 'ish-v348', CDN = 'ish-cdn', MEDIA = 'ish-media';
 var STATIC = /^\/(?:img|fonts|pdfjs)\/|\.(?:webp|png|jpe?g|svg|woff2?)$/i;
 var VERSIONED = /^\/(?:js|css)\//;
 var HOSTED_LIBRARIES = /^(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/;
@@ -190,7 +190,7 @@ self.addEventListener('fetch', function (event) {
    shows it with sound and vibration, and a tap opens that page in the app */
 self.addEventListener('push', function (event) {
   event.waitUntil((async function () {
-    var d = { title: 'اشرح لي', body: '', link: '#notifications' };
+    var d = { title: 'SMRA', body: '', link: '#notifications' };
     try {
       var sub = await self.registration.pushManager.getSubscription();
       if (sub) { var r = await fetch('/api/push?peek=' + encodeURIComponent(sub.endpoint), { cache: 'no-store' }); if (r.ok) d = Object.assign(d, await r.json()); }

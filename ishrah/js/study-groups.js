@@ -218,7 +218,7 @@
     yesterday.setDate(now.getDate()-1);
     if (date.toDateString()===now.toDateString()) return A('اليوم','Today');
     if (date.toDateString()===yesterday.toDateString()) return A('أمس','Yesterday');
-    return date.toLocaleDateString(IS.lang,{day:'numeric',month:'long',year:date.getFullYear()===now.getFullYear() ? undefined : 'numeric'});
+    return date.toLocaleDateString(IS.lang === 'ar' ? 'ar-u-nu-latn' : IS.lang,{day:'numeric',month:'long',year:date.getFullYear()===now.getFullYear() ? undefined : 'numeric'});
   }
   function voiceTime(seconds) {
     var length=Math.floor(Math.max(0,seconds || 0));
@@ -331,7 +331,7 @@
         '<span><b dir="auto">' + esc(m.attachment_name) + '</b><small>' + t('فتح داخل التطبيق','Open in app') + '</small></span></button>' +
         iconButton('download-file',A('تنزيل الملف','Download file'),'download',m.id) + '</div>') : '') +
       '<footer><span class="study-message-meta">' + (m.edited_at ? '<small>' + t('عُدّلت','Edited') + '</small>' : '') +
-      '<time datetime="' + esc(m.sent_at) + '">' + esc(new Date(m.sent_at).toLocaleTimeString(IS.lang,{hour:'numeric',minute:'2-digit'})) + '</time></span>' +
+      '<time datetime="' + esc(m.sent_at) + '">' + esc(new Date(m.sent_at).toLocaleTimeString(IS.lang === 'ar' ? 'ar-u-nu-latn' : IS.lang,{hour:'numeric',minute:'2-digit'})) + '</time></span>' +
       iconButton('message',A('إجراءات','Actions'),'menu',m.id) + '</footer>' +
       (reactions ? '<div class="study-reactions">' + reactions + '</div>' : '') + '</div></article>';
   }
