@@ -1700,7 +1700,7 @@
   IS.page('cert', async function (cid) {
     var c = await DB.one('courses', cid); if (!c) return null; if (!IS.inStudySpace(c)) return IS.outsideStudySpace(c); var P = await IS.myProgress(cid), n = Object.keys(P).length;
     if (c.cert === false) return IS.empty('cert', A('لا توجد شهادة لهذا الكورس', 'This course has no certificate'), A('اختار المحاضر ألا تُمنح شهادة إتمام لهذا الكورس.', 'The lecturer chose not to give a certificate for this course.'), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('العودة للكورس', 'Back to the course')) + '</a>');
-    if (!c.n_lessons || n < c.n_lessons) return IS.empty('lock', A('لم يكتمل الكورس بعد', 'The course is not complete yet'), n + ' / ' + (c.n_lessons || 0), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('تابع الكورس', 'Continue')) + '</a>');
+    if (!c.n_lessons || n < c.n_lessons) return IS.empty('lock', A('لم يكتمل الكورس بعد', 'The course is not complete yet'), A('الدروس المكتملة: ' + n + ' من ' + (c.n_lessons || 0), 'Lessons completed: ' + n + ' of ' + (c.n_lessons || 0)), '<a class="btn pri" href="#course/' + cid + '">' + esc(A('تابع الكورس', 'Continue')) + '</a>');
     var l = await DB.one('lecturers', c.lecturer_id) || {}, dt = Object.keys(P).map(function (k) { return P[k].done_at; }).sort().pop();
     var code = (cid.slice(0, 4) + uid().slice(0, 4)).toUpperCase();
     return '<div class="certp"><div class="cert"><img src="' + IS.logo() + '" alt="" class="cl"><small class="cb">' + esc(IS.brandName()) + '</small><h1 tabindex="-1">' + IS.T('شهادة إتمام', 'Certificate of Completion') + '</h1><p>' + esc(A('تشهد منصة أكاديمية السودان للمراجعة بأن', 'Sudan Master Review Academy certifies that')) + '</p><h2>' + esc(me().name) + '</h2>' +
