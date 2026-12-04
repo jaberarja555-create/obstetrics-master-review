@@ -10,8 +10,8 @@ subscription system, sub-apps and shortcuts. The plan, the state of every system
 
 ## Continue from ChatGPT or Claude
 
-- Repository: [jaberarja555-create/obstetrics-master-review](https://github.com/jaberarja555-create/obstetrics-master-review). The Ishrah Li app is in `ishrah/`. The shared working branch is `ccr-38b3f943-ba1ode`. Fetch it, check it out, and fast-forward before editing. Use `git log --oneline -15 -- ishrah` to confirm the latest work. Any account with repository read access can pick up here. Publishing changes requires GitHub write access.
-- A push that touches `ishrah/` on the shared branch runs the [Ishrah workflow](https://github.com/jaberarja555-create/obstetrics-master-review/actions/workflows/ishrah.yml). It publishes the branch to Cloudflare Pages and to the live site at [ishrahli.org](https://ishrahli.org/). GitHub’s `main` branch serves the Obstetrics book project and is separate from this deployment.
+- Repository: [jaberarja555-create/obstetrics-master-review](https://github.com/jaberarja555-create/obstetrics-master-review). The SMRA app (formerly Ishrah Li / اشرح لي) is in `ishrah/`. The shared working branch is `ccr-38b3f943-ba1ode`. Fetch it, check it out, and fast-forward before editing. Use `git log --oneline -15 -- ishrah` to confirm the latest work. Any account with repository read access can pick up here. Publishing changes requires GitHub write access.
+- A push that touches `ishrah/` on the shared branch runs the [Ishrah workflow](https://github.com/jaberarja555-create/obstetrics-master-review/actions/workflows/ishrah.yml). It publishes the branch to Cloudflare Pages and to the live site at [studentmasterreview.com](https://studentmasterreview.com/) (since 22 Nov 2026; the old address ishrahli.org only redirects there, 301). GitHub’s `main` branch serves the Obstetrics book project and is separate from this deployment.
 - Review any branch that contains additional Ishrah commits before integrating it. Use an empty `js/config.js` in an isolated local copy for preview data. Production data lives in Supabase, and deployment credentials live in the connected services. Keep credentials out of GitHub files and chats.
 
 ## Latest verified handoff
@@ -331,7 +331,7 @@ Browser journeys (preview mode): serve `ishrah/` on port 8820 (`python3 -m http.
   empty config.js served on a port): `PORT=8821 node tools/ishrah/phone.js "<pages>" <shots dir>` lists text cut off, things wider than the
   screen and doubled greetings for each page.
 - **No more preview branches (owner, 18 Nov 2026: "no need to work with branches, now the domain works"):** every finished change goes
-  straight to the live site: push to `ccr-38b3f943-ba1ode` (it publishes https://ishrahli.org). Either account: fetch, continue from that
+  straight to the live site: push to `ccr-38b3f943-ba1ode` (it publishes https://studentmasterreview.com; ishrahli.org redirects there). Either account: fetch, continue from that
   branch, push back to it (and to the account's own session branch only if the session requires it). Test in a local preview copy first.
 - **Start page on one screen** (owner, 18 Nov 2026: "not well organised, scrolling for nothing" on phone and tablet): `IS.fitPick()` gives
   `.pick` exactly the height left on the screen and the speciality cards share it (photo grows, names stay). Phones: Medicine across the
