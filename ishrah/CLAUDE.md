@@ -2003,7 +2003,7 @@ English mode. Fixed:
 - Lessons, course descriptions and lecturer bios: each paragraph and list takes the direction of its own words (`IS.clean` adds
   `dir="auto"` to p / ul / ol / li / h2 / h3 / blockquote / div; `.rich` boxes are `dir="auto"`), so an English lesson no longer puts the full
   stop at the start of the line.
-- Certificate page of an unfinished course showed «<bdi>0</bdi> / <bdi>2</bdi>»: `IS.empty` escapes its text, so plain numbers go there.
+- Certificate page of an unfinished course showed «<bdi>0</bdi> / <bdi>2</bdi>»: `IS.empty` escapes its text, so it now says «الدروس المكتملة: 0 من 2» / "Lessons completed: 0 of 2".
 - One digit style: dates and times now use the same digits as the counts (`ar-SD-u-nu-latn`, `ar-u-nu-latn`, Exam / HO `ar-EG-u-nu-latn`);
   month and day names stay Arabic («السبت، 5 ديسمبر»).
 - English mode: the owner's picture banners have their Arabic title painted in, so English shows the drawn banner with the English title
