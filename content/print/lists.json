@@ -1,0 +1,814 @@
+{
+ "_about": "Print book only (tools/print/build.py): the list of abbreviations at the front and the glossary at the back. ab_extra = abbreviations the print text uses that content/terms.json does not have; ab_fix = the wording used in the print list (replaces the dictionary meaning, every topic); gl = glossary entries, key = the app's term in lower case, value = [term as printed, definition]; terms that map to the same printed term are one entry.",
+ "ab_extra": {
+  "RCOG": "Royal College of Obstetricians and Gynaecologists",
+  "NICE": "National Institute for Health and Care Excellence",
+  "U&E": "Urea and electrolytes",
+  "hPL": "Human placental lactogen",
+  "IUS": "Intrauterine system (levonorgestrel-releasing)",
+  "qSOFA": "Quick Sequential Organ Failure Assessment",
+  "MSH": "Melanocyte-stimulating hormone",
+  "D&C": "Dilatation and curettage",
+  "aPTT": "Activated partial thromboplastin time",
+  "Hb": "Haemoglobin",
+  "MR": "Magnetic resonance",
+  "Td": "Tetanus and diphtheria vaccine",
+  "sFlt-1": "Soluble fms-like tyrosine kinase 1",
+  "PAPP-A": "Pregnancy-associated plasma protein A"
+ },
+ "ab_fix": {
+  "PCR": "Protein–creatinine ratio",
+  "D&E": "Dilatation and evacuation",
+  "CD4": "CD4 T-lymphocyte count",
+  "NYHA": "New York Heart Association (class)",
+  "BRAVADO": "Baseline rate, variability, accelerations, decelerations, overall impression (CTG)",
+  "HELPERR": "Shoulder dystocia drill: help, episiotomy, legs, pressure, enter, remove the posterior arm, roll",
+  "HELLP": "Haemolysis, elevated liver enzymes, low platelets",
+  "TORCH": "Toxoplasma, other infections, rubella, cytomegalovirus, herpes",
+  "PUQE": "Pregnancy-Unique Quantification of Emesis (score)",
+  "SpO₂": "Oxygen saturation (pulse oximetry)",
+  "HbSS": "Sickle cell disease (homozygous HbS)",
+  "RhD": "Rhesus D antigen",
+  "AZT": "Zidovudine (azidothymidine)",
+  "BCG": "Bacille Calmette–Guérin (vaccine)",
+  "EBV": "Epstein–Barr virus",
+  "CRL": "Crown–rump length",
+  "SFH": "Symphysis–fundal height",
+  "FIGO": "International Federation of Gynecology and Obstetrics",
+  "EPDS": "Edinburgh Postnatal Depression Scale",
+  "MEOWS": "Modified Early Obstetric Warning Score",
+  "MEWS": "Modified Early Warning Score",
+  "BRa": "Baseline rate (CTG)",
+  "BRAN": "Consent: benefits, risks, alternatives, doing nothing",
+  "DR": "Define risk (CTG)",
+  "ICE": "Ideas, concerns and expectations",
+  "ICMBA": "Liquor codes on the partogram: intact, clear, meconium, blood, absent",
+  "SPIKES": "Breaking bad news: setting, perception, invitation, knowledge, emotions, strategy",
+  "STI": "Sexually transmitted infection",
+  "KOH": "Potassium hydroxide",
+  "IgA": "Immunoglobulin A",
+  "IgM": "Immunoglobulin M",
+  "PI": "Pulsatility index (Doppler)",
+  "PlGF": "Placental growth factor",
+  "RL": "Ringer's lactate",
+  "SP": "Sulfadoxine–pyrimethamine",
+  "TLD": "Tenofovir, lamivudine and dolutegravir",
+  "VDRL": "Venereal Disease Research Laboratory test (syphilis)",
+  "OASI": "Obstetric anal sphincter injury",
+  "AL": "Artemether–lumefantrine",
+  "CSA": "Chondroitin sulphate A",
+  "pCO₂": "Partial pressure of carbon dioxide",
+  "ST": "ST segment (of the ECG)",
+  "LFT": "Liver function tests",
+  "RFT": "Renal function tests",
+  "TFT": "Thyroid function tests",
+  "OPV": "Oral polio vaccine",
+  "CTPA": "Computed tomography pulmonary angiogram"
+ },
+ "gl": {
+  "abruption": [
+   "Abruption (placental)",
+   "Separation of a normally sited placenta from the uterine wall before the baby is born."
+  ],
+  "accreta": [
+   "Accreta (placenta accreta)",
+   "A placenta abnormally attached into the uterine wall, so that it does not separate after birth."
+  ],
+  "amenorrhoea": [
+   "Amenorrhoea",
+   "Absence of menstrual periods."
+  ],
+  "amniotomy": [
+   "Amniotomy",
+   "Artificial rupture of the membranes (ARM)."
+  ],
+  "anencephaly": [
+   "Anencephaly",
+   "A lethal neural tube defect in which the skull vault and the brain are absent."
+  ],
+  "aneuploidy": [
+   "Aneuploidy",
+   "An abnormal number of chromosomes in the cells, for example trisomy."
+  ],
+  "antepartum": [
+   "Antepartum",
+   "Before labour, from 24 weeks of pregnancy."
+  ],
+  "antifibrinolytic": [
+   "Antifibrinolytic",
+   "A drug that stops the breakdown of blood clots, for example tranexamic acid."
+  ],
+  "aortocaval compression": [
+   "Aortocaval compression",
+   "Pressure of the pregnant uterus on the aorta and the inferior vena cava when the woman lies on her back."
+  ],
+  "apgar": [
+   "Apgar score",
+   "A score from 0 to 10 of the newborn's colour, pulse, reflexes, tone and breathing."
+  ],
+  "asherman": [
+   "Asherman syndrome",
+   "Scar bands inside the uterus after too much scraping (curettage) or infection; the periods become scanty or stop, and fertility falls."
+  ],
+  "asphyxia": [
+   "Asphyxia",
+   "Lack of oxygen to the baby around the time of birth."
+  ],
+  "atony": [
+   "Atony (uterine)",
+   "A soft, poorly contracted uterus after birth."
+  ],
+  "augmentation": [
+   "Augmentation of labour",
+   "Speeding up a slow labour, usually by artificial rupture of the membranes and oxytocin."
+  ],
+  "autotransfusion": [
+   "Autotransfusion",
+   "Blood squeezed back into the circulation by the contracting uterus after birth."
+  ],
+  "bacteriuria": [
+   "Bacteriuria",
+   "Bacteria in the urine."
+  ],
+  "ballotable": [
+   "Ballottement",
+   "A floating fetal part bounces away when it is tapped and comes back. A ballotable head can be pushed up and floats back: it is not engaged."
+  ],
+  "ballottement": [
+   "Ballottement",
+   "A floating fetal part bounces away when it is tapped and comes back. A ballotable head can be pushed up and floats back: it is not engaged."
+  ],
+  "bimanual": [
+   "Bimanual examination",
+   "An examination with one hand inside the vagina and the other on the abdomen."
+  ],
+  "braxton hicks": [
+   "Braxton Hicks contractions",
+   "Painless, irregular practice contractions of pregnancy."
+  ],
+  "cabergoline": [
+   "Cabergoline",
+   "A dopamine agonist that stops milk production."
+  ],
+  "candida": [
+   "Candida",
+   "A yeast that causes an itchy, white, curd-like vaginal discharge."
+  ],
+  "caput": [
+   "Caput",
+   "Swelling of the fetal scalp caused by pressure in labour."
+  ],
+  "cardiomyopathy": [
+   "Cardiomyopathy",
+   "Disease of the heart muscle."
+  ],
+  "centile": [
+   "Centile",
+   "The position of a measurement on a growth chart, compared with 100 babies."
+  ],
+  "cephalopelvic disproportion": [
+   "Cephalopelvic disproportion",
+   "A baby's head that is too big for the mother's pelvis."
+  ],
+  "cerclage": [
+   "Cerclage (cervical)",
+   "A stitch placed around the cervix to keep it closed."
+  ],
+  "cervical excitation": [
+   "Cervical excitation",
+   "Sharp pain when the cervix is moved during a vaginal examination: a sign of blood or inflammation in the pelvis."
+  ],
+  "chadwick": [
+   "Chadwick's sign",
+   "A bluish colour of the vagina and cervix from congestion, seen from about 8 weeks."
+  ],
+  "chloasma": [
+   "Chloasma",
+   "Brown patches on the face in pregnancy (melasma)."
+  ],
+  "cholestasis": [
+   "Cholestasis",
+   "Blocked flow of bile, causing itching and raised bile acids."
+  ],
+  "chorioamnionitis": [
+   "Chorioamnionitis",
+   "Infection of the fetal membranes and the amniotic fluid."
+  ],
+  "choriocarcinoma": [
+   "Choriocarcinoma",
+   "A malignant tumour of the trophoblast that spreads early to the lungs."
+  ],
+  "chorion": [
+   "Chorion",
+   "The outer fetal membrane; it forms the placenta."
+  ],
+  "chorionicity": [
+   "Chorionicity",
+   "The number of placentas (chorions) in a twin pregnancy."
+  ],
+  "clonus": [
+   "Clonus",
+   "Repeated jerking of the foot when it is sharply dorsiflexed: a sign of irritability of the brain."
+  ],
+  "coagulopathy": [
+   "Coagulopathy",
+   "Failure of the blood to clot normally."
+  ],
+  "colostrum": [
+   "Colostrum",
+   "The thick, yellow first milk, rich in antibodies."
+  ],
+  "consanguinity": [
+   "Consanguinity",
+   "Marriage between blood relatives, for example cousins."
+  ],
+  "cord prolapse": [
+   "Cord prolapse",
+   "The umbilical cord slips below the presenting part after the membranes rupture."
+  ],
+  "corpus luteum": [
+   "Corpus luteum",
+   "The structure in the ovary that makes progesterone in early pregnancy."
+  ],
+  "cotyledon": [
+   "Cotyledon",
+   "One of the lobes on the maternal surface of the placenta."
+  ],
+  "crowning": [
+   "Crowning",
+   "The fetal head stays visible at the vulva between contractions."
+  ],
+  "cryoprecipitate": [
+   "Cryoprecipitate",
+   "A blood product rich in fibrinogen."
+  ],
+  "deceleration": [
+   "Deceleration",
+   "A temporary fall in the fetal heart rate on the CTG."
+  ],
+  "decidua": [
+   "Decidua",
+   "The lining of the uterus in pregnancy."
+  ],
+  "dehiscence": [
+   "Dehiscence",
+   "Opening of a wound or a scar."
+  ],
+  "deinfibulation": [
+   "Deinfibulation",
+   "Opening of an infibulation scar (type III female genital cutting)."
+  ],
+  "denominator": [
+   "Denominator",
+   "The fixed point on the presenting part used to name the position, for example the occiput."
+  ],
+  "dichorionic": [
+   "Dichorionic",
+   "Twins with two separate placentas."
+  ],
+  "dilatation": [
+   "Dilatation (cervical)",
+   "Opening of the cervix, measured in centimetres from 0 to 10."
+  ],
+  "ductus arteriosus": [
+   "Ductus arteriosus",
+   "The fetal vessel that joins the pulmonary artery to the aorta."
+  ],
+  "dyspareunia": [
+   "Dyspareunia",
+   "Pain during intercourse."
+  ],
+  "ebstein anomaly": [
+   "Ebstein anomaly",
+   "A heart defect of the tricuspid valve, linked to lithium taken in pregnancy."
+  ],
+  "eclampsia": [
+   "Eclampsia",
+   "Fits in a woman with pre-eclampsia."
+  ],
+  "ectopic": [
+   "Ectopic pregnancy",
+   "A pregnancy implanted outside the uterine cavity, usually in the fallopian tube."
+  ],
+  "ectropion": [
+   "Ectropion (cervical)",
+   "Red columnar epithelium on the outer surface of the cervix."
+  ],
+  "effacement": [
+   "Effacement",
+   "Thinning and shortening of the cervix in labour."
+  ],
+  "embryopathy": [
+   "Embryopathy",
+   "Damage to the embryo, usually by a drug or an infection."
+  ],
+  "endometritis": [
+   "Endometritis",
+   "Infection of the lining of the uterus, usually after birth."
+  ],
+  "engagement": [
+   "Engagement",
+   "The widest part of the presenting part has passed through the pelvic brim."
+  ],
+  "engorgement": [
+   "Engorgement",
+   "Overfull, hard and painful breasts as the milk comes in."
+  ],
+  "epigastric": [
+   "Epigastrium (epigastric)",
+   "The upper middle part of the abdomen, below the breastbone."
+  ],
+  "episiotomy": [
+   "Episiotomy",
+   "A planned cut of the perineum to enlarge the outlet at birth."
+  ],
+  "external cephalic version": [
+   "External cephalic version",
+   "Turning a breech baby to head-down by hand, from outside the abdomen."
+  ],
+  "ferritin": [
+   "Ferritin",
+   "A blood test of the body's iron stores."
+  ],
+  "fibrinogen": [
+   "Fibrinogen",
+   "A clotting protein; it falls quickly in major haemorrhage and in DIC."
+  ],
+  "fontanelle": [
+   "Fontanelle",
+   "A soft, membranous gap between the bones of the fetal skull."
+  ],
+  "fourchette": [
+   "Fourchette",
+   "The fold of skin at the back of the vaginal opening."
+  ],
+  "fundal height": [
+   "Fundal height",
+   "The distance from the symphysis pubis to the top of the uterus."
+  ],
+  "gestation": [
+   "Gestation",
+   "The length of the pregnancy, counted from the first day of the last menstrual period."
+  ],
+  "glycosuria": [
+   "Glycosuria",
+   "Glucose in the urine."
+  ],
+  "goodell": [
+   "Goodell's sign",
+   "Softening of the cervix in pregnancy."
+  ],
+  "grand multipara": [
+   "Grand multipara",
+   "A woman who has had 5 or more births."
+  ],
+  "growth restriction": [
+   "Growth restriction (fetal)",
+   "A fetus that is not reaching its growth potential."
+  ],
+  "haemodilution": [
+   "Haemodilution",
+   "Dilution of the blood by extra plasma in pregnancy, so that the Hb falls."
+  ],
+  "haemoglobinuria": [
+   "Haemoglobinuria",
+   "Haemoglobin in the urine from broken red cells; the urine looks dark red-brown."
+  ],
+  "haemolysis": [
+   "Haemolysis",
+   "Breakdown of red blood cells."
+  ],
+  "hegar": [
+   "Hegar's sign",
+   "Softening of the isthmus of the uterus at 6–10 weeks."
+  ],
+  "hydrops": [
+   "Hydrops (fetal)",
+   "Fluid in two or more of the fetal body spaces (skin, chest, abdomen)."
+  ],
+  "hypercoagulable": [
+   "Hypercoagulable",
+   "Clotting more easily than normal."
+  ],
+  "hyperemesis": [
+   "Hyperemesis gravidarum",
+   "Severe vomiting in pregnancy, with dehydration and weight loss."
+  ],
+  "hypokalaemia": [
+   "Hypokalaemia",
+   "A low blood potassium."
+  ],
+  "hyponatraemia": [
+   "Hyponatraemia",
+   "A low blood sodium."
+  ],
+  "hypovolaemic": [
+   "Hypovolaemic",
+   "Caused by the loss of blood or fluid volume."
+  ],
+  "implantation": [
+   "Implantation",
+   "Attachment of the embryo to the lining of the uterus (day 6–10)."
+  ],
+  "infanticide": [
+   "Infanticide",
+   "Killing of an infant."
+  ],
+  "infibulation": [
+   "Infibulation",
+   "Type III female genital cutting: the labia are cut and sewn, leaving a small opening."
+  ],
+  "introitus": [
+   "Introitus",
+   "The vaginal opening."
+  ],
+  "involution": [
+   "Involution",
+   "Return of the uterus to its non-pregnant size after birth."
+  ],
+  "isoimmunisation": [
+   "Isoimmunisation",
+   "Production by the mother of antibodies against the fetal red cells."
+  ],
+  "karyotype": [
+   "Karyotype",
+   "A test that shows the chromosomes."
+  ],
+  "ketonuria": [
+   "Ketonuria",
+   "Ketones in the urine: a sign that the body is burning fat (starvation, vomiting)."
+  ],
+  "kleihauer": [
+   "Kleihauer test",
+   "A blood test that counts the fetal red cells in the mother's blood."
+  ],
+  "lactational amenorrhoea": [
+   "Lactational amenorrhoea",
+   "Absence of periods while fully breastfeeding, used as natural contraception."
+  ],
+  "laparoscopy": [
+   "Laparoscopy",
+   "Keyhole surgery: a camera and instruments are passed through small cuts in the abdomen."
+  ],
+  "laparotomy": [
+   "Laparotomy",
+   "Open abdominal surgery through a cut in the abdominal wall."
+  ],
+  "leucorrhoea": [
+   "Leucorrhoea",
+   "A white vaginal discharge; more is normal in pregnancy."
+  ],
+  "lightening": [
+   "Lightening",
+   "The fetal head drops into the pelvis near term, so that the fundus falls."
+  ],
+  "linea nigra": [
+   "Linea nigra",
+   "A dark line down the middle of the abdomen in pregnancy."
+  ],
+  "liquor": [
+   "Liquor",
+   "The amniotic fluid around the fetus."
+  ],
+  "lithotomy": [
+   "Lithotomy position",
+   "Lying on the back with the hips and knees bent and the legs apart."
+  ],
+  "lochia": [
+   "Lochia",
+   "The vaginal discharge after birth (blood, decidua and mucus)."
+  ],
+  "lower segment": [
+   "Lower uterine segment",
+   "The thin lower part of the uterus in late pregnancy; the site of the usual caesarean incision."
+  ],
+  "macrosomia": [
+   "Macrosomia",
+   "A big baby: a birth weight of more than 4 kg (or more than 4.5 kg)."
+  ],
+  "malposition": [
+   "Malposition",
+   "A vertex presentation that is not occipito-anterior, for example occipito-posterior or occipito-transverse."
+  ],
+  "malpresentation": [
+   "Malpresentation",
+   "Any presentation other than the vertex (breech, face, brow, shoulder)."
+  ],
+  "mastitis": [
+   "Mastitis",
+   "Inflammation or infection of the breast."
+  ],
+  "mcdonald": [
+   "McDonald stitch",
+   "A purse-string stitch around the cervix, placed through the vagina; quick to put in and easy to remove."
+  ],
+  "meconium": [
+   "Meconium",
+   "The baby's first stool; in the liquor it may mean that the fetus is stressed."
+  ],
+  "menarche": [
+   "Menarche",
+   "The first menstrual period."
+  ],
+  "mitral stenosis": [
+   "Mitral stenosis",
+   "Narrowing of the mitral valve, usually caused by rheumatic fever."
+  ],
+  "molar": [
+   "Molar pregnancy (hydatidiform mole)",
+   "An abnormal pregnancy in which the placenta grows into grape-like fluid sacs (swollen villi), usually with no normal fetus; the hCG is high."
+  ],
+  "mole": [
+   "Molar pregnancy (hydatidiform mole)",
+   "An abnormal pregnancy in which the placenta grows into grape-like fluid sacs (swollen villi), usually with no normal fetus; the hCG is high."
+  ],
+  "monochorionic": [
+   "Monochorionic",
+   "Twins sharing one placenta."
+  ],
+  "montgomery tubercles": [
+   "Montgomery tubercles",
+   "Small bumps on the areola in pregnancy."
+  ],
+  "moulding": [
+   "Moulding",
+   "Overlapping of the bones of the fetal skull in labour."
+  ],
+  "multipara": [
+   "Multipara",
+   "A woman who has given birth (at 24 weeks or more) more than once."
+  ],
+  "myomectomy": [
+   "Myomectomy",
+   "Surgical removal of fibroids."
+  ],
+  "naegele": [
+   "Naegele's rule",
+   "A way to work out the expected date of delivery: the first day of the last menstrual period, plus 7 days, minus 3 months, plus 1 year."
+  ],
+  "neuroprotection": [
+   "Neuroprotection",
+   "Protection of the preterm baby's brain by magnesium sulphate given before 32 weeks."
+  ],
+  "nitrazine": [
+   "Nitrazine paper",
+   "pH paper that turns blue with alkaline liquor."
+  ],
+  "nuchal translucency": [
+   "Nuchal translucency",
+   "Fluid behind the fetal neck, measured on the scan at 11–14 weeks."
+  ],
+  "nullipara": [
+   "Nullipara",
+   "A woman who has never given birth at 24 weeks or more."
+  ],
+  "occiput": [
+   "Occiput",
+   "The back of the fetal skull: the denominator in a vertex presentation."
+  ],
+  "oligohydramnios": [
+   "Oligohydramnios",
+   "Too little amniotic fluid for the gestation (an amniotic fluid index below 5 cm)."
+  ],
+  "organogenesis": [
+   "Organogenesis",
+   "Formation of the organs, in weeks 3–8 after conception."
+  ],
+  "orthopnoea": [
+   "Orthopnoea",
+   "Breathlessness when lying flat."
+  ],
+  "paracervical block": [
+   "Paracervical block",
+   "Local anaesthetic injected beside the cervix to numb it before manual vacuum aspiration or dilatation."
+  ],
+  "partogram": [
+   "Partogram",
+   "A chart that plots the progress of labour and the condition of the fetus and the mother."
+  ],
+  "perinatal": [
+   "Perinatal",
+   "Around the time of birth: from 22–24 weeks of pregnancy to 7 days after birth."
+  ],
+  "pfannenstiel": [
+   "Pfannenstiel incision",
+   "A low transverse skin incision just above the pubic hair."
+  ],
+  "pitting": [
+   "Pitting oedema",
+   "A dent that stays after pressing on swollen skin."
+  ],
+  "placenta praevia": [
+   "Placenta praevia",
+   "A placenta implanted in the lower uterine segment, near or over the internal os."
+  ],
+  "praevia": [
+   "Placenta praevia",
+   "A placenta implanted in the lower uterine segment, near or over the internal os."
+  ],
+  "polyhydramnios": [
+   "Polyhydramnios",
+   "Too much amniotic fluid (an amniotic fluid index above 24–25 cm, or a deepest pool above 8 cm)."
+  ],
+  "post-term": [
+   "Post-term",
+   "A pregnancy of 42 weeks or more."
+  ],
+  "pre-eclampsia": [
+   "Pre-eclampsia",
+   "New hypertension after 20 weeks, with proteinuria or organ damage."
+  ],
+  "presenting part": [
+   "Presenting part",
+   "The part of the fetus lowest in the birth canal."
+  ],
+  "primigravida": [
+   "Primigravida",
+   "A woman pregnant for the first time."
+  ],
+  "priming": [
+   "Priming (cervical)",
+   "Softening and opening the cervix with a drug (misoprostol) before an operation, so that instruments pass easily and the cervix tears less."
+  ],
+  "proteinuria": [
+   "Proteinuria",
+   "Protein in the urine."
+  ],
+  "psychosis": [
+   "Psychosis",
+   "Loss of contact with reality, with hallucinations and delusions."
+  ],
+  "puerperal": [
+   "Puerperium (puerperal)",
+   "The 6 weeks after delivery of the placenta; puerperal means related to this time."
+  ],
+  "puerperium": [
+   "Puerperium (puerperal)",
+   "The 6 weeks after delivery of the placenta; puerperal means related to this time."
+  ],
+  "pyelonephritis": [
+   "Pyelonephritis",
+   "Infection of the kidney, with fever and loin pain."
+  ],
+  "quickening": [
+   "Quickening",
+   "The first fetal movements that the mother feels."
+  ],
+  "red degeneration": [
+   "Red degeneration",
+   "Painful necrosis of a fibroid in pregnancy."
+  ],
+  "restitution": [
+   "Restitution",
+   "The fetal head, once born, turns back to line up with the shoulders."
+  ],
+  "retained placenta": [
+   "Retained placenta",
+   "A placenta not delivered 30 minutes after the baby, with active management of the third stage."
+  ],
+  "salpingectomy": [
+   "Salpingectomy",
+   "Removal of a fallopian tube."
+  ],
+  "salpingotomy": [
+   "Salpingotomy",
+   "Opening the tube to remove an ectopic pregnancy while keeping the tube; the hCG is followed afterwards in case tissue is left."
+  ],
+  "sheehan": [
+   "Sheehan syndrome",
+   "Necrosis of the pituitary gland after massive postpartum haemorrhage: there is no milk and the periods do not return."
+  ],
+  "shirodkar": [
+   "Shirodkar stitch",
+   "A cervical stitch placed higher, near the internal os, after pushing the bladder up; stronger but harder to remove."
+  ],
+  "shoulder dystocia": [
+   "Shoulder dystocia",
+   "The shoulders are stuck after the head is born."
+  ],
+  "sinciput": [
+   "Sinciput",
+   "The front part of the fetal skull (the forehead area)."
+  ],
+  "snowstorm": [
+   "Snowstorm pattern",
+   "The scan picture of a complete mole: many small fluid spaces, like falling snow, with no fetus."
+  ],
+  "spina bifida": [
+   "Spina bifida",
+   "A neural tube defect of the spine."
+  ],
+  "striae": [
+   "Striae gravidarum",
+   "Stretch marks of pregnancy."
+  ],
+  "striae gravidarum": [
+   "Striae gravidarum",
+   "Stretch marks of pregnancy."
+  ],
+  "subinvolution": [
+   "Subinvolution",
+   "The uterus shrinks more slowly than normal after birth."
+  ],
+  "succenturiate lobe": [
+   "Succenturiate lobe",
+   "An extra lobe of the placenta, joined to the main placenta by vessels."
+  ],
+  "supine hypotension": [
+   "Supine hypotension",
+   "Low BP when lying flat on the back in late pregnancy."
+  ],
+  "surfactant": [
+   "Surfactant",
+   "A substance in the lungs that keeps the alveoli open; steroids increase it."
+  ],
+  "symphysis": [
+   "Symphysis pubis",
+   "The joint between the two pubic bones at the front of the pelvis."
+  ],
+  "syncytiotrophoblast": [
+   "Syncytiotrophoblast",
+   "The outer layer of the placenta, which makes hCG and human placental lactogen (hPL)."
+  ],
+  "teratogenic": [
+   "Teratogenic",
+   "Causing birth defects."
+  ],
+  "theca lutein cysts": [
+   "Theca lutein cysts",
+   "Large ovarian cysts caused by a very high hCG (mole, twins); they shrink once the hCG falls."
+  ],
+  "thrombocytopenia": [
+   "Thrombocytopenia",
+   "A low platelet count."
+  ],
+  "thrombophilia": [
+   "Thrombophilia",
+   "An inherited or acquired tendency to form blood clots."
+  ],
+  "thromboprophylaxis": [
+   "Thromboprophylaxis",
+   "Drugs or measures that prevent blood clots, for example LMWH."
+  ],
+  "thyrotoxicosis": [
+   "Thyrotoxicosis",
+   "Too much thyroid hormone in the blood."
+  ],
+  "tocolysis": [
+   "Tocolysis (tocolytic)",
+   "The use of drugs (tocolytics) to stop or slow uterine contractions."
+  ],
+  "tocolytic": [
+   "Tocolysis (tocolytic)",
+   "The use of drugs (tocolytics) to stop or slow uterine contractions."
+  ],
+  "torsion": [
+   "Torsion",
+   "Twisting of an organ, for example an ovary, that cuts off its blood supply."
+  ],
+  "trophoblast": [
+   "Trophoblast",
+   "The outer cells of the embryo, which form the placenta."
+  ],
+  "umbilical artery": [
+   "Umbilical artery",
+   "An artery in the umbilical cord; its Doppler shows the resistance of the placenta."
+  ],
+  "uterotonic": [
+   "Uterotonic",
+   "A drug that makes the uterus contract, for example oxytocin."
+  ],
+  "vasa praevia": [
+   "Vasa praevia",
+   "Fetal vessels running in the membranes over the cervix."
+  ],
+  "velamentous": [
+   "Velamentous cord insertion",
+   "The cord is inserted into the membranes instead of the placenta."
+  ],
+  "ventouse": [
+   "Ventouse",
+   "A vacuum cup applied to the baby's head to assist delivery."
+  ],
+  "vertex": [
+   "Vertex",
+   "The area of the fetal skull between the fontanelles and the parietal eminences."
+  ],
+  "viability": [
+   "Viability",
+   "The age from which a fetus can survive outside the womb (24 weeks in this book)."
+  ],
+  "villi": [
+   "Villi (chorionic)",
+   "Finger-like projections of the placenta, where exchange with the mother's blood takes place."
+  ],
+  "wernicke": [
+   "Wernicke encephalopathy",
+   "Brain damage from thiamine deficiency, with confusion, ataxia and eye signs."
+  ],
+  "xiphisternum": [
+   "Xiphisternum",
+   "The lower tip of the breastbone."
+  ]
+ }
+}

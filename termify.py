@@ -6,7 +6,7 @@ import re, json, os, html as H
 
 T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'terms.json'), encoding='utf-8'))
 AB, BYT, GL = T['abbreviations'], T['by_topic'], T['glossary']
-SKIP_CLASS = re.compile(r'\b(ab|gl|mh|mzh|ftr|mzt|bh|hdr|kicker|toc-h|lbt|no|tn|n|rvn|dgb)\b')
+SKIP_CLASS = re.compile(r'\b(ab|gl|mh|mzh|ftr|mzt|bh|hdr|kicker|toc-h|lbt|no|tn|n|rvn|dgb|q-(?:rh|rf|tt|tsub|bh|lt|fn|ey|tc-b))(?![\w-])')   # q-…: the print-book pages (running head, titles, box bars)
 SKIP_TAG = {'style', 'script', 'title', 'h1', 'h2', 'h3', 'button', 'textarea'}
 VOID = {'br', 'img', 'hr', 'input', 'meta', 'link', 'col', 'wbr', 'source'}
 
@@ -27,7 +27,7 @@ def topic_of(fid):
     return re.sub(r'\d+$', '', fid.split('_', 1)[1]) if fid.startswith('c') and '_' in fid else ''
 
 def termify(fid, page):
-    if fid.startswith(("a0", "k", "x900", "y00")):               # cover, authors, reviewers, how-to, references, contents
+    if fid.startswith(("a0", "k", "x900", "y00", "z9")):        # z9 = the glossary of the print-book layout               # cover, authors, reviewers, how-to, references, contents
         return page
     topic = topic_of(fid)
     used = set(m.lower() for m in re.findall(r'<span class="gl" data-a="([^":]+):', page))

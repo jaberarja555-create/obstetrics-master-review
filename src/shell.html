@@ -2513,7 +2513,11 @@ var cm=$('coverMini');cm.appendChild(pgSrc(0).cloneNode(true));
 function fitCover(){var w=cm.parentNode.clientWidth||112;cm.style.transform='scale('+(w/816)+')'}fitCover();
 /* saved things (highlights, drawings, page marks, last page) are keyed by topic + page within the topic ("eb:2"),
    so they stay on the right page when pages are added elsewhere in the book */
-var PKEY=[],byKey={};(function(){var n={};PAGES.forEach(function(p,i){var g=p.t,k=g?g+':'+(n[g]=(n[g]||0)+1):(p.f||'x'+i);PKEY[i]=k;byKey[k]=i})})();
+/* The book laid out as the print book (owner, 5 Dec 2026): a topic's page keys carry the layout's version (META.kv: «pc~p:3»), so what was
+   saved on the old pages (drawings, text boxes, pictures, highlights) is not put on a different page of the new layout. Old highlights are
+   found again by their words in the same topic (reanchorHL), old page marks are carried over once (below); old drawings stay saved. */
+var KV=META.kv?'~'+META.kv:'';
+var PKEY=[],byKey={};(function(){var n={};PAGES.forEach(function(p,i){var g=p.t&&p.t+KV,k=g?g+':'+(n[g]=(n[g]||0)+1):(p.f||'x'+i);PKEY[i]=k;byKey[k]=i})})();
 var PH=1152;
 /* page size (same as Surgery Master Review): auto = the book page at its own size (816 px wide) or the screen width if smaller,
    'width' = fill the screen width, 'page' = the whole page in view, or a fixed scale (1 = 816 px wide).
@@ -2568,7 +2572,7 @@ function upgRebuild(){
     pagesEl.insertBefore(pw,wraps[j]||null);wraps.splice(j,0,pw)});
   NP=PAGES.length;wraps.forEach(function(pw,i){pw.dataset.i=i;delete pw.dataset.dec});
   BIDX=[];PAGES.forEach(function(p,i){if(p.bn)BIDX[p.bn-1]=i});
-  PKEY=[];byKey={};var n={};PAGES.forEach(function(p,i){var g=p.t,k=g?g+':'+(n[g]=(n[g]||0)+1):(p.f||'x'+i);if(p.user)k=p.f;PKEY[i]=k;byKey[k]=i});
+  PKEY=[];byKey={};var n={};PAGES.forEach(function(p,i){var g=p.t&&p.t+KV,k=g?g+':'+(n[g]=(n[g]||0)+1):(p.f||'x'+i);if(p.user)k=p.f;PKEY[i]=k;byKey[k]=i});
   if(typeof tpages!=='undefined'){tpages={};PAGES.forEach(function(p,i){if(p.t){(tpages[p.t]=tpages[p.t]||[]).push(i)}})}
   if(typeof TEXT!=='undefined')TEXT=[];layout();PAGES.forEach(function(p,i){if(p.user||(typeof INK!=='undefined'&&INK[PKEY[i]]))inkRender(i)})}
 $('zoomBtn').onclick=function(e){e.stopPropagation();var f=$('penFly');if(!f.hidden&&f.dataset.k==='z')penFly(false);else zoomFly()};
@@ -2603,7 +2607,10 @@ $('scroller').addEventListener('scroll',function(){var sc=$('scroller'),y=sc.scr
 pagesEl.addEventListener('click',function(e){if(busyTools()||e.target.closest('a,button,[data-p],mark,span.nm,.gl,.ab,input,textarea'))return;setImm(!IMM)});
 function goPage(i,instant){goIdx(BIDX[i]!=null?BIDX[i]:i)}   // i = book page index (page number − 1)
 function goIdx(i){i=Math.max(0,Math.min(NP-1,i));show('reader');layout();var sc=$('scroller');sc.scrollTop=wraps[i].offsetTop-10;onScroll()}
-function lastPage(){var k=sp('pk');if(k&&byKey[k]!==undefined)return byKey[k];var n=+(st('orr-page')||0);return n>=0&&n<NP?n:0}
+function lastPage(){var k=sp('pk');if(k&&byKey[k]!==undefined)return byKey[k];
+  /* a place saved before the book became the print book (5 Dec 2026): the same share of the way through that topic's new pages */
+  var m=KV&&k&&/^([^:~]+):(\d+)$/.exec(k),O=m&&(META.kvold||{})[m[1]],f=m&&byKey[m[1]+KV+':1'];if(O&&f!==undefined){var nw=1;while(byKey[m[1]+KV+':'+(nw+1)]!==undefined)nw++;return f+Math.min(nw-1,Math.floor((+m[2]-1)*nw/O))}
+  var n=+(st('orr-page')||0);return n>=0&&n<NP?n:0}
 /* links inside pages (contents rows), notes and highlights */
 pagesEl.addEventListener('click',function(e){if(INKON||TXON)return;var nm=e.target.closest('span.nm');if(nm){openNote(+nm.closest('.pw').dataset.i,+nm.dataset.k);return}
   var m=e.target.closest('mark.uhl');if(m&&!String(getSelection())){if(m.classList.contains('hasn'))openNote(+m.closest('.pw').dataset.i,+m.dataset.k);else pickHL(m);return}
@@ -2645,6 +2652,10 @@ document.addEventListener('click',function(e){if(!bmMenu.hidden&&!e.target.close
 /* ---------- page marks: the student marks each page: not read (red) · done (blue) · mastered (green) ---------- */
 var readSet=spj('prog')||{};      // page key -> 1 done, 2 mastered
 var PROGU=spj('progu')||{};       // page key -> time of the last change (for sync)
+/* the marks of the old pages of a topic are given to its new pages once (page j of n takes the mark of the old page at the same place) */
+if(KV&&sp('kvmig')!==KV){(function(){var KO=META.kvold||{},now=Date.now(),ch=0,by={};PAGES.forEach(function(p,i){if(p.t&&!p.user)(by[p.t]=by[p.t]||[]).push(PKEY[i])});
+  Object.keys(by).forEach(function(t){var O=KO[t],nw=by[t];if(!O)return;nw.forEach(function(k,j){var o=t+':'+Math.min(O,Math.floor(j*O/nw.length)+1);if(readSet[o]&&!readSet[k]){readSet[k]=readSet[o];PROGU[k]=now;ch++}})});
+  if(ch){spj('prog',readSet);spj('progu',PROGU)}sp('kvmig',KV)})()}
 function saveRead(){spj('prog',readSet);spj('progu',PROGU);syncSoon();gcommit()}
 var PRS=[['لم أقرأها','<circle cx="12" cy="12" r="8"/>'],['قرأتها','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],['أتقنتها','<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>']];
 function pageLocked(c){var sec=srcPages[c];return !!(sec&&sec.classList.contains('lockp'))||!!(window.__LK&&PAGES[c]&&window.__LK[PAGES[c].t])}
@@ -2716,15 +2727,16 @@ $('chs').addEventListener('click',function(e){var h=e.target.closest('.chh');if(
 /* contents sheet */
 $('tocList').innerHTML=TOPICS.concat([{no:'RR',title:'Rapid review',sub:'Exam recap card of every topic',p:{{RRP}},cls:'rr'},{no:'Rx',title:'Obstetric drugs',sub:'Doses, side effects, what to avoid',p:{{DRP}},cls:'rr'}]).filter(function(t){return t.p}).map(function(t){return '<button class="trow c'+(t.ch||'')+' '+t.cls+'" type="button" data-p="'+t.p+'"><span class="n">'+t.no+'</span><span class="l">'+t.title+'<small>'+(t.sub||'')+'</small></span><span class="p">p '+t.p+'</span></button>'}).join('');
 /* Contents as a side panel, like the bookmarks panel of Adobe Reader (owner, Nov 2026, as in Surgery and Pediatrics) */
-var TDOPEN={},TDX=(function(){function f(re){for(var i=0;i<META.pages.length;i++)if(!META.pages[i].user&&re.test(META.pages[i].f||''))return META.pages[i].bn||i+1;return 0}return[{no:'RR',title:'Rapid review',sub:'Exam recap card of every topic',p:f(/^x9/)},{no:'Rx',title:'Obstetric drugs',sub:'Doses, side effects, what to avoid',p:f(/^y0/)}].filter(function(t){return t.p})})();
+var TDOPEN={},TDX=(function(){function f(re){for(var i=0;i<META.pages.length;i++)if(!META.pages[i].user&&re.test(META.pages[i].f||''))return META.pages[i].bn||i+1;return 0}return[{no:'RR',title:'Rapid review',sub:'Exam recap card of every topic',p:f(/^x9/)},{no:'Rx',title:'Obstetric drugs',sub:'Doses, side effects, what to avoid',p:f(/^y0/)},{no:'Gl',title:'Glossary',sub:'Medical terms explained',p:f(/^z9_gloss/)}].filter(function(t){return t.p})})(),
+  TDAB=(function(){for(var i=0;i<META.pages.length;i++)if(/^a02_abbr/.test(META.pages[i].f||''))return i+1;return 0})();   /* the book as the print book (5 Dec 2026): Abbreviations at the front, Glossary at the back, no Rapid Review */
 function kCov(n){for(var i=0;i<META.pages.length;i++)if(!META.pages[i].user&&(META.pages[i].f||'')==='k'+n+'_cover')return META.pages[i].bn||i+1;return 0}
 var BOOKI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg>';
 function tocCur(){var c=lastCur>=0?lastCur:lastPage(),p=PAGES[c];return p?(p.bn||c+1):1}
-function tocDrawer(){var cur=tocCur(),curCh=null,curT=null,last=TDX[0].p;
+function tocDrawer(){var cur=tocCur(),curCh=null,curT=null,last=TDX.length?TDX[0].p:PAGES.length+1;
   TOPICS.forEach(function(t){if(t.p&&t.p<=cur&&cur<last){curCh=t.ch;curT=t.id}});
   META.chapters.forEach(function(ch){if(kCov(ch.n)===cur){curCh=ch.n;curT='cov'+ch.n}});
   if(curCh!=null&&TDOPEN[curCh]===undefined)TDOPEN[curCh]=1;
-  var h='<button type="button" class="tdrr tdcov'+(cur===1?' cur':'')+'" data-tp="1"><span class="tdn">'+BOOKI+'</span><span class="tdt">Book cover<small>Obstetrics Master Review · p 1</small></span></button><div class="tdpart">Chapters</div>';
+  var h='<button type="button" class="tdrr tdcov'+(cur===1?' cur':'')+'" data-tp="1"><span class="tdn">'+BOOKI+'</span><span class="tdt">Book cover<small>Obstetrics Master Review · p 1</small></span></button>'+(TDAB?'<button type="button" class="tdrr'+(cur>=TDAB&&cur<(kCov(1)||TDAB+1)?' cur':'')+'" data-tp="'+TDAB+'"><span class="tdn">Ab</span><span class="tdt">Abbreviations<small>Short forms used in the book · p '+TDAB+'</small></span></button>':'')+'<div class="tdpart">Chapters</div>';
   META.chapters.forEach(function(ch,k){var ts=TOPICS.filter(function(t){return t.ch===ch.n}),kc=kCov(ch.n),a=kc||(ts.length?ts[0].p:0),
       nx=META.chapters[k+1],nts=nx?TOPICS.filter(function(t){return t.ch===nx.n}):[],b=nx&&kCov(nx.n)?kCov(nx.n)-1:nts.length?nts[0].p-1:last-1,open=!!TDOPEN[ch.n],col=CHC[ch.n]||'#2c5b8f';
     h+='<div class="tdch'+(open?' open':'')+(ch.n===curCh?' cur':'')+'" style="--tc:'+col+'"><button type="button" class="tdhd" data-tch="'+ch.n+'"><span class="tdn">'+ch.n+'</span><span class="tdt">'+esc(ch.name)+
@@ -3490,10 +3502,13 @@ function hlFind(i,h){var P=ptx(i),t=h.t.replace(/\s+/g,' ').trim(),full=!(t.leng
   if(!t)return null;while((p=P.n.indexOf(t,from))>=0){if(best<0||Math.abs(p-want)<Math.abs(best-want))best=p;from=p+1}
   if(best<0)return null;var s=P.map[best],e=full?P.map[best+t.length-1]+1:s+(h.e-h.s);return {s:s,e:e}}
 function reanchorHL(){var moved=false,now=Date.now(),before=hsnap();
-  Object.keys(HL).forEach(function(k){var i=byKey[k];if(i===undefined||PAGES[i].user)return;var keep=[];
-    HL[k].forEach(function(h){if(hlOk(i,h)){keep.push(h);return}
-      var g=k.slice(0,k.lastIndexOf(':')),cands=[i];for(var d=1;d<8;d++){[i-d,i+d].forEach(function(j){if(j>=0&&j<PKEY.length&&PKEY[j].slice(0,PKEY[j].lastIndexOf(':'))===g)cands.push(j)})}
-      for(var c=0;c<cands.length;c++){var f=hlFind(cands[c],h);if(f){h.s=f.s;h.e=f.e;h.u=now;moved=true;if(cands[c]===i)keep.push(h);else{var k2=PKEY[cands[c]];(HL[k2]=HL[k2]||[]).push(h)}return}}
+  Object.keys(HL).forEach(function(k){var i=byKey[k],old=false;
+    /* a highlight of the old layout («pc:3», no page has that key any more): its words are looked for on every page of the topic */
+    if(i===undefined&&KV&&k.indexOf('~')<0&&k.lastIndexOf(':')>0){var g0=k.slice(0,k.lastIndexOf(':'))+KV;for(var q=0;q<PKEY.length;q++)if(PKEY[q].slice(0,PKEY[q].lastIndexOf(':'))===g0){i=q;old=true;break}}
+    if(i===undefined||PAGES[i].user)return;var keep=[];
+    HL[k].forEach(function(h){if(!old&&hlOk(i,h)){keep.push(h);return}
+      var g=PKEY[i].slice(0,PKEY[i].lastIndexOf(':')),cands=old?[]:[i];for(var d=old?0:1;d<(old?60:8);d++){[i-d,i+d].forEach(function(j){if(j>=0&&j<PKEY.length&&cands.indexOf(j)<0&&PKEY[j].slice(0,PKEY[j].lastIndexOf(':'))===g)cands.push(j)})}
+      for(var c=0;c<cands.length;c++){var f=hlFind(cands[c],h);if(f){h.s=f.s;h.e=f.e;h.u=now;moved=true;if(cands[c]===i&&!old)keep.push(h);else{var k2=PKEY[cands[c]];(HL[k2]=HL[k2]||[]).push(h)}return}}
       keep.push(h)});
     HL[k]=keep});
   if(!moved)return false;var cur=hsnap();Object.keys(before).forEach(function(id){if(cur[id]===undefined)HLDEL[id]=now});Object.keys(cur).forEach(function(id){delete HLDEL[id]});

@@ -17,11 +17,15 @@ FREE = json.load(open(os.path.join(C, 'access.json')))['free']        # topic id
 def load(n): return json.load(open(os.path.join(C, n), encoding='utf-8'))
 def dump(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
-meta, decks, qbank = load('meta.json'), load('decks.json'), load('qbank.json')
+# The app's book is the print book (owner, 5 Dec 2026): tools/print/to_app.py writes content/book (pages, meta.json, pp.css) from the print
+# layout; content/pages stays the full-text source the print build reads. Without content/book the old app pages are used.
+BOOKD = os.path.join(C, 'book') if os.path.exists(os.path.join(C, 'book', 'meta.json')) else ''
+meta = json.load(open(os.path.join(BOOKD, 'meta.json'), encoding='utf-8')) if BOOKD else load('meta.json')
+decks, qbank = load('decks.json'), load('qbank.json')
 audio = {}   # owner, 10 Nov 2026: the audio lectures are no longer used (video lectures and slides replace them); assets/audio is not shipped
 topics = [t for t in meta['topics'] if t['id'] != 'rr']
 TT = {t['id']: t['title'] for t in topics}
-files = sorted(glob.glob(os.path.join(C, 'pages', '*.html')))
+files = sorted(glob.glob(os.path.join(BOOKD or os.path.join(C, 'pages'), '*.html')))
 pages = [(re.match(r'\d+_(.+)\.html', os.path.basename(f)).group(1), open(f, encoding='utf-8').read()) for f in files]
 from termify import termify
 pages = [(f, termify(f, s)) for f, s in pages]   # meanings of abbreviations and difficult words (content/terms.json)
@@ -63,7 +67,14 @@ def placeholder(f, sec):
             '<div class="lkar" dir="rtl"><b>هذه الصفحة للمشتركين</b><span>النسخة المجانية تفتح الموضوع الأول من كل فصل. اشترك لتفتح الكتاب كاملًا مع كل البطاقات وبنك الأسئلة.</span></div>'
             '<button type="button" class="lkb" data-sub="1" dir="rtl">اضغط هنا للاشتراك</button></div></div>')
     sec = re.sub(r' data-fl="[^"]*"', '', sec, count=1)   # a lock page has nothing to spread
-    return re.sub(r'<div class="body">.*(?=<div class="ftr">)', lambda m: body, sec, count=1, flags=re.S)
+    if re.match(r'<section[^>]*class="page pp ', sec):
+        # a page of the print-book layout (content/book) has no .body/.ftr: the whole page becomes the lock page, in the old page frame
+        # (owner, 5 Dec 2026); the real page comes from content.bin for a subscriber
+        head = re.match(r'<section[^>]*>', sec).group(0).replace('class="page pp ', 'class="page lkpp ', 1)
+        return head + body + '<div class="ftr"></div></section>'
+    out = re.sub(r'<div class="body">.*(?=<div class="ftr">)', lambda m: body, sec, count=1, flags=re.S)
+    assert out != sec, 'a locked page was not replaced: ' + f     # never ship a locked page open
+    return out
 
 def key():
     k = os.environ.get('OBS_KEY')
@@ -119,6 +130,9 @@ def v2(shell):
 
 def main():
     shell = v2(open(os.path.join(R, 'src', 'shell.html'), encoding='utf-8').read())
+    if BOOKD:   # the print styles of the book's pages (limited to .ppx) and its fonts
+        i = shell.rindex('</style>')
+        shell = shell[:i] + open(os.path.join(BOOKD, 'pp.css'), encoding='utf-8').read() + shell[i:]
     # a picture for every topic (video lecture cards): its first figure, else its chapter picture
     timg = {}
     for f, s in pages:
@@ -147,7 +161,7 @@ def main():
         lk_qb.append(ch)   # the unlocked app replaces the question bank with the whole bank
 
     def fill(s, pg, dk, qb, inf):
-        rrp = next(i + 1 for i, p in enumerate(meta['pages']) if p['f'].startswith('x9'))
+        rrp = next((i + 1 for i, p in enumerate(meta['pages']) if p['f'].startswith('x9')), 0)   # 0 = no Rapid Review (the print-book layout)
         drp = next((i + 1 for i, p in enumerate(meta['pages']) if p['f'].startswith('y0')), 0)   # 0 = drugs archived
         pill = f"{len(topics)} topics · {len(meta['pages'])} pages"
         s = s.replace('{{RRP}}', str(rrp)).replace('{{DRP}}', str(drp)).replace('{{PILL}}', pill)
@@ -160,7 +174,7 @@ def main():
     shutil.copytree(os.path.join(R, 'site_static'), site)
     for d in ('img', 'fonts'):
         if os.path.exists(os.path.join(R, 'assets', d)):
-            shutil.copytree(os.path.join(R, 'assets', d), os.path.join(site, d))
+            shutil.copytree(os.path.join(R, 'assets', d), os.path.join(site, d), ignore=shutil.ignore_patterns('print'))   # fonts/print = the PDF's TrueType files
     open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(fill(shell, sale_pages, free_decks, free_qb, info))
     payload = gzip.compress(json.dumps({'pages': lk_pages, 'decks': lk_decks, 'qbank': lk_qb}, ensure_ascii=False).encode())
     iv = os.urandom(12)

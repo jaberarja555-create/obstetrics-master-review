@@ -261,7 +261,7 @@ window.addEventListener('resize',function(){if(CURV==='v2practice')R.v2practice(
 R.v2resources=function(){var nn=0;Object.keys(HL||{}).forEach(function(k){(HL[k]||[]).forEach(function(x){if(x.n)nn++})});var nb=Object.keys(BM).length;
   function row(act,ic,a,b,attr){return '<button type="button" class="v2c hrow" '+(attr||'data-act="'+act+'"')+'><span class="ii">'+I(ic)+'</span><span><b>'+a+'</b><small>'+b+'</small></span>'+I('chev')+'</button>'}
   $('v2resourcesW').innerHTML=title('المصادر')+'<div class="hub" lang="ar">'+
-    row('rr','bolt','المراجعة السريعة','بطاقة امتحان لكل موضوع')+(idxOf(/^y0/)?row('dr','pill','أدوية التوليد','الجرعات والمحاذير'):'')+
+    (idxOf(/^x9/)?row('rr','bolt','المراجعة السريعة','بطاقة امتحان لكل موضوع'):'')+(idxOf(/^y0/)?row('dr','pill','أدوية التوليد','الجرعات والمحاذير'):'')+
     row('osce','steth','السريري OSCE',''+TOPICS.filter(function(t){return t.ch===7}).length+' محطات')+row('','play','الفيديو','فيديو شرح لكل موضوع','data-v="v2lect"')+
     row('','slides','المحاضرات','محاضرة لكل موضوع','data-v="v2slides"')+row('notes','pen','ملاحظاتي','ملاحظاتك وتظليلك'+(nn?' · '+nn:''))+row('','bm','المصادر المحفوظة','ما حفظته بعلامة الحفظ'+(nb?' · '+nb:''),'data-v="v2saved"')+'</div>'};
 var LCH=0;
@@ -294,6 +294,8 @@ var HELP=[['home','الرئيسية','من هنا تبدأ كل شيء.',['<b>ت
 /* the owner's five user-guide posters come first (11 Nov 2026), then the detailed steps with screenshots */
 /* a book whose drugs section is archived (no y pages) does not mention it in the help */
 if(!idxOf(/^y0/))HELP.forEach(function(h){if(h[0]==='resources')h[3]=h[3].filter(function(s){return !/أدوية/.test(s)})});
+/* a book with no Rapid Review (Obstetrics laid out as the print book, owner 5 Dec 2026) does not mention it either */
+if(!idxOf(/^x9/))HELP.forEach(function(h){if(h[0]==='resources')h[3]=h[3].filter(function(s){return !/المراجعة السريعة/.test(s)})});
 var UG5=['التنقّل والرئيسية','القراءة والتعليقات','الأسئلة والبطاقات','المصادر وأدوات الدراسة','الإعدادات والاشتراك'];
 R.v2help=function(){$('v2helpW').innerHTML=title('دليل الاستخدام','v2settings')+
   '<button type="button" class="v2c btgo" data-act="btour" lang="ar">'+I('book')+'<span><b>جولة في الكتاب</b><small>شرح سريع بالصور لأهم ما في الكتاب</small></span></button>'+
