@@ -41,79 +41,114 @@
    "f": "c1p008_pc1"
   },
   {
-   "label": "Haematological changes",
+   "label": "Introduction",
    "t": "pc",
    "f": "c1p009_pc2"
   },
   {
-   "label": "Renal and urinary tract changes",
+   "label": "Haematological changes",
    "t": "pc",
    "f": "c1p010_pc3"
   },
   {
-   "label": "Endocrine and metabolic changes",
+   "label": "Renal and urinary tract changes",
    "t": "pc",
    "f": "c1p011_pc4"
   },
   {
-   "label": "Maternal weight gain",
+   "label": "Placental hormones",
    "t": "pc",
    "f": "c1p012_pc5"
   },
   {
+   "label": "Changes in the skin, breasts and musculoskeletal system",
+   "t": "pc",
+   "f": "c1p013_pc6"
+  },
+  {
+   "label": "Maternal weight gain",
+   "t": "pc",
+   "f": "c1p014_pc7"
+  },
+  {
+   "label": "Maternal weight gain",
+   "t": "pc",
+   "f": "c1p015_pc8"
+  },
+  {
    "label": "Introduction",
    "t": "dx",
-   "f": "c1p013_dx1"
+   "f": "c1p016_dx1"
+  },
+  {
+   "label": "Introduction",
+   "t": "dx",
+   "f": "c1p017_dx2"
   },
   {
    "label": "Pregnancy tests: hCG",
    "t": "dx",
-   "f": "c1p014_dx2"
+   "f": "c1p018_dx3"
+  },
+  {
+   "label": "Ultrasound in early pregnancy",
+   "t": "dx",
+   "f": "c1p019_dx4"
   },
   {
    "label": "Expected date of delivery and gestational age",
    "t": "dx",
-   "f": "c1p015_dx3"
+   "f": "c1p020_dx5"
   },
   {
    "label": "Terms used for gestational age",
    "t": "dx",
-   "f": "c1p016_dx4"
+   "f": "c1p021_dx6"
   },
   {
-   "label": "Introduction and aims",
+   "label": "Uterine size that does not match the dates",
+   "t": "dx",
+   "f": "c1p022_dx7"
+  },
+  {
+   "label": "Introduction",
    "t": "anc",
-   "f": "c1p017_anc1"
+   "f": "c1p023_anc1"
+  },
+  {
+   "label": "The schedule of visits: eight contacts",
+   "t": "anc",
+   "f": "c1p024_anc2"
   },
   {
    "label": "Booking investigations",
    "t": "anc",
-   "f": "c1p018_anc2"
-  },
-  {
-   "label": "Supplements and preventive drugs",
-   "t": "anc",
-   "f": "c1p019_anc3"
+   "f": "c1p025_anc3"
   },
   {
    "label": "Tetanus–diphtheria vaccine (Td)",
    "t": "anc",
-   "f": "c1p020_anc4"
+   "f": "c1p026_anc4"
+  },
+  {
+   "label": "Tetanus–diphtheria vaccine (Td)",
+   "t": "anc",
+   "f": "c1p027_anc5"
   },
   {
    "label": "Health advice",
    "t": "anc",
-   "f": "c1p021_anc5"
+   "f": "c1p028_anc6"
   },
   {
-   "label": "Danger signs",
+   "label": "Risk assessment",
    "t": "anc",
-   "f": "c1p022_anc6"
+   "f": "c1p029_anc7"
   },
   {
    "label": "Minor complaints of pregnancy",
    "t": "anc",
-   "f": "c1p023_anc7"
+   "f": "c1p030_anc8"
   },
   {
    "label": "Chapter 2 · Medical Disorders in Pregnancy",
@@ -121,209 +156,299 @@
    "f": "k2_cover"
   },
   {
-   "label": "Definition and causes",
+   "label": "Definition",
    "t": "hg",
-   "f": "c2p025_hg1"
+   "f": "c2p032_hg1"
   },
   {
-   "label": "Investigations and differential diagnosis",
+   "label": "Pathophysiology",
    "t": "hg",
-   "f": "c2p026_hg2"
+   "f": "c2p033_hg2"
   },
   {
-   "label": "Management",
+   "label": "Differential diagnosis",
    "t": "hg",
-   "f": "c2p027_hg3"
+   "f": "c2p034_hg3"
   },
   {
-   "label": "Definition and physiological anaemia",
+   "label": "Antiemetic ladder",
+   "t": "hg",
+   "f": "c2p035_hg4"
+  },
+  {
+   "label": "Definition",
    "t": "an",
-   "f": "c2p028_an1"
+   "f": "c2p036_an1"
   },
   {
-   "label": "Types of anaemia and complications",
+   "label": "Risk factors",
    "t": "an",
-   "f": "c2p029_an2"
+   "f": "c2p037_an2"
   },
   {
-   "label": "Prevention and treatment",
+   "label": "Investigations",
    "t": "an",
-   "f": "c2p030_an3"
+   "f": "c2p038_an3"
   },
   {
-   "label": "Blood transfusion, labour and puerperium",
+   "label": "Types of anaemia",
    "t": "an",
-   "f": "c2p031_an4"
+   "f": "c2p039_an4"
   },
   {
-   "label": "Definition, risk factors and pathophysiology",
+   "label": "Complications",
+   "t": "an",
+   "f": "c2p040_an5"
+  },
+  {
+   "label": "Blood transfusion",
+   "t": "an",
+   "f": "c2p041_an6"
+  },
+  {
+   "label": "Definition",
    "t": "vt",
-   "f": "c2p032_vt1"
+   "f": "c2p042_vt1"
   },
   {
-   "label": "Clinical features and differential diagnosis",
+   "label": "Clinical features",
    "t": "vt",
-   "f": "c2p033_vt2"
+   "f": "c2p043_vt2"
   },
   {
-   "label": "Management",
+   "label": "Clinical features",
    "t": "vt",
-   "f": "c2p034_vt3"
+   "f": "c2p044_vt3"
   },
   {
-   "label": "Prevention: thromboprophylaxis",
+   "label": "Differential diagnosis",
    "t": "vt",
-   "f": "c2p035_vt4"
+   "f": "c2p045_vt4"
   },
   {
-   "label": "Definition, risk factors and pathophysiology",
+   "label": "Management · postpartum",
+   "t": "vt",
+   "f": "c2p046_vt5"
+  },
+  {
+   "label": "Definition & classification",
    "t": "dm",
-   "f": "c2p036_dm1"
+   "f": "c2p047_dm1"
+  },
+  {
+   "label": "Pathophysiology",
+   "t": "dm",
+   "f": "c2p048_dm2"
+  },
+  {
+   "label": "Screening: who and when",
+   "t": "dm",
+   "f": "c2p049_dm3"
   },
   {
    "label": "Investigations in pre-existing diabetes",
    "t": "dm",
-   "f": "c2p037_dm2"
+   "f": "c2p050_dm4"
   },
   {
-   "label": "Pre-pregnancy and antenatal management",
+   "label": "Management: pre-pregnancy care (type 1 and 2)",
    "t": "dm",
-   "f": "c2p038_dm3"
+   "f": "c2p051_dm5"
   },
   {
-   "label": "Delivery and postnatal care",
+   "label": "Antenatal: glucose control & drugs",
    "t": "dm",
-   "f": "c2p039_dm4"
+   "f": "c2p052_dm6"
   },
   {
-   "label": "Definitions and classification",
+   "label": "Intrapartum care",
+   "t": "dm",
+   "f": "c2p053_dm7"
+  },
+  {
+   "label": "Definition",
    "t": "ht",
-   "f": "c2p040_ht1"
+   "f": "c2p054_ht1"
   },
   {
-   "label": "Risk factors and pathophysiology",
+   "label": "Risk factors",
    "t": "ht",
-   "f": "c2p041_ht2"
+   "f": "c2p055_ht2"
   },
   {
-   "label": "Antenatal management",
+   "label": "Investigations",
    "t": "ht",
-   "f": "c2p042_ht3"
+   "f": "c2p056_ht3"
   },
   {
-   "label": "Severe pre-eclampsia and eclampsia",
+   "label": "Differential diagnosis of fits in pregnancy",
    "t": "ht",
-   "f": "c2p043_ht4"
+   "f": "c2p057_ht4"
   },
   {
-   "label": "Delivery, postpartum care and prevention",
+   "label": "Severe pre-eclampsia: the first hour",
    "t": "ht",
-   "f": "c2p044_ht5"
+   "f": "c2p058_ht5"
   },
   {
-   "label": "Definition and classification",
+   "label": "Eclampsia",
+   "t": "ht",
+   "f": "c2p059_ht6"
+  },
+  {
+   "label": "Delivery",
+   "t": "ht",
+   "f": "c2p060_ht7"
+  },
+  {
+   "label": "Definition & classification",
    "t": "ma",
-   "f": "c2p045_ma1"
+   "f": "c2p061_ma1"
   },
   {
-   "label": "Investigations and differential diagnosis",
+   "label": "Pathophysiology",
    "t": "ma",
-   "f": "c2p046_ma2"
+   "f": "c2p062_ma2"
+  },
+  {
+   "label": "Clinical features",
+   "t": "ma",
+   "f": "c2p063_ma3"
   },
   {
    "label": "Complications",
    "t": "ma",
-   "f": "c2p047_ma3"
+   "f": "c2p064_ma4"
   },
   {
-   "label": "Prevention",
+   "label": "Management: drug treatment",
    "t": "ma",
-   "f": "c2p048_ma4"
+   "f": "c2p065_ma5"
   },
   {
-   "label": "Physiological changes and normal findings",
+   "label": "Intrapartum & postpartum",
+   "t": "ma",
+   "f": "c2p066_ma6"
+  },
+  {
+   "label": "Physiological changes",
    "t": "cd",
-   "f": "c2p049_cd1"
+   "f": "c2p067_cd1"
   },
   {
-   "label": "Assessment and complications",
+   "label": "Classification",
    "t": "cd",
-   "f": "c2p050_cd2"
+   "f": "c2p068_cd2"
   },
   {
-   "label": "Pre-pregnancy and antenatal management",
+   "label": "Complications",
    "t": "cd",
-   "f": "c2p051_cd3"
+   "f": "c2p069_cd3"
   },
   {
-   "label": "Labour, postpartum care and contraception",
+   "label": "Management: intrapartum",
    "t": "cd",
-   "f": "c2p052_cd4"
+   "f": "c2p070_cd4"
   },
   {
-   "label": "Definition and effect of pregnancy",
+   "label": "Management: postpartum",
+   "t": "cd",
+   "f": "c2p071_cd5"
+  },
+  {
+   "label": "Definition",
    "t": "ep",
-   "f": "c2p053_ep1"
+   "f": "c2p072_ep1"
+  },
+  {
+   "label": "Management: pre-pregnancy",
+   "t": "ep",
+   "f": "c2p073_ep2"
+  },
+  {
+   "label": "Status epilepticus",
+   "t": "ep",
+   "f": "c2p074_ep3"
+  },
+  {
+   "label": "Definition",
+   "t": "oc",
+   "f": "c2p075_oc1"
+  },
+  {
+   "label": "Investigations",
+   "t": "oc",
+   "f": "c2p076_oc2"
+  },
+  {
+   "label": "Complications",
+   "t": "oc",
+   "f": "c2p077_oc3"
+  },
+  {
+   "label": "Management · postpartum",
+   "t": "oc",
+   "f": "c2p078_oc4"
+  },
+  {
+   "label": "Definition",
+   "t": "af",
+   "f": "c2p079_af1"
+  },
+  {
+   "label": "Investigations",
+   "t": "af",
+   "f": "c2p080_af2"
+  },
+  {
+   "label": "Differential diagnosis · jaundice in pregnancy",
+   "t": "af",
+   "f": "c2p081_af3"
   },
   {
    "label": "Management",
-   "t": "ep",
-   "f": "c2p054_ep2"
-  },
-  {
-   "label": "Management",
-   "t": "ep",
-   "f": "c2p055_ep3"
-  },
-  {
-   "label": "Definition, risk factors and pathophysiology",
-   "t": "oc",
-   "f": "c2p056_oc1"
-  },
-  {
-   "label": "Complications and management",
-   "t": "oc",
-   "f": "c2p057_oc2"
-  },
-  {
-   "label": "Definition, risk factors and pathophysiology",
    "t": "af",
-   "f": "c2p058_af1"
-  },
-  {
-   "label": "Jaundice in pregnancy",
-   "t": "af",
-   "f": "c2p059_af2"
+   "f": "c2p082_af4"
   },
   {
    "label": "Physiology",
    "t": "th",
-   "f": "c2p060_th1"
+   "f": "c2p083_th1"
   },
   {
-   "label": "Physiology",
+   "label": "Clinical features & investigations",
    "t": "th",
-   "f": "c2p061_th2"
+   "f": "c2p084_th2"
   },
   {
-   "label": "Hypothyroidism and postpartum thyroiditis",
+   "label": "Clinical features & investigations",
    "t": "th",
-   "f": "c2p062_th3"
+   "f": "c2p085_th3"
   },
   {
-   "label": "Transmission and risk factors",
-   "t": "hiv",
-   "f": "c2p063_hiv1"
+   "label": "Hypothyroidism",
+   "t": "th",
+   "f": "c2p086_th4"
   },
   {
-   "label": "Delivery",
+   "label": "Definition",
    "t": "hiv",
-   "f": "c2p064_hiv2"
+   "f": "c2p087_hiv1"
   },
   {
-   "label": "The newborn and infant feeding",
+   "label": "Investigations · screening",
    "t": "hiv",
-   "f": "c2p065_hiv3"
+   "f": "c2p088_hiv2"
+  },
+  {
+   "label": "Mode of delivery",
+   "t": "hiv",
+   "f": "c2p089_hiv3"
+  },
+  {
+   "label": "The newborn",
+   "t": "hiv",
+   "f": "c2p090_hiv4"
   },
   {
    "label": "Chapter 3 · High-Risk Pregnancy",
@@ -331,154 +456,219 @@
    "f": "k3_cover"
   },
   {
-   "label": "Definition and types of miscarriage",
+   "label": "Definition",
    "t": "eb",
-   "f": "c3p067_eb1"
+   "f": "c3p092_eb1"
   },
   {
-   "label": "Investigations and management",
+   "label": "Aetiology",
    "t": "eb",
-   "f": "c3p068_eb2"
+   "f": "c3p093_eb2"
   },
   {
-   "label": "Septic and recurrent miscarriage; anti-D",
+   "label": "Misoprostol doses",
    "t": "eb",
-   "f": "c3p069_eb3"
+   "f": "c3p094_eb3"
   },
   {
-   "label": "Ectopic pregnancy",
+   "label": "Septic miscarriage",
    "t": "eb",
-   "f": "c3p070_eb4"
+   "f": "c3p095_eb4"
   },
   {
-   "label": "Ectopic pregnancy",
+   "label": "Ectopic Pregnancy",
    "t": "eb",
-   "f": "c3p071_eb5"
+   "f": "c3p096_eb5"
   },
   {
-   "label": "Molar pregnancy (gestational trophoblastic disease)",
+   "label": "Clinical features",
    "t": "eb",
-   "f": "c3p072_eb6"
+   "f": "c3p097_eb6"
   },
   {
-   "label": "Definition, causes and assessment",
+   "label": "Treatment",
+   "t": "eb",
+   "f": "c3p098_eb7"
+  },
+  {
+   "label": "Clinical features & diagnosis",
+   "t": "eb",
+   "f": "c3p099_eb8"
+  },
+  {
+   "label": "Definition",
    "t": "ap",
-   "f": "c3p073_ap1"
+   "f": "c3p100_ap1"
   },
   {
-   "label": "Placenta praevia",
+   "label": "Differential diagnosis: praevia vs abruption",
    "t": "ap",
-   "f": "c3p074_ap2"
+   "f": "c3p101_ap2"
   },
   {
-   "label": "Placental abruption",
+   "label": "Placenta Praevia",
    "t": "ap",
-   "f": "c3p075_ap3"
+   "f": "c3p102_ap3"
   },
   {
-   "label": "Placenta accreta spectrum (PAS)",
+   "label": "Clinical features",
    "t": "ap",
-   "f": "c3p076_ap4"
+   "f": "c3p103_ap4"
   },
   {
-   "label": "Vasa praevia",
+   "label": "Abruptio Placentae",
    "t": "ap",
-   "f": "c3p077_ap5"
+   "f": "c3p104_ap5"
   },
   {
-   "label": "Uterine rupture",
+   "label": "Investigations",
    "t": "ap",
-   "f": "c3p078_ap6"
+   "f": "c3p105_ap6"
   },
   {
-   "label": "Uterine rupture",
+   "label": "Placenta Accreta Spectrum",
    "t": "ap",
-   "f": "c3p079_ap7"
+   "f": "c3p106_ap7"
   },
   {
-   "label": "Definition, causes and risk factors",
-   "t": "pph",
-   "f": "c3p080_pph1"
-  },
-  {
-   "label": "Management of primary PPH",
-   "t": "pph",
-   "f": "c3p081_pph2"
-  },
-  {
-   "label": "Management of primary PPH",
-   "t": "pph",
-   "f": "c3p082_pph3"
-  },
-  {
-   "label": "Secondary PPH and prevention",
-   "t": "pph",
-   "f": "c3p083_pph4"
-  },
-  {
-   "label": "Definition, types and chorionicity",
-   "t": "mp",
-   "f": "c3p084_mp1"
+   "label": "Investigations",
+   "t": "ap",
+   "f": "c3p107_ap8"
   },
   {
    "label": "Complications",
+   "t": "ap",
+   "f": "c3p108_ap9"
+  },
+  {
+   "label": "Pathophysiology",
+   "t": "ap",
+   "f": "c3p109_ap10"
+  },
+  {
+   "label": "Uterine Rupture",
+   "t": "ap",
+   "f": "c3p110_ap11"
+  },
+  {
+   "label": "Differential diagnosis",
+   "t": "ap",
+   "f": "c3p111_ap12"
+  },
+  {
+   "label": "Definition",
+   "t": "pph",
+   "f": "c3p112_pph1"
+  },
+  {
+   "label": "Risk factors",
+   "t": "pph",
+   "f": "c3p113_pph2"
+  },
+  {
+   "label": "Management: an emergency, first steps all at once",
+   "t": "pph",
+   "f": "c3p114_pph3"
+  },
+  {
+   "label": "Mechanical measures",
+   "t": "pph",
+   "f": "c3p115_pph4"
+  },
+  {
+   "label": "Management of the other Ts",
+   "t": "pph",
+   "f": "c3p116_pph5"
+  },
+  {
+   "label": "Secondary PPH",
+   "t": "pph",
+   "f": "c3p117_pph6"
+  },
+  {
+   "label": "Definition",
    "t": "mp",
-   "f": "c3p085_mp2"
+   "f": "c3p118_mp1"
   },
   {
-   "label": "Antenatal care and delivery",
+   "label": "Clinical features",
    "t": "mp",
-   "f": "c3p086_mp3"
+   "f": "c3p119_mp2"
   },
   {
-   "label": "Antenatal care and delivery",
+   "label": "Monochorionic twins: unique complications",
    "t": "mp",
-   "f": "c3p087_mp4"
+   "f": "c3p120_mp3"
   },
   {
-   "label": "Definitions and classification",
+   "label": "Death of one twin",
+   "t": "mp",
+   "f": "c3p121_mp4"
+  },
+  {
+   "label": "Intrapartum management",
+   "t": "mp",
+   "f": "c3p122_mp5"
+  },
+  {
+   "label": "Definition",
    "t": "fgr",
-   "f": "c3p088_fgr1"
+   "f": "c3p123_fgr1"
   },
   {
-   "label": "Screening and investigations",
+   "label": "Aetiology",
    "t": "fgr",
-   "f": "c3p089_fgr2"
+   "f": "c3p124_fgr2"
   },
   {
-   "label": "Complications and management",
+   "label": "Aetiology",
    "t": "fgr",
-   "f": "c3p090_fgr3"
+   "f": "c3p125_fgr3"
   },
   {
-   "label": "Complications and management",
+   "label": "Complications",
    "t": "fgr",
-   "f": "c3p091_fgr4"
+   "f": "c3p126_fgr4"
   },
   {
-   "label": "Definition and causes",
+   "label": "Timing of delivery",
+   "t": "fgr",
+   "f": "c3p127_fgr5"
+  },
+  {
+   "label": "Definition",
    "t": "iufd",
-   "f": "c3p092_iufd1"
+   "f": "c3p128_iufd1"
   },
   {
-   "label": "Management",
+   "label": "Investigations: looking for the cause",
    "t": "iufd",
-   "f": "c3p093_iufd2"
+   "f": "c3p129_iufd2"
+  },
+  {
+   "label": "Postnatal care",
+   "t": "iufd",
+   "f": "c3p130_iufd3"
   },
   {
    "label": "Normal amniotic fluid",
    "t": "lq",
-   "f": "c3p094_lq1"
+   "f": "c3p131_lq1"
   },
   {
-   "label": "Oligohydramnios",
+   "label": "Clinical features",
    "t": "lq",
-   "f": "c3p095_lq2"
+   "f": "c3p132_lq2"
   },
   {
-   "label": "Oligohydramnios",
+   "label": "Aetiology",
    "t": "lq",
-   "f": "c3p096_lq3"
+   "f": "c3p133_lq3"
+  },
+  {
+   "label": "Complications",
+   "t": "lq",
+   "f": "c3p134_lq4"
   },
   {
    "label": "Chapter 4 · Labour",
@@ -486,169 +676,249 @@
    "f": "k4_cover"
   },
   {
-   "label": "Definition and diagnosis of labour",
+   "label": "Definition",
    "t": "nl",
-   "f": "c4p098_nl1"
+   "f": "c4p136_nl1"
   },
   {
-   "label": "The three Ps",
+   "label": "Classification: stages and phases",
    "t": "nl",
-   "f": "c4p099_nl2"
+   "f": "c4p137_nl2"
   },
   {
-   "label": "Engagement and the mechanism of labour",
+   "label": "Power: the two segments",
    "t": "nl",
-   "f": "c4p100_nl3"
+   "f": "c4p138_nl3"
   },
   {
-   "label": "Admission and the first stage",
+   "label": "Passage: diameters of the pelvis",
    "t": "nl",
-   "f": "c4p101_nl4"
+   "f": "c4p139_nl4"
   },
   {
-   "label": "The second stage",
+   "label": "Mechanism of labour: cardinal movements",
    "t": "nl",
-   "f": "c4p102_nl5"
+   "f": "c4p140_nl5"
   },
   {
-   "label": "Third and fourth stages",
+   "label": "Why the head flexes",
    "t": "nl",
-   "f": "c4p103_nl6"
+   "f": "c4p141_nl6"
   },
   {
-   "label": "The partogram",
+   "label": "Management of the 2nd stage",
+   "t": "nl",
+   "f": "c4p142_nl7"
+  },
+  {
+   "label": "Physiology of the 3rd stage",
+   "t": "nl",
+   "f": "c4p143_nl8"
+  },
+  {
+   "label": "After the placenta",
+   "t": "nl",
+   "f": "c4p144_nl9"
+  },
+  {
+   "label": "Definition",
    "t": "ol",
-   "f": "c4p104_ol1"
+   "f": "c4p145_ol1"
   },
   {
-   "label": "The partogram",
+   "label": "Components",
    "t": "ol",
-   "f": "c4p105_ol2"
+   "f": "c4p146_ol2"
   },
   {
-   "label": "Failure to progress and obstructed labour",
+   "label": "Decelerations",
    "t": "ol",
-   "f": "c4p106_ol3"
+   "f": "c4p147_ol3"
+  },
+  {
+   "label": "Failure to progress",
+   "t": "ol",
+   "f": "c4p148_ol4"
   },
   {
    "label": "Fetal distress",
    "t": "ol",
-   "f": "c4p107_ol4"
+   "f": "c4p149_ol5"
   },
   {
-   "label": "Definition, causes and risk factors",
+   "label": "Definition",
    "t": "ptl",
-   "f": "c4p108_ptl1"
+   "f": "c4p150_ptl1"
   },
   {
-   "label": "Management by gestation",
+   "label": "Clinical features",
    "t": "ptl",
-   "f": "c4p109_ptl2"
+   "f": "c4p151_ptl2"
   },
   {
-   "label": "Management by gestation",
+   "label": "Diagnosis",
    "t": "ptl",
-   "f": "c4p110_ptl3"
+   "f": "c4p152_ptl3"
   },
   {
-   "label": "Labour and prevention",
+   "label": "Complications of prematurity",
    "t": "ptl",
-   "f": "c4p111_ptl4"
+   "f": "c4p153_ptl4"
   },
   {
-   "label": "Definitions, causes and diagnosis",
+   "label": "Corticosteroids: 24–34 wk",
+   "t": "ptl",
+   "f": "c4p154_ptl5"
+  },
+  {
+   "label": "Magnesium sulphate: fetal neuroprotection",
+   "t": "ptl",
+   "f": "c4p155_ptl6"
+  },
+  {
+   "label": "Prevention",
+   "t": "ptl",
+   "f": "c4p156_ptl7"
+  },
+  {
+   "label": "Definition",
    "t": "prom",
-   "f": "c4p112_prom1"
+   "f": "c4p157_prom1"
+  },
+  {
+   "label": "Differential diagnosis",
+   "t": "prom",
+   "f": "c4p158_prom2"
   },
   {
    "label": "Management by gestation",
    "t": "prom",
-   "f": "c4p113_prom2"
+   "f": "c4p159_prom3"
+  },
+  {
+   "label": "Management of term PROM (≥ 37 wk)",
+   "t": "prom",
+   "f": "c4p160_prom4"
   },
   {
    "label": "Chorioamnionitis",
    "t": "prom",
-   "f": "c4p114_prom3"
+   "f": "c4p161_prom5"
   },
   {
-   "label": "Definition and dating",
+   "label": "Definition",
    "t": "pp",
-   "f": "c4p115_pp1"
+   "f": "c4p162_pp1"
   },
   {
-   "label": "Definition and dating",
+   "label": "Pathophysiology",
    "t": "pp",
-   "f": "c4p116_pp2"
+   "f": "c4p163_pp2"
   },
   {
-   "label": "Management and prevention",
+   "label": "Investigations",
    "t": "pp",
-   "f": "c4p117_pp3"
+   "f": "c4p164_pp3"
   },
   {
-   "label": "Definition and indications",
+   "label": "Management: intrapartum",
+   "t": "pp",
+   "f": "c4p165_pp4"
+  },
+  {
+   "label": "Definition",
    "t": "iol",
-   "f": "c4p118_iol1"
+   "f": "c4p166_iol1"
   },
   {
-   "label": "Methods",
+   "label": "Modified Bishop score",
    "t": "iol",
-   "f": "c4p119_iol2"
+   "f": "c4p167_iol2"
+  },
+  {
+   "label": "Modified Bishop score",
+   "t": "iol",
+   "f": "c4p168_iol3"
+  },
+  {
+   "label": "Oxytocin regimen",
+   "t": "iol",
+   "f": "c4p169_iol4"
   },
   {
    "label": "Complications",
    "t": "iol",
-   "f": "c4p120_iol3"
+   "f": "c4p170_iol5"
   },
   {
-   "label": "Induction after a previous caesarean",
+   "label": "Failed induction",
    "t": "iol",
-   "f": "c4p121_iol4"
+   "f": "c4p171_iol6"
   },
   {
    "label": "Definitions",
    "t": "br",
-   "f": "c4p122_br1"
+   "f": "c4p172_br1"
   },
   {
-   "label": "Clinical features and investigations",
+   "label": "Aetiology",
    "t": "br",
-   "f": "c4p123_br2"
+   "f": "c4p173_br2"
   },
   {
-   "label": "Complications",
+   "label": "Clinical features",
    "t": "br",
-   "f": "c4p124_br3"
+   "f": "c4p174_br3"
+  },
+  {
+   "label": "Differential diagnosis: breech or face on PV?",
+   "t": "br",
+   "f": "c4p175_br4"
+  },
+  {
+   "label": "External cephalic version (ECV)",
+   "t": "br",
+   "f": "c4p176_br5"
   },
   {
    "label": "Management: choosing the route",
    "t": "br",
-   "f": "c4p125_br4"
+   "f": "c4p177_br6"
   },
   {
-   "label": "Mechanism and assisted vaginal breech delivery",
+   "label": "Mechanism of breech labour",
    "t": "br",
-   "f": "c4p126_br5"
+   "f": "c4p178_br7"
   },
   {
-   "label": "Mechanism and assisted vaginal breech delivery",
+   "label": "Breech manoeuvres",
    "t": "br",
-   "f": "c4p127_br6"
+   "f": "c4p179_br8"
   },
   {
-   "label": "The presenting diameter",
+   "label": "Pathophysiology: the presenting diameter",
    "t": "mal",
-   "f": "c4p128_mal1"
+   "f": "c4p180_mal1"
   },
   {
-   "label": "Face and brow presentation",
+   "label": "Outcome in labour",
    "t": "mal",
-   "f": "c4p129_mal2"
+   "f": "c4p181_mal2"
   },
   {
-   "label": "Abnormal lie and compound presentation",
+   "label": "Aetiology",
    "t": "mal",
-   "f": "c4p130_mal3"
+   "f": "c4p182_mal3"
+  },
+  {
+   "label": "Abnormal Lie and Compound Presentation",
+   "t": "mal",
+   "f": "c4p183_mal4"
+  },
+  {
+   "label": "Complications",
+   "t": "mal",
+   "f": "c4p184_mal5"
   },
   {
    "label": "Chapter 5 · Obstetric Emergencies",
@@ -656,79 +926,124 @@
    "f": "k5_cover"
   },
   {
-   "label": "Definition and risk factors",
+   "label": "Definition",
    "t": "cp",
-   "f": "c5p132_cp1"
+   "f": "c5p186_cp1"
   },
   {
-   "label": "Management",
+   "label": "Clinical features",
    "t": "cp",
-   "f": "c5p133_cp2"
+   "f": "c5p187_cp2"
   },
   {
-   "label": "Management",
+   "label": "Management: the drill",
    "t": "cp",
-   "f": "c5p134_cp3"
+   "f": "c5p188_cp3"
   },
   {
-   "label": "Definition and classification",
+   "label": "Management: route of delivery",
+   "t": "cp",
+   "f": "c5p189_cp4"
+  },
+  {
+   "label": "Management: after birth",
+   "t": "cp",
+   "f": "c5p190_cp5"
+  },
+  {
+   "label": "Definition",
    "t": "ui",
-   "f": "c5p135_ui1"
+   "f": "c5p191_ui1"
   },
   {
-   "label": "Clinical features and diagnosis",
+   "label": "Aetiology",
    "t": "ui",
-   "f": "c5p136_ui2"
+   "f": "c5p192_ui2"
   },
   {
-   "label": "Management",
+   "label": "Investigations",
    "t": "ui",
-   "f": "c5p137_ui3"
-  },
-  {
-   "label": "Prevention",
-   "t": "ui",
-   "f": "c5p138_ui4"
-  },
-  {
-   "label": "Definition and risk factors",
-   "t": "afe",
-   "f": "c5p139_afe1"
-  },
-  {
-   "label": "Investigations and diagnosis",
-   "t": "afe",
-   "f": "c5p140_afe2"
-  },
-  {
-   "label": "Management",
-   "t": "afe",
-   "f": "c5p141_afe3"
-  },
-  {
-   "label": "Definition and pathophysiology",
-   "t": "sd",
-   "f": "c5p142_sd1"
+   "f": "c5p193_ui3"
   },
   {
    "label": "Complications",
-   "t": "sd",
-   "f": "c5p143_sd2"
+   "t": "ui",
+   "f": "c5p194_ui4"
   },
   {
-   "label": "Management: HELPERR",
-   "t": "sd",
-   "f": "c5p144_sd3"
+   "label": "Management: methods of replacement",
+   "t": "ui",
+   "f": "c5p195_ui5"
   },
   {
-   "label": "Management: HELPERR",
+   "label": "Management: subacute and chronic inversion",
+   "t": "ui",
+   "f": "c5p196_ui6"
+  },
+  {
+   "label": "Prevention: the next pregnancy",
+   "t": "ui",
+   "f": "c5p197_ui7"
+  },
+  {
+   "label": "Definition",
+   "t": "afe",
+   "f": "c5p198_afe1"
+  },
+  {
+   "label": "Clinical features",
+   "t": "afe",
+   "f": "c5p199_afe2"
+  },
+  {
+   "label": "Diagnosis",
+   "t": "afe",
+   "f": "c5p200_afe3"
+  },
+  {
+   "label": "Management: the drill",
+   "t": "afe",
+   "f": "c5p201_afe4"
+  },
+  {
+   "label": "Management: perimortem caesarean",
+   "t": "afe",
+   "f": "c5p202_afe5"
+  },
+  {
+   "label": "Definition",
    "t": "sd",
-   "f": "c5p145_sd4"
+   "f": "c5p203_sd1"
+  },
+  {
+   "label": "Risk factors",
+   "t": "sd",
+   "f": "c5p204_sd2"
+  },
+  {
+   "label": "Complications: maternal",
+   "t": "sd",
+   "f": "c5p205_sd3"
+  },
+  {
+   "label": "Management: the drill",
+   "t": "sd",
+   "f": "c5p206_sd4"
+  },
+  {
+   "label": "Management: the drill",
+   "t": "sd",
+   "f": "c5p207_sd5"
+  },
+  {
+   "label": "Management: when HELPERR fails",
+   "t": "sd",
+   "f": "c5p208_sd6"
   },
   {
    "label": "Prevention",
    "t": "sd",
-   "f": "c5p146_sd5"
+   "f": "c5p209_sd7"
   },
   {
    "label": "Chapter 6 · Puerperium & Maternal Health",
@@ -736,109 +1051,154 @@
    "f": "k6_cover"
   },
   {
-   "label": "Definition and involution",
+   "label": "Definition",
    "t": "np",
-   "f": "c6p148_np1"
+   "f": "c6p211_np1"
   },
   {
-   "label": "Changes in other systems",
+   "label": "Lochia",
    "t": "np",
-   "f": "c6p149_np2"
+   "f": "c6p212_np2"
   },
   {
-   "label": "Changes in other systems",
+   "label": "Return of ovulation and menses",
    "t": "np",
-   "f": "c6p150_np3"
+   "f": "c6p213_np3"
   },
   {
-   "label": "Breastfeeding",
+   "label": "Lactation: physiology",
    "t": "np",
-   "f": "c6p151_np4"
+   "f": "c6p214_np4"
   },
   {
-   "label": "Breastfeeding",
+   "label": "What to check at each visit",
    "t": "np",
-   "f": "c6p152_np5"
+   "f": "c6p215_np5"
   },
   {
-   "label": "Postnatal contraception",
+   "label": "Advice",
    "t": "np",
-   "f": "c6p153_np6"
+   "f": "c6p216_np6"
   },
   {
-   "label": "Definitions, causes and organisms",
+   "label": "Contraindications",
+   "t": "np",
+   "f": "c6p217_np7"
+  },
+  {
+   "label": "Breastfeeding problems",
+   "t": "np",
+   "f": "c6p218_np8"
+  },
+  {
+   "label": "Breastfeeding problems",
+   "t": "np",
+   "f": "c6p219_np9"
+  },
+  {
+   "label": "Definition",
    "t": "ps",
-   "f": "c6p154_ps1"
+   "f": "c6p220_ps1"
   },
   {
-   "label": "Clinical features and recognition",
+   "label": "Organisms",
    "t": "ps",
-   "f": "c6p155_ps2"
+   "f": "c6p221_ps2"
   },
   {
-   "label": "Investigations and differential diagnosis",
+   "label": "Pathophysiology: how it spreads",
    "t": "ps",
-   "f": "c6p156_ps3"
+   "f": "c6p222_ps3"
   },
   {
-   "label": "Management",
+   "label": "Recognising sepsis early",
    "t": "ps",
-   "f": "c6p157_ps4"
+   "f": "c6p223_ps4"
   },
   {
-   "label": "Complications and prevention",
+   "label": "Investigations",
    "t": "ps",
-   "f": "c6p158_ps5"
+   "f": "c6p224_ps5"
   },
   {
-   "label": "Complications and prevention",
+   "label": "Sepsis: the first hour",
    "t": "ps",
-   "f": "c6p159_ps6"
+   "f": "c6p225_ps6"
   },
   {
-   "label": "Definition and classification",
+   "label": "Supportive and surgical care",
+   "t": "ps",
+   "f": "c6p226_ps7"
+  },
+  {
+   "label": "Prevention",
+   "t": "ps",
+   "f": "c6p227_ps8"
+  },
+  {
+   "label": "Definition",
    "t": "pmd",
-   "f": "c6p160_pmd1"
+   "f": "c6p228_pmd1"
   },
   {
-   "label": "Postnatal depression",
+   "label": "Aetiology",
    "t": "pmd",
-   "f": "c6p161_pmd2"
+   "f": "c6p229_pmd2"
   },
   {
-   "label": "Puerperal psychosis",
+   "label": "Low mood after delivery: what to do",
    "t": "pmd",
-   "f": "c6p162_pmd3"
+   "f": "c6p230_pmd3"
   },
   {
-   "label": "Drugs, prevention and recurrence",
+   "label": "Postnatal Depression",
    "t": "pmd",
-   "f": "c6p163_pmd4"
+   "f": "c6p231_pmd4"
   },
   {
-   "label": "Drugs, prevention and recurrence",
+   "label": "Effect on the infant",
    "t": "pmd",
-   "f": "c6p164_pmd5"
+   "f": "c6p232_pmd5"
   },
   {
-   "label": "Definitions and classification",
+   "label": "Risk factors",
+   "t": "pmd",
+   "f": "c6p233_pmd6"
+  },
+  {
+   "label": "Drugs in pregnancy and breastfeeding",
+   "t": "pmd",
+   "f": "c6p234_pmd7"
+  },
+  {
+   "label": "Prevention",
+   "t": "pmd",
+   "f": "c6p235_pmd8"
+  },
+  {
+   "label": "Definition",
    "t": "mm",
-   "f": "c6p165_mm1"
+   "f": "c6p236_mm1"
+  },
+  {
+   "label": "Measurement",
+   "t": "mm",
+   "f": "c6p237_mm2"
   },
   {
    "label": "Causes",
    "t": "mm",
-   "f": "c6p166_mm2"
+   "f": "c6p238_mm3"
   },
   {
-   "label": "The three delays and prevention",
+   "label": "Why women die: the three delays",
    "t": "mm",
-   "f": "c6p167_mm3"
+   "f": "c6p239_mm4"
   },
   {
-   "label": "The three delays and prevention",
+   "label": "Danger signs every woman should know",
    "t": "mm",
-   "f": "c6p168_mm4"
+   "f": "c6p240_mm5"
   },
   {
    "label": "Chapter 7 · OSCE Stations",
@@ -846,369 +1206,739 @@
    "f": "k7_cover"
   },
   {
-   "label": "The OSCE and its stations",
+   "label": "What an OSCE is",
    "t": "oa",
-   "f": "c7p170_oa1"
+   "f": "c7p242_oa1"
   },
   {
-   "label": "Universal opening and closing",
+   "label": "The 5-minute plan",
    "t": "oa",
-   "f": "c7p171_oa2"
+   "f": "c7p243_oa2"
   },
   {
-   "label": "Communication skills",
+   "label": "Universal Opening & Closing",
    "t": "oa",
-   "f": "c7p172_oa3"
+   "f": "c7p244_oa3"
   },
   {
-   "label": "Breaking bad news and consent",
+   "label": "The 12 communication marks",
    "t": "oa",
-   "f": "c7p173_oa4"
+   "f": "c7p245_oa4"
   },
   {
-   "label": "Presenting and the viva",
+   "label": "Asking well",
    "t": "oa",
-   "f": "c7p174_oa5"
+   "f": "c7p246_oa5"
   },
   {
-   "label": "Presenting and the viva",
+   "label": "Breaking bad news: SPIKES",
    "t": "oa",
-   "f": "c7p175_oa6"
+   "f": "c7p247_oa6"
   },
   {
-   "label": "The history frame",
+   "label": "The presenting formula",
+   "t": "oa",
+   "f": "c7p248_oa7"
+  },
+  {
+   "label": "Answering the viva",
+   "t": "oa",
+   "f": "c7p249_oa8"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oa",
+   "f": "c7p250_oa9"
+  },
+  {
+   "label": "Personal data, dates, parity",
    "t": "oh",
-   "f": "c7p176_oh1"
+   "f": "c7p251_oh1"
   },
   {
-   "label": "Long case: what each part changes",
+   "label": "EDD by Naegele's rule",
    "t": "oh",
-   "f": "c7p177_oh2"
+   "f": "c7p252_oh2"
   },
   {
-   "label": "Long case: what each part changes",
+   "label": "EDD by Naegele's rule",
    "t": "oh",
-   "f": "c7p178_oh3"
+   "f": "c7p253_oh3"
   },
   {
-   "label": "Long case: what each part changes",
+   "label": "Examiner marking points",
    "t": "oh",
-   "f": "c7p179_oh4"
+   "f": "c7p254_oh4"
   },
   {
-   "label": "Station: hypertension and pre-eclampsia",
+   "label": "Personal data: and why each item matters",
    "t": "oh",
-   "f": "c7p180_oh5"
+   "f": "c7p255_oh5"
   },
   {
-   "label": "Station: bleeding in early pregnancy",
+   "label": "Past obstetric history",
    "t": "oh",
-   "f": "c7p181_oh6"
+   "f": "c7p256_oh6"
   },
   {
-   "label": "Station: antepartum haemorrhage",
+   "label": "Other history",
    "t": "oh",
-   "f": "c7p182_oh7"
+   "f": "c7p257_oh7"
   },
   {
-   "label": "Station: anaemia in pregnancy",
+   "label": "Systemic review: short, but always",
    "t": "oh",
-   "f": "c7p183_oh8"
+   "f": "c7p258_oh8"
   },
   {
-   "label": "Station: diabetes in pregnancy",
+   "label": "Station: Hypertension and Pre-eclampsia",
    "t": "oh",
-   "f": "c7p184_oh9"
+   "f": "c7p259_oh9"
   },
   {
-   "label": "Station: fever and malaria",
+   "label": "Examiner marking points",
    "t": "oh",
-   "f": "c7p185_oh10"
+   "f": "c7p260_oh10"
   },
   {
-   "label": "Stations: reduced fetal movements and leaking liquor",
+   "label": "Station: Bleeding in Early Pregnancy",
    "t": "oh",
-   "f": "c7p186_oh11"
+   "f": "c7p261_oh11"
   },
   {
-   "label": "The station and preparation",
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p262_oh12"
+  },
+  {
+   "label": "Station: Antepartum Haemorrhage",
+   "t": "oh",
+   "f": "c7p263_oh13"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p264_oh14"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p265_oh15"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p266_oh16"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p267_oh17"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p268_oh18"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p269_oh19"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p270_oh20"
+  },
+  {
+   "label": "Stations: Reduced Fetal Movements and Leaking Liquor",
+   "t": "oh",
+   "f": "c7p271_oh21"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oh",
+   "f": "c7p272_oh22"
+  },
+  {
+   "label": "What the station looks like",
    "t": "oe",
-   "f": "c7p187_oe1"
+   "f": "c7p273_oe1"
   },
   {
-   "label": "The station and preparation",
+   "label": "General look: 30 seconds",
    "t": "oe",
-   "f": "c7p188_oe2"
+   "f": "c7p274_oe2"
   },
   {
-   "label": "The station and preparation",
+   "label": "Inspection: say what you see",
    "t": "oe",
-   "f": "c7p189_oe3"
+   "f": "c7p275_oe3"
   },
   {
-   "label": "Fundal height",
+   "label": "General examination",
    "t": "oe",
-   "f": "c7p190_oe4"
+   "f": "c7p276_oe4"
   },
   {
-   "label": "Fundal height",
+   "label": "Tender abdomen in pregnancy",
    "t": "oe",
-   "f": "c7p191_oe5"
+   "f": "c7p277_oe5"
   },
   {
-   "label": "Fetal heart, closing and presenting",
+   "label": "Fundus does not fit the dates",
    "t": "oe",
-   "f": "c7p192_oe6"
+   "f": "c7p278_oe6"
   },
   {
-   "label": "Fetal heart, closing and presenting",
+   "label": "Abnormal lie or presentation: consider why",
    "t": "oe",
-   "f": "c7p193_oe7"
+   "f": "c7p279_oe7"
   },
   {
-   "label": "Blood pressure measurement",
+   "label": "Terms to use correctly",
+   "t": "oe",
+   "f": "c7p280_oe8"
+  },
+  {
+   "label": "Engagement in fifths",
+   "t": "oe",
+   "f": "c7p281_oe9"
+  },
+  {
+   "label": "Fetal heart: where and how",
+   "t": "oe",
+   "f": "c7p282_oe10"
+  },
+  {
+   "label": "Closing",
+   "t": "oe",
+   "f": "c7p283_oe11"
+  },
+  {
+   "label": "Common OSCE patients",
+   "t": "oe",
+   "f": "c7p284_oe12"
+  },
+  {
+   "label": "Common OSCE patients",
+   "t": "oe",
+   "f": "c7p285_oe13"
+  },
+  {
+   "label": "Blood pressure & urine testing",
    "t": "obp",
-   "f": "c7p194_obp1"
+   "f": "c7p286_obp1"
   },
   {
-   "label": "Blood pressure measurement",
+   "label": "Korotkoff sounds",
    "t": "obp",
-   "f": "c7p195_obp2"
+   "f": "c7p287_obp2"
   },
   {
-   "label": "Urine dipstick",
+   "label": "Errors that change the reading",
    "t": "obp",
-   "f": "c7p196_obp3"
+   "f": "c7p288_obp3"
   },
   {
-   "label": "Urine dipstick",
+   "label": "What the number means",
    "t": "obp",
-   "f": "c7p197_obp4"
+   "f": "c7p289_obp4"
   },
   {
-   "label": "Urine dipstick",
+   "label": "The devices",
    "t": "obp",
-   "f": "c7p198_obp5"
+   "f": "c7p290_obp5"
   },
   {
-   "label": "Sterile speculum examination",
+   "label": "Urine Dipstick Testing",
+   "t": "obp",
+   "f": "c7p291_obp6"
+  },
+  {
+   "label": "The steps",
+   "t": "obp",
+   "f": "c7p292_obp7"
+  },
+  {
+   "label": "Pad by pad: meaning and next step",
+   "t": "obp",
+   "f": "c7p293_obp8"
+  },
+  {
+   "label": "Measuring protein",
+   "t": "obp",
+   "f": "c7p294_obp9"
+  },
+  {
+   "label": "Presenting the findings",
+   "t": "obp",
+   "f": "c7p295_obp10"
+  },
+  {
+   "label": "Common errors",
+   "t": "obp",
+   "f": "c7p296_obp11"
+  },
+  {
+   "label": "When to pass a speculum in pregnancy",
    "t": "ov",
-   "f": "c7p199_ov1"
+   "f": "c7p297_ov1"
   },
   {
-   "label": "Sterile speculum examination",
+   "label": "The instruments",
    "t": "ov",
-   "f": "c7p200_ov2"
+   "f": "c7p298_ov2"
   },
   {
-   "label": "Sterile speculum examination",
+   "label": "The instruments",
    "t": "ov",
-   "f": "c7p201_ov3"
+   "f": "c7p299_ov3"
   },
   {
-   "label": "Vaginal examination in labour",
+   "label": "What to look at, in order",
    "t": "ov",
-   "f": "c7p202_ov4"
+   "f": "c7p300_ov4"
   },
   {
-   "label": "Vaginal examination in labour",
+   "label": "Taking swabs",
    "t": "ov",
-   "f": "c7p203_ov5"
+   "f": "c7p301_ov5"
   },
   {
-   "label": "Vaginal examination in labour",
+   "label": "Presenting the findings",
    "t": "ov",
-   "f": "c7p204_ov6"
+   "f": "c7p302_ov6"
   },
   {
-   "label": "The partogram: plotting",
+   "label": "Viva questions",
+   "t": "ov",
+   "f": "c7p303_ov7"
+  },
+  {
+   "label": "Vaginal Examination in Labour",
+   "t": "ov",
+   "f": "c7p304_ov8"
+  },
+  {
+   "label": "Indications",
+   "t": "ov",
+   "f": "c7p305_ov9"
+  },
+  {
+   "label": "Membranes and liquor",
+   "t": "ov",
+   "f": "c7p306_ov10"
+  },
+  {
+   "label": "Station",
+   "t": "ov",
+   "f": "c7p307_ov11"
+  },
+  {
+   "label": "Moulding",
+   "t": "ov",
+   "f": "c7p308_ov12"
+  },
+  {
+   "label": "Viva questions",
+   "t": "ov",
+   "f": "c7p309_ov13"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "ov",
+   "f": "c7p310_ov14"
+  },
+  {
+   "label": "The station",
    "t": "opc",
-   "f": "c7p205_opc1"
+   "f": "c7p311_opc1"
   },
   {
-   "label": "The partogram: three cases",
+   "label": "Reading: the five-step order",
    "t": "opc",
-   "f": "c7p206_opc2"
+   "f": "c7p312_opc2"
   },
   {
-   "label": "The partogram: three cases",
+   "label": "Read it",
    "t": "opc",
-   "f": "c7p207_opc3"
+   "f": "c7p313_opc3"
   },
   {
-   "label": "CTG",
+   "label": "Read it",
    "t": "opc",
-   "f": "c7p208_opc4"
+   "f": "c7p314_opc4"
   },
   {
-   "label": "CTG",
+   "label": "Read it",
    "t": "opc",
-   "f": "c7p209_opc5"
+   "f": "c7p315_opc5"
   },
   {
-   "label": "CTG",
+   "label": "Read it",
    "t": "opc",
-   "f": "c7p210_opc6"
+   "f": "c7p316_opc6"
   },
   {
-   "label": "Normal delivery",
+   "label": "Read it",
+   "t": "opc",
+   "f": "c7p317_opc7"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "opc",
+   "f": "c7p318_opc8"
+  },
+  {
+   "label": "CTG Station",
+   "t": "opc",
+   "f": "c7p319_opc9"
+  },
+  {
+   "label": "Reading it aloud: DR C BRAVADO",
+   "t": "opc",
+   "f": "c7p320_opc10"
+  },
+  {
+   "label": "Example 2 · early decelerations",
+   "t": "opc",
+   "f": "c7p321_opc11"
+  },
+  {
+   "label": "Example 5 · prolonged deceleration (bradycardia)",
+   "t": "opc",
+   "f": "c7p322_opc12"
+  },
+  {
+   "label": "Example 6 · tachycardia with reduced variability",
+   "t": "opc",
+   "f": "c7p323_opc13"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "opc",
+   "f": "c7p324_opc14"
+  },
+  {
+   "label": "The station",
    "t": "ond",
-   "f": "c7p211_ond1"
+   "f": "c7p325_ond1"
   },
   {
-   "label": "Normal delivery",
+   "label": "Hand positions to demonstrate",
    "t": "ond",
-   "f": "c7p212_ond2"
+   "f": "c7p326_ond2"
   },
   {
-   "label": "Episiotomy",
+   "label": "Hand positions to demonstrate",
    "t": "ond",
-   "f": "c7p213_ond3"
+   "f": "c7p327_ond3"
   },
   {
-   "label": "Episiotomy",
+   "label": "Hand positions to demonstrate",
    "t": "ond",
-   "f": "c7p214_ond4"
+   "f": "c7p328_ond4"
   },
   {
-   "label": "Episiotomy",
+   "label": "Hand positions to demonstrate",
    "t": "ond",
-   "f": "c7p215_ond5"
+   "f": "c7p329_ond5"
   },
   {
-   "label": "Instrumental delivery",
+   "label": "Hand positions to demonstrate",
+   "t": "ond",
+   "f": "c7p330_ond6"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "ond",
+   "f": "c7p331_ond7"
+  },
+  {
+   "label": "Where to cut",
+   "t": "ond",
+   "f": "c7p332_ond8"
+  },
+  {
+   "label": "Complications",
+   "t": "ond",
+   "f": "c7p333_ond9"
+  },
+  {
+   "label": "The station",
+   "t": "ond",
+   "f": "c7p334_ond10"
+  },
+  {
+   "label": "The station",
+   "t": "ond",
+   "f": "c7p335_ond11"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "ond",
+   "f": "c7p336_ond12"
+  },
+  {
+   "label": "The station",
    "t": "oiv",
-   "f": "c7p216_oiv1"
+   "f": "c7p337_oiv1"
   },
   {
-   "label": "Ventouse and forceps",
+   "label": "How high is the head?",
    "t": "oiv",
-   "f": "c7p217_oiv2"
+   "f": "c7p338_oiv2"
   },
   {
-   "label": "Caesarean section",
+   "label": "The key: the flexion point",
    "t": "oiv",
-   "f": "c7p218_oiv3"
+   "f": "c7p339_oiv3"
   },
   {
-   "label": "Caesarean section",
+   "label": "The key: the flexion point",
    "t": "oiv",
-   "f": "c7p219_oiv4"
+   "f": "c7p340_oiv4"
   },
   {
-   "label": "After caesarean section",
+   "label": "Applying forceps (OA, on the model)",
    "t": "oiv",
-   "f": "c7p220_oiv5"
+   "f": "c7p341_oiv5"
   },
   {
-   "label": "After caesarean section",
+   "label": "Examiner marking points",
    "t": "oiv",
-   "f": "c7p221_oiv6"
+   "f": "c7p342_oiv6"
   },
   {
-   "label": "Postpartum haemorrhage drill",
+   "label": "How urgent? Four categories",
+   "t": "oiv",
+   "f": "c7p343_oiv7"
+  },
+  {
+   "label": "Consent: points to cover",
+   "t": "oiv",
+   "f": "c7p344_oiv8"
+  },
+  {
+   "label": "Lower segment vs classical",
+   "t": "oiv",
+   "f": "c7p345_oiv9"
+  },
+  {
+   "label": "Post-operative orders",
+   "t": "oiv",
+   "f": "c7p346_oiv10"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oiv",
+   "f": "c7p347_oiv11"
+  },
+  {
+   "label": "The station",
    "t": "oem",
-   "f": "c7p222_oem1"
+   "f": "c7p348_oem1"
   },
   {
-   "label": "Eclampsia drill",
+   "label": "Who stands where",
    "t": "oem",
-   "f": "c7p223_oem2"
+   "f": "c7p349_oem2"
   },
   {
-   "label": "Eclampsia drill",
+   "label": "The hands: show, do not only say",
    "t": "oem",
-   "f": "c7p224_oem3"
+   "f": "c7p350_oem3"
   },
   {
-   "label": "Shoulder dystocia and cord prolapse drills",
+   "label": "Eclampsia Drill",
    "t": "oem",
-   "f": "c7p225_oem4"
+   "f": "c7p351_oem4"
   },
   {
-   "label": "Shoulder dystocia and cord prolapse drills",
+   "label": "Preparing MgSO₄: the examiner watches the numbers",
    "t": "oem",
-   "f": "c7p226_oem5"
+   "f": "c7p352_oem5"
   },
   {
-   "label": "Newborn resuscitation",
+   "label": "Show it",
    "t": "oem",
-   "f": "c7p227_oem6"
+   "f": "c7p353_oem6"
   },
   {
-   "label": "Newborn resuscitation",
+   "label": "Examiner marking points",
    "t": "oem",
-   "f": "c7p228_oem7"
+   "f": "c7p354_oem7"
   },
   {
-   "label": "Instruments",
+   "label": "Examiner marking points",
+   "t": "oem",
+   "f": "c7p355_oem8"
+  },
+  {
+   "label": "Show the manoeuvres on the mannequin",
+   "t": "oem",
+   "f": "c7p356_oem9"
+  },
+  {
+   "label": "Record it: what the examiner wants written",
+   "t": "oem",
+   "f": "c7p357_oem10"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oem",
+   "f": "c7p358_oem11"
+  },
+  {
+   "label": "The drill",
+   "t": "oem",
+   "f": "c7p359_oem12"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oem",
+   "f": "c7p360_oem13"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oem",
+   "f": "c7p361_oem14"
+  },
+  {
+   "label": "Apgar score: at 1 and 5 min (then every 5 min if < 7)",
+   "t": "oem",
+   "f": "c7p362_oem15"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oem",
+   "f": "c7p363_oem16"
+  },
+  {
+   "label": "Examination: abdomen and speculum",
    "t": "osp",
-   "f": "c7p229_osp1"
+   "f": "c7p364_osp1"
   },
   {
-   "label": "Instruments",
+   "label": "Operative: instrumental birth & evacuation",
    "t": "osp",
-   "f": "c7p230_osp2"
+   "f": "c7p365_osp2"
   },
   {
-   "label": "Contraception, bedside tests, scans and drugs",
+   "label": "Operative: cervix, induction & PPH balloons",
    "t": "osp",
-   "f": "c7p231_osp3"
+   "f": "c7p366_osp3"
   },
   {
-   "label": "Contraception, bedside tests, scans and drugs",
+   "label": "PPH drugs",
    "t": "osp",
-   "f": "c7p232_osp4"
+   "f": "c7p367_osp4"
   },
   {
-   "label": "How to answer a spotter",
+   "label": "More drugs: steroids, anti-D, iron, tocolysis",
    "t": "osp",
-   "f": "c7p233_osp5"
+   "f": "c7p368_osp5"
   },
   {
-   "label": "How to answer a spotter",
+   "label": "Delivery-room preparation",
    "t": "osp",
-   "f": "c7p234_osp6"
+   "f": "c7p369_osp6"
   },
   {
-   "label": "The counselling station and its frame",
-   "t": "oco",
-   "f": "c7p235_oco1"
+   "label": "Instruments that look alike: how to tell them apart",
+   "t": "osp",
+   "f": "c7p370_osp7"
   },
   {
-   "label": "Intrauterine fetal death",
+   "label": "The counselling frame",
    "t": "oco",
-   "f": "c7p236_oco2"
+   "f": "c7p371_oco1"
   },
   {
-   "label": "Intrauterine fetal death",
+   "label": "Examiner marking points",
    "t": "oco",
-   "f": "c7p237_oco3"
+   "f": "c7p372_oco2"
   },
   {
-   "label": "Heart disease: before pregnancy",
+   "label": "Counselling: Intrauterine Fetal Death",
    "t": "oco",
-   "f": "c7p238_oco4"
+   "f": "c7p373_oco3"
   },
   {
-   "label": "Epilepsy",
+   "label": "Her questions, honest answers",
    "t": "oco",
-   "f": "c7p239_oco5"
+   "f": "c7p374_oco4"
   },
   {
-   "label": "Postpartum contraception",
+   "label": "Aftercare checklist",
    "t": "oco",
-   "f": "c7p240_oco6"
+   "f": "c7p375_oco5"
   },
   {
-   "label": "Gestational diabetes and insulin",
+   "label": "Examiner marking points",
    "t": "oco",
-   "f": "c7p241_oco7"
+   "f": "c7p376_oco6"
   },
   {
-   "label": "Gestational diabetes and insulin",
+   "label": "Examiner marking points",
    "t": "oco",
-   "f": "c7p242_oco8"
+   "f": "c7p377_oco7"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p378_oco8"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p379_oco9"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p380_oco10"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p381_oco11"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p382_oco12"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p383_oco13"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p384_oco14"
+  },
+  {
+   "label": "Hypoglycaemia: what she does",
+   "t": "oco",
+   "f": "c7p385_oco15"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p386_oco16"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p387_oco17"
+  },
+  {
+   "label": "Examiner marking points",
+   "t": "oco",
+   "f": "c7p388_oco18"
   }
  ],
  "topics": [
@@ -1225,7 +1955,7 @@
    "no": "1.2",
    "title": "Diagnosis of pregnancy & dating",
    "sub": "Symptoms & signs · hCG · early scan · EDD & gestational age",
-   "p": 13,
+   "p": 16,
    "id": "dx",
    "ch": 1,
    "cls": "c1"
@@ -1234,7 +1964,7 @@
    "no": "1.3",
    "title": "Antenatal care",
    "sub": "Booking · tests · supplements & vaccines · schedule · danger signs",
-   "p": 17,
+   "p": 23,
    "id": "anc",
    "ch": 1,
    "cls": "c1"
@@ -1243,7 +1973,7 @@
    "no": "2.1",
    "title": "Hyperemesis gravidarum",
    "sub": "Definition & causes · complications · antiemetic ladder",
-   "p": 25,
+   "p": 32,
    "id": "hg",
    "ch": 2,
    "cls": "c2"
@@ -1252,7 +1982,7 @@
    "no": "2.2",
    "title": "Anaemia in pregnancy",
    "sub": "Physiology & causes · investigations & types · management",
-   "p": 28,
+   "p": 36,
    "id": "an",
    "ch": 2,
    "cls": "c2"
@@ -1261,7 +1991,7 @@
    "no": "2.3",
    "title": "Venous thromboembolism",
    "sub": "Risk factors · DVT & PE diagnosis · LMWH & thromboprophylaxis",
-   "p": 32,
+   "p": 42,
    "id": "vt",
    "ch": 2,
    "cls": "c2"
@@ -1270,7 +2000,7 @@
    "no": "2.4",
    "title": "Diabetes in pregnancy",
    "sub": "Pathophysiology · screening & OGTT · complications · management",
-   "p": 36,
+   "p": 47,
    "id": "dm",
    "ch": 2,
    "cls": "c2"
@@ -1279,7 +2009,7 @@
    "no": "2.5",
    "title": "Hypertensive disorders of pregnancy",
    "sub": "Classification · pre-eclampsia · management · eclampsia & HELLP",
-   "p": 40,
+   "p": 54,
    "id": "ht",
    "ch": 2,
    "cls": "c2"
@@ -1288,7 +2018,7 @@
    "no": "2.6",
    "title": "Malaria in pregnancy",
    "sub": "Severe malaria · diagnosis · national protocol · IPTp",
-   "p": 45,
+   "p": 61,
    "id": "ma",
    "ch": 2,
    "cls": "c2"
@@ -1297,7 +2027,7 @@
    "no": "2.7",
    "title": "Cardiac disease in pregnancy",
    "sub": "Physiology · mitral stenosis · antenatal care · labour",
-   "p": 49,
+   "p": 67,
    "id": "cd",
    "ch": 2,
    "cls": "c2"
@@ -1306,7 +2036,7 @@
    "no": "2.8",
    "title": "Epilepsy in pregnancy",
    "sub": "Drug risks · differential of fits · management",
-   "p": 53,
+   "p": 72,
    "id": "ep",
    "ch": 2,
    "cls": "c2"
@@ -1315,7 +2045,7 @@
    "no": "2.9",
    "title": "Obstetric cholestasis",
    "sub": "Itching & bile acids · fetal risk · management",
-   "p": 56,
+   "p": 75,
    "id": "oc",
    "ch": 2,
    "cls": "c2"
@@ -1324,7 +2054,7 @@
    "no": "2.10",
    "title": "Acute fatty liver of pregnancy",
    "sub": "Features · liver disease comparison · management",
-   "p": 58,
+   "p": 79,
    "id": "af",
    "ch": 2,
    "cls": "c2"
@@ -1333,7 +2063,7 @@
    "no": "2.11",
    "title": "Thyroid disease in pregnancy",
    "sub": "Hyperthyroidism · hypothyroidism · postpartum thyroiditis",
-   "p": 60,
+   "p": 83,
    "id": "th",
    "ch": 2,
    "cls": "c2"
@@ -1342,7 +2072,7 @@
    "no": "2.12",
    "title": "HIV in pregnancy",
    "sub": "Transmission · ART · mode of delivery · newborn & feeding",
-   "p": 63,
+   "p": 87,
    "id": "hiv",
    "ch": 2,
    "cls": "c2"
@@ -1351,7 +2081,7 @@
    "no": "3.1",
    "title": "Bleeding in early pregnancy",
    "sub": "Miscarriage · ectopic pregnancy · molar pregnancy",
-   "p": 67,
+   "p": 92,
    "id": "eb",
    "ch": 3,
    "cls": "c3"
@@ -1360,7 +2090,7 @@
    "no": "3.2",
    "title": "Antepartum haemorrhage",
    "sub": "Initial management · praevia · abruption · accreta · vasa praevia · rupture",
-   "p": 73,
+   "p": 100,
    "id": "ap",
    "ch": 3,
    "cls": "c3"
@@ -1369,7 +2099,7 @@
    "no": "3.3",
    "title": "Postpartum haemorrhage",
    "sub": "Causes (4 Ts) · prevention · emergency management",
-   "p": 80,
+   "p": 112,
    "id": "pph",
    "ch": 3,
    "cls": "c3"
@@ -1378,7 +2108,7 @@
    "no": "3.4",
    "title": "Multiple pregnancy",
    "sub": "Chorionicity · complications · TTTS · delivery of twins",
-   "p": 84,
+   "p": 118,
    "id": "mp",
    "ch": 3,
    "cls": "c3"
@@ -1387,7 +2117,7 @@
    "no": "3.5",
    "title": "Fetal growth restriction",
    "sub": "SGA vs FGR · causes · Doppler monitoring · timing of delivery",
-   "p": 88,
+   "p": 123,
    "id": "fgr",
    "ch": 3,
    "cls": "c3"
@@ -1396,7 +2126,7 @@
    "no": "3.6",
    "title": "Intrauterine fetal death",
    "sub": "Causes · diagnosis · induction · aftercare",
-   "p": 92,
+   "p": 128,
    "id": "iufd",
    "ch": 3,
    "cls": "c3"
@@ -1405,7 +2135,7 @@
    "no": "3.7",
    "title": "Abnormal amniotic fluid",
    "sub": "AFI · polyhydramnios · oligohydramnios",
-   "p": 94,
+   "p": 131,
    "id": "lq",
    "ch": 3,
    "cls": "c3"
@@ -1414,7 +2144,7 @@
    "no": "4.1",
    "title": "Normal labour",
    "sub": "Stages · mechanism · management of each stage",
-   "p": 98,
+   "p": 136,
    "id": "nl",
    "ch": 4,
    "cls": "c4"
@@ -1423,7 +2153,7 @@
    "no": "4.2",
    "title": "Monitoring in labour",
    "sub": "Partogram · CTG · failure to progress · obstructed labour",
-   "p": 104,
+   "p": 145,
    "id": "ol",
    "ch": 4,
    "cls": "c4"
@@ -1432,7 +2162,7 @@
    "no": "4.3",
    "title": "Preterm labour",
    "sub": "Risk & prediction · tocolysis · steroids · MgSO₄",
-   "p": 108,
+   "p": 150,
    "id": "ptl",
    "ch": 4,
    "cls": "c4"
@@ -1441,7 +2171,7 @@
    "no": "4.4",
    "title": "Prelabour rupture of membranes",
    "sub": "Diagnosis · PPROM · term PROM · chorioamnionitis",
-   "p": 112,
+   "p": 157,
    "id": "prom",
    "ch": 4,
    "cls": "c4"
@@ -1450,7 +2180,7 @@
    "no": "4.5",
    "title": "Prolonged pregnancy",
    "sub": "Dating · risks · sweep & induction",
-   "p": 115,
+   "p": 162,
    "id": "pp",
    "ch": 4,
    "cls": "c4"
@@ -1459,7 +2189,7 @@
    "no": "4.6",
    "title": "Induction of labour",
    "sub": "Indications · Bishop score · methods · complications",
-   "p": 118,
+   "p": 166,
    "id": "iol",
    "ch": 4,
    "cls": "c4"
@@ -1468,7 +2198,7 @@
    "no": "4.7",
    "title": "Breech presentation",
    "sub": "Types · ECV · vaginal breech delivery · manoeuvres",
-   "p": 122,
+   "p": 172,
    "id": "br",
    "ch": 4,
    "cls": "c4"
@@ -1477,7 +2207,7 @@
    "no": "4.8",
    "title": "Malpresentations & malpositions",
    "sub": "OP · face · brow · transverse & unstable lie",
-   "p": 128,
+   "p": 180,
    "id": "mal",
    "ch": 4,
    "cls": "c4"
@@ -1486,7 +2216,7 @@
    "no": "5.1",
    "title": "Cord prolapse",
    "sub": "Risk factors · diagnosis · emergency drill",
-   "p": 132,
+   "p": 186,
    "id": "cp",
    "ch": 5,
    "cls": "c5"
@@ -1495,7 +2225,7 @@
    "no": "5.2",
    "title": "Uterine inversion",
    "sub": "Causes · shock · replacement",
-   "p": 135,
+   "p": 191,
    "id": "ui",
    "ch": 5,
    "cls": "c5"
@@ -1504,7 +2234,7 @@
    "no": "5.3",
    "title": "Amniotic fluid embolism",
    "sub": "Collapse & DIC · differential · resuscitation",
-   "p": 139,
+   "p": 198,
    "id": "afe",
    "ch": 5,
    "cls": "c5"
@@ -1513,7 +2243,7 @@
    "no": "5.4",
    "title": "Shoulder dystocia",
    "sub": "Risk factors · HELPERR drill · complications",
-   "p": 142,
+   "p": 203,
    "id": "sd",
    "ch": 5,
    "cls": "c5"
@@ -1522,7 +2252,7 @@
    "no": "6.1",
    "title": "Normal puerperium",
    "sub": "Involution · lochia · breastfeeding · contraception",
-   "p": 148,
+   "p": 211,
    "id": "np",
    "ch": 6,
    "cls": "c6"
@@ -1531,7 +2261,7 @@
    "no": "6.2",
    "title": "Puerperal pyrexia & sepsis",
    "sub": "Causes by day · Sepsis Six · antibiotics",
-   "p": 154,
+   "p": 220,
    "id": "ps",
    "ch": 6,
    "cls": "c6"
@@ -1540,7 +2270,7 @@
    "no": "6.3",
    "title": "Postpartum mood disorders",
    "sub": "Blues · depression · psychosis",
-   "p": 160,
+   "p": 228,
    "id": "pmd",
    "ch": 6,
    "cls": "c6"
@@ -1549,7 +2279,7 @@
    "no": "6.4",
    "title": "Maternal mortality",
    "sub": "Definitions · causes · three delays · prevention",
-   "p": 165,
+   "p": 236,
    "id": "mm",
    "ch": 6,
    "cls": "c6"
@@ -1558,7 +2288,7 @@
    "no": "7.1",
    "title": "The OSCE station",
    "sub": "Station types · opening & closing · communication · consent",
-   "p": 170,
+   "p": 242,
    "id": "oa",
    "ch": 7,
    "cls": "c7"
@@ -1567,7 +2297,7 @@
    "no": "7.2",
    "title": "Focused history stations",
    "sub": "Full long-case history · hypertension · early bleeding · APH · anaemia · diabetes · malaria",
-   "p": 176,
+   "p": 251,
    "id": "oh",
    "ch": 7,
    "cls": "c7"
@@ -1576,7 +2306,7 @@
    "no": "7.3",
    "title": "Obstetric abdominal examination",
    "sub": "General exam · inspection · fundal height · Leopold grips · fifths · fetal heart",
-   "p": 187,
+   "p": 273,
    "id": "oe",
    "ch": 7,
    "cls": "c7"
@@ -1585,7 +2315,7 @@
    "no": "7.4",
    "title": "Blood pressure & urine testing",
    "sub": "Cuff · Korotkoff sounds · dipstick protein & sugar",
-   "p": 194,
+   "p": 286,
    "id": "obp",
    "ch": 7,
    "cls": "c7"
@@ -1594,7 +2324,7 @@
    "no": "7.5",
    "title": "Speculum & vaginal examination",
    "sub": "Cusco & Sims · swabs · dilatation · station · position · Bishop",
-   "p": 199,
+   "p": 297,
    "id": "ov",
    "ch": 7,
    "cls": "c7"
@@ -1603,7 +2333,7 @@
    "no": "7.6",
    "title": "Partogram & CTG stations",
    "sub": "Plotting · alert & action lines · reading a CTG",
-   "p": 205,
+   "p": 311,
    "id": "opc",
    "ch": 7,
    "cls": "c7"
@@ -1612,7 +2342,7 @@
    "no": "7.7",
    "title": "Normal delivery & episiotomy",
    "sub": "Conducting delivery · AMTSL · episiotomy · tear repair",
-   "p": 211,
+   "p": 325,
    "id": "ond",
    "ch": 7,
    "cls": "c7"
@@ -1621,7 +2351,7 @@
    "no": "7.8",
    "title": "Operative delivery stations",
    "sub": "Ventouse · forceps · caesarean section",
-   "p": 216,
+   "p": 337,
    "id": "oiv",
    "ch": 7,
    "cls": "c7"
@@ -1630,7 +2360,7 @@
    "no": "7.9",
    "title": "Emergency drills",
    "sub": "PPH · eclampsia · shoulder dystocia · cord prolapse · newborn",
-   "p": 222,
+   "p": 348,
    "id": "oem",
    "ch": 7,
    "cls": "c7"
@@ -1639,7 +2369,7 @@
    "no": "7.10",
    "title": "Instruments, drugs & spotters",
    "sub": "What it is · what it is used for · viva questions",
-   "p": 229,
+   "p": 364,
    "id": "osp",
    "ch": 7,
    "cls": "c7"
@@ -1648,7 +2378,7 @@
    "no": "7.11",
    "title": "Counselling stations",
    "sub": "Bad news · IUFD · heart disease · epilepsy · contraception",
-   "p": 235,
+   "p": 371,
    "id": "oco",
    "ch": 7,
    "cls": "c7"

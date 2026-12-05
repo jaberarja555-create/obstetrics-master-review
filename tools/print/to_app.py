@@ -139,6 +139,27 @@ def fix_paths(s, panels):
     return s.replace('../../assets/img/', 'img/').replace('../../ishrah/img/mr/logo-smra.webp', 'img/logo-smra.webp')
 
 
+SEE = re.compile(r'(\b[Ss]ee (?:also |topic |section )?)(\d\.\d{1,2}(?:\.\d+)?(?:(?:,| and| or) \d\.\d{1,2}(?:\.\d+)?)*)')
+NUM = re.compile(r'\d\.\d{1,2}(?:\.\d+)?')
+
+
+def see_links(s, pno):
+    """«(see 2.2)» in the text: a tap opens that topic, as in the app (owner, 5 Dec 2026: «click to go to the topic works as before»)"""
+    def link(m):
+        def one(n):
+            no = '.'.join(n.group(0).split('.')[:2])
+            return '<span class="q-xr" data-p="%d">%s</span>' % (pno[no], n.group(0)) if no in pno else n.group(0)
+        return m.group(1) + NUM.sub(one, m.group(2))
+    parts, svg = re.split(r'(<[^>]+>)', s), 0
+    for j, x in enumerate(parts):
+        if x.startswith('<'):
+            if re.match(r'<svg\b', x): svg += 1
+            elif x.startswith('</svg'): svg -= 1
+        elif not svg and 'ee ' in x:
+            parts[j] = SEE.sub(link, x)
+    return ''.join(parts)
+
+
 def main():
     d = json.load(open(os.path.join(PR, 'app.json'), encoding='utf-8'))
     meta = json.load(open(os.path.join(C, 'meta.json'), encoding='utf-8'))
@@ -185,13 +206,16 @@ def main():
     # Contents page
     ci = [k for k, _ in out].index('a01_contents')
     out[ci] = ('a01_contents', wrap('a01_contents', ci + 1, 'c0', qcls(fix_paths(d['contents'], panels))))
-    for i, (k, s) in enumerate(out):
-        s = re.sub(r'(<section\b[^>]*?\bid=")p\d+(")', lambda m: m.group(1) + 'p%d' % (i + 1) + m.group(2), s, count=1)
-        open(os.path.join(BOOK, '%03d_%s.html' % (i + 1, k)), 'w', encoding='utf-8').write(s)
     # first page of every topic
     first = {}
     for i, p in enumerate(pages):
         if p['t'] and p['t'] not in first: first[p['t']] = i + 1
+    pno = {t['no']: first[t['id']] for t in topics if t['id'] in first}
+    for i, (k, s) in enumerate(out):
+        s = re.sub(r'(<section\b[^>]*?\bid=")p\d+(")', lambda m: m.group(1) + 'p%d' % (i + 1) + m.group(2), s, count=1)
+        if k.startswith('c'):
+            s = see_links(s, pno)
+        open(os.path.join(BOOK, '%03d_%s.html' % (i + 1, k)), 'w', encoding='utf-8').write(s)
     nt = [dict(t, p=first[t['id']]) for t in topics if t['id'] in first]
     kvold = {}
     for p in meta['pages']:
@@ -207,6 +231,7 @@ def main():
     css = ('.bk section.page.pp{position:relative;width:%dpx;height:%dpx;padding:0;margin:0;overflow:hidden;background:#fff;color:#1c1917}'
            '.bk section.page.pp>.ppx{position:absolute;left:0;top:0;width:210mm;height:297mm;transform:scale(%.5f);transform-origin:0 0;text-align:left}'
            '.ppx [data-p]{cursor:pointer}'
+           '.ppx .q-xr{color:var(--tb,#1f3a68);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;padding:6px 8px;margin:-6px -8px}'   # a bigger place to tap; the text does not move
            # the app's body settings that would change the letters (Inter's alternate glyphs and tabular figures) are not inherited
            # the tap meanings the app adds (span.gl, span.ab) stay plain text: the app also has an old .ab rule (a 40 px round badge)
            '.bk section.page.pp .ppx :is(.gl,.ab){display:inline;width:auto;height:auto;border-radius:0;background:none;color:inherit;position:static;padding:0;margin:0;font:inherit;place-items:normal}'

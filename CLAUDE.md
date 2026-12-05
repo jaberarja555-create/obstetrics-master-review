@@ -743,30 +743,36 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
   ladder step; the same happened inside a «What to say» box in 7.9 (newborn pictures in the Arabic line): every page was checked with a script and no picture now sits inside a text line, table cell, list item, step or say-box. Plain words (17 Nov 2026): "Marks hinge on", look-alikes, commoner, plateaus, undelivered, stale, jittery, errs, earns, floods,
   perplexed, deluded, fooled, extras, bloods, tummy … replaced across pages, Rapid Review, cards and questions.
 
-## The app's book = the print book (owner, 5 Dec 2026: «change the Obstetrics app as the print book, except each chapter keeps its own colour theme; no Rapid Review; the content and pages as in the print book»)
-- The book pages the app shows are now the PRINT book's A4 pages (the short print text of `content/print/short/`, the print layout of
-  `tools/print/paginate.js`), each drawn in its chapter's own app colours, then the app's front pages (cover, authors, about this edition,
-  reviewers, references) and a one-page Contents with the app's page numbers. 242 pages: 5 front + Contents + 7 chapters (cover + topics).
-  **No Rapid Review**, no how-to pages (the user manual and the book guide replace them), no drugs.
-- **Not exactly the print book (owner, 5 Dec 2026: «of course it will differ a little from the print book; keep the abbreviations and word
-  meanings as they were in the app: hover or tap and it gives the meaning; the explanation can be better in the app, we are not limited like
-  print pages»):** the app has NO Abbreviations or Glossary pages (app_pages.js drops them; `APP_LISTS=1` keeps them); every abbreviation and
-  hard word on the pages shows its meaning on tap / hover from `content/terms.json` (termify.py), with the app's fuller wording. The 15
-  abbreviations only the print text used were added to terms.json; the print list keeps its own short wording (tools/print/build.py lets
-  lists.json `ab_extra` win).
-- **Flow after any change of the book text** (`content/pages` stays the SOURCE of the text, `content/print/short` the shortened print text):
+## The app's book in the print book's design (owner, 5 Dec 2026)
+Asked first «change the Obstetrics app as the print book, except each chapter keeps its own colour theme; no Rapid Review», then the same day
+«of course it will differ a little from the print book: keep the abbreviations and word meanings as in the app (hover or tap gives the meaning);
+the explanation can be better in the app, we are not limited like print pages» → «yes, the old explanation of the app», and «click to go to the
+topic works as before».
+- So the app shows its OWN FULL TEXT (`content/pages`, not the short print text of `content/print/short/`) laid out on the print book's A4
+  pages and in its design, each chapter in its own app colours: 5 front pages (cover, authors, about this edition, reviewers, references), a
+  one-page Contents with the app's page numbers, then 7 chapters (cover + topics). 388 pages. **No Rapid Review, no Abbreviations or Glossary
+  pages** (meanings are tap / hover marks from `content/terms.json`, termify.py, as before), no how-to pages (the user manual and the book
+  guide replace them), no drugs. The print PDF is unchanged (its text, lists and layout come from the same tools without `APP=1`).
+- **Flow after any change of the book text** (`content/pages` = the app's text; `content/book/` is generated, never edit it by hand):
   `APP=1 python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/app_pages.js && python3 tools/print/to_app.py && python3 build.py && node tools/fill.js && python3 build.py`
-  (`APP=1` = chapter colours instead of the print book's one navy; app_pages.js lays the book out with the same passes as render.js and
-  saves every page with the app's page numbers in build/print/app.json; to_app.py writes `content/book/NNN_<key>.html` + `content/book/meta.json`).
-  **`content/book/` is generated: never edit it by hand.** build.py uses content/book when its meta.json exists (else content/pages as before).
+  `APP=1` in tools/print/build.py = chapter colours, the full app text (`APP_SHORT=1` would use the short print text), no «(in full)» added
+  after abbreviations (the marks are made again by build.py), text after the answer of a «clue → answer» row kept inside the answer, two
+  sections the app had side by side made one after the other. app_pages.js lays the book out with render.js's passes, drops the
+  Abbreviations / Glossary pages (`APP_LISTS=1` keeps them), gives every chapter-cover topic row its page (`data-p`) and saves build/print/app.json;
+  to_app.py writes `content/book/NNN_<key>.html` + meta.json and links every «see 2.2» in the text to that topic (`span.q-xr[data-p]`).
+  build.py uses content/book when its meta.json exists (else content/pages as before). tools/print/paginate.js may cut the app's OSCE step
+  tables (`table.osce`) between rows; the print text has none. OSCE spotter cards (`.spots`) have their own print-design style.
 - Each page is `<section class="page pp cN"><div class="ppx">` + the A4 page scaled ×1.0263 to 816×1152. Every class inside is prefixed `q-`
-  and the print CSS is limited to `.ppx` (pp.css, put into the page by build.py), so app styles never touch the print pages and the print
-  styles never touch the app; fonts PInter / PSrc / PCairo are subsets in assets/fonts/pp-*.woff2. Picture panels cut by the print build are
-  assets/img/pp_*.jpg. Check: scratchpad-style test = every page ends where it ends in build/print/app.json (244 of 244 matched, 5 Dec 2026).
+  and the print CSS is limited to `.ppx` (pp.css, put into the page by build.py), so app styles never touch these pages and the print styles
+  never touch the app; fonts PInter / PSrc / PCairo are subsets in assets/fonts/pp-*.woff2. Checks (5 Dec 2026): all 382 chapter pages end where
+  the planner put them and nothing runs past a page; 6 pages in the middle of a topic stay a quarter empty before a figure that cannot be cut
+  (partograms of 7.6, 3.1 treatment drawing).
 - **Students' saved work:** page keys of topic pages carry the version `META.kv` ('p' → `pph~p:3`), so old drawings and text boxes are not
   drawn on the wrong pages (they stay saved under the old keys); highlights and notes are found again by their words in the same topic and
   moved to the new key (`reanchorHL`); page marks (orr-prog) and the «continue reading» place are carried over once, proportionally per topic
   (`META.kvold` = the old page count of each topic, flag `orr-kvmig`); admin «Notes» shows `pph~p:3` as pph page 3.
 - Locked pages in the student build are `section.page.lkpp` with the lock text; covers and the first topic of each chapter stay open.
-  Contents panel: Book cover, chapters (and Abbreviations / Glossary rows only if those pages exist: `TDX`, `TDAB`); Resources and search
-  hide the Rapid Review when no `x9` page exists.
+  Taps that open a topic: Contents rows, chapter-cover rows, «see 2.2» links (shell.html click on `[data-p]`). Contents panel: Book cover,
+  chapters (Abbreviations / Glossary rows only if such pages exist: `TDX`, `TDAB`); Resources and search hide the Rapid Review when no `x9`
+  page exists. The shared app code (v2.js, v2.search.js, v2.lang.js) is guarded, so Surgery and Pediatrics keep their Rapid Review when
+  port_v2.py copies it (re-run it there when this goes to main).

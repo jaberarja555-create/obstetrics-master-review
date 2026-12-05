@@ -113,6 +113,10 @@ class Terms:
         return t
 
     def run(self, root):
+        if APP:     # the app shows the meanings on tap (termify.py in build.py): no «(in full)» added, the marks are made again there
+            for sp in list(root.select('span.ab, span.gl')):
+                sp.unwrap()
+            return
         for sp in list(root.select('span.ab')):
             ab = sp.get_text().strip()
             full = self.full(sp.get('data-a'))
@@ -314,6 +318,9 @@ def join_tables(root):
 
 def section_html(b, tno, ch):
     """a .blk → print markup"""
+    mbs = b.select('.mrow > .mb')
+    if len([m for m in mbs if m.select_one('.mh')]) > 1:      # two sections side by side in the app: one after the other here
+        return ''.join(section_html(BeautifulSoup('<div class="blk"><div class="mrow c1">%s</div></div>' % m, 'html.parser').div, tno, ch) for m in mbs)
     mb = b.select_one('.mrow > .mb')
     if mb is not None and mb.select_one('.mh'):
         mh = mb.select_one('.mh')
@@ -797,6 +804,18 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 .pg .gll.tg .ge,.pg .abl.tg .ge{margin-bottom:.9mm!important}
 .pg .gll.tg .lt,.pg .abl.tg .lt{margin:2.2mm 0 1.2mm!important}
 
+/* instrument cards of the OSCE spotters as in the app (owner, 5 Dec 2026: the app keeps its full text in this design): picture, name with the
+   Arabic name under it, use; four or three to a row */
+.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2mm;margin:2mm 0}
+.spots.four{grid-template-columns:repeat(4,1fr)}
+.spots.two{grid-template-columns:1fr 1fr}
+.spot{border:.25mm solid var(--ch-line);border-radius:1.6mm;overflow:hidden;background:#fff;display:flex;flex-direction:column;break-inside:avoid}
+.spot .photo{margin:0!important;border:0;border-bottom:.25mm solid var(--ch-line2);border-radius:0;width:auto!important;max-width:none!important}
+.spot .photo img{display:block;width:100%!important;max-width:100%;height:auto}
+.spot .photo .cap{display:none}
+.spot .nm{font-weight:700;color:var(--ch-dark);font-size:8.6pt;padding:1.2mm 2mm 0;line-height:1.22}
+.spot .nm .ar{display:block;font-weight:400;font-size:8.2pt;color:#57534e}
+.spot .us{font-size:8pt;line-height:1.38;padding:.6mm 2mm 1.6mm}
 """
 
 
@@ -804,6 +823,8 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 # colour theme»): with APP=1 every chapter takes the app's own chapter colours, and the title tabs / table rules (--tb) and title bars / table
 # header rows (--tbl) are that chapter's colour and tint instead of the print book's light blue. Colours only: the page layout is the same.
 APP = os.environ.get('APP') == '1'
+# the app keeps its own full text in the print design (owner, 5 Dec 2026: «yes, the old explanation of the app»); APP_SHORT=1 = the short print text
+FULL = APP and os.environ.get('APP_SHORT') != '1'
 
 
 def app_pal(col, ch):
@@ -1028,7 +1049,7 @@ def build(chs):
             if t['id'] not in topics:
                 continue
             body = []
-            short = short_blocks(t['id'], topics[t['id']])
+            short = None if FULL else short_blocks(t['id'], topics[t['id']])
             for b in (short if short is not None else topics[t['id']]):
                 tidy(b, ch)
                 body.append(section_html(b, t['no'], ch))
@@ -1037,6 +1058,12 @@ def build(chs):
             join_tables(root)
             tidy_labels(root)
             tidy_boxes(root)
+            if APP:     # text after the answer of a «clue → answer» row joins the answer, so a tap-meaning word there stays in its line
+                for r in root.select('.rs .r'):
+                    to = r.find(class_='to', recursive=False)
+                    if to is not None:
+                        for x in list(to.next_siblings):
+                            to.append(x.extract())
             # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
             split_pictures(root)
             size_pictures(root)

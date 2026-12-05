@@ -56,7 +56,7 @@ const FRONT = +(process.env.FRONT || 6);           // app pages before chapter 1
     if (!LISTS) document.querySelectorAll('.pg').forEach(pg => { if (/^(Abbreviations|Glossary)$/.test(pg.dataset.head || '')) pg.remove(); });
     const sh = [...document.querySelectorAll('.pg')], map = {};
     sh.forEach((s, i) => s.querySelectorAll('.tt:not(.bm)').forEach(t => { const no = t.querySelector('span').textContent; if (!map[no]) map[no] = FRONT + i + 1; }));
-    document.querySelectorAll('em[data-pg]').forEach(e => { e.textContent = map[e.dataset.pg] || ''; });
+    document.querySelectorAll('em[data-pg]').forEach(e => { const n = map[e.dataset.pg]; e.textContent = n || ''; const li = e.closest('li'); if (n && li) li.dataset.p = n; });   // a tap on a chapter cover's topic opens it, as in the app
     const pages = sh.map((pg, i) => {
       const app = FRONT + i + 1;
       const s = document.createElement('div'); s.className = 'sheet'; pg.before(s); s.appendChild(pg);

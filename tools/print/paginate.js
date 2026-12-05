@@ -17,7 +17,8 @@ window.paginate = function () {
   // the last block's own bottom margin may fall below the foot (it is space, not ink)
   const fits = (pg) => { const top = pg.getBoundingClientRect().top; let m = 0; for (const c of pg.children) m = Math.max(m, c.getBoundingClientRect().bottom - top); return m <= H + 1; };
   const isHead = (b) => b.matches('.tt,.tsub,h2,h3,h4');
-  const isText = (b) => !isHead(b) && b.matches('p,ul,ol,table.t,.box.brk,.abl,.gll');
+  // table.osce = the app's OSCE step tables (the app's full text, owner 5 Dec 2026); the print text has none
+  const isText = (b) => !isHead(b) && b.matches('p,ul,ol,table.t,table.osce,.box.brk,.abl,.gll');
   const keepNext = (b, nx) => isHead(b) || (!!nx && b.matches('p') && nx.matches('table,ul,ol,.ladder') && b.textContent.length < 260);
 
   // ---- splitting: returns the part that goes to the next page, or null (nothing is changed then) -------------------------
@@ -224,7 +225,7 @@ window.paginate = function () {
       // following paragraphs fill this page first; the piece opens the next page
       if (!isText(b) && room > 20 * MM) {          // only paragraphs, lists and tables move up past a picture or a short box
         let k = i + 1, done = false;
-        while (k < bl.length && bl[k].matches('p,ul,ol,table.t') && !keepNext(bl[k], bl[k + 1])) {
+        while (k < bl.length && bl[k].matches('p,ul,ol,table.t,table.osce') && !keepNext(bl[k], bl[k + 1])) {
           pg.appendChild(bl[k]);
           if (fits(pg)) { k++; continue; }
           const rest = split(bl[k], pg);
