@@ -350,7 +350,22 @@
   "CO₂": "Carbon dioxide",
   "O₂": "Oxygen",
   "pCO₂": "Partial pressure of carbon dioxide on a blood gas (normal 35–45 mmHg = 4.7–6 kPa; 30 mmHg in pregnancy)",
-  "pO₂": "Partial pressure of oxygen on a blood gas (normal 80–100 mmHg = 10.6–13.3 kPa)"
+  "pO₂": "Partial pressure of oxygen on a blood gas (normal 80–100 mmHg = 10.6–13.3 kPa)",
+  "aPTT": "Activated partial thromboplastin time (a clotting test)",
+  "D&C": "Dilatation and curettage",
+  "Hb": "Haemoglobin",
+  "hPL": "Human placental lactogen (a placental hormone that raises insulin resistance in pregnancy)",
+  "IUS": "Intrauterine system (a levonorgestrel-releasing coil)",
+  "MR": "Magnetic resonance",
+  "MSH": "Melanocyte-stimulating hormone (darkens the skin in pregnancy: linea nigra, chloasma)",
+  "NICE": "National Institute for Health and Care Excellence (the UK body that writes clinical guidelines)",
+  "PAPP-A": "Pregnancy-associated plasma protein A (a first-trimester screening blood marker)",
+  "qSOFA": "Quick Sequential Organ Failure Assessment (bedside sepsis score: fast breathing, confusion, low systolic blood pressure)",
+  "RCOG": "Royal College of Obstetricians and Gynaecologists (the UK college that writes obstetric guidelines)",
+  "sFlt-1": "Soluble fms-like tyrosine kinase 1 (a placental factor that is high in pre-eclampsia; used with PlGF as the sFlt-1/PlGF ratio)",
+  "STI": "Sexually transmitted infection",
+  "Td": "Tetanus and diphtheria vaccine",
+  "U&E": "Urea and electrolytes (blood test of kidney function and salts)"
  },
  "by_topic": {
   "PE": {

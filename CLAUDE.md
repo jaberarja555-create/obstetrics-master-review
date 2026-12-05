@@ -746,8 +746,14 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
 ## The app's book = the print book (owner, 5 Dec 2026: «change the Obstetrics app as the print book, except each chapter keeps its own colour theme; no Rapid Review; the content and pages as in the print book»)
 - The book pages the app shows are now the PRINT book's A4 pages (the short print text of `content/print/short/`, the print layout of
   `tools/print/paginate.js`), each drawn in its chapter's own app colours, then the app's front pages (cover, authors, about this edition,
-  reviewers, references) and a one-page Contents with the app's page numbers. 250 pages: 5 front + Contents + Abbreviations + 7 chapters
-  (cover + topics) + Glossary. **No Rapid Review**, no how-to pages (the user manual and the book guide replace them), no drugs.
+  reviewers, references) and a one-page Contents with the app's page numbers. 242 pages: 5 front + Contents + 7 chapters (cover + topics).
+  **No Rapid Review**, no how-to pages (the user manual and the book guide replace them), no drugs.
+- **Not exactly the print book (owner, 5 Dec 2026: «of course it will differ a little from the print book; keep the abbreviations and word
+  meanings as they were in the app: hover or tap and it gives the meaning; the explanation can be better in the app, we are not limited like
+  print pages»):** the app has NO Abbreviations or Glossary pages (app_pages.js drops them; `APP_LISTS=1` keeps them); every abbreviation and
+  hard word on the pages shows its meaning on tap / hover from `content/terms.json` (termify.py), with the app's fuller wording. The 15
+  abbreviations only the print text used were added to terms.json; the print list keeps its own short wording (tools/print/build.py lets
+  lists.json `ab_extra` win).
 - **Flow after any change of the book text** (`content/pages` stays the SOURCE of the text, `content/print/short` the shortened print text):
   `APP=1 python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/app_pages.js && python3 tools/print/to_app.py && python3 build.py && node tools/fill.js && python3 build.py`
   (`APP=1` = chapter colours instead of the print book's one navy; app_pages.js lays the book out with the same passes as render.js and
@@ -761,6 +767,6 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
   drawn on the wrong pages (they stay saved under the old keys); highlights and notes are found again by their words in the same topic and
   moved to the new key (`reanchorHL`); page marks (orr-prog) and the «continue reading» place are carried over once, proportionally per topic
   (`META.kvold` = the old page count of each topic, flag `orr-kvmig`); admin «Notes» shows `pph~p:3` as pph page 3.
-- Locked pages in the student build are `section.page.lkpp` with the lock text; Abbreviations, Glossary, covers and the first topic of each
-  chapter stay open. Contents panel: Book cover, Abbreviations, chapters, Glossary (`TDX`, `TDAB`); Resources and search hide the Rapid
-  Review when no `x9` page exists.
+- Locked pages in the student build are `section.page.lkpp` with the lock text; covers and the first topic of each chapter stay open.
+  Contents panel: Book cover, chapters (and Abbreviations / Glossary rows only if those pages exist: `TDX`, `TDAB`); Resources and search
+  hide the Rapid Review when no `x9` page exists.

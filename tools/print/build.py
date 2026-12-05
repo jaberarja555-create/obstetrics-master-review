@@ -846,7 +846,7 @@ def lettered(items, fmt):
 LISTS = json.load(open(os.path.join(ROOT, 'content', 'print', 'lists.json'), encoding='utf-8'))
 _TJ = json.load(open(os.path.join(ROOT, 'content', 'terms.json'), encoding='utf-8'))
 AB_ALL = dict(_TJ['abbreviations'])
-AB_ALL.update({k: v for k, v in LISTS['ab_extra'].items() if k not in AB_ALL})
+AB_ALL.update(LISTS['ab_extra'])                  # the print list keeps its own short wording (the app's meanings may say more)
 AB_TOPIC = _TJ['by_topic']
 _abkeys = sorted(set(AB_ALL) | set(AB_TOPIC), key=len, reverse=True)
 AB_RE = re.compile(r'(?<![\w\-–])(%s)(s?)(?![\w])(?!-[A-Z](?![a-z]))' % '|'.join(re.escape(k) for k in _abkeys))

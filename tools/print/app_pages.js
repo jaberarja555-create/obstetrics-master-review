@@ -9,7 +9,7 @@ const fs = require('fs');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'build/print');
-const FRONT = +(process.env.FRONT || 6);           // app pages before the Abbreviations: cover, authors, about, reviewers, references, contents
+const FRONT = +(process.env.FRONT || 6);           // app pages before chapter 1: cover, authors, about, reviewers, references, contents
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 800, height: 1000 } });
@@ -50,7 +50,10 @@ const FRONT = +(process.env.FRONT || 6);           // app pages before the Abbre
     }
   }
   // ---- the pages as the app shows them ----
-  const res = await p.evaluate((FRONT) => {
+  // no Abbreviations or Glossary pages in the app (owner, 5 Dec 2026: «keep them as they were in the app: hover or tap a word and it gives
+  // the meaning; the explanation can be better in the app»): the meanings come from content/terms.json on every page; APP_LISTS=1 keeps them
+  const res = await p.evaluate(([FRONT, LISTS]) => {
+    if (!LISTS) document.querySelectorAll('.pg').forEach(pg => { if (/^(Abbreviations|Glossary)$/.test(pg.dataset.head || '')) pg.remove(); });
     const sh = [...document.querySelectorAll('.pg')], map = {};
     sh.forEach((s, i) => s.querySelectorAll('.tt:not(.bm)').forEach(t => { const no = t.querySelector('span').textContent; if (!map[no]) map[no] = FRONT + i + 1; }));
     document.querySelectorAll('em[data-pg]').forEach(e => { e.textContent = map[e.dataset.pg] || ''; });
@@ -76,7 +79,7 @@ const FRONT = +(process.env.FRONT || 6);           // app pages before the Abbre
       };
     });
     return { pages, map };
-  }, FRONT);
+  }, [FRONT, process.env.APP_LISTS === '1']);
   // ---- Contents: one page, as the print book's, in each chapter's own colours, with the app's page numbers ----
   const toc = [];
   res.pages.forEach(pg => {
@@ -91,7 +94,7 @@ const FRONT = +(process.env.FRONT || 6);           // app pages before the Abbre
   });
   const at = h => (res.pages.find(x => x.head === h) || {}).app;
   const ab = at('Abbreviations'), gl = at('Glossary');
-  toc.forEach((c, i) => { c.end = i + 1 < toc.length ? toc[i + 1].page - 1 : (gl ? gl - 1 : c.page); });
+  toc.forEach((c, i) => { c.end = i + 1 < toc.length ? toc[i + 1].page - 1 : (gl ? gl - 1 : res.pages[res.pages.length - 1].app); });
   const ntop = toc.reduce((a, c) => a + c.topics.length, 0);
   const NAVY = '--tb:#1f3a68;--tbl:#e6ecf6';
   const listCard = (name, page) => `<div class="tc-c tc-x" style="${NAVY}"><div class="tc-t" data-p="${page}"><b>${name}</b><span class="ld"></span><em>${page}</em></div></div>`;
