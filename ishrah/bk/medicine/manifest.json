@@ -3,8 +3,8 @@
   "short_name": "Medicine MR",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FBF3F4",
-  "theme_color": "#FBF3F4",
+  "background_color": "#F2F7F9",
+  "theme_color": "#F2F7F9",
   "icons": [
     {
       "src": "img/v2-icon-192.png",
