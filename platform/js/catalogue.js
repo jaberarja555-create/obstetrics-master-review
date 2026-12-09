@@ -53,9 +53,11 @@ SMR.books = [
     areas: ['Epidemiology', 'Biostatistics', 'Prevention', 'Public Health'], kw: 'طب المجتمع' },
 
   /* Clinical: three live apps (connected by their real addresses) and Medicine (planned) */
-  { id: 'medicine', section: 'clinical', title: 'Medicine', series: 'Master Review', status: 'soon',
-    cover: 'img/covers/medicine.webp', w: 480, h: 720,
-    sub: { en: 'Internal medicine', ar: 'الطب الباطني' },
+  { id: 'medicine', section: 'clinical', title: 'Medicine', series: 'Master Review', status: 'available',
+    app: 'Medicine Master Review', url: 'https://studentmasterreview.com/books/medicine/',
+    cover: 'img/covers/medicine.webp', w: 480, h: 720, edition: { en: '1st edition', ar: 'الطبعة الأولى' },
+    sub: { en: 'The full internal medicine book with its study tools', ar: 'كتاب الطب الباطني كاملًا مع أدوات المذاكرة' },
+    tools: ['Book reader', 'Rapid Review', 'Clinical examination & OSCE'],
     areas: ['Cardiology', 'Respiratory Medicine', 'Gastroenterology', 'Nephrology', 'Neurology', 'Endocrinology', 'Hematology', 'Rheumatology'],
     kw: 'باطنية الطب الباطني' },
   { id: 'surgery', section: 'clinical', title: 'Surgery', series: 'Master Review', status: 'available',
