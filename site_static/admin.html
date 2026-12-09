@@ -60,7 +60,7 @@ input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--sel)
 .stu{display:grid;gap:10px}.stu>.r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stu>.r1 .nm{font:700 17px/1.3 'Cairo','Inter',sans-serif}.stu>.r1 .tm{margin-left:auto;color:var(--sub);font-size:13px}
 .bkrow{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)}.bkrow.none{display:flex;align-items:center;gap:10px}.bkrow.none .chip.bk{opacity:.55}
 .nbk{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:14px}.npg{display:block;font-size:12.5px;color:var(--deep);margin-bottom:2px}
-.bkf{margin:0;padding:2px 14px 10px;flex:none}@media (min-width:860px){.bkf{padding:2px 24px 10px}}.chip.bk{color:#fff}.chip.bk.obs{background:#7a5bb5}.chip.bk.ped{background:#1E7A4C}.chip.bk.srg{background:#1768b3}#gBook{font-weight:700;margin:6px 0 0}
+.bkf{margin:0;padding:2px 14px 10px;flex:none}@media (min-width:860px){.bkf{padding:2px 24px 10px}}.chip.bk{color:#fff}.chip.bk.obs{background:#7a5bb5}.chip.bk.ped{background:#1E7A4C}.chip.bk.srg{background:#1768b3}.chip.bk.med{background:#8e1b3a}#gBook{font-weight:700;margin:6px 0 0}
 .it .tm{margin-left:auto;color:var(--sub);font-size:12.5px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px}
 .kv div{min-width:0}.kv span{display:block;font:600 11px var(--ui);color:var(--sub);text-transform:uppercase;letter-spacing:.4px}.kv b{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
@@ -394,7 +394,7 @@ input[type=search]{padding-left:38px!important;background-image:url("data:image/
 @media (min-width:900px){.mgg{grid-template-columns:minmax(300px,380px) 1fr!important}.mgth{position:sticky;top:8px}}
 .newad{font-size:13px;margin:4px 0 0!important;padding:8px 12px;border-radius:12px;background:var(--sel)}.newad a{color:var(--pri);font-weight:700}
 </style></head><body>
-<div class="gate" id="gate"><div class="box"><img src="smr-icon-192.png" alt=""><h1>Student Master Review<small>Admin of the three books · owner only</small></h1><p id="gateMsg">Sign in with the owner's Google account.</p><p class="newad" id="newAd" hidden>The admin's address is now <a href="https://studentmasterreview.com/admin/">studentmasterreview.com/admin</a></p>
+<div class="gate" id="gate"><div class="box"><img src="smr-icon-192.png" alt=""><h1>Student Master Review<small>Admin of the books · owner only</small></h1><p id="gateMsg">Sign in with the owner's Google account.</p><p class="newad" id="newAd" hidden>The admin's address is now <a href="https://studentmasterreview.com/admin/">studentmasterreview.com/admin</a></p>
   <button class="btn" id="ggIn" type="button" style="height:46px;padding:0 18px"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.700-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.200 7.200 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.800z"/><path fill="#EA4335" d="M12 4.800c1.800 0 3.300.6 4.600 1.800l3.400-3.400A12 12 0 0 0 1.3 6.6l4 3.100c.9-2.800 3.600-4.900 6.700-4.900z"/></svg>Sign in with Google</button></div></div>
 <div class="app" id="app" hidden>
   <aside class="side"><div class="sb"><img src="smr-icon-192.png" alt=""><div>Student<span>Master Review</span></div></div><nav id="sn"></nav><div class="who"><span id="me"></span><button type="button" id="out">Sign out</button></div></aside>
@@ -402,7 +402,7 @@ input[type=search]{padding-left:38px!important;background-image:url("data:image/
     <header class="top"><img src="smr-icon-192.png" alt=""><h1>Master Review Admin<small id="ttl">Requests</small></h1><span id="sub2" hidden></span>
       <button type="button" class="hb" id="hbBell" aria-label="Requests and messages"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="cnt" id="bellN" hidden></span></button>
       <button type="button" class="hav" id="out2" aria-label="Sign out" title="Sign out">A</button></header>
-    <div class="seg bkf" id="bkTabs" role="group" aria-label="Book"><button type="button" data-b="all" class="on">All books</button><button type="button" data-b="obs">Obstetrics</button><button type="button" data-b="ped">Pediatrics</button><button type="button" data-b="srg">Surgery</button></div>
+    <div class="seg bkf" id="bkTabs" role="group" aria-label="Book"><button type="button" data-b="all" class="on">All books</button><button type="button" data-b="obs">Obstetrics</button><button type="button" data-b="ped">Pediatrics</button><button type="button" data-b="srg">Surgery</button><button type="button" data-b="med">Medicine</button></div>
     <main class="main"><div class="wrap">
       <section id="v-req">
         <div class="wrap">
@@ -477,7 +477,7 @@ function ft(s){return s?new Date(s).toLocaleString('en-GB',{day:'numeric',month:
 function phoneOf(n){var d=String(n||'').replace(/[^0-9+]/g,'');var m=d.match(/(?:\+?249|0)?(9\d{8}|1\d{8})/);return m?'249'+m[1]:''}
 function ovl(html){var w=$('ovl');if(!w){w=document.createElement('div');w.id='ovl';w.className='ovl';document.body.appendChild(w)}w.innerHTML='<div class="in">'+html+'<div class="ovf"><button type="button" class="btn" id="ovx">Close</button></div></div>';w.hidden=false;$('ovx').onclick=function(){w.hidden=true};w.onclick=function(e){if(e.target===w)w.hidden=true}}
 /* the three books share one subscription system (owner, 11 Nov 2026); the filter shows one book or all */
-var BKN={obs:'Obstetrics',ped:'Pediatrics',srg:'Surgery'},BKF='all';try{BKF=localStorage.getItem('adm-book')||'all'}catch(e){}
+var BKN={obs:'Obstetrics',ped:'Pediatrics',srg:'Surgery',med:'Medicine'},BKF='all';try{BKF=localStorage.getItem('adm-book')||'all'}catch(e){}
 function bkOf(x){return x.book||'obs'}function inBk(x){return BKF==='all'||bkOf(x)===BKF}function bkChip(x){return '<span class="chip bk '+bkOf(x)+'">'+BKN[bkOf(x)]+'</span>'}
 var PLN={month:'Monthly',year:'Annual',life:'Lifetime',device:'Another device',old:'Old code'},PRICE={};(CFG.plans||[]).forEach(function(p){PRICE[p.id]=p.price});
 /* navigation */
@@ -651,7 +651,7 @@ function linkPick(r){var bk=bkOf(r);
 function stuOf(phone){var k=ph9(phone);return k?students().filter(function(x){return x.codes.some(function(c){return ph9(telOf(c))===k})})[0]:null}
 /* ---------- messages (owner, 13 Nov 2026): one conversation per student ('p:' + the last 9 digits of the phone, 'c:' + code when there
    is no phone, 'd:' + device for a student with no subscription). The student sees the answers in the app's notifications. ---------- */
-var MSG=[],MTK=null,MGDONE=false,MSIG='',MEDIT=0,MGBUSY=false,BKA={obs:'التوليد',ped:'الأطفال',srg:'الجراحة'},PLA={month:'شهري',year:'سنوي',life:'مدى الحياة'};
+var MSG=[],MTK=null,MGDONE=false,MSIG='',MEDIT=0,MGBUSY=false,BKA={obs:'التوليد',ped:'الأطفال',srg:'الجراحة',med:'الباطنية'},PLA={month:'شهري',year:'سنوي',life:'مدى الحياة'};
 function tkOf(x){return ph9(x.tel)?'p:'+ph9(x.tel):'c:'+x.codes[0].code}
 /* read every conversation; the screen is drawn again only when something changed (a new, edited or deleted message), so an answer being
    typed is never lost */
@@ -717,7 +717,7 @@ $('mgTh').addEventListener('click',function(e){if(e.target.closest('#mgBack')){M
 function msgSend(tk,v){return sb.rpc('obs_admin_msg_send',{p_tk:tk,p_body:v}).then(function(r){if(r.error){toast('Error: '+r.error.message);return false}return mgLoad(true).then(function(){return true})})}
 /* add a subscription of another book to a student: made with the student's name and phone; the student's device in that book joins it with
    a link number (valid 14 days, once), which is sent to the student in a message at once */
-function addBook(x){var have={};x.codes.forEach(function(c){have[bkOf(c)]=1});var miss=['obs','ped','srg'].filter(function(b){return !have[b]});if(!miss.length){toast('This student has all three books');return}
+function addBook(x){var have={};x.codes.forEach(function(c){have[bkOf(c)]=1});var miss=['obs','ped','srg','med'].filter(function(b){return !have[b]});if(!miss.length){toast('This student has all the books');return}
   ovl('<b>Add a book for '+esc(x.name)+'</b><div class="form"><label>Book<select id="abB">'+miss.map(function(b){return '<option value="'+b+'">'+BKN[b]+'</option>'}).join('')+'</select></label>'+
     '<label>Type<select id="abP"><option value="month">Monthly</option><option value="year">Annual</option><option value="life">Lifetime</option></select></label>'+
     '<div class="full"><button type="button" class="btn pri" id="abGo">Add the subscription</button></div></div><p class="hint">The book is added to this student (same card, name and phone). On the student\'s phone it opens by itself the next time the student opens Student Master Review. A message with a link number is also sent, for a phone that has none of the student\'s books yet.</p>');
@@ -736,7 +736,7 @@ function pinShow(x,bk,pl,pin,isNew){var txt=pinText(bk,pl,pin,isNew),wa=phoneOf(
       '<div class="acts"><button type="button" class="btn" id="pnCopy">Copy the message</button>'+(wa?'<a class="btn wa" href="https://wa.me/'+wa+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Send on WhatsApp too</a>':'')+'</div>');
     $('pnCopy').onclick=function(){copy(txt)}})}
 /* Overview (owner, 13 Nov 2026: "how many subscribers in each book and which type of subscription") */
-function ovRender(){var subs=ALL.filter(function(c){return c.plan&&c.plan!=='old'}),bks=['obs','ped','srg'].filter(function(b){return BKF==='all'||BKF===b});
+function ovRender(){var subs=ALL.filter(function(c){return c.plan&&c.plan!=='old'}),bks=['obs','ped','srg','med'].filter(function(b){return BKF==='all'||BKF===b});
   function cnt(L,f){return L.filter(f).length}
   var act=subs.filter(function(c){var s=state(c);return s==='active'||s==='soon'}),stu={};act.forEach(function(c){if(BKF==='all'||bkOf(c)===BKF)stu[ph9(telOf(c))||c.code]=1});
   var inB=function(c){return BKF==='all'||bkOf(c)===BKF},A=act.filter(inB),S=subs.filter(inB);
@@ -799,8 +799,8 @@ function bookRow(c,bk){if(!c)return '';
     '<label>Extend<select data-a="ext" aria-label="Extend"><option value="">—</option><option value="m">+ 1 month</option><option value="y">+ 1 year</option><option value="life">Never ends</option><option value="now">End now</option></select></label></div>'+
     '<div class="bts"><button type="button" class="btn" data-a="notes">'+I('note')+'Notes</button>'+(d.length?'<button type="button" class="btn" data-a="reset">'+I('unplug')+'Remove devices</button>':'<button type="button" class="btn" data-s="pin">'+I('link')+'Link number</button>')+
     (c.active?'<button type="button" class="btn warn" data-a="off">'+I('power')+'Switch off</button>':'<button type="button" class="btn okk" data-a="on">'+I('power')+'Switch on</button>')+'<button type="button" class="btn bad" data-a="del">'+I('trash')+'Delete</button></div></div>'}
-var OPEN={},BSH={obs:'Obs',ped:'Ped',srg:'Surg'},SDOT={active:'g',soon:'w',ended:'r',off:'n'};
-function stuCard(x){var L=x.codes.slice().sort(function(a,b){return ['obs','ped','srg'].indexOf(bkOf(a))-['obs','ped','srg'].indexOf(bkOf(b))}),bks={};L.forEach(function(c){bks[bkOf(c)]=1});
+var OPEN={},BSH={obs:'Obs',ped:'Ped',srg:'Surg',med:'Med'},SDOT={active:'g',soon:'w',ended:'r',off:'n'};
+function stuCard(x){var L=x.codes.slice().sort(function(a,b){return ['obs','ped','srg','med'].indexOf(bkOf(a))-['obs','ped','srg','med'].indexOf(bkOf(b))}),bks={};L.forEach(function(c){bks[bkOf(c)]=1});
   var wa=phoneOf((x.codes.filter(function(c){return ph9(telOf(c))})[0]||x.codes[0]).note),nb=Object.keys(bks).length,op=!!OPEN[x.k];
   return '<div class="card stu'+(op?' open':'')+'" data-k="'+esc(x.k)+'"><button type="button" class="sh" data-s="tog" aria-expanded="'+op+'"><span class="av">'+esc((x.name||'?').trim().charAt(0).toUpperCase())+'</span>'+
     '<span class="who"><b dir="auto">'+esc(x.name)+'</b><small dir="ltr">'+esc(x.tel||'no phone')+'</small>'+

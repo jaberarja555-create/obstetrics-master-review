@@ -46,6 +46,14 @@ jobs:
             psql "$DB" 2> >(sed -E "s#[^ \"]*@#***@#g" >&2) -v ON_ERROR_STOP=1 -q -1 -f "$f"
             psql "$DB" 2> >(sed -E "s#[^ \"]*@#***@#g" >&2) -q -c "insert into obs_migrations (name) values ('$n')"
           done
+      - name: Book key checks (SHA-256 only, public; the keys themselves are never printed)
+        if: ${{ github.event_name == 'push' || inputs.mode == 'apply' }}
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          psql "$DB" 2> >(sed -E "s#[^ \"]*@#***@#g" >&2) -tA -F ' ' -c "select book, encode(sha256(convert_to(k, 'UTF8')), 'hex') from obs_book_keys where book = 'med'" | while read b h; do
+            [ -n "$h" ] && echo "::notice title=key_hash ${b}::${h}"
+          done
       - name: Inspect structure
         if: ${{ inputs.mode == 'inspect' }}
         env:
