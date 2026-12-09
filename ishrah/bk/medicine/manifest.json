@@ -1,0 +1,22 @@
+{
+  "name": "Medicine Master Review",
+  "short_name": "Medicine MR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF3F4",
+  "theme_color": "#FBF3F4",
+  "icons": [
+    {
+      "src": "img/v2-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/v2-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

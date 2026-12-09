@@ -1,0 +1,27 @@
+{
+  "id": "/apps/medicine",
+  "name": "Medicine Master Review · SMRA",
+  "short_name": "Medicine",
+  "description": "كتاب الطب الباطني من Sudan Master Review Academy: القراءة والتظليل والملاحظات والمراجعة السريعة.",
+  "start_url": "/?app=medicine#book/medicine",
+  "scope": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#fbf3f4",
+  "theme_color": "#8e1b3a",
+  "icons": [
+    {
+      "src": "/img/apps/medicine-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/apps/medicine-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

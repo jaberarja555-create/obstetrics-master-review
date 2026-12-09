@@ -17,6 +17,7 @@
     surgery: { ar: 'كتاب Surgery Master Review', en: 'Surgery Master Review', icon: '/img/apps/surgery-192.png', color: '#1f4e8c', url: '/?app=surgery&install=1#book/surgery' },
     pediatrics: { ar: 'كتاب Pediatrics Master Review', en: 'Pediatrics Master Review', icon: '/img/apps/pediatrics-192.png', color: '#1e6b45', url: '/?app=pediatrics&install=1#book/pediatrics' },
     obstetrics: { ar: 'كتاب Obstetrics Master Review', en: 'Obstetrics Master Review', icon: '/img/apps/obstetrics-192.png', color: '#5b3d8f', url: '/?app=obstetrics&install=1#book/obstetrics' },
+    medicine: { ar: 'كتاب Medicine Master Review', en: 'Medicine Master Review', icon: '/img/apps/medicine-192.png', color: '#8e1b3a', url: '/?app=medicine&install=1#book/medicine' },
     ho: { ar: 'دليل HO Guide', en: 'HO Guide', icon: '/ho/img/ho-192.png', color: '#0a5562', url: '/ho/?install=1' },
     exam: { ar: 'تطبيق Permanent Exam', en: 'the Permanent Exam app', icon: '/exam/img/ex-192.png', color: '#0e3b72', url: '/exam/?install=1' }
   };
@@ -173,7 +174,7 @@
     if (WANT) setTimeout(function () { if (!BIP && !el) when(ME, 'own', 0); }, 6000);
   }
   /* inside SMRA (in a browser or the installed SMRA): the HO Guide, the Permanent Exam and the books as their own apps */
-  function routeOf(h) { var m = h.match(/^#(ho|exam)(?:$|[\/?])/) || h.match(/^#book\/(surgery|pediatrics|obstetrics)(?:$|[\/?])/); return m ? m[1] : ''; }
+  function routeOf(h) { var m = h.match(/^#(ho|exam)(?:$|[\/?])/) || h.match(/^#book\/(surgery|pediatrics|obstetrics|medicine)(?:$|[\/?])/); return m ? m[1] : ''; }
   function subs() {
     if (ME !== 'smra' || INFRAME) return;
     function check() {

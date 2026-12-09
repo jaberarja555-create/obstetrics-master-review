@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+ <circle cx="160" cy="160" r="152" fill="#fff" stroke="#8E1B3A" stroke-width="9"/>
+ <circle cx="160" cy="160" r="138" fill="#FBF3F4" stroke="#8E1B3A" stroke-width="2.5"/>
+ <!-- heart -->
+ <path d="M160 214 C118 186 92 160 92 128 C92 106 109 90 129 90 C143 90 154 98 160 110 C166 98 177 90 191 90 C211 90 228 106 228 128 C228 160 202 186 160 214Z" fill="#F4DCE2" stroke="#8E1B3A" stroke-width="7" stroke-linejoin="round"/>
+ <!-- ECG -->
+ <path d="M100 146 H132 L141 126 L152 170 L164 112 L174 152 L181 146 H220" fill="none" stroke="#4A0D1E" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- stethoscope: earpieces top-left, tube round the heart, chest piece right -->
+ <path d="M84 60 C78 82 78 104 92 120" fill="none" stroke="#4A0D1E" stroke-width="6" stroke-linecap="round"/>
+ <path d="M112 54 C120 76 116 102 100 122" fill="none" stroke="#4A0D1E" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="84" cy="58" r="6" fill="#C9A24A"/><circle cx="112" cy="52" r="6" fill="#C9A24A"/>
+ <path d="M96 122 C88 168 104 214 150 226 C200 238 246 214 250 172 C252 150 246 132 238 120" fill="none" stroke="#4A0D1E" stroke-width="6.5" stroke-linecap="round"/>
+ <circle cx="236" cy="110" r="15" fill="#C9A24A" stroke="#4A0D1E" stroke-width="5"/><circle cx="236" cy="110" r="5.5" fill="#4A0D1E"/>
+ <!-- open book -->
+ <path d="M70 238 C102 226 134 228 160 244 C186 228 218 226 250 238 V262 C218 252 186 254 160 268 C134 254 102 252 70 262Z" fill="#fff" stroke="#8E1B3A" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M160 244 V268" stroke="#8E1B3A" stroke-width="5"/>
+ <path d="M84 244 C106 238 128 239 146 248 M174 248 C192 239 214 238 236 244" fill="none" stroke="#8E1B3A" stroke-width="3" stroke-linecap="round"/>
+</svg>

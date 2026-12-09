@@ -9,12 +9,29 @@ const HOSTS = {
 };
 const PASS = ['accept', 'accept-language', 'content-type', 'range', 'if-none-match', 'if-modified-since', 'authorization'];
 
-export async function onRequest({ request, params }) {
+// Books with no deployment of their own are served from SMRA's own files (Medicine, owner 9 Dec 2026: «put it with the other books»):
+// /books/medicine/<file> = ishrah/bk/medicine/<file>, built by medicine-master-review/tools/to_smra.sh.
+const LOCAL = { medicine: '/bk/medicine/' };
+
+export async function onRequest({ request, params, env }) {
   const parts = [].concat(params.path || []);
   const id = parts[0], host = HOSTS[id];
   const url = new URL(request.url);
-  if (!host) return new Response('Not found', { status: 404 });
+  if (!host && !LOCAL[id]) return new Response('Not found', { status: 404 });
   if (parts.length === 1 && !url.pathname.endsWith('/')) return Response.redirect(url.origin + '/books/' + id + '/' + url.search + url.hash, 301);
+  if (LOCAL[id]) {
+    const rest = parts.slice(1).map(encodeURIComponent).join('/');
+    const path = LOCAL[id] + (rest === 'index.html' ? '' : rest);
+    let res = await env.ASSETS.fetch(new Request(url.origin + path + url.search, { method: request.method === 'HEAD' ? 'HEAD' : 'GET', headers: request.headers }));
+    if (res.status >= 300 && res.status < 400) {   // Pages' own clean-URL redirects stay inside /books/<id>/
+      const loc = res.headers.get('location') || '';
+      const to = new URL(loc, url.origin + path);
+      if (to.pathname.startsWith(LOCAL[id])) res = await env.ASSETS.fetch(new Request(url.origin + to.pathname + url.search, { headers: request.headers }));
+    }
+    const out = new Headers(res.headers);
+    if (!/\.(?:jpe?g|png|webp|gif|svg|woff2?|css|js|json|bin)$/i.test(url.pathname) || /\/sw\.js$/.test(url.pathname)) out.set('cache-control', 'no-cache');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
+  }
   const target = host + '/' + parts.slice(1).map(encodeURIComponent).join('/') + url.search;
   const headers = new Headers();
   for (const h of PASS) { const v = request.headers.get(h); if (v) headers.set(h, v); }

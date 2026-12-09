@@ -2031,3 +2031,12 @@ every screen was opened at 320 px (small phone) and 820×1180 (tablet). Fixed:
 - Small phones (320 px): the lecturer guide's step cards and lists asked for at least 280–300 px and ran 5–10 px past the screen edge. Every
   `repeat(auto-fill|auto-fit, minmax(Npx, …))` of 230 px or more in css/app.css is now `minmax(min(Npx,100%), …)`, so a card never asks for
   more than its box. Write new grids that way.
+
+## Medicine Master Review on the shelf (owner, 9 Dec 2026: «put it with the other books in the living and also in SMRA»)
+- Fourth Master Review book: `IS.BOOKS` id `medicine` (js/books.js, prefix `mrr`, files row `1392693e-4143-425b-a659-ad1de0eeb63b` from
+  supabase/073_medicine_book.sql), cover `img/books/medicine.webp`, install file `apps/medicine.webmanifest` + `img/apps/medicine-*.png`,
+  manifest shortcut, instpop entry. Its card lists only what the book has (`chips`: free preview, Rapid Review, OSCE) until flashcards and
+  questions are written.
+- Medicine has no deployment of its own: SMRA serves its build from `bk/medicine/` (functions/books `LOCAL`), at /books/medicine/ like the
+  other books. Update it from the Medicine project: build, then `tools/to_smra.sh <this checkout>` and release SMRA as usual.
+- Subscription: the shared book system (book 'med', codes MMR-, migration 028 in tools/supabase/migrations on main); first topic of each chapter free.

@@ -10,7 +10,10 @@
   var BOOKS = IS.BOOKS = [
     { id: 'surgery', en: 'Surgery Master Review', ar: 'الجراحة', subject: 'Surgery', feedback: '3b3f6050-a5c1-450d-bf8c-4904dd066f5b' },
     { id: 'pediatrics', en: 'Pediatric Master Review', ar: 'الأطفال', subject: 'Pediatrics', feedback: '0bda629d-0d58-49b2-a837-aeb13802d96c' },
-    { id: 'obstetrics', en: 'Obstetrics Master Review', ar: 'النساء والتوليد', subject: 'Obstetrics', feedback: 'f3a4b512-3cb4-40f5-93e0-a1566552970b' }
+    { id: 'obstetrics', en: 'Obstetrics Master Review', ar: 'النساء والتوليد', subject: 'Obstetrics', feedback: 'f3a4b512-3cb4-40f5-93e0-a1566552970b' },
+    { id: 'medicine', en: 'Medicine Master Review', ar: 'الباطنية', subject: 'Medicine', feedback: '1392693e-4143-425b-a659-ad1de0eeb63b',
+      /* no questions or flashcards yet (9 Dec 2026): the card names only what the book has */
+      chips: function () { return [[A('معاينة مجانية', 'Free preview'), 'free'], [A('مراجعة سريعة', 'Rapid Review')], [A('محطات OSCE', 'OSCE')]]; } }
   ];
   function book(id) { return BOOKS.find(function (b) { return b.id === id; }); }
   IS.masterBook = function (id) { return BOOKS.find(function (b) { return b.feedback === id; }); };
@@ -87,7 +90,7 @@
       '"><img src="' + IS.U('img/books/' + b.id + '.webp') + '" alt="" width="480" height="678" loading="lazy" decoding="async"></a>' +
       '<div class="bk-tx"><span class="bk-subject">' + esc(A(b.ar, b.subject)) + '</span><h2 lang="en" dir="auto"><a href="' + href + '">' + esc(b.en) +
       '</a></h2><p class="bk-authors"><bdi lang="en" dir="ltr">' + esc(authors) + '</bdi></p>' +
-      IS.bkChips([[A('معاينة مجانية', 'Free preview'), 'free'], [A('أسئلة', 'MCQs')], [A('بطاقات', 'Flashcards')], [A('مراجعة سريعة', 'Rapid Review')]]) +
+      IS.bkChips(b.chips ? b.chips() : [[A('معاينة مجانية', 'Free preview'), 'free'], [A('أسئلة', 'MCQs')], [A('بطاقات', 'Flashcards')], [A('مراجعة سريعة', 'Rapid Review')]]) +
       '<div data-bk-progress>' + progressMarkup(b) + '</div>' +
       '<a class="btn ghost sm bk-read" href="' + href + '">' + ic('open') + esc(A('افتح الكتاب', 'Open the book')) + '</a></div>' +
       '<div class="bk-feedback" data-bk-feedback' + (row ? '' : ' hidden') + '>' + (row ? feedbackMarkup(b, row) : '') + '</div></article>';
@@ -129,7 +132,7 @@
   /* inside the academy the book opens straight to its content (owner, 22 Nov 2026: «the books should open without welcome; the welcome now
      is for the app itself»): the frame is on the same address, so its welcome screen, its tour and its first-opening choices are hidden as
      soon as its page exists, and the tour is marked as seen */
-  var PX = { surgery: 'srr', pediatrics: 'prr', obstetrics: 'orr' };
+  var PX = { surgery: 'srr', pediatrics: 'prr', obstetrics: 'orr', medicine: 'mrr' };
   function quiet(f, id) {
     try { localStorage.setItem(PX[id] + '-btour', '1'); } catch (e) {}
     var n = 0, t = setInterval(function () {
@@ -226,7 +229,7 @@
      the book's own service worker is installed (/books/<id>/sw.js, scope /books/<id>/): it saves the book page and scripts at once and the
      pictures in the background by itself, with no page drawn. Obstetrics keeps its locked content in content.bin, which is put into the same
      saved copy. Nothing stays loaded in memory; a book opens quickly from its saved copy. */
-  var PX2 = { surgery: 'srr', pediatrics: 'prr', obstetrics: 'orr' };
+  var PX2 = { surgery: 'srr', pediatrics: 'prr', obstetrics: 'orr', medicine: 'mrr' };
   async function extras(id) {
     try {
       var keys = await caches.keys(), k = keys.filter(function (x) { return x.indexOf(PX2[id] + '-') === 0 && !/-audio$/.test(x); })[0]; if (!k) return;

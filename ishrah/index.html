@@ -12,10 +12,10 @@
 <script>/* a book as its own app (owner, 22 Nov 2026: «each Master Review book can be installed as an app, and the side SMRA button is there»):
    opened as /?app=<book>, the page offers that book's own install file and icon (apps/<book>.webmanifest: name, icon, start at #book/<book>);
    same address, so the same account, data and saved books as SMRA */
-(function(){var B={surgery:'Surgery',pediatrics:'Pediatrics',obstetrics:'Obstetrics'},a='';try{a=new URLSearchParams(location.search).get('app')||''}catch(e){}
+(function(){var B={surgery:'Surgery',pediatrics:'Pediatrics',obstetrics:'Obstetrics',medicine:'Medicine'},a='';try{a=new URLSearchParams(location.search).get('app')||''}catch(e){}
 if(!B[a])a='';window.ISH_APP=a;if(a)try{sessionStorage.setItem('ish-wel','1')}catch(e){}
 document.write(a?'<link rel="manifest" href="apps/'+a+'.webmanifest?v=1"><link rel="apple-touch-icon" href="img/apps/'+a+'-apple.png?v=1"><meta name="apple-mobile-web-app-title" content="'+B[a]+'">':
-'<link rel="manifest" href="manifest.webmanifest?v=73d1c3ae"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=b42de4e1"><meta name="apple-mobile-web-app-title" content="SMRA">');})();</script>
+'<link rel="manifest" href="manifest.webmanifest?v=a84d0e3c"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=b42de4e1"><meta name="apple-mobile-web-app-title" content="SMRA">');})();</script>
 <link rel="icon" type="image/png" href="favicon.png?v=9b2ed4cf">
 <script>/* colour chosen in Settings (ish-pal): the styles are loaded once with colour slots, and css/pv.css holds every colour's values,
    so a colour is only html[data-pal] (owner, 22 Nov 2026: colour change was slow; tools/ishrah/palvars.py) */
@@ -39,7 +39,7 @@ var th=localStorage.getItem('ish-theme-reset1')?JSON.parse(localStorage.getItem(
 <main id="main" tabindex="-1"><div class="loading"><span class="spin"></span></div><noscript>تحتاج المنصة إلى تشغيل JavaScript.</noscript></main>
 <nav id="tabs"></nav>
 <script src="js/config.js?v=b09d4f92"></script>
-<script src="js/instpop.js?v=bf4ba541"></script>
+<script src="js/instpop.js?v=ac0492e1"></script>
 <script src="js/subimg.js?v=2cab9d57"></script>
 <script>
 /* the database and video libraries are loaded only when the platform is connected (js/config.js) */
@@ -50,7 +50,7 @@ var th=localStorage.getItem('ish-theme-reset1')?JSON.parse(localStorage.getItem(
 <script src="js/student.js?v=d051d345"></script>
 <script src="js/intro.js?v=bd1449af"></script>
 <script src="js/moved.js?v=bd490123"></script>
-<script src="js/books.js?v=6f51984d"></script>
+<script src="js/books.js?v=d82b4e76"></script>
 <script src="js/welcome.js?v=8a63eabf"></script>
 <script src="js/library.js?v=ace1ec33"></script>
 <script src="js/sell.js?v=959053ba"></script>
