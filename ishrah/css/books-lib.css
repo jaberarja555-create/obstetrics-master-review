@@ -1,0 +1,104 @@
+/* The Master Review books page in the look of the old Student Master Review library (owner, 10 Dec 2026): a picture band with a big
+   serif title over a gold rule; cream glass cards with the cover on a stand (acrylic edge + plinth), the title with «Master Review» under it
+   in italics, a gold rule, «متاح الآن» and the edition, a short description, the study tools, then the open button and the feedback bar.
+   js/books.js `lbify` gives each card of the grid the class lb (and drops bk-card, so the shelf rules of the other pages do not apply). */
+.lbp{--lb-bg:#fffdf8;--lb-bd:rgba(20,42,76,.12);--lb-tx:#142a4c;--lb-sub:#55617a;--lb-mut:#7a8496;--lb-gold:#b08c45;
+  --lb-ok:#17744a;--lb-okbg:#e2f2e8;--lb-tag:#f5efe4;--lb-pl1:#fbf8f2;--lb-pl2:#e7dece;--lb-plsh:rgba(60,45,20,.16);
+  --lb-ac1:rgba(255,255,255,.38);--lb-ac2:rgba(255,255,255,.08);--lb-acb:rgba(255,255,255,.6);--lb-cvsh:-5px 6px 14px rgba(15,25,45,.28);
+  --lb-v1:rgba(247,243,236,.97);--lb-v2:rgba(247,243,236,.62);--lb-v3:rgba(247,243,236,.12);
+  --lb-serif:'Source Serif 4',Georgia,'Times New Roman',serif;display:block;padding:0 0 18px}
+html[data-theme=dark] .lbp{--lb-bg:#14213a;--lb-bd:rgba(255,255,255,.10);--lb-tx:#edf1f8;--lb-sub:#b2bccd;--lb-mut:#8994a9;--lb-gold:#d9b86f;
+  --lb-ok:#74d6a6;--lb-okbg:rgba(70,190,130,.15);--lb-tag:#1a2946;--lb-pl1:#22324f;--lb-pl2:#16233b;--lb-plsh:rgba(0,0,0,.45);
+  --lb-ac1:rgba(255,255,255,.10);--lb-ac2:rgba(255,255,255,0);--lb-acb:rgba(255,255,255,.16);--lb-cvsh:-5px 6px 16px rgba(0,0,0,.55);
+  --lb-v1:rgba(12,21,37,.96);--lb-v2:rgba(12,21,37,.72);--lb-v3:rgba(12,21,37,.35)}
+
+/* picture band */
+.lbp .lb-head{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;margin:4px 0 0;padding:28px 26px;min-height:150px;border:1px solid var(--lb-bd);background:var(--lb-bg)}
+.lbp .lb-head::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/lib_head.webp) center/cover}
+.lbp .lb-head::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--lb-v1) 0%,var(--lb-v2) 55%,var(--lb-v3) 100%)}
+[dir=rtl] .lbp .lb-head::after{background:linear-gradient(270deg,var(--lb-v1) 0%,var(--lb-v2) 55%,var(--lb-v3) 100%)}
+.lbp .lb-head h1{margin:0;font-size:clamp(28px,4.4vw,50px);line-height:1.1;font-weight:800;color:var(--lb-tx);letter-spacing:-.01em}
+.lbp .lb-head h1::after{content:"";display:block;width:84px;height:2px;margin-top:10px;background:var(--lb-gold)}
+.lbp .lb-head p{margin:10px 0 0;max-width:52ch;font-size:clamp(14.5px,1.5vw,18px);line-height:1.6;color:var(--lb-sub)}
+html[lang=en] .lbp .lb-head p{font-family:var(--lb-serif);font-style:italic}
+
+/* grid */
+.lbp .bk-grid.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0 0;max-width:none}
+.lbp .lb-grid>.lb:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}
+
+/* card */
+.lbp .lb{position:relative;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:4px 22px;align-items:center;padding:22px;border-radius:22px;
+  background:var(--lb-bg);border:1px solid var(--lb-bd);box-shadow:0 2px 10px rgba(20,42,76,.08);color:var(--lb-tx);margin:0;min-width:0}
+.lbp .lb>.cm-tools{position:absolute;top:10px;inset-inline-end:10px;z-index:7;display:flex;gap:4px;margin:0}
+.lbp .lb>.cm-tools>*{width:30px;height:30px;min-width:0;padding:0;font-size:14px}
+
+/* cover on its stand */
+.lbp .lb>.bk-cv{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;overflow:visible;background:none;box-shadow:none;border-radius:0;padding:0}
+.lbp .lb>.bk-cv img{display:block;width:76%;height:auto;border-radius:3px 5px 5px 3px;box-shadow:var(--lb-cvsh);background:var(--lb-tag);position:relative;z-index:1}
+.lbp .lb .lb-ac{position:absolute;z-index:3;bottom:9px;left:9%;right:9%;height:20%;max-height:46px;border-radius:4px 4px 2px 2px;
+  background:linear-gradient(180deg,var(--lb-ac1),var(--lb-ac2));border:1px solid var(--lb-acb);border-bottom:0;pointer-events:none}
+.lbp .lb .lb-pl{display:block;width:96%;height:16px;margin-top:-7px;border-radius:9px;position:relative;z-index:2;
+  background:linear-gradient(180deg,var(--lb-pl1),var(--lb-pl2));box-shadow:0 10px 18px -6px var(--lb-plsh),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* text */
+.lbp .lb>.bk-tx{grid-column:2;grid-row:1;display:block;min-width:0;padding:0;text-align:start;overflow-wrap:anywhere}
+.lbp .lb .bk-subject{display:inline-block;font-size:12px;font-weight:700;color:var(--lb-gold);background:none;padding:0;margin:0 0 4px;letter-spacing:.02em}
+.lbp .lb .bk-tx>h2{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.1;font-weight:800;text-align:start}
+.lbp .lb .bk-tx>h2 a{color:var(--lb-tx);text-decoration:none;font-family:inherit}
+.lbp .lb .lb-series{display:block;margin-top:4px;font-family:var(--lb-serif);font-style:italic;font-weight:400;font-size:.62em;color:var(--lb-sub);text-align:start}
+[dir=rtl] .lbp .lb .lb-series{text-align:right}
+.lbp .lb .bk-authors{margin:6px 0 0;font-size:12.5px;color:var(--lb-mut)}
+.lbp .lb .bk-about{display:block;margin-top:3px}
+.lbp .lb .lb-gl{display:block;width:62px;height:2px;margin-top:12px;background:var(--lb-gold);opacity:.8}
+.lbp .lb .lb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.lbp .lb .lb-ok{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--lb-ok);background:var(--lb-okbg);white-space:nowrap}
+.lbp .lb .lb-ok::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.lbp .lb .lb-ed{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:600;background:var(--lb-tag);border:1px solid var(--lb-bd);color:var(--lb-sub);white-space:nowrap}
+.lbp .lb .lb-desc{margin:10px 0 0;font-size:14.5px;line-height:1.55;color:var(--lb-sub)}
+.lbp .lb .bk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.lbp .lb .bk-chips span{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:transparent;border:1px solid var(--lb-bd);color:var(--lb-sub);flex:none;min-width:0}
+.lbp .lb .bk-chips span.free{color:var(--lb-ok);border-color:currentColor}
+.lbp .lb [data-bk-progress]:empty{display:none}
+.lbp .lb [data-bk-progress]{margin:12px 0 0}
+.lbp .lb .bk-read{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:16px 0 0;padding:0 18px;border-radius:14px;
+  font-size:15px;font-weight:700;text-decoration:none;background:var(--pri,#0f6b5c);color:#fff;border:0;box-shadow:0 6px 16px rgba(6,70,59,.22)}
+.lbp .lb .bk-read *{color:#fff}
+
+/* feedback bar under the card */
+.lbp .lb>.bk-feedback{grid-column:1/-1;grid-row:2;margin:10px 0 0;padding:0}
+.lbp .lb>.bk-feedback[hidden]{display:none}
+
+.lbp .bk-inst{margin-top:26px}
+
+@media (max-width:900px){
+  .lbp .bk-grid.lb-grid{grid-template-columns:1fr;gap:14px}
+  .lbp .lb-grid>.lb:last-child:nth-child(odd){width:auto;justify-self:stretch}
+}
+@media (max-width:560px){
+  .lbp .lb-head{padding:22px 18px;min-height:0;border-radius:20px}
+  .lbp .lb{grid-template-columns:36% minmax(0,1fr);gap:4px 14px;padding:14px;border-radius:18px;align-items:start}
+  .lbp .lb>.bk-cv{margin-top:6px}
+  .lbp .lb>.bk-cv img{width:86%}
+  .lbp .lb .bk-tx>h2{font-size:21px;padding-inline-end:34px}
+  .lbp .lb .lb-gl{display:none}
+  .lbp .lb .lb-meta{margin-top:8px;gap:6px}
+  .lbp .lb .lb-desc{font-size:13.5px;margin-top:6px}
+  .lbp .lb .bk-chips{margin-top:8px}
+  .lbp .lb .bk-read{margin-top:12px;min-height:42px;font-size:14px}
+}
+
+/* the shared frame (css/mr.css «compact sizes», .mra rules) sets small headings and ghost buttons with !important: the library keeps its own */
+html body .lbp .lb .bk-tx>h2{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.1!important;font-weight:800!important;margin:0!important}
+html body .lbp .lb .bk-tx>h2 a{font-size:inherit!important;color:var(--lb-tx)!important}
+html body .lbp .lb .bk-read,html body .lbp .lb a.bk-read.btn{display:flex!important;width:100%!important;min-height:46px!important;margin:16px 0 0!important;
+  border-radius:14px!important;background:linear-gradient(180deg,#14806d,#06463b)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(6,70,59,.22)!important;font-size:15px!important;font-weight:700!important}
+html body .lbp .lb .bk-read *{color:#fff!important}
+html body .lbp .lb-head h1{font-size:clamp(28px,4.4vw,50px)!important}
+html body .lbp .lb .lb-desc{font-size:14.5px!important}
+@media (max-width:560px){
+  html body .lbp .lb .bk-tx>h2{font-size:21px!important}
+  html body .lbp .lb .bk-read,html body .lbp .lb a.bk-read.btn{min-height:42px!important;margin-top:12px!important;font-size:14px!important}
+  html body .lbp .lb .lb-desc{font-size:13.5px!important}
+}
+.lbp .lb>.bk-feedback .feed-votes{margin-top:0}

@@ -11,9 +11,7 @@
     { id: 'surgery', en: 'Surgery Master Review', ar: 'الجراحة', subject: 'Surgery', feedback: '3b3f6050-a5c1-450d-bf8c-4904dd066f5b' },
     { id: 'pediatrics', en: 'Pediatric Master Review', ar: 'الأطفال', subject: 'Pediatrics', feedback: '0bda629d-0d58-49b2-a837-aeb13802d96c' },
     { id: 'obstetrics', en: 'Obstetrics Master Review', ar: 'النساء والتوليد', subject: 'Obstetrics', feedback: 'f3a4b512-3cb4-40f5-93e0-a1566552970b' },
-    { id: 'medicine', en: 'Medicine Master Review', ar: 'الباطنية', subject: 'Medicine', feedback: '1392693e-4143-425b-a659-ad1de0eeb63b',
-      /* no questions or flashcards yet (9 Dec 2026): the card names only what the book has */
-      chips: function () { return [[A('معاينة مجانية', 'Free preview'), 'free'], [A('مراجعة سريعة', 'Rapid Review')], [A('محطات OSCE', 'OSCE')]]; } }
+    { id: 'medicine', en: 'Medicine Master Review', ar: 'الباطنية', subject: 'Medicine', feedback: '1392693e-4143-425b-a659-ad1de0eeb63b' }
   ];
   function book(id) { return BOOKS.find(function (b) { return b.id === id; }); }
   IS.masterBook = function (id) { return BOOKS.find(function (b) { return b.feedback === id; }); };
@@ -43,7 +41,7 @@
   IS.bkTools = function (id) { return addEdit(IS.cardMenu ? IS.cardMenu('file', id) : '<span class="cm-tools"></span>', id); };
   /* the tools follow the account (a card drawn before the account loaded, or redrawn by the pin button) */
   function syncEdit() {
-    IS.$$('.bk-card>.cm-tools').forEach(function (t) {
+    IS.$$(':is(.bk-card,.lb)>.cm-tools').forEach(function (t) {
       var pb = t.querySelector('.cm-pinb'), has = t.querySelector('.cm-edit'); if (!pb) return;
       if (teamEdit() && !has) t.outerHTML = addEdit(t.outerHTML, pb.dataset.id);
       else if (!teamEdit() && has) has.parentNode.removeChild(has);
@@ -51,7 +49,7 @@
   }
   IS.bkSyncTools = syncEdit;
   setInterval(syncEdit, 4000);
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bk-card .cm-pinb')) setTimeout(syncEdit, 0); }, true);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest(':is(.bk-card,.lb) .cm-pinb')) setTimeout(syncEdit, 0); }, true);
   IS.ACT['bk-edit'] = function (b) { return IS.MFA_NEEDED ? IS.ACT.manage(b) : IS.ACT['mng-edit'](b); };
   IS.bkPaid = function () { return '<span class="ptag paid sm">' + ic('tag') + esc(A('مدفوع', 'Paid')) + '</span>'; };
   IS.bkBar = function (row, route) { return IS.feedVoteBar('file', row, true, route).replace('<div class="fv-rate">', '<div class="fv-rate">' + IS.bkPaid()); };
@@ -59,7 +57,8 @@
   IS.bkApply = function (card, row) {
     if (!card || !row) return;
     var t = card.querySelector('.bk-tx>h2 a'), a = card.querySelector('.bk-authors bdi'), p = card.querySelector('.bk-authors');
-    if (t && row.title && t.textContent !== row.title) t.textContent = row.title;
+    var ttl = row.title && card.classList.contains('lb') ? String(row.title).replace(/\s*Master Review\s*$/i, '') : row.title;
+    if (t && ttl && t.textContent !== ttl) t.textContent = ttl;
     if (a && row.author && a.textContent !== row.author) a.textContent = row.author;
     var ab = card.querySelector('.bk-about'), txt = String(row.about || '').trim();
     if (txt && p) { if (!ab) { p.insertAdjacentHTML('beforeend', '<span class="bk-about" dir="auto"></span>'); ab = p.querySelector('.bk-about'); } ab.textContent = txt; }
@@ -99,13 +98,50 @@
     return '<section class="bk-shelf"><header><h2>📚 ' + esc(A('كتب Master Review', 'Master Review books')) + '</h2><a href="#books">' + esc(A('الكل', 'All')) + '</a></header>' +
       '<div class="bk-row">' + BOOKS.map(card).join('') + '</div></section>';
   };
+  /* the books page in the look of the old Student Master Review library (owner, 10 Dec 2026: «this library looks very nice, even better
+     than the look in SMRA library»): each card of the grid (the Master Review books and the HO Guide / Permanent Exam cards that hoapp.js and
+     examapp.js add) becomes a library card: cover on a stand with an acrylic edge and a cream plinth, the title with «Master Review» under it,
+     a gold rule, «متاح الآن» and the edition, a short description, then the tools, progress, the open button and the feedback bar. The card
+     loses the class bk-card (its shelf rules) and takes lb; every hook (data-master-book, data-bk-feedback, .bk-tx>h2 a, .cm-tools) is kept. */
+  var LBX = {
+    surgery: { ed: ['الطبعة الأولى', '1st edition'], d: ['كتاب الجراحة كاملًا مع أدوات المذاكرة.', 'The full surgery book with its study tools.'] },
+    pediatrics: { ed: ['الطبعة الأولى', '1st edition'], d: ['كتاب طب الأطفال كاملًا مع أدوات المذاكرة.', 'The full pediatrics book with its study tools.'] },
+    obstetrics: { ed: ['الطبعة الرابعة', '4th edition'], d: ['كتاب التوليد كاملًا مع أدوات المذاكرة.', 'The full obstetrics book with its study tools.'] },
+    medicine: { ed: ['الطبعة الأولى', '1st edition'], d: ['كتاب الباطنية كاملًا مع أدوات المذاكرة.', 'The full internal medicine book with its study tools.'] },
+    ho: { series: 'SMRA', d: ['دليل طبيب الامتياز: الجرعات المحسوبة وخطط العلاج والسوائل والوصفة.', 'The house officer guide: calculated doses, treatment plans, fluids and prescriptions.'] },
+    exam: { series: 'SMRA', d: ['بنك أسئلة الامتحان الدائم مع الشرح وامتحان تجريبي.', 'The permanent exam bank with explanations and a mock exam.'] }
+  };
+  function lbify(c) {
+    if (!c.classList.contains('bk-card')) return;
+    var id = c.getAttribute('data-master-book') || (c.classList.contains('ho-book') ? 'ho' : c.classList.contains('exam-book') ? 'exam' : ''), x = LBX[id] || {};
+    c.classList.remove('bk-card'); c.classList.add('lb');
+    var cv = c.querySelector('.bk-cv'); if (cv && !cv.querySelector('.lb-pl')) cv.insertAdjacentHTML('beforeend', '<i class="lb-ac" aria-hidden="true"></i><i class="lb-pl" aria-hidden="true"></i>');
+    var h = c.querySelector('.bk-tx>h2'), a = h && h.querySelector('a');
+    if (a && !h.querySelector('.lb-series')) {
+      var series = x.series || (/Master Review\s*$/i.test(a.textContent) ? 'Master Review' : '');
+      a.textContent = a.textContent.replace(/\s*Master Review\s*$/i, '');
+      if (series) h.insertAdjacentHTML('beforeend', '<span class="lb-series" lang="en" dir="ltr">' + esc(series) + '</span>');
+      h.insertAdjacentHTML('afterend', '<i class="lb-gl" aria-hidden="true"></i><div class="lb-meta"><span class="lb-ok">' + esc(A('متاح الآن', 'Available now')) + '</span>' +
+        (x.ed ? '<span class="lb-ed">' + esc(A(x.ed[0], x.ed[1])) + '</span>' : '') + '</div>' + (x.d ? '<p class="lb-desc">' + esc(A(x.d[0], x.d[1])) + '</p>' : ''));
+    }
+  }
+  var lbMO = null;
+  function lbWatch() {
+    var g = document.querySelector('.lb-grid'); if (!g) return;
+    IS.$$('.bk-card', g).forEach(lbify);
+    if (lbMO) lbMO.disconnect();
+    lbMO = new MutationObserver(function () { IS.$$('.bk-card', g).forEach(lbify); });
+    lbMO.observe(g, { childList: true });
+  }
   IS.page('books', function (arg) {
     var parts = String(arg || '').split('/'), selected = book(parts[0]);
     if (arg && !selected) return null;
     if (selected) return '<section class="bk-page bk-detail"><a class="btn ghost sm" href="#books">' + ic('back') +
       esc(A('كل كتب Master Review', 'All Master Review books')) + '</a><div class="bk-grid">' + card(selected) + '</div></section>';
-    return '<section class="box bk-page"><h1 tabindex="-1">📚 ' + esc(A('كتب Master Review', 'Master Review books')) + '</h1>' +
-      '<div class="bk-grid">' + BOOKS.map(card).join('') + '</div>' +
+    setTimeout(lbWatch, 0);
+    return '<section class="bk-page lbp"><header class="lb-head"><h1 tabindex="-1">' + esc(A('مكتبة Master Review', 'Master Review library')) + '</h1><p>' +
+      esc(A('كتب المراجعة الكاملة مع أدوات المذاكرة: الأسئلة والبطاقات والمراجعة السريعة.', 'The full review books with their study tools: questions, flashcards and Rapid Review.')) + '</p></header>' +
+      '<div class="bk-grid lb-grid">' + BOOKS.map(card).join('') + '</div>' +
       '<div class="bk-inst"><h2>📲 ' + esc(A('ثبّت كتابًا كتطبيق مستقل', 'Install a book as its own app')) + '</h2><p class="mut">' +
       esc(A('يظهر الكتاب على شاشة هاتفك بأيقونته ويفتح مباشرة، بنفس حسابك وبياناتك، وزر SMRA على الجانب ينقلك إلى المنصة.', 'The book gets its own icon on your phone and opens straight away, with the same account and data; the SMRA button on the side takes you to the platform.')) +
       '</p><div class="bk-ibtns">' + BOOKS.map(function (b) { return '<button type="button" class="btn ghost" data-act="bk-install" data-v="' + b.id + '"><img src="' + IS.U('img/apps/' + b.id + '-192.png') + '" alt="">' + esc(A('ثبّت ', 'Install ')) + '<bdi lang="en" dir="ltr">' + esc(b.en.replace(' Master Review', '')) + '</bdi></button>'; }).join('') + '</div></div></section>';
@@ -321,6 +357,7 @@
       if (at) at.insertAdjacentHTML('afterbegin', IS.booksShelf());
       else if (title) title.insertAdjacentHTML('afterend', IS.booksShelf());
     }
+    if (name === 'books' && !arg) lbWatch();
     if (name === 'library') shelfForSection(main);
     loadBookFeedback(main, name === 'books' && /\/comments$/.test(arg)).catch(function () {});
   };
