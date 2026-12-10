@@ -1,0 +1,36 @@
+/* Course cards (owner, 10 Dec 2026: «the heart can't be put in another place, and the cards look disorganised with empty spaces»):
+   - the ♡ stands at the end of the section-label row instead of on the cover (js/mr.js mrCourseCard, .mc-top);
+   - every cover sits in the same square frame, whole and at its own shape (a tall cover and a wide one no longer make cards of
+     different heights with an empty band under the shorter one); the footer (price, time, students, lessons, button) closes the card. */
+html body .mc-card .mc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0}
+html body .mc-card .mc-fav{position:static!important;inset:auto!important;flex:none}
+html body .mc-card .mc-fav .fav{width:36px!important;height:36px!important;border-radius:50%!important;background:#fff!important;border:1px solid rgba(6,70,59,.16)!important;box-shadow:0 2px 6px rgba(0,0,0,.08)!important}
+html body .mc-card{align-items:stretch}
+html body .mc-card .mc-side{display:flex;align-items:flex-start}
+html body .mc-card .mc-pic{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:100%!important;aspect-ratio:1/1;margin:0!important;padding:8px;box-sizing:border-box;
+  border-radius:18px;background:linear-gradient(160deg,#f3f8f6,#e2ede9);overflow:hidden}
+html body .mc-card .mc-pic img,html body .mrc .mc-card .mc-pic img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;margin:0!important;object-fit:contain;border-radius:10px!important;box-shadow:0 4px 12px rgba(0,0,0,.16)!important}
+html body .mc-card .mc-txt{gap:8px}
+:root[data-theme="dark"] body .mc-card .mc-pic{background:linear-gradient(160deg,#173229,#10241e)}
+:root[data-theme="dark"] body .mc-card .mc-fav .fav{background:#183229!important;border-color:#2a4d42!important}
+@media (max-width:560px){html body .mc-card .mc-pic{padding:6px;border-radius:14px}html body .mc-card .mc-fav .fav{width:32px!important;height:32px!important}}
+
+/* signed-out card of an account page (owner, 10 Dec 2026: «The page looks ugly and disorganized») */
+.mra .mg-card{max-width:620px;margin:18px auto 10px;padding:26px 22px 24px;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(8,60,52,.10);
+  border:1px solid rgba(201,162,74,.35);display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.mra .mg-lock{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#0b6b5c,#07463d);box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(201,162,74,.7)}
+.mra .mg-lock svg{width:28px;height:28px}
+.mra .mg-card h2{margin:6px 0 0;font-size:21px;color:#0b3d35}
+.mra .mg-card>p{margin:0;color:#4a5d59;font-size:14.5px}
+.mra .mg-list{list-style:none;margin:8px 0 4px;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mra .mg-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#eef6f3;color:#0b3d35;font-weight:600;font-size:14px;text-align:start}
+.mra .mg-list li svg{width:22px;height:22px;flex:none;color:#0b6b5c}
+.mra .mg-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;width:100%}
+.mra .mg-btns .btn{min-width:150px;min-height:46px;border-radius:14px;font-size:15px}
+:root[data-theme="dark"] .mra .mg-card{background:#10231f;border-color:rgba(201,162,74,.3)}
+:root[data-theme="dark"] .mra .mg-card h2{color:#e9f4f0}
+:root[data-theme="dark"] .mra .mg-card>p{color:#b5c8c3}
+:root[data-theme="dark"] .mra .mg-list li{background:#17332d;color:#e2efeb}
+:root[data-theme="dark"] .mra .mg-list li svg{color:#7fd8c4}
+@media (max-width:420px){.mra .mg-list li{padding:10px;font-size:13.5px}.mra .mg-btns .btn{flex:1 1 0;min-width:0}}

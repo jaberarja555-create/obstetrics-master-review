@@ -165,3 +165,22 @@ html body .lbp .lb .lb-desc{font-size:14.5px!important}
   .lbp .lb>.bk-cv{grid-row:1/7}
   .lbp .lb .lb-desc{grid-column:2;grid-row:5;margin-top:10px}
 }
+
+/* every card keeps the same arrangement (owner, 10 Dec 2026: «why does Medicine look different from Obstetrics»): when two cards share a row
+   and one is taller, the spare height goes under the content (row 2, where the feedback bar sits), not around the cover and the title */
+@media (min-width:561px){
+  .lbp .lb{grid-template-rows:auto 1fr;align-items:start}
+  .lbp .lb>.bk-feedback{align-self:end}
+}
+
+/* «Install a book as its own app» (owner, 10 Dec 2026: «on the laptop the buttons at the bottom do not fit the page well»): its own card like the
+   shelves, with room around the buttons (they ran from edge to edge, the last one under the round chat button, right on the bottom bar), a
+   grid of four on wide screens and two on phones */
+.lbp .bk-inst{margin:30px 0 26px;padding:20px 22px 22px;border:1px solid var(--lb-bd);border-radius:22px;background:var(--lb-bg);box-shadow:0 2px 10px rgba(20,42,76,.06)}
+.lbp .bk-inst h2{margin:0 0 6px;font-size:19px!important;font-weight:800;color:var(--lb-tx)}
+.lbp .bk-inst p{margin:0;font-size:14px;line-height:1.6;color:var(--lb-sub)}
+.lbp .bk-ibtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+html body .lbp .bk-ibtns .btn{width:100%;min-width:0;min-height:48px;border-radius:14px;background:var(--lb-tag);border:1px solid var(--lb-bd);color:var(--lb-tx);font-weight:700;justify-content:center}
+html body .lbp .bk-ibtns .btn img{width:28px!important;height:28px!important;max-width:28px!important}
+@media (max-width:900px){.lbp .bk-ibtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lbp .bk-inst{padding:16px;margin:24px 0 20px;border-radius:18px}.lbp .bk-ibtns{gap:10px}html body .lbp .bk-ibtns .btn{min-height:46px;font-size:13.5px}}

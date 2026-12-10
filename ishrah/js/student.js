@@ -250,7 +250,7 @@
     request: ['الطلبات', 'Requests', 'chat'], event: ['الفعاليات', 'Events', 'cal'],
     news: ['الأخبار', 'News', 'news'], discussion: ['النقاشات', 'Discussions', 'group'],
     question: ['الأسئلة', 'Questions', 'help'], post: ['منشور', 'Post', 'pen'], course_preview: ['معاينات الكورسات', 'Course previews', 'video'],
-    library: ['المكتبة', 'Library', 'open']
+    library: ['المكتبة', 'Library', 'open'], book: ['الكتب', 'Books', 'open']
   };
   var feedSettings = {};
   async function sectionHome(spec, section) {
@@ -258,7 +258,9 @@
     var results = await Promise.all([IS.pubCourses(), annList(40), IS.sectionCourseRequests(40),
       DB.q('events', { eq: Object.assign({ status: 'published' }, query), order: ['created_at', false], limit: 40 }),
       newsList(40), DB.q('posts', { eq: { room: section.id, spec: spec, status: 'open' }, order: ['created_at', false], limit: 40 }),
-      IS.sectionLibraryFiles(spec, section.id)]);
+      IS.sectionLibraryFiles(spec, section.id),
+      /* the Master Review books are posts of the Clinical section too (owner, 10 Dec 2026: «this place should show everything new») */
+      spec === 'medicine' && section.id === 'clinical' && IS.BOOKS ? DB.q('files', { in: { id: IS.BOOKS.map(function (b) { return b.feedback; }) }, eq: { status: 'published' } }).catch(function () { return []; }) : []]);
     var coursesById = new Map(results[0].map(function (course) { return [course.id, course]; }));
     results[5].forEach(function (post) {
       var linked = coursesById.get(post.course_id);
@@ -268,7 +270,7 @@
     var items = [
       ['course', results[0].slice(0, 80)],
       ['announcement', results[1].filter(function (row) { return !newsLinks.has(row.link); })],
-      ['request', results[2]], ['event', results[3]], ['news', results[4]], ['discussion', results[5]], ['library', results[6]]
+      ['request', results[2]], ['event', results[3]], ['news', results[4]], ['discussion', results[5]], ['library', results[6]], ['book', results[7] || []]
     ].flatMap(function (group) { return group[1].map(function (row) { return { type: group[0] === 'discussion' ? postKind(row) : group[0], row: row }; }); });
     var preferences = feedSettings[key] || (feedSettings[key] = { sort: 'new', type: 'all' });
     var limit = 12;
@@ -332,13 +334,14 @@
   }
   function feedTarget(item) {
     if (item.row.room && Object.prototype.hasOwnProperty.call(POST_KINDS, item.type)) return 'post';
-    return item.type === 'library' ? 'file' : item.type;
+    return item.type === 'library' || item.type === 'book' ? 'file' : item.type;
   }
   IS.feedPostCard = function (row) { return feedCard({ type: postKind(row), row: row }); };
   function feedCard(item) {
     if (item.type === 'library' && item.row._parts && IS.seriesCard) return IS.seriesCard(item.row, true);
     /* a person's post looks like a Facebook post (js/fbpost.js, owner, 3 Dec 2026) */
     if (item.type === 'post' && item.row.room && IS.fbCard) return IS.fbCard(item.row, 'post', 'post/' + item.row.id);
+    if (item.type === 'book') return bookFeedCard(item.row);
     var row = item.row, type = item.type, label = FEED_TYPES[type], when = row.published_at || row.created_at;
     var isPost = !!row.room && Object.prototype.hasOwnProperty.call(POST_KINDS, type), library = type === 'library';
     var feedback = feedTarget(item);
@@ -381,6 +384,29 @@
       (library ? '<div class="row library-feed-actions feed-wide-acts">' + (IS.fileOpenable(row) ? '<a class="btn ghost sm fopen" href="#file/' + esc(row.id) + '/read">' + ic('open') +
         '<span>' + esc(A('افتح الكتاب', 'Open the book')) + '</span>' + ic('chev', 'fchev') + '</a>' + IS.dlBtn('file', row.id, '', true) : IS.buyBtn(row, true, false)) + '</div>' : '') + '</div>' +
       (isPost ? postPreview(row, true) : '') + IS.feedVoteBar(feedback, row, true, shareRoute) + '</article>';
+  }
+
+  /* a Master Review book in the feed: the library card's layout (cover, title, authors and stars, Open the book), «Paid» before the
+     reactions, and the same comments and reactions as the book's card on the shelf (its files row) */
+  function bookFeedCard(row) {
+    var b = IS.masterBook && IS.masterBook(row.id); if (!b) return '';
+    var href = '#book/' + b.id, when = row.published_at || row.created_at, title = row.title || b.en;
+    row._lay = 1; row._price = null;
+    var bar = IS.feedVoteBar('file', row, true, 'books/' + b.id);
+    bar = bar.indexOf('<div class="fv-rate">') >= 0 ? bar.replace('<div class="fv-rate">', '<div class="fv-rate">' + IS.bkPaid()) :
+      bar.replace('<div class="fv-acts fv-lay">', '<div class="fv-acts fv-lay"><span class="fv-price">' + IS.bkPaid() + '</span>');
+    return '<article class="box feed-card feed-library feed-book" data-kind="book" data-go="' + href + '"><header class="feed-card-header"><span>' + ic('open') +
+      esc(A('كتاب Master Review', 'Master Review book')) + '</span>' + (when ? '<time datetime="' + esc(when) + '">' + esc(IS.ago(when)) + '</time>' : '') +
+      (IS.manageBtn ? IS.manageBtn('file', row.id) : '') + '</header>' +
+      '<div class="feed-card-content"><a class="feed-image" href="' + href + '" aria-label="' + esc(title) + '"><img src="' + IS.U('img/books/' + b.id + '.webp') +
+        '" alt="" width="480" height="678" loading="lazy" decoding="async"></a>' +
+      '<div><h3 lang="en" dir="auto"><a href="' + href + '">' + esc(title) + '</a></h3>' +
+      '<p class="feed-summary" dir="auto">' + esc(row.about || A('كتاب ' + b.ar + ' مع بنك أسئلة وبطاقات ومراجعة سريعة.', 'The ' + b.subject + ' book with a question bank, flashcards and a rapid review.')) + '</p>' +
+      '<p class="feed-detail"><span class="fchips"><span class="fchip">' + ic('layers') + '<bdi lang="en">' + esc(b.subject) + '</bdi></span><span class="fchip free">' +
+        esc(A('معاينة مجانية', 'Free preview')) + '</span></span></p><p class="feed-author fa-stars" dir="auto"><bdi lang="en" dir="ltr">' + esc(row.author || 'Dr. Arja · Dr. Alabass') +
+        '</bdi><span class="feed-stars">' + IS.libraryRating(row, true, 'file') + '</span></p></div>' +
+      '<div class="row library-feed-actions feed-wide-acts"><a class="btn ghost sm fopen" href="' + href + '">' + ic('open') + '<span>' + esc(A('افتح الكتاب', 'Open the book')) +
+        '</span>' + ic('chev', 'fchev') + '</a></div></div>' + bar + '</article>';
   }
 
   /* Platform entry and study-space selection. */

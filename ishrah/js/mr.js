@@ -551,14 +551,15 @@
   function mrCourseCard(c, L, E) {
     var l = L && L[c.lecturer_id], e = E && E[c.id], sc = IS.studyScope(c), cat = IS.cat(sc.cat), paid = +c.price > 0, on = e && e.status === 'active', wait = e && e.status === 'pending';
     var href = '#course/' + esc(c.id), cover = IS.U(c.cover || 'img/collection/courses.webp');
-    return '<article class="mc-card" data-go="' + href + '"><div class="mc-txt">' +
-      (cat ? '<span class="mc-chip">' + HI.layers + esc(cat.id === 'special' ? 'International' : cat.en) + '</span>' : '') +
+    /* the ♡ sits beside the section label, not on the picture (owner, 10 Dec 2026: «the heart can't be put in another place»: it covered the cover) */
+    return '<article class="mc-card" data-go="' + href + '"><div class="mc-txt"><div class="mc-top">' +
+      (cat ? '<span class="mc-chip">' + HI.layers + esc(cat.id === 'special' ? 'International' : cat.en) + '</span>' : '<span></span>') +
+      '<span class="mc-fav">' + IS.favBtn('c:' + c.id, true) + '</span></div>' +
       '<h3 dir="auto"><a href="' + href + '">' + esc(c.title || '') + '</a></h3>' + (c.subtitle ? '<p class="mc-sub" dir="auto">' + esc(c.subtitle) + '</p>' : '') +
       '<div class="mc-rl"><span class="mc-rate feed-grade sm">' + IS.gradeInner(c, 'course') + '</span>' +
       (l ? '<a class="mc-lec" href="#lecturer/' + esc(l.id) + '">' + IS.av(l, 'sm', l.id) + '<b dir="auto">' + IS.lecName(l.name) + '</b></a>' : '') + '</div></div>' +
       '<div class="mc-side"><a class="mc-pic" href="' + href + '" aria-label="' + esc(c.title || A('عرض الكورس', 'View course')) + '">' +
-        '<img src="' + cover + '" alt="" loading="lazy" decoding="async"></a>' +
-      '<span class="mc-fav">' + IS.favBtn('c:' + c.id, true) + '</span></div>' +
+        '<img src="' + cover + '" alt="" loading="lazy" decoding="async"></a></div>' +
       '<div class="mc-foot"><span class="mc-price ' + (paid ? 'paid' : 'free') + '">' + (paid ? HI.lock + esc(A('مدفوع', 'Paid')) : esc(A('مجاني', 'Free'))) + '</span>' +
       (c.minutes ? '<span class="mc-f">' + HI.clock + '<b>' + esc(hmins(c.minutes)) + '</b></span>' : '') +
       '<span class="mc-f">' + PI.users + '<b>' + nfmt(c.n_students || 0) + '</b></span>' +
@@ -619,6 +620,24 @@
       return '<a href="#' + n[0] + '"' + (n[0] === cur || cur.indexOf(n[0] + '-') === 0 && n[0] !== 'control' ? ' class="on" aria-current="page"' : '') + '>' + ic(n[1]) + '<span>' + esc(A(n[2], n[3])) + '</span></a>'; }).join('') +
       '<a href="#" data-act="more">' + ic('more') + '<span>' + esc(A('المزيد', 'More')) + '</span></a></nav>';
   }
+  /* a page that needs an account, opened while signed out (owner, 10 Dec 2026: «The page looks ugly and disorganized»): the page's own
+     banner, then one card with the lock, what the page holds, and Sign in / Create account */
+  var GATE = {
+    learning: ['learning', 'تعلّمي', 'My learning', 'تابع كورساتك وتقدّمك وشهاداتك في مكان واحد.', 'Follow your courses, progress and certificates in one place.',
+      [['layers', 'كورساتي', 'My courses'], ['chart', 'تقدّمك في كل كورس', 'Your progress'], ['cert', 'شهاداتي', 'Certificates'], ['heart', 'مفضلاتي', 'Favourites']]],
+    favorites: ['learning', 'مفضلاتي', 'Favourites', 'احفظ الكورسات والكتب والمنشورات لتعود إليها بسرعة.', 'Save courses, books and posts to come back to them quickly.', []],
+    achievements: ['achievements', 'الإنجازات', 'Achievements', 'شهاداتك وإنجازاتك في المنصة.', 'Your certificates and achievements on the platform.', []],
+    notifications: ['notifications', 'الإشعارات', 'Notifications', 'الردود والتفاعلات وأخبار كورساتك.', 'Replies, reactions and news about your courses.', []]
+  };
+  function mrGate(name) {
+    var g = GATE[name] || ['learning', 'حسابك', 'Your account', 'هذه الصفحة خاصة بحسابك.', 'This page belongs to your account.', []];
+    var list = g[5].length ? '<ul class="mg-list">' + g[5].map(function (x) { return '<li>' + ic(x[0]) + '<span>' + esc(A(x[1], x[2])) + '</span></li>'; }).join('') + '</ul>' : '';
+    return '<div class="page">' + pban('img/collection/' + g[0] + '.webp', HI.layersW || '', A(g[1], g[2]), esc(A(g[3], g[4])), IS.lang !== 'ar') +
+      '<section class="mg-card"><div class="mg-lock">' + HI.lock + '</div><h2>' + esc(A('سجّل الدخول للمتابعة', 'Sign in to continue')) + '</h2>' +
+      '<p>' + esc(A('أنشئ حسابًا مجانيًا خلال دقيقة، أو ادخل بحسابك.', 'Create a free account in a minute, or sign in.')) + '</p>' + list +
+      '<div class="mg-btns"><button class="btn pri" data-act="login">' + esc(A('تسجيل الدخول', 'Sign in')) + '</button><button class="btn ghost" data-act="register">' +
+      esc(A('حساب جديد', 'Create account')) + '</button></div></section></div>';
+  }
   IS.pageFrame = function (name, html) {
     if ((IS.area === 'control' || IS.area === 'studio') && !/class="mrx/.test(html) && !/^control-ticket$/.test(name)) {
       var studio = IS.area === 'studio';
@@ -626,6 +645,7 @@
         '<div class="mh-tools"></div><div class="mh-old">' + html + '</div></div>' + (studio ? snav(name) : cnav(name)) + '</div>';
     }
     if (IS.area !== 'student' || /class="mrx/.test(html) || /^(cert|pick|pick-section)$/.test(name)) return html;
+    if (!IS.ME && /<div class="gate">/.test(html)) html = mrGate(name);
     return '<div class="mrx mrh mra" data-pg="' + esc(name) + '"><div class="mh-bg" aria-hidden="true"></div>' + DEFS + '<div class="mh-page">' + htop() +
       '<div class="mh-tools"></div><div class="mh-old">' + html + '</div></div>' + bnav(NAVOF[name] || '') + '</div>';
   };

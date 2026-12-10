@@ -425,7 +425,7 @@
     }
     IS.area = o.area === 'keep' ? (IS.area || 'student') : (o.area || 'student'); document.body.setAttribute('data-area', IS.area); document.body.setAttribute('data-page', name);
     IS.chrome(name);
-    if (o.auth && !IS.ME) { main.innerHTML = authGate(); return; }
+    if (o.auth && !IS.ME) { var gate = authGate(); main.innerHTML = IS.pageFrame ? IS.pageFrame(name, gate, arg) : gate; return; }
     if (IS.mfaGate) { var g = IS.mfaGate(); if (g) { main.innerHTML = g; return; } }
     /* a person just appointed still has the account read before the appointment: read it again once before saying «no access»
        (owner, 21 Nov 2026: the appointed manager opened the notice and saw «you do not have access») */
