@@ -120,10 +120,11 @@
       var f = document.createElement('iframe'); f.className = 'bk-fr'; f.title = b.en; f.src = '/books/' + id + '/';
       f.setAttribute('allow', 'fullscreen; clipboard-write; autoplay');
       FR[id] = f;
-      f.addEventListener('load', function () { f.contentWindow.postMessage({ smr: 'getStats' }, location.origin); });
+      f.addEventListener('load', function () { f.swAt = swOf(f); f.contentWindow.postMessage({ smr: 'getStats' }, location.origin); });
       h.appendChild(f); quiet(f, id);
     }
     if (!h.querySelector('.bk-back')) h.insertAdjacentHTML('beforeend', '<button type="button" class="bk-back" data-act="bk-back" aria-label="' + esc(A('العودة إلى المنصة', 'Back to the platform')) + '"><span>SMRA</span></button>');
+    if (stale(FR[id])) reloadFrame(FR[id]);
     FR[id].bookReader = DB.uid() || 'guest';
     FR[id].contentWindow.postMessage({ smr: 'getStats' }, location.origin);
     h.hidden = false; document.documentElement.classList.add('bk-open');
@@ -148,11 +149,20 @@
     f.addEventListener('load', function () { quiet2(f); });
   }
   function quiet2(f) { try { var d = f.contentDocument; if (d && d.head && !d.getElementById('smra-quiet')) { var st = d.createElement('style'); st.id = 'smra-quiet'; st.textContent = '#v2wel,#v2chz,.v2bt{display:none!important}'; d.head.appendChild(st); } } catch (e) {} }
+  /* a new version of a book reaches the phone (owner, 10 Dec 2026: the Medicine book kept 663 questions and the old chapter pictures): the
+     book frame stays loaded while the person moves around SMRA, so the book's new saved copy (its service worker) was ready but the page in
+     the frame was never loaded again. When the frame's worker has changed since the page loaded, the frame is reloaded: out of sight 2.5 s
+     after the person leaves the book (after its sync on hide), or before it is shown again. Leaving a book also asks for a new version. */
+  function swOf(f) { try { return f.contentWindow.navigator.serviceWorker.controller; } catch (e) { return null; } }
+  function stale(f) { var c = swOf(f); return !!(f && f.swAt && c && c !== f.swAt); }
+  function swCheck(f) { try { f.contentWindow.navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.update().catch(function () {}); }).catch(function () {}); } catch (e) {} }
+  function reloadFrame(f) { f.swAt = null; try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } }
   function hideBook() {
     var h = document.getElementById('bk-host');
     if (h && !h.hidden) {
       var frame = h.querySelector('.bk-fr:not([hidden])');
       if (frame) frame.contentWindow.postMessage({ smr: 'hide' }, location.origin);
+      if (frame) { swCheck(frame); if (stale(frame)) setTimeout(function () { if (frame.hidden || h.hidden) reloadFrame(frame); }, 2500); }
       h.hidden = true;
     }
     document.documentElement.classList.remove('bk-open');
