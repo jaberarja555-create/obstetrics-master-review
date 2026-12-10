@@ -133,3 +133,35 @@ html body .lbp .lb .lb-desc{font-size:14.5px!important}
   .lbp .lb .bk-tx>h2{padding:0 34px 0 0}
   [dir=rtl] .lbp .lb .bk-tx>h2{padding:0 0 0 34px}
 }
+
+/* Shelves (owner, 10 Dec 2026: «the books inside the library should be organised like a shelf as in the Master Review book app»; «طبيب
+   الامتياز, SMRA, house officer guide all go together and are not organised»): the books stand on two shelves, Clinical books then House
+   Officer, each with its name over a gold rule and a plank under its row. The shelf names the kind of book, so a card no longer repeats it:
+   no subject line, no «SMRA» series, no line that restates the tools. The House Officer shelf comes first in the page (hoapp.js and
+   examapp.js add their cards to the first .bk-grid) and is shown second. */
+.lbp .lb-shelves{display:flex;flex-direction:column;gap:30px;margin-top:26px}
+.lbp .lb-sh-cl{order:1}.lbp .lb-sh-ho{order:2}
+.lbp .lb-shelf[hidden]{display:none}
+.lbp .lb-sh-h{display:flex;align-items:center;gap:14px;margin:0 4px 14px}
+.lbp .lb-sh-h h2{margin:0;font-size:clamp(20px,2vw,26px)!important;line-height:1.2;font-weight:800;color:var(--lb-tx);white-space:nowrap}
+.lbp .lb-sh-h::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lb-gold),transparent);opacity:.75}
+[dir=rtl] .lbp .lb-sh-h::after{background:linear-gradient(270deg,var(--lb-gold),transparent)}
+.lbp .lb-shelf .bk-grid.lb-grid{margin:0}
+.lbp .lb-plank{display:block;height:14px;margin:14px 2% 0;border-radius:8px;background:linear-gradient(180deg,var(--lb-pl1),var(--lb-pl2));
+  box-shadow:0 10px 18px -8px var(--lb-plsh),inset 0 1px 0 rgba(255,255,255,.55);position:relative}
+.lbp .lb-plank::after{content:"";position:absolute;inset:100% 2% auto;height:9px;border-radius:0 0 9px 9px;background:linear-gradient(180deg,var(--lb-pl2),transparent);opacity:.9}
+.lbp .lb .bk-subject{display:none!important}
+.lbp .lb.ho-book .bk-authors,.lbp .lb.exam-book .bk-authors{display:none!important}
+@media (max-width:560px){
+  .lbp .lb-shelves{gap:24px;margin-top:20px}
+  .lbp .lb-sh-h{margin-bottom:10px}
+  .lbp .lb .lb-desc{margin-top:8px;padding-top:0;border-top:0}
+  .lbp .lb .bk-authors{margin-top:12px;padding-top:10px;border-top:1px solid var(--lb-bd)}
+  .lbp .lb.ho-book .bk-chips,.lbp .lb.exam-book .bk-chips{margin-top:12px;padding-top:12px;border-top:1px solid var(--lb-bd)}
+}
+@media (max-width:560px){
+  /* the one-line description (Permanent Exam) joins the name block beside the cover */
+  .lbp .lb{grid-template-rows:1fr auto auto auto auto 1fr}
+  .lbp .lb>.bk-cv{grid-row:1/7}
+  .lbp .lb .lb-desc{grid-column:2;grid-row:5;margin-top:10px}
+}
