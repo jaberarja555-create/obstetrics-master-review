@@ -102,3 +102,34 @@ html body .lbp .lb .lb-desc{font-size:14.5px!important}
   html body .lbp .lb .lb-desc{font-size:13.5px!important}
 }
 .lbp .lb>.bk-feedback .feed-votes{margin-top:0}
+
+/* Titles follow the page direction (owner, 10 Dec 2026: «empty spaces and disorganized text»): the English title (dir=auto) was aligned
+   left inside a right-aligned Arabic column. */
+[dir=rtl] .lbp .lb .bk-tx>h2,[dir=rtl] .lbp .lb .bk-tx>h2 a{text-align:right!important}
+[dir=rtl] .lbp .lb .bk-tx>h2 a{display:block}
+
+/* Phone: the cover stands beside the name block only (subject, title, series, «متاح الآن» and edition, centred on the cover's height);
+   the description, tools, progress and the open button take the whole width of the card under it, so no empty column runs under the cover. */
+@media (max-width:560px){
+  .lbp .lb{grid-template-columns:31% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;row-gap:0;align-items:start}
+  .lbp .lb>.bk-tx{display:contents}
+  .lbp .lb>.bk-cv{grid-column:1;grid-row:1/6;align-self:center;margin:0}
+  .lbp .lb>.bk-cv img{width:100%}
+  .lbp .lb .lb-pl{width:108%}
+  .lbp .lb .bk-subject{grid-column:2;grid-row:2;justify-self:start;margin:0 0 2px}
+  .lbp .lb .bk-tx>h2{grid-column:2;grid-row:3}
+  .lbp .lb .lb-gl{display:none}
+  .lbp .lb .lb-meta{grid-column:2;grid-row:4;margin-top:10px}
+  .lbp .lb .lb-desc,.lbp .lb .bk-authors,.lbp .lb .bk-chips,.lbp .lb [data-bk-progress],.lbp .lb .bk-read{grid-column:1/-1}
+  .lbp .lb .lb-desc{margin-top:14px;padding-top:12px;border-top:1px solid var(--lb-bd)}
+  .lbp .lb .bk-authors{margin-top:6px}
+  .lbp .lb .bk-chips{margin-top:10px}
+  .lbp .lb>.bk-feedback{grid-column:1/-1;grid-row:auto}
+  html body .lbp .lb .bk-tx>h2{font-size:23px!important}
+  html body .lbp .lb .lb-desc{font-size:14px!important}
+}
+@media (max-width:560px){
+  /* the pin sits in the card's top end corner: keep the title clear of it on that side (left in Arabic, right in English) */
+  .lbp .lb .bk-tx>h2{padding:0 34px 0 0}
+  [dir=rtl] .lbp .lb .bk-tx>h2{padding:0 0 0 34px}
+}
