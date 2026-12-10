@@ -9,8 +9,8 @@ window.OBS_CFG={
  "bankak": "4674587",
  "bankak_name": "سعاد عبدالكريم",
  "plans": [
-  {"id": "month", "ar": "شهري", "en": "Monthly", "price": "10,000 SD"},
-  {"id": "year", "ar": "سنوي", "en": "Annual", "price": "30,000 SD"},
-  {"id": "life", "ar": "مدى الحياة", "en": "Lifetime", "price": "50,000 SD"}
+  {"id": "month", "ar": "3 أشهر", "en": "3 months", "price": "15,000 SD"},
+  {"id": "year", "ar": "سنوي", "en": "Annual", "price": "50,000 SD"},
+  {"id": "life", "ar": "مدى الحياة", "en": "Lifetime", "price": "100,000 SD"}
  ]
 };
