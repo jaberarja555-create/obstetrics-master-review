@@ -123,6 +123,13 @@
       h.insertAdjacentHTML('afterend', '<i class="lb-gl" aria-hidden="true"></i><div class="lb-meta"><span class="lb-ok">' + esc(A('متاح الآن', 'Available now')) + '</span>' +
         (x.ed ? '<span class="lb-ed">' + esc(A(x.ed[0], x.ed[1])) + '</span>' : '') + '</div>' + (x.d ? '<p class="lb-desc">' + esc(A(x.d[0], x.d[1])) + '</p>' : ''));
     }
+    /* an install button on every card, beside the open button (owner, 10 Dec 2026: «why the pediatric has no place to install the book»:
+       the only install buttons were one card at the very foot of the page, under the House Officer shelf) */
+    var rd = c.querySelector('.bk-read');
+    if (rd && (book(id) || id === 'ho' || id === 'exam') && !c.querySelector('.lb-inst')) {
+      var w = document.createElement('div'); w.className = 'lb-acts'; rd.parentNode.insertBefore(w, rd); w.appendChild(rd);
+      w.insertAdjacentHTML('beforeend', '<button type="button" class="btn lb-inst" data-act="lb-install" data-v="' + id + '"><span aria-hidden="true">📲</span>' + esc(A('ثبّت', 'Install')) + '</button>');
+    }
   }
   /* each shelf watches its grid: the HO Guide and Permanent Exam cards come later (hoapp.js and examapp.js put them in the FIRST .bk-grid
      of the page, which is the House Officer shelf; CSS order shows the Clinical shelf first); an empty shelf stays hidden */
@@ -186,12 +193,30 @@
         st.textContent = '#v2wel,#v2chz,.v2bt{display:none!important}';
         d.head.appendChild(st);
       }
+      if (d) subFix(f);
       if (n > 200) clearInterval(t);   /* 10 s, also after the book reloads itself */
       if (d && d.getElementById('smra-quiet') && d.readyState === 'complete' && n > 40) clearInterval(t);
     }, 50);
     f.addEventListener('load', function () { quiet2(f); });
   }
-  function quiet2(f) { try { var d = f.contentDocument; if (d && d.head && !d.getElementById('smra-quiet')) { var st = d.createElement('style'); st.id = 'smra-quiet'; st.textContent = '#v2wel,#v2chz,.v2bt{display:none!important}'; d.head.appendChild(st); } } catch (e) {} }
+  /* the old subscription window (owner, 10 Dec 2026: a student saw «عندك كود تفعيل؟ PMR-XXXX-XXXX» inside Pediatrics): the books still
+     carry their first app under the new one, and its click handler sent every «اضغط هنا للاشتراك» of a locked page ([data-sub]) to the old
+     chooser and the old code sheet. Inside SMRA those taps now open the book's new subscription screen (window.__v2sub). */
+  function subFix(f) {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      if (!d || !d.documentElement || d.documentElement.hasAttribute('data-smra-sub') || !/\/books\//.test(d.location.pathname)) return;
+      d.documentElement.setAttribute('data-smra-sub', '');
+      d.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest && e.target.closest('[data-sub],[data-choose]');
+        if (!t || typeof w.__v2sub !== 'function') return;
+        e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+        try { var sh = d.getElementById('sheet'); if (sh && !sh.hidden && sh.contains(t)) sh.hidden = true; } catch (x) {}
+        w.__v2sub();
+      }, true);
+    } catch (e) {}
+  }
+  function quiet2(f) { subFix(f); try { var d = f.contentDocument; if (d && d.head && !d.getElementById('smra-quiet')) { var st = d.createElement('style'); st.id = 'smra-quiet'; st.textContent = '#v2wel,#v2chz,.v2bt{display:none!important}'; d.head.appendChild(st); } } catch (e) {} }
   /* a new version of a book reaches the phone (owner, 10 Dec 2026: the Medicine book kept 663 questions and the old chapter pictures): the
      book frame stays loaded while the person moves around SMRA, so the book's new saved copy (its service worker) was ready but the page in
      the frame was never loaded again. When the frame's worker has changed since the page loaded, the frame is reloaded: out of sight 2.5 s
@@ -223,6 +248,11 @@
      /?app=<book>#book/<book> (index.html then offers apps/<book>.webmanifest), then shows the install window or the steps for the phone */
   var BIP = null;
   window.addEventListener('beforeinstallprompt', function (e) { if (window.ISH_APP) { e.preventDefault(); BIP = e; } });
+  IS.ACT['lb-install'] = function (b) {
+    var id = b.getAttribute('data-v'); if (book(id)) return IS.ACT['bk-install'](b);
+    var a = window.InstPop && window.InstPop.apps[id];
+    location.href = a ? a.url : '/' + (id === 'exam' ? 'exam' : 'ho') + '/?install=1';
+  };
   IS.ACT['bk-install'] = function (b) {
     var id = b.getAttribute('data-v'); if (!book(id)) return;
     if (window.ISH_APP !== id) { location.href = '/?app=' + id + (window.InstPop ? '&install=1' : '') + '#book/' + id; if (!window.InstPop) try { sessionStorage.setItem('ish-inst', id); } catch (e) {} return; }   /* ?install=1: the install pop-up (js/instpop.js) shows at once */

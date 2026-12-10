@@ -184,3 +184,14 @@ html body .lbp .bk-ibtns .btn{width:100%;min-width:0;min-height:48px;border-radi
 html body .lbp .bk-ibtns .btn img{width:28px!important;height:28px!important;max-width:28px!important}
 @media (max-width:900px){.lbp .bk-ibtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.lbp .bk-inst{padding:16px;margin:24px 0 20px;border-radius:18px}.lbp .bk-ibtns{gap:10px}html body .lbp .bk-ibtns .btn{min-height:46px;font-size:13.5px}}
+
+/* open + install on every library card (owner, 10 Dec 2026) */
+.lbp .lb .lb-acts{display:flex;gap:10px;align-items:stretch;margin-top:16px}
+html body .lbp .lb .lb-acts .bk-read,html body .lbp .lb .lb-acts a.bk-read.btn{flex:1 1 auto;width:auto!important;margin:0!important}
+html body .lbp .lb .lb-acts .lb-inst{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;
+  border-radius:14px;border:1.5px solid #14806d;background:var(--lb-bg,#fff);color:#0b5f50;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:none}
+[data-theme=dark] html body .lbp .lb .lb-acts .lb-inst,html[data-theme=dark] body .lbp .lb .lb-acts .lb-inst{color:#74d6c0;border-color:#3aa892}
+@media (max-width:560px){
+  .lbp .lb .lb-acts{grid-column:1/-1;margin-top:12px}
+  html body .lbp .lb .lb-acts .lb-inst{min-height:42px;padding:0 14px;font-size:14px}
+}
