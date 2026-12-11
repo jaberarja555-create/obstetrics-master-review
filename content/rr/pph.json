@@ -1,31 +1,103 @@
 {
 "lead": "Primary PPH is blood loss <b>≥ 500 mL after vaginal birth or ≥ 1000 mL at caesarean</b> within 24 h, or any loss that makes her unstable. It is a leading cause of maternal death; <b>uterine atony</b> causes most cases.",
 "f": [
-["Definition and classification",
+[
+"Definition and classification",
 "<b>Primary:</b> within 24 h · <b>Secondary:</b> abnormal bleeding from 24 h to 12 wk · <b>Minor</b> 500–1000 mL, stable · <b>Major</b> over 1000 mL or shock · Placental bed takes 500–800 mL/min; crossing fibres act as <b>living ligatures</b>",
-{"tr": ["Loss is underestimated (clot in a soft uterus); tachycardia comes first, low BP means ≥ 30% of volume is lost"]}],
-["Causes: the 4 Ts",
+{
+"tr": [
+"Loss is underestimated (clot in a soft uterus); tachycardia comes first, low BP means ≥ 30% of volume is lost"
+]
+}
+],
+[
+"Causes: the 4 Ts",
 "<b>Tone</b> (about 70%): overdistension (twins, polyhydramnios, macrosomia), grand multipara, fibroids, long or fast labour, chorioamnionitis, MgSO₄, nifedipine, anaemia · <b>Trauma</b> (20%): instrumental birth, precipitate labour, macrosomia, VBAC · <b>Tissue</b> (10%): retained placenta, accreta, succenturiate lobe · <b>Thrombin</b> (under 1%): DIC (abruption, PE, HELLP, IUFD, sepsis, AFE), anticoagulants",
-{"sc": ["Uterus soft, above the umbilicus → <b>Tone: atony</b>", "Uterus hard, steady bright bleeding after forceps → <b>Trauma: tear</b>", "Twins, 18 h on oxytocin, 900 mL loss → <b>Uterine atony</b>"]}],
-["Investigations and complications",
+{
+"sc": [
+"Uterus soft, above the umbilicus → <b>Tone: atony</b>",
+"Uterus hard, steady bright bleeding after forceps → <b>Trauma: tear</b>",
+"Twins, 18 h on oxytocin, 900 mL loss → <b>Uterine atony</b>"
+]
+}
+],
+[
+"Investigations and complications",
 "FBC, <b>cross-match 4–6 units</b>, clotting, fibrinogen, RFT, LFT, <b>bedside clot test</b> · Do not wait for results · Complications: shock, DIC, organ failure, death; transfusion reactions; hysterectomy; anaemia, sepsis, <b>Sheehan syndrome</b>",
-{"sc": ["Cannot breastfeed and no periods after a massive PPH → <b>Sheehan syndrome</b>"]}],
-["Emergency management",
+{
+"sc": [
+"Cannot breastfeed and no periods after a massive PPH → <b>Sheehan syndrome</b>"
+]
+}
+],
+[
+"Emergency management",
 "Call for help; all first steps at once · Two cannulae, blood tests, <b>warm crystalloid 20 mL/kg</b>, then blood (O-negative if needed) · <b>Tranexamic acid 1 g IV over 10 min within 3 h of birth</b> · Empty the bladder (catheter) · Chart pulse, BP, SpO₂, urine and loss every 15 min",
-{"sc": ["Bleeding 4 h after birth, TXA not given → <b>Too late for TXA</b>"]}],
-["Atony: uterotonics",
+{
+"sc": [
+"Bleeding 4 h after birth, TXA not given → <b>Too late for TXA</b>"
+]
+}
+],
+[
+"Atony: uterotonics",
 "Rub up the uterus, then drugs · <b>Oxytocin</b> 10 IU slowly then 40 IU over 4 h: first line; fast bolus drops BP · <b>Ergometrine 0.5 mg</b> IM or slow IV: <b>not in hypertension, PE or heart disease</b> · <b>Misoprostol 800 µg</b> sublingual or rectal: fever, shivering; no fridge · <b>Carboprost 250 µg</b> deep IM every 15 min, max 8 doses: <b>not in asthma</b>",
-{"sc": ["Atony, BP 165/110 → <b>Avoid ergometrine</b>", "Atony, drowsy, cannot swallow → <b>Rectal misoprostol</b>"]}],
-["Mechanical measures and surgery",
+{
+"sc": [
+"Atony, BP 165/110 → <b>Avoid ergometrine</b>",
+"Atony, drowsy, cannot swallow → <b>Rectal misoprostol</b>"
+]
+}
+],
+[
+"Mechanical measures and surgery",
 "<b>Bimanual compression</b> buys time · <b>Balloon tamponade</b> (Bakri or condom catheter, 300–500 mL saline, 12–24 h) with oxytocin and antibiotics · Laparotomy: repair tears, then <b>B-Lynch suture</b> (works in about 9 of 10) → uterine artery ligation → internal iliac ligation → <b>hysterectomy</b> (decide early if she is getting worse)",
-{"sc": ["Atony after oxytocin, ergometrine and misoprostol → <b>Bimanual compression, then balloon</b>", "Atony not controlled, wants more children → <b>B-Lynch suture</b>"]}],
-["Tissue, trauma and thrombin",
+{
+"sc": [
+"Atony after oxytocin, ergometrine and misoprostol → <b>Bimanual compression, then balloon</b>",
+"Atony not controlled, wants more children → <b>B-Lynch suture</b>"
+]
+}
+],
+[
+"Tissue, trauma and thrombin",
 "<b>Retained placenta:</b> not out 30 min after active management (60 min physiological) → manual removal in theatre + antibiotics; will not separate: suspect accreta · <b>Trauma:</b> good light, repair tears; rupture → laparotomy · <b>Inversion:</b> shock out of proportion, no fundus felt: push it back at once, then oxytocin · <b>Thrombin:</b> FFP 4 units per 6 units of red cells, platelets if under 50, <b>cryoprecipitate if fibrinogen under 2 g/L</b>",
-{"sc": ["Shock after cord traction, no fundus felt → <b>Uterine inversion</b>"]}],
-["Secondary PPH",
+{
+"sc": [
+"Shock after cord traction, no fundus felt → <b>Uterine inversion</b>"
+]
+}
+],
+[
+"Secondary PPH",
 "Causes: <b>endometritis</b>, retained products; rarely choriocarcinoma · Clues: pain, bulky uterus, open os, fever, offensive lochia · FBC, cultures, scan, β-hCG if it persists · IV <b>cephalosporin + metronidazole</b>, uterotonics, evacuation if tissue retained",
-{"sc": ["Bleeding weeks later with high β-hCG → <b>Choriocarcinoma</b>"]}],
-["Prevention",
-"Treat anaemia; high-risk women deliver where blood and theatre exist; partograph · <b>Active third stage for every birth:</b> <b>oxytocin 10 IU IM</b> within 1 min (or misoprostol 600 µg oral) · Delayed cord clamping 1–3 min · Controlled cord traction · Check the placenta is complete; <b>uterine tone checks</b> every 15 min for 2 h (WHO) · Watch every mother for the first 4 h"]
+{
+"sc": [
+"Bleeding weeks later with high β-hCG → <b>Choriocarcinoma</b>"
+]
+}
+],
+[
+"Prevention",
+"Treat anaemia; high-risk women deliver where blood and theatre exist; partograph · <b>Active third stage for every birth:</b> <b>oxytocin 10 IU IM</b> within 1 min (or misoprostol 600 µg oral) · Delayed cord clamping 1–3 min · Controlled cord traction · Check the placenta is complete; <b>uterine tone checks</b> every 15 min for 2 h (WHO) · Watch every mother for the first 4 h"
+],
+[
+"PPH drill",
+"Help, note the time · ABC, O₂ 15 L/min · 2 large cannulae, blood tests, cross-match 4–6 units, warm fluids · <b>rub up the uterus</b> · find the 4 Ts (tone, trauma, tissue, thrombin) · catheter",
+{
+"sc": [
+"Soft uterus, heavy bleeding after birth → <b>Rub up the uterus and give oxytocin</b>"
+]
+}
+],
+[
+"PPH drugs",
+"<b>Oxytocin</b> 10 IU slow IV, then 40 IU in 500 mL over 4 h · <b>ergometrine 0.5 mg</b> IM (not in hypertension or heart disease) · <b>misoprostol 800 µg</b> sublingual · <b>carboprost 250 µg</b> deep IM every 15 min, max 8 (not in asthma) · <b>tranexamic acid 1 g IV within 3 h</b> · bimanual compression, balloon, theatre",
+{
+"tr": [
+"Ergometrine with BP 160/110"
+]
+}
+]
 ]
 }
