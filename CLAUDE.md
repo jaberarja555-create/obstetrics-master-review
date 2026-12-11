@@ -930,3 +930,18 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   narrower than the text minus 62 mm gets its **caption beside it** (`fside`: number on its own line, thin rule, left-aligned), so single
   pictures no longer sit in a wide white band. `PIC_TALL` lets a picture with its own small labels print taller (ap_vasa_ill.jpg 80 mm).
   nl_mechanism.jpg (cardinal movements) is cut into its 7 labelled panels (`SPLIT`). Whole book 250 PDF pages; fonts still only CID TrueType.
+- **Surgery print rules brought over, A4 design kept (owner, 11 Dec 2026: «these changes also I want them in the Obstetric pdf, I am going to
+  print them … perfection level … real textbook standard»; chose «keep current A4 design»):** tools/print/paginate.js is now the Surgery
+  page maker adapted to the A4 blocks (H = 262.6 mm): every topic opens a new page; a title never starts below 75 % of the page, and below 45 %
+  only with its whole section or 142 px of it under it (a sentence that introduces a list or table counts only when it could start there and
+  three items, rows or lines follow it; `GAPHUGE`: when moving the title on would leave more than 300 px empty it may stay up to 72 % with
+  80–100 px under it); a section end that runs past the foot by less than 120 px is set a little closer on its page (`data-sq`, `--px` down to
+  −2.5); a picture keeps the text that explains it (closer setting, picture up to 20 % smaller, or the picture beside its text: `sideBy`,
+  `.fsb`); a table up to 55 % of a page is not cut unless that leaves more than 220 px empty (then 4+ rows may be cut, 2 rows on each side; 6+
+  rows 3); tall rows are cut between their lines. **One text size**: render.js no longer sets `--lx` (text was up to 11 % larger in loose
+  topics); the room left on a page opens only the spacing (`--px` ≤ 3.5, then ≤ 9.6 px before titles and around boxes, tables, pictures).
+  render.js = the Surgery search (tighter topics, 7 cut heights × strict tables, moved page breaks, topic-end balance `pcut`, plan.json,
+  `USEPLAN=1`, `REBAL=1`, `TAG`, `LAYONLY=1`, `DBG=<topic>`), every title on one line (`fitTitles`), and it STOPS when text runs past a foot.
+  Chapter covers list only the topic names (no sub-lines). Pictures are drawn at most 1.3 × their file. No see-through layer in the PDF: the
+  h2 fade ends in white, picture labels are solid white with no shadow, the SMRA logo and mark are put on white (`flat()` → build/print/flat/).
+  Result: 251-page PDF (245 body pages), no title below 60 % with less than ~100 px under it, 44 mid-topic pages more than 60 px short.

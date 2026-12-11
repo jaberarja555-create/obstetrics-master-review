@@ -366,6 +366,30 @@ def tidy_boxes(root):
         eq.replace_with(BeautifulSoup('<p class="eqs">%s <i>=</i> <b>%s</b></p>' % (line, ans.decode_contents().strip()), 'html.parser'))
 
 
+def flat(src):
+    """a picture with see-through parts put on white (build/print/flat/<name>.png); returns its path from build/print. A see-through
+    picture becomes a soft mask in the PDF, which some phone viewers draw as a coloured patch (Surgery print, owner, 10 Dec 2026)"""
+    from PIL import Image
+    name = os.path.splitext(os.path.basename(src))[0] + '.png'
+    os.makedirs(os.path.join(OUT, 'flat'), exist_ok=True)
+    with Image.open(os.path.join(ROOT, src)) as im:
+        im = im.convert('RGBA')
+        bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        bg.convert('RGB').save(os.path.join(OUT, 'flat', name))
+    return 'flat/' + name
+
+
+def img_height(src):
+    """height in pixels of a picture file of assets/img (0 when unknown)"""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, 'assets', 'img', os.path.basename(src))) as im:
+            return im.height
+    except Exception:
+        return 0
+
+
 def img_ratio(src):
     """width / height of a picture file of assets/img"""
     try:
@@ -491,6 +515,13 @@ def size_pictures(root):
                 ars.append(1.4)
         top = max([PIC_TALL.get(os.path.basename(i.get('src', '')), PIC_MM) for i in fig.select('img')] or [PIC_MM])
         h = min(top, (TEXT_MM - 4 * (len(boxes) - 1)) / sum(ars))
+        # a small picture file is not blown up (Surgery print rule, owner, 11 Dec 2026: «it is just about good visibility, not the size»):
+        # at most 1.3 times its own size on the page
+        for b in boxes:
+            im = b.find('img')
+            fh = img_height(im.get('src', '')) if im is not None else 0
+            if fh:
+                h = min(h, 1.3 * fh * 25.4 / 96)
         for b, ar in zip(boxes, ars):
             b['style'] = 'width:%.1fmm;height:%.1fmm' % (h * ar, h)
         # a narrow picture row takes its caption beside it, so the row has no empty space on both sides
@@ -649,7 +680,7 @@ figure .fp.fpi>img{display:block;width:100%;height:100%;object-fit:contain;borde
 figure .lbw{position:relative;border-radius:1.6mm;overflow:hidden}
 figure .lbw img{display:block;width:100%;height:100%;object-fit:cover}
 figure .lbw svg{position:absolute;inset:0;width:100%;height:100%}
-figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,'Cairo',sans-serif;color:#111;background:rgba(255,255,255,.92);border:.6pt solid #44403c;padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap;box-shadow:0 .3mm .8mm rgba(0,0,0,.3)}
+figure .lbt{position:absolute;transform:translate(-50%,-50%);font:700 7.6pt/1.15 Inter,'Cairo',sans-serif;color:#111;background:#fff;border:.6pt solid #44403c;padding:.5mm 1.4mm;border-radius:.8mm;white-space:nowrap}
 figure .lbs line{vector-effect:non-scaling-stroke;stroke-linecap:round}
 figure .lbs line.o{stroke:#fff;stroke-width:2.6px}
 figure .lbs line.i{stroke:#111827;stroke-width:1.5px}
@@ -695,7 +726,7 @@ figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 /* titles: the colour is in the bar shapes, the title text stays black (owner, 29 Nov 2026: «not text colour, I said bar design and shape») */
 h3,h4{color:#1c1917}
 h2{display:flex;align-items:center;gap:0;color:#1c1917;border:0;padding:0;font-size:12.4pt;border-radius:1.2mm 0 0 1.2mm;
-  background:linear-gradient(90deg,var(--tbl) 0,var(--tbl) 40%,rgba(255,255,255,0) 100%)}
+  background:linear-gradient(90deg,var(--tbl) 0,var(--tbl) 40%,#fff 100%)}
 h2 .sn{align-self:stretch;display:flex;align-items:center;margin:0 3mm 0 0;padding:1.3mm 4.6mm 1.3mm 2.6mm;background:var(--tb);color:#fff;
   border-radius:1.2mm 0 0 1.2mm;clip-path:polygon(0 0,calc(100% - 2.6mm) 0,100% 50%,calc(100% - 2.6mm) 100%,0 100%)}
 ul.b>li::before{background:#57534e}
@@ -796,6 +827,27 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 .pg .gll.tg,.pg .abl.tg{line-height:1.36!important}
 .pg .gll.tg .ge,.pg .abl.tg .ge{margin-bottom:.9mm!important}
 .pg .gll.tg .lt,.pg .abl.tg .lt{margin:2.2mm 0 1.2mm!important}
+
+/* one text size in the whole book (owner, 11 Dec 2026, Surgery rules brought over: «real textbook standard»): render.js no longer sets
+   --lx, so the text is 10.8 pt everywhere; the room left on a page opens only the spacing (--px) */
+/* a photograph beside the text that explains it (paginate.js sideBy): text on the left, the picture with its caption under it on the right */
+.fsb{display:flex;gap:5mm;align-items:flex-start;margin:3.4mm 0 4.6mm}
+.fsb>.fst{flex:1 1 auto;min-width:0}
+.fsb>.fst>:first-child{margin-top:0!important}
+.fsb>.fst>:last-child{margin-bottom:0!important}
+.fsb>figure{flex:none;margin:.8mm 0 0!important}
+.fsb>figure figcaption{text-align:left;margin:1.6mm 0 0}
+.pg .fst>p{font-size:10.8pt;line-height:calc(1.52 + .04*var(--px,0));margin:0 0 calc(5.5pt + .8pt*var(--px,0))}
+.pg .fst>ul,.pg .fst>ol{font-size:10.8pt;line-height:calc(1.52 + .04*var(--px,0));margin:0 0 5.5pt}
+.pg .fst>ul>li,.pg .fst>ol>li{margin-bottom:calc(2pt + .6pt*var(--px,0))}
+/* a page set closer so that a section ends on it (paginate.js data-sq, with --px below 0): less space between the blocks too */
+.pg[data-sq]>h2{margin:4.4mm 0 2mm!important}
+.pg[data-sq]>h3,.pg[data-sq]>h4{margin:2.4mm 0 1mm!important}
+.pg[data-sq]>.box{margin:2.6mm 0 3mm!important}
+.pg[data-sq]>table.t{margin:2mm 0 3mm!important}
+.pg[data-sq]>ul,.pg[data-sq]>ol{margin-bottom:4pt!important}
+.pg[data-sq]>figure,.pg[data-sq]>.fig,.pg[data-sq]>.fsb{margin:2.6mm 0 3.4mm!important}
+.pg.pg[data-sq]>:first-child{margin-top:0!important}
 
 """
 
@@ -1007,11 +1059,12 @@ def build(chs):
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
         h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, PRINT_PAL, ch, html.escape(info['name']))]
         many = len(tps) > 5
-        h.append('<section class="cov"%s><div class="ctop"><img src="../../ishrah/img/mr/logo-smra.webp" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
+        h.append('<section class="cov"%s><div class="ctop"><img src="%s" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
                  '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
-                 ' style="--cc:2"' if many else '', ch, html.escape(info['name']), cover,
-                 ''.join('<li><i>%s</i><span>%s<small>%s</small></span><em data-pg="%s"></em></li>' % (t['no'], html.escape(t['title']), '' if many else html.escape(t.get('sub', '')), t['no']) for t in tps), ch))
+                 ' style="--cc:2"' if many else '', flat('ishrah/img/mr/logo-smra.webp'), ch, html.escape(info['name']), cover,
+                 ''.join('<li><i>%s</i><span>%s</span><em data-pg="%s"></em></li>' % (t['no'], html.escape(t['title']), t['no']) for t in tps), ch))
+        # (no sub-lines under the topic names: Surgery print rule, owner, 9 Dec 2026: «no explanations on the chapter openers»)
         for t in tps:
             if t['id'] not in topics:
                 continue
