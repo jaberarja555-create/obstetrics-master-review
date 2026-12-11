@@ -748,3 +748,16 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
   hydralazine max 20 mg, missed miscarriage confirmed by a second opinion or repeat scan. Book-page box labels are Common mistake /
   Next step in management / Common mistakes / Clinical caution (no «Exam trap», «Best next step»); the Rapid Review keeps its exam labels.
   «PE» = pre-eclampsia on every page except 2.3 and 5.3 (terms.json by_topic): write «pulmonary embolism» in full elsewhere.
+
+## OSCE stations moved into their chapters (owner, 11 Dec 2026: «some topics feel repeated in the OSCE section, move and merge them»)
+- App and print: PPH drill → end of 3.3 (pph), eclampsia drill → 2.5 (ht), shoulder dystocia drill → 5.4 (sd), cord prolapse drill → 5.1 (cp),
+  normal delivery + episiotomy stations (old 7.7 ond) → end of 4.1 (nl), partogram + CTG stations (old 7.6 opc) → end of 4.2 (ol), each under its
+  own sub-title (h2.mzsub) with page labels «… (OSCE station)»; operative delivery (oiv) is topic **4.9**; 7.6 = Newborn resuscitation (oem);
+  chapter 7 = oa oh oe obp ov oem osp oco (7.1–7.8). Topics ond and opc no longer exist (47 topics). Moved app blocks have ids `<topic>:1000+old`
+  (sub-titles `:999`); figures and section numbers of the changed topics were renumbered in reading order. Flashcards (by deck section),
+  questions (oem-1/2 pph, oem-3/4 ht, oem-5 sd, oem-6 cp; ond → nl, opc → ol; all moved to their chapter's group) and Rapid Review sources
+  (content/rr) follow their topics; platform/js/courses.js obstetrics part refreshed. Done with a one-off script, then merge_pieces,
+  measure_blocks.js, paginate (EVEN=1 … TOPICS="ht pph nl ol cp sd oem"), chapter_covers, the Rapid Review flow and fill.js.
+- Reviewers (owner, same day): رحمه حسن and مهج مجاهد (جامعة شندي) replace الحسين ابراهيم and محمد عوض احمد عمر on page 004 and the poster
+  ab_reviewers.jpg (cards re-arranged: 7 small cards, the last centred; the new name drawn in Cairo Bold).
+- Print-only changes of the same day (chapter colours, chapter glossaries, textbook Contents) are on branch ccr-6365750d-48evi6 (tools/print).
