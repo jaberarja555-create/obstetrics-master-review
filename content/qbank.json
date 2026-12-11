@@ -3571,6 +3571,40 @@
       "d": 3
      }
     ]
+   },
+   {
+    "id": "oem-3",
+    "topic": "ht",
+    "type": "sba",
+    "stem": "In an eclampsia drill the examiner hands you 10 mL ampoules of 50% magnesium sulphate, saline and a 20 mL syringe, and asks you to prepare the loading dose for IV use.",
+    "q": "Which preparation is correct?",
+    "options": [
+     "4 mL of 50% + 16 mL saline",
+     "8 mL of 50% + 12 mL saline over 5–15 min",
+     "8 mL of 50% undiluted as a fast bolus",
+     "10 mL of 50% + 10 mL saline over 1 min",
+     "20 mL of 50% over 20 min"
+    ],
+    "answer": 1,
+    "why": "50% magnesium sulphate holds 1 g per 2 mL, so 4 g is 8 mL, diluted to 20 mL and given over 5–15 min. A fast undiluted bolus risks arrest.",
+    "d": 3
+   },
+   {
+    "id": "oem-4",
+    "topic": "ht",
+    "type": "sba",
+    "stem": "A woman 8 hours after an eclamptic convulsion is on magnesium sulphate 1 g/h. On your hourly check her knee jerks are absent, respiratory rate 9/min, oxygen saturation 91% on air, urine 20 mL in the last hour.",
+    "q": "What is the most appropriate next step?",
+    "options": [
+     "Reduce the infusion to 0.5 g/h",
+     "Give a 2 g MgSO₄ bolus",
+     "Stop MgSO₄, give calcium gluconate 10% 10 mL IV slowly and oxygen",
+     "Give furosemide 40 mg IV",
+     "Switch to diazepam 10 mg IV"
+    ],
+    "answer": 2,
+    "why": "Lost reflexes with RR below 12 is toxicity with respiratory depression: stop and give the antidote. Reducing the rate is not enough at this stage.",
+    "d": 2
    }
   ]
  },
@@ -5532,6 +5566,40 @@
       "d": 3
      }
     ]
+   },
+   {
+    "id": "oem-1",
+    "topic": "pph",
+    "type": "sba",
+    "stem": "In a PPH drill station, a para 5 is bleeding 20 minutes after a normal birth. You have called for help; she has oxygen by mask and two large cannulae with warm saline running. Her pulse is 124/min and blood pressure 88/56 mmHg. The fundus is soft and 3 cm above the umbilicus.",
+    "q": "What is the most appropriate next step in this station?",
+    "options": [
+     "Ergometrine 0.5 mg IM",
+     "Rub up the uterus and give oxytocin 10 IU slow IV",
+     "Misoprostol 800 µg rectally",
+     "Prepare for B-Lynch suture",
+     "Tranexamic acid 1 g IV alone"
+    ],
+    "answer": 1,
+    "why": "A soft, high fundus is atony: massage plus oxytocin comes first. Ergometrine is the next rung, not the first drug.",
+    "d": 2
+   },
+   {
+    "id": "oem-2",
+    "topic": "pph",
+    "type": "sba",
+    "stem": "A primigravida at 36 weeks has PPH after delivery. She had blood pressure 158/104 mmHg in labour and received magnesium sulphate. The uterus stays soft despite massage and an oxytocin infusion.",
+    "q": "Which drug should be avoided next?",
+    "options": [
+     "Misoprostol 800 µg sublingual",
+     "Carboprost 250 µg deep IM",
+     "Tranexamic acid 1 g IV",
+     "Ergometrine 0.5 mg IM",
+     "Oxytocin 40 IU in 500 mL over 4 h"
+    ],
+    "answer": 3,
+    "why": "Ergometrine raises blood pressure and is avoided in hypertension and pre-eclampsia. Carboprost is avoided in asthma, which she does not have.",
+    "d": 2
    }
   ]
  },
@@ -7686,6 +7754,457 @@
       "d": 2
      }
     ]
+   },
+   {
+    "id": "oiv-1",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "A primigravida has been fully dilated for 2.5 hours without epidural. The head is 0/5 palpable, station +2, position direct occipito-anterior, membranes ruptured, CTG normal. She is exhausted.",
+    "q": "What is the most appropriate management?",
+    "options": [
+     "Caesarean section",
+     "Oxytocin and wait 2 more hours",
+     "Fundal pressure",
+     "Outlet or low instrumental delivery",
+     "Kielland rotation"
+    ],
+    "answer": 3,
+    "why": "Delay in the second stage with all prerequisites met is an indication for low instrumental delivery. Rotation is not needed in occipito-anterior.",
+    "d": 2
+   },
+   {
+    "id": "oiv-2",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "A woman is fully dilated with fetal bradycardia. On abdominal palpation 2/5 of the head is palpable; on vaginal examination there is caput and moulding +3, station −1.",
+    "q": "What is the most appropriate delivery?",
+    "options": [
+     "Category 1 caesarean section",
+     "Ventouse",
+     "Forceps",
+     "Episiotomy and wait",
+     "Kiwi rotation"
+    ],
+    "answer": 0,
+    "why": "Head above the spines and more than 1/5 palpable is a contraindication to instruments; deliver by caesarean.",
+    "d": 3
+   },
+   {
+    "id": "oiv-3",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "You are applying a ventouse cup on a model. The examiner asks where the centre of the cup should lie.",
+    "q": "Where is the correct position?",
+    "options": [
+     "Over the anterior fontanelle",
+     "Over the parietal eminence",
+     "On the occipital bone behind the posterior fontanelle",
+     "Over the sinciput",
+     "On the sagittal suture 3 cm in front of the posterior fontanelle"
+    ],
+    "answer": 4,
+    "why": "The flexion point keeps the head flexed. An anterior cup deflexes the head and fails.",
+    "d": 2
+   },
+   {
+    "id": "oiv-4",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "During a ventouse delivery, the cup has come off twice and the head has not descended with the last pull.",
+    "q": "What is the next step?",
+    "options": [
+     "Reapply and pull harder",
+     "Change to forceps to finish",
+     "Abandon and perform caesarean section",
+     "Increase the pressure to 1.2 kg/cm²",
+     "Give oxytocin and pull again"
+    ],
+    "answer": 2,
+    "why": "Two detachments or no descent are stop rules. Sequential instruments without descent increase fetal injury.",
+    "d": 2
+   },
+   {
+    "id": "oiv-5",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "A woman at 32 weeks is fully dilated with fetal distress; the head is 0/5, occipito-anterior, station +2.",
+    "q": "Which instrument is most suitable?",
+    "options": [
+     "Metal ventouse",
+     "Forceps",
+     "Kiwi ventouse",
+     "Silicone cup",
+     "No instrument; wait"
+    ],
+    "answer": 1,
+    "why": "Ventouse is contraindicated before 32 weeks and used with care at 32–36 weeks (RCOG); forceps can be used at any gestation.",
+    "d": 2
+   },
+   {
+    "id": "oiv-6",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "At 6 cm, the midwife feels a loop of pulsating cord in the vagina. Fetal heart rate is 90 bpm.",
+    "q": "Which category of caesarean section is this?",
+    "options": [
+     "Category 2",
+     "Category 3",
+     "Category 4",
+     "Category 1",
+     "Perimortem caesarean"
+    ],
+    "answer": 3,
+    "why": "Cord prolapse with bradycardia is an immediate threat to fetal life: within 30 min of decision.",
+    "d": 1
+   },
+   {
+    "id": "oiv-7",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "A healthy woman, BMI 27, has an emergency caesarean in labour for failure to progress.",
+    "q": "Which thromboprophylaxis is most appropriate?",
+    "options": [
+     "Enoxaparin 40 mg SC daily for 10 days",
+     "None; early walking only",
+     "Aspirin 75 mg for 6 weeks",
+     "Warfarin for 3 months",
+     "Heparin 5000 IU for 2 doses"
+    ],
+    "answer": 0,
+    "why": "Emergency caesarean is a strong risk factor; low-molecular-weight heparin for 10 days, plus mobilisation and stockings.",
+    "d": 2
+   },
+   {
+    "id": "oiv-8",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "Before an elective caesarean, the intern plans to give cefuroxime after the cord is clamped.",
+    "q": "What is the correct timing of the prophylactic antibiotic?",
+    "options": [
+     "After cord clamping",
+     "At the end of the operation",
+     "Only if she becomes febrile",
+     "24 hours after surgery",
+     "Before the skin incision"
+    ],
+    "answer": 4,
+    "why": "Giving it before incision lowers wound and uterine infection more, without harm to the baby.",
+    "d": 1
+   },
+   {
+    "id": "oiv-9",
+    "topic": "oiv",
+    "type": "sba",
+    "stem": "A woman had a caesarean 3 years ago through a vertical incision in the upper uterus at 26 weeks. She is now 36 weeks pregnant and asks about a vaginal birth.",
+    "q": "What is the best advice?",
+    "options": [
+     "Vaginal birth after caesarean is safe",
+     "Induction at 39 weeks",
+     "Elective caesarean before labour",
+     "External cephalic version",
+     "Trial of labour with oxytocin"
+    ],
+    "answer": 2,
+    "why": "A classical scar ruptures in 2–9%, often before labour; plan elective caesarean.",
+    "d": 2
+   },
+   {
+    "id": "ond-1",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "A primigravida has just delivered a baby. Before you give oxytocin, the midwife says the uterus still feels large.",
+    "q": "What must you do first?",
+    "options": [
+     "Give ergometrine instead",
+     "Start controlled cord traction",
+     "Clamp the cord at once",
+     "Palpate the abdomen to exclude a second twin",
+     "Massage the uterus"
+    ],
+    "answer": 3,
+    "why": "A uterotonic before a second twin is delivered can trap it. Palpation (or scan) comes first.",
+    "d": 2
+   },
+   {
+    "id": "ond-2",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "During a normal birth on a model, the head has delivered and you feel a loop of cord round the neck that is very tight and cannot be slipped over the head.",
+    "q": "What is the next step?",
+    "options": [
+     "Clamp the cord twice and cut between",
+     "Pull the shoulders quickly",
+     "Push the head back",
+     "Wait for restitution",
+     "Ask her to push harder"
+    ],
+    "answer": 0,
+    "why": "A tight cord that cannot be slipped is clamped and cut before the shoulders are delivered.",
+    "d": 2
+   },
+   {
+    "id": "ond-3",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "After restitution, the next contraction comes. The head faces the mother's right thigh.",
+    "q": "How should the anterior shoulder be delivered?",
+    "options": [
+     "Strong lateral traction toward the side",
+     "Upward traction toward the abdomen",
+     "Fundal pressure",
+     "Rotate the head 180°",
+     "Gentle traction downward on the parietal bones"
+    ],
+    "answer": 4,
+    "why": "Gentle downward traction delivers the anterior shoulder; upward traction then delivers the posterior shoulder.",
+    "d": 2
+   },
+   {
+    "id": "ond-4",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "Forty minutes after a vaginal birth with oxytocin 10 IU IM and controlled cord traction, the placenta has not delivered. Bleeding is minimal and the uterus is contracted.",
+    "q": "What is the most appropriate next step?",
+    "options": [
+     "Wait another hour",
+     "Strong cord traction without a contraction",
+     "Empty the bladder, then manual removal of the placenta",
+     "Ergometrine IV",
+     "Hysterectomy"
+    ],
+    "answer": 2,
+    "why": "Retained placenta is diagnosed at 30 min with active management. Pulling without a contraction risks inversion.",
+    "d": 2
+   },
+   {
+    "id": "ond-5",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "A primigravida needs a ventouse for delay in the second stage. You decide on an episiotomy.",
+    "q": "Which description is correct?",
+    "options": [
+     "Midline cut toward the anus, 6 cm long",
+     "Mediolateral cut from the fourchette, 60° from the midline, at crowning",
+     "Mediolateral cut before the head reaches the perineum",
+     "Lateral cut from the labia minora",
+     "J-shaped cut through the anal sphincter"
+    ],
+    "answer": 1,
+    "why": "Mediolateral at 60° at crowning protects the sphincter. Cutting too early causes bleeding without benefit.",
+    "d": 2
+   },
+   {
+    "id": "ond-6",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "After a forceps delivery, a tear is examined. The perineal muscles are torn and on rectal examination about two thirds of the external anal sphincter thickness is torn; the internal sphincter is intact.",
+    "q": "How is this tear classified?",
+    "options": [
+     "2nd degree",
+     "3a",
+     "3c",
+     "3b",
+     "4th degree"
+    ],
+    "answer": 3,
+    "why": "More than 50% of the EAS is 3b. 3c means the internal sphincter is also torn.",
+    "d": 3
+   },
+   {
+    "id": "ond-7",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "You have repaired a mediolateral episiotomy in three layers.",
+    "q": "Which step must follow before you finish?",
+    "options": [
+     "Rectal examination and counting swabs and needle",
+     "Remove the vaginal tampon only",
+     "Give ergometrine",
+     "Apply a tight bandage",
+     "Start antibiotics for all women"
+    ],
+    "answer": 0,
+    "why": "PR excludes stitches in the rectum and the count prevents a retained swab.",
+    "d": 2
+   },
+   {
+    "id": "ond-8",
+    "topic": "nl",
+    "type": "sba",
+    "stem": "A woman attends 6 weeks after a long labour ended by forceps. She cannot control flatus and soils her underwear. The perineum looks healed.",
+    "q": "What is the most likely cause?",
+    "options": [
+     "Haemorrhoids",
+     "Pudendal nerve block",
+     "Urinary tract infection",
+     "Normal postnatal change",
+     "Missed obstetric anal sphincter injury"
+    ],
+    "answer": 4,
+    "why": "Anal incontinence after an instrumental birth suggests a sphincter injury not recognised by PR at delivery.",
+    "d": 3
+   },
+   {
+    "id": "opc-1",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A 22-year-old primigravida at 40 weeks is admitted at 08:00 with regular contractions. The cervix is 6 cm dilated, 3/5 of the head is palpable, membranes intact. You are asked to start her partogram.",
+    "q": "Where should the first X be plotted?",
+    "options": [
+     "At hour 0 on the 4 cm line",
+     "On the action line at the 6 cm point",
+     "At hour 0 on the 6 cm line, left of the alert line",
+     "On the alert line at the 6 cm point",
+     "Not plotted until 8 cm"
+    ],
+    "answer": 3,
+    "why": "A woman admitted in the active phase is plotted on the alert line at her dilatation. Plotting at hour 0 left of the line falsely suggests faster progress.",
+    "d": 2
+   },
+   {
+    "id": "opc-2",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A 19-year-old primigravida has been in active labour for 4 hours. Cervix went from 4 to 5 cm. The partogram shows 2 contractions in 10 minutes in dotted boxes. Fetal heart rate 140, liquor intact, no moulding, head 4/5.",
+    "q": "What is the most appropriate next step?",
+    "options": [
+     "Amniotomy and oxytocin infusion, reassess in 2 hours",
+     "Emergency caesarean section",
+     "Pethidine and reassess in 4 hours",
+     "Ventouse delivery",
+     "Await spontaneous progress"
+    ],
+    "answer": 0,
+    "why": "Slow progress with weak, short contractions and no obstruction is treated by augmentation. Caesarean is for obstruction or fetal compromise.",
+    "d": 2
+   },
+   {
+    "id": "opc-3",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A para 5 at 41 weeks has had strong contractions, 5 in 10 minutes lasting over 40 s, for 4 hours. Cervix remains 7 cm, head 3/5 palpable, moulding +3, urine is scanty and blood-stained, pulse 124/min.",
+    "q": "What is the most appropriate management?",
+    "options": [
+     "Start oxytocin to improve progress",
+     "Amniotomy and reassess in 2 hours",
+     "Forceps delivery",
+     "Epidural analgesia and wait",
+     "Resuscitate and perform emergency caesarean section"
+    ],
+    "answer": 4,
+    "why": "Good contractions with no descent, severe moulding and haematuria mean obstructed labour. Oxytocin risks uterine rupture in a grand multipara.",
+    "d": 3
+   },
+   {
+    "id": "opc-4",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A partogram shows the liquor letter changing from C to M at 03:00. The fetal heart remains 140–150.",
+    "q": "What does this change mean?",
+    "options": [
+     "The membranes have just ruptured",
+     "Blood-stained liquor",
+     "Meconium-stained liquor",
+     "Liquor absent",
+     "Intact membranes"
+    ],
+    "answer": 2,
+    "why": "I intact, C clear, M meconium, B blood, A absent. Meconium calls for closer fetal monitoring.",
+    "d": 1
+   },
+   {
+    "id": "opc-5",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A woman at 38 weeks with pre-eclampsia is on CTG at 6 cm. Baseline 155, variability 3 bpm for 60 minutes, no accelerations. Each contraction is followed by a smooth fall of 30 bpm whose lowest point comes 30 s after the contraction peak.",
+    "q": "How do you classify this CTG?",
+    "options": [
+     "Normal",
+     "Pathological",
+     "Suspicious",
+     "Normal with fetal sleep",
+     "Uninterpretable"
+    ],
+    "answer": 1,
+    "why": "Repeated late decelerations and variability < 5 for > 50 min are pathological features. Fetal sleep does not cause late decelerations.",
+    "d": 3
+   },
+   {
+    "id": "opc-6",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "At 8 cm, shortly after amniotomy, the fetal heart rate falls from 140 to 80 bpm and stays there for 4 minutes. Contractions are 3 in 10 minutes and the mother's blood pressure is normal.",
+    "q": "What is the most important immediate step after calling for help?",
+    "options": [
+     "Increase the oxytocin",
+     "Fetal scalp blood sampling",
+     "Repeat CTG in 30 minutes",
+     "Vaginal examination to exclude cord prolapse",
+     "Give pethidine"
+    ],
+    "answer": 3,
+    "why": "A sudden bradycardia just after artificial rupture of membranes suggests cord prolapse, found by vaginal examination. Scalp sampling is not done in a prolonged bradycardia.",
+    "d": 2
+   },
+   {
+    "id": "opc-7",
+    "topic": "ol",
+    "type": "sba",
+    "stem": "A CTG in labour shows a baseline of 140 with a bandwidth of 15 bpm, three rises of 20 bpm lasting 20 s in 10 minutes, no dips, and 3 contractions in 10 minutes.",
+    "q": "What is the best interpretation?",
+    "options": [
+     "Normal CTG",
+     "Suspicious due to accelerations",
+     "Pathological",
+     "Tachysystole",
+     "Reduced variability"
+    ],
+    "answer": 0,
+    "why": "All features are normal and accelerations are reassuring.",
+    "d": 2
+   },
+   {
+    "id": "opc-emq1",
+    "topic": "ol",
+    "type": "emq",
+    "theme": "CTG patterns in labour",
+    "options": [
+     "Early decelerations",
+     "Variable decelerations",
+     "Late decelerations",
+     "Prolonged deceleration",
+     "Fetal tachycardia",
+     "Sinusoidal pattern",
+     "Fetal sleep cycle",
+     "Maternal heart rate recorded"
+    ],
+    "lead": "For each trace choose the most likely pattern.",
+    "items": [
+     {
+      "stem": "At 9 cm, U-shaped dips begin and end with each contraction, variability normal.",
+      "answer": 0,
+      "why": "Mirror image of the contraction: head compression.",
+      "d": 1
+     },
+     {
+      "stem": "After rupture of membranes with scanty liquor, abrupt V-shaped dips of 50 bpm, quick recovery, not at a fixed point of the contraction.",
+      "answer": 1,
+      "why": "Abrupt V shape at varying times: cord compression.",
+      "d": 2
+     },
+     {
+      "stem": "A smooth regular wave of 10 bpm amplitude, 3 cycles per minute, no variability, in a Rh-isoimmunised woman.",
+      "answer": 5,
+      "why": "Sinusoidal pattern suggests severe fetal anaemia.",
+      "d": 3
+     },
+     {
+      "stem": "A trace reading 88 bpm that rises when the mother's pulse rises; abdominal palpation finds the fetal back away from the probe.",
+      "answer": 7,
+      "why": "Probe is picking up the maternal pulse: compare with her pulse and reposition.",
+      "d": 3
+     }
+    ]
    }
   ]
  },
@@ -8795,6 +9314,40 @@
       "d": 3
      }
     ]
+   },
+   {
+    "id": "oem-5",
+    "topic": "sd",
+    "type": "sba",
+    "stem": "On a birthing mannequin, the head of a 4.4 kg baby of a diabetic mother has delivered but retracts against the perineum. Gentle axial traction fails. Help has been called and the time noted. The mother is lying flat with her legs in stirrups.",
+    "q": "What is the next step in this station?",
+    "options": [
+     "Fundal pressure with the next contraction",
+     "Episiotomy and stronger traction",
+     "McRoberts manoeuvre",
+     "Zavanelli manoeuvre",
+     "Deliver the posterior arm"
+    ],
+    "answer": 2,
+    "why": "After help, McRoberts is the first manoeuvre; with suprapubic pressure it frees most cases. Internal manoeuvres and the posterior arm come later.",
+    "d": 1
+   },
+   {
+    "id": "oem-6",
+    "topic": "cp",
+    "type": "sba",
+    "stem": "Para 3 at 38 weeks, 5 cm dilated, has spontaneous rupture of membranes. A loop of cord is felt in the vagina and the fetal heart rate is 80 bpm. Help has been called and theatre informed.",
+    "q": "What should your hand do while she is moved to theatre?",
+    "options": [
+     "Push the cord back above the head",
+     "Hold the cord to feel its pulse continuously",
+     "Push the presenting part up and keep it there",
+     "Leave the vagina to avoid infection",
+     "Apply fundal pressure to deliver quickly"
+    ],
+    "answer": 2,
+    "why": "Elevating the presenting part keeps pressure off the cord until delivery. Handling or replacing the cord causes spasm.",
+    "d": 2
    }
   ]
  },
@@ -10583,108 +11136,6 @@
     "d": 3
    },
    {
-    "id": "oem-1",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "In a PPH drill station, a para 5 is bleeding 20 minutes after a normal birth. You have called for help; she has oxygen by mask and two large cannulae with warm saline running. Her pulse is 124/min and blood pressure 88/56 mmHg. The fundus is soft and 3 cm above the umbilicus.",
-    "q": "What is the most appropriate next step in this station?",
-    "options": [
-     "Ergometrine 0.5 mg IM",
-     "Rub up the uterus and give oxytocin 10 IU slow IV",
-     "Misoprostol 800 µg rectally",
-     "Prepare for B-Lynch suture",
-     "Tranexamic acid 1 g IV alone"
-    ],
-    "answer": 1,
-    "why": "A soft, high fundus is atony: massage plus oxytocin comes first. Ergometrine is the next rung, not the first drug.",
-    "d": 2
-   },
-   {
-    "id": "oem-2",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "A primigravida at 36 weeks has PPH after delivery. She had blood pressure 158/104 mmHg in labour and received magnesium sulphate. The uterus stays soft despite massage and an oxytocin infusion.",
-    "q": "Which drug should be avoided next?",
-    "options": [
-     "Misoprostol 800 µg sublingual",
-     "Carboprost 250 µg deep IM",
-     "Tranexamic acid 1 g IV",
-     "Ergometrine 0.5 mg IM",
-     "Oxytocin 40 IU in 500 mL over 4 h"
-    ],
-    "answer": 3,
-    "why": "Ergometrine raises blood pressure and is avoided in hypertension and pre-eclampsia. Carboprost is avoided in asthma, which she does not have.",
-    "d": 2
-   },
-   {
-    "id": "oem-3",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "In an eclampsia drill the examiner hands you 10 mL ampoules of 50% magnesium sulphate, saline and a 20 mL syringe, and asks you to prepare the loading dose for IV use.",
-    "q": "Which preparation is correct?",
-    "options": [
-     "4 mL of 50% + 16 mL saline",
-     "8 mL of 50% + 12 mL saline over 5–15 min",
-     "8 mL of 50% undiluted as a fast bolus",
-     "10 mL of 50% + 10 mL saline over 1 min",
-     "20 mL of 50% over 20 min"
-    ],
-    "answer": 1,
-    "why": "50% magnesium sulphate holds 1 g per 2 mL, so 4 g is 8 mL, diluted to 20 mL and given over 5–15 min. A fast undiluted bolus risks arrest.",
-    "d": 3
-   },
-   {
-    "id": "oem-4",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "A woman 8 hours after an eclamptic convulsion is on magnesium sulphate 1 g/h. On your hourly check her knee jerks are absent, respiratory rate 9/min, oxygen saturation 91% on air, urine 20 mL in the last hour.",
-    "q": "What is the most appropriate next step?",
-    "options": [
-     "Reduce the infusion to 0.5 g/h",
-     "Give a 2 g MgSO₄ bolus",
-     "Stop MgSO₄, give calcium gluconate 10% 10 mL IV slowly and oxygen",
-     "Give furosemide 40 mg IV",
-     "Switch to diazepam 10 mg IV"
-    ],
-    "answer": 2,
-    "why": "Lost reflexes with RR below 12 is toxicity with respiratory depression: stop and give the antidote. Reducing the rate is not enough at this stage.",
-    "d": 2
-   },
-   {
-    "id": "oem-5",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "On a birthing mannequin, the head of a 4.4 kg baby of a diabetic mother has delivered but retracts against the perineum. Gentle axial traction fails. Help has been called and the time noted. The mother is lying flat with her legs in stirrups.",
-    "q": "What is the next step in this station?",
-    "options": [
-     "Fundal pressure with the next contraction",
-     "Episiotomy and stronger traction",
-     "McRoberts manoeuvre",
-     "Zavanelli manoeuvre",
-     "Deliver the posterior arm"
-    ],
-    "answer": 2,
-    "why": "After help, McRoberts is the first manoeuvre; with suprapubic pressure it frees most cases. Internal manoeuvres and the posterior arm come later.",
-    "d": 1
-   },
-   {
-    "id": "oem-6",
-    "topic": "oem",
-    "type": "sba",
-    "stem": "Para 3 at 38 weeks, 5 cm dilated, has spontaneous rupture of membranes. A loop of cord is felt in the vagina and the fetal heart rate is 80 bpm. Help has been called and theatre informed.",
-    "q": "What should your hand do while she is moved to theatre?",
-    "options": [
-     "Push the cord back above the head",
-     "Hold the cord to feel its pulse continuously",
-     "Push the presenting part up and keep it there",
-     "Leave the vagina to avoid infection",
-     "Apply fundal pressure to deliver quickly"
-    ],
-    "answer": 2,
-    "why": "Elevating the presenting part keeps pressure off the cord until delivery. Handling or replacing the cord causes spasm.",
-    "d": 2
-   },
-   {
     "id": "oem-7",
     "topic": "oem",
     "type": "sba",
@@ -10870,457 +11321,6 @@
     "answer": 1,
     "why": "Reduced movements need same-day assessment: fetal heart, CTG, then growth and Doppler scan given her fetal growth restriction risk.",
     "d": 2
-   },
-   {
-    "id": "oiv-1",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "A primigravida has been fully dilated for 2.5 hours without epidural. The head is 0/5 palpable, station +2, position direct occipito-anterior, membranes ruptured, CTG normal. She is exhausted.",
-    "q": "What is the most appropriate management?",
-    "options": [
-     "Caesarean section",
-     "Oxytocin and wait 2 more hours",
-     "Fundal pressure",
-     "Outlet or low instrumental delivery",
-     "Kielland rotation"
-    ],
-    "answer": 3,
-    "why": "Delay in the second stage with all prerequisites met is an indication for low instrumental delivery. Rotation is not needed in occipito-anterior.",
-    "d": 2
-   },
-   {
-    "id": "oiv-2",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "A woman is fully dilated with fetal bradycardia. On abdominal palpation 2/5 of the head is palpable; on vaginal examination there is caput and moulding +3, station −1.",
-    "q": "What is the most appropriate delivery?",
-    "options": [
-     "Category 1 caesarean section",
-     "Ventouse",
-     "Forceps",
-     "Episiotomy and wait",
-     "Kiwi rotation"
-    ],
-    "answer": 0,
-    "why": "Head above the spines and more than 1/5 palpable is a contraindication to instruments; deliver by caesarean.",
-    "d": 3
-   },
-   {
-    "id": "oiv-3",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "You are applying a ventouse cup on a model. The examiner asks where the centre of the cup should lie.",
-    "q": "Where is the correct position?",
-    "options": [
-     "Over the anterior fontanelle",
-     "Over the parietal eminence",
-     "On the occipital bone behind the posterior fontanelle",
-     "Over the sinciput",
-     "On the sagittal suture 3 cm in front of the posterior fontanelle"
-    ],
-    "answer": 4,
-    "why": "The flexion point keeps the head flexed. An anterior cup deflexes the head and fails.",
-    "d": 2
-   },
-   {
-    "id": "oiv-4",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "During a ventouse delivery, the cup has come off twice and the head has not descended with the last pull.",
-    "q": "What is the next step?",
-    "options": [
-     "Reapply and pull harder",
-     "Change to forceps to finish",
-     "Abandon and perform caesarean section",
-     "Increase the pressure to 1.2 kg/cm²",
-     "Give oxytocin and pull again"
-    ],
-    "answer": 2,
-    "why": "Two detachments or no descent are stop rules. Sequential instruments without descent increase fetal injury.",
-    "d": 2
-   },
-   {
-    "id": "oiv-5",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "A woman at 32 weeks is fully dilated with fetal distress; the head is 0/5, occipito-anterior, station +2.",
-    "q": "Which instrument is most suitable?",
-    "options": [
-     "Metal ventouse",
-     "Forceps",
-     "Kiwi ventouse",
-     "Silicone cup",
-     "No instrument; wait"
-    ],
-    "answer": 1,
-    "why": "Ventouse is contraindicated before 32 weeks and used with care at 32–36 weeks (RCOG); forceps can be used at any gestation.",
-    "d": 2
-   },
-   {
-    "id": "oiv-6",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "At 6 cm, the midwife feels a loop of pulsating cord in the vagina. Fetal heart rate is 90 bpm.",
-    "q": "Which category of caesarean section is this?",
-    "options": [
-     "Category 2",
-     "Category 3",
-     "Category 4",
-     "Category 1",
-     "Perimortem caesarean"
-    ],
-    "answer": 3,
-    "why": "Cord prolapse with bradycardia is an immediate threat to fetal life: within 30 min of decision.",
-    "d": 1
-   },
-   {
-    "id": "oiv-7",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "A healthy woman, BMI 27, has an emergency caesarean in labour for failure to progress.",
-    "q": "Which thromboprophylaxis is most appropriate?",
-    "options": [
-     "Enoxaparin 40 mg SC daily for 10 days",
-     "None; early walking only",
-     "Aspirin 75 mg for 6 weeks",
-     "Warfarin for 3 months",
-     "Heparin 5000 IU for 2 doses"
-    ],
-    "answer": 0,
-    "why": "Emergency caesarean is a strong risk factor; low-molecular-weight heparin for 10 days, plus mobilisation and stockings.",
-    "d": 2
-   },
-   {
-    "id": "oiv-8",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "Before an elective caesarean, the intern plans to give cefuroxime after the cord is clamped.",
-    "q": "What is the correct timing of the prophylactic antibiotic?",
-    "options": [
-     "After cord clamping",
-     "At the end of the operation",
-     "Only if she becomes febrile",
-     "24 hours after surgery",
-     "Before the skin incision"
-    ],
-    "answer": 4,
-    "why": "Giving it before incision lowers wound and uterine infection more, without harm to the baby.",
-    "d": 1
-   },
-   {
-    "id": "oiv-9",
-    "topic": "oiv",
-    "type": "sba",
-    "stem": "A woman had a caesarean 3 years ago through a vertical incision in the upper uterus at 26 weeks. She is now 36 weeks pregnant and asks about a vaginal birth.",
-    "q": "What is the best advice?",
-    "options": [
-     "Vaginal birth after caesarean is safe",
-     "Induction at 39 weeks",
-     "Elective caesarean before labour",
-     "External cephalic version",
-     "Trial of labour with oxytocin"
-    ],
-    "answer": 2,
-    "why": "A classical scar ruptures in 2–9%, often before labour; plan elective caesarean.",
-    "d": 2
-   },
-   {
-    "id": "ond-1",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "A primigravida has just delivered a baby. Before you give oxytocin, the midwife says the uterus still feels large.",
-    "q": "What must you do first?",
-    "options": [
-     "Give ergometrine instead",
-     "Start controlled cord traction",
-     "Clamp the cord at once",
-     "Palpate the abdomen to exclude a second twin",
-     "Massage the uterus"
-    ],
-    "answer": 3,
-    "why": "A uterotonic before a second twin is delivered can trap it. Palpation (or scan) comes first.",
-    "d": 2
-   },
-   {
-    "id": "ond-2",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "During a normal birth on a model, the head has delivered and you feel a loop of cord round the neck that is very tight and cannot be slipped over the head.",
-    "q": "What is the next step?",
-    "options": [
-     "Clamp the cord twice and cut between",
-     "Pull the shoulders quickly",
-     "Push the head back",
-     "Wait for restitution",
-     "Ask her to push harder"
-    ],
-    "answer": 0,
-    "why": "A tight cord that cannot be slipped is clamped and cut before the shoulders are delivered.",
-    "d": 2
-   },
-   {
-    "id": "ond-3",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "After restitution, the next contraction comes. The head faces the mother's right thigh.",
-    "q": "How should the anterior shoulder be delivered?",
-    "options": [
-     "Strong lateral traction toward the side",
-     "Upward traction toward the abdomen",
-     "Fundal pressure",
-     "Rotate the head 180°",
-     "Gentle traction downward on the parietal bones"
-    ],
-    "answer": 4,
-    "why": "Gentle downward traction delivers the anterior shoulder; upward traction then delivers the posterior shoulder.",
-    "d": 2
-   },
-   {
-    "id": "ond-4",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "Forty minutes after a vaginal birth with oxytocin 10 IU IM and controlled cord traction, the placenta has not delivered. Bleeding is minimal and the uterus is contracted.",
-    "q": "What is the most appropriate next step?",
-    "options": [
-     "Wait another hour",
-     "Strong cord traction without a contraction",
-     "Empty the bladder, then manual removal of the placenta",
-     "Ergometrine IV",
-     "Hysterectomy"
-    ],
-    "answer": 2,
-    "why": "Retained placenta is diagnosed at 30 min with active management. Pulling without a contraction risks inversion.",
-    "d": 2
-   },
-   {
-    "id": "ond-5",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "A primigravida needs a ventouse for delay in the second stage. You decide on an episiotomy.",
-    "q": "Which description is correct?",
-    "options": [
-     "Midline cut toward the anus, 6 cm long",
-     "Mediolateral cut from the fourchette, 60° from the midline, at crowning",
-     "Mediolateral cut before the head reaches the perineum",
-     "Lateral cut from the labia minora",
-     "J-shaped cut through the anal sphincter"
-    ],
-    "answer": 1,
-    "why": "Mediolateral at 60° at crowning protects the sphincter. Cutting too early causes bleeding without benefit.",
-    "d": 2
-   },
-   {
-    "id": "ond-6",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "After a forceps delivery, a tear is examined. The perineal muscles are torn and on rectal examination about two thirds of the external anal sphincter thickness is torn; the internal sphincter is intact.",
-    "q": "How is this tear classified?",
-    "options": [
-     "2nd degree",
-     "3a",
-     "3c",
-     "3b",
-     "4th degree"
-    ],
-    "answer": 3,
-    "why": "More than 50% of the EAS is 3b. 3c means the internal sphincter is also torn.",
-    "d": 3
-   },
-   {
-    "id": "ond-7",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "You have repaired a mediolateral episiotomy in three layers.",
-    "q": "Which step must follow before you finish?",
-    "options": [
-     "Rectal examination and counting swabs and needle",
-     "Remove the vaginal tampon only",
-     "Give ergometrine",
-     "Apply a tight bandage",
-     "Start antibiotics for all women"
-    ],
-    "answer": 0,
-    "why": "PR excludes stitches in the rectum and the count prevents a retained swab.",
-    "d": 2
-   },
-   {
-    "id": "ond-8",
-    "topic": "ond",
-    "type": "sba",
-    "stem": "A woman attends 6 weeks after a long labour ended by forceps. She cannot control flatus and soils her underwear. The perineum looks healed.",
-    "q": "What is the most likely cause?",
-    "options": [
-     "Haemorrhoids",
-     "Pudendal nerve block",
-     "Urinary tract infection",
-     "Normal postnatal change",
-     "Missed obstetric anal sphincter injury"
-    ],
-    "answer": 4,
-    "why": "Anal incontinence after an instrumental birth suggests a sphincter injury not recognised by PR at delivery.",
-    "d": 3
-   },
-   {
-    "id": "opc-1",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A 22-year-old primigravida at 40 weeks is admitted at 08:00 with regular contractions. The cervix is 6 cm dilated, 3/5 of the head is palpable, membranes intact. You are asked to start her partogram.",
-    "q": "Where should the first X be plotted?",
-    "options": [
-     "At hour 0 on the 4 cm line",
-     "On the action line at the 6 cm point",
-     "At hour 0 on the 6 cm line, left of the alert line",
-     "On the alert line at the 6 cm point",
-     "Not plotted until 8 cm"
-    ],
-    "answer": 3,
-    "why": "A woman admitted in the active phase is plotted on the alert line at her dilatation. Plotting at hour 0 left of the line falsely suggests faster progress.",
-    "d": 2
-   },
-   {
-    "id": "opc-2",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A 19-year-old primigravida has been in active labour for 4 hours. Cervix went from 4 to 5 cm. The partogram shows 2 contractions in 10 minutes in dotted boxes. Fetal heart rate 140, liquor intact, no moulding, head 4/5.",
-    "q": "What is the most appropriate next step?",
-    "options": [
-     "Amniotomy and oxytocin infusion, reassess in 2 hours",
-     "Emergency caesarean section",
-     "Pethidine and reassess in 4 hours",
-     "Ventouse delivery",
-     "Await spontaneous progress"
-    ],
-    "answer": 0,
-    "why": "Slow progress with weak, short contractions and no obstruction is treated by augmentation. Caesarean is for obstruction or fetal compromise.",
-    "d": 2
-   },
-   {
-    "id": "opc-3",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A para 5 at 41 weeks has had strong contractions, 5 in 10 minutes lasting over 40 s, for 4 hours. Cervix remains 7 cm, head 3/5 palpable, moulding +3, urine is scanty and blood-stained, pulse 124/min.",
-    "q": "What is the most appropriate management?",
-    "options": [
-     "Start oxytocin to improve progress",
-     "Amniotomy and reassess in 2 hours",
-     "Forceps delivery",
-     "Epidural analgesia and wait",
-     "Resuscitate and perform emergency caesarean section"
-    ],
-    "answer": 4,
-    "why": "Good contractions with no descent, severe moulding and haematuria mean obstructed labour. Oxytocin risks uterine rupture in a grand multipara.",
-    "d": 3
-   },
-   {
-    "id": "opc-4",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A partogram shows the liquor letter changing from C to M at 03:00. The fetal heart remains 140–150.",
-    "q": "What does this change mean?",
-    "options": [
-     "The membranes have just ruptured",
-     "Blood-stained liquor",
-     "Meconium-stained liquor",
-     "Liquor absent",
-     "Intact membranes"
-    ],
-    "answer": 2,
-    "why": "I intact, C clear, M meconium, B blood, A absent. Meconium calls for closer fetal monitoring.",
-    "d": 1
-   },
-   {
-    "id": "opc-5",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A woman at 38 weeks with pre-eclampsia is on CTG at 6 cm. Baseline 155, variability 3 bpm for 60 minutes, no accelerations. Each contraction is followed by a smooth fall of 30 bpm whose lowest point comes 30 s after the contraction peak.",
-    "q": "How do you classify this CTG?",
-    "options": [
-     "Normal",
-     "Pathological",
-     "Suspicious",
-     "Normal with fetal sleep",
-     "Uninterpretable"
-    ],
-    "answer": 1,
-    "why": "Repeated late decelerations and variability < 5 for > 50 min are pathological features. Fetal sleep does not cause late decelerations.",
-    "d": 3
-   },
-   {
-    "id": "opc-6",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "At 8 cm, shortly after amniotomy, the fetal heart rate falls from 140 to 80 bpm and stays there for 4 minutes. Contractions are 3 in 10 minutes and the mother's blood pressure is normal.",
-    "q": "What is the most important immediate step after calling for help?",
-    "options": [
-     "Increase the oxytocin",
-     "Fetal scalp blood sampling",
-     "Repeat CTG in 30 minutes",
-     "Vaginal examination to exclude cord prolapse",
-     "Give pethidine"
-    ],
-    "answer": 3,
-    "why": "A sudden bradycardia just after artificial rupture of membranes suggests cord prolapse, found by vaginal examination. Scalp sampling is not done in a prolonged bradycardia.",
-    "d": 2
-   },
-   {
-    "id": "opc-7",
-    "topic": "opc",
-    "type": "sba",
-    "stem": "A CTG in labour shows a baseline of 140 with a bandwidth of 15 bpm, three rises of 20 bpm lasting 20 s in 10 minutes, no dips, and 3 contractions in 10 minutes.",
-    "q": "What is the best interpretation?",
-    "options": [
-     "Normal CTG",
-     "Suspicious due to accelerations",
-     "Pathological",
-     "Tachysystole",
-     "Reduced variability"
-    ],
-    "answer": 0,
-    "why": "All features are normal and accelerations are reassuring.",
-    "d": 2
-   },
-   {
-    "id": "opc-emq1",
-    "topic": "opc",
-    "type": "emq",
-    "theme": "CTG patterns in labour",
-    "options": [
-     "Early decelerations",
-     "Variable decelerations",
-     "Late decelerations",
-     "Prolonged deceleration",
-     "Fetal tachycardia",
-     "Sinusoidal pattern",
-     "Fetal sleep cycle",
-     "Maternal heart rate recorded"
-    ],
-    "lead": "For each trace choose the most likely pattern.",
-    "items": [
-     {
-      "stem": "At 9 cm, U-shaped dips begin and end with each contraction, variability normal.",
-      "answer": 0,
-      "why": "Mirror image of the contraction: head compression.",
-      "d": 1
-     },
-     {
-      "stem": "After rupture of membranes with scanty liquor, abrupt V-shaped dips of 50 bpm, quick recovery, not at a fixed point of the contraction.",
-      "answer": 1,
-      "why": "Abrupt V shape at varying times: cord compression.",
-      "d": 2
-     },
-     {
-      "stem": "A smooth regular wave of 10 bpm amplitude, 3 cycles per minute, no variability, in a Rh-isoimmunised woman.",
-      "answer": 5,
-      "why": "Sinusoidal pattern suggests severe fetal anaemia.",
-      "d": 3
-     },
-     {
-      "stem": "A trace reading 88 bpm that rises when the mother's pulse rises; abdominal palpation finds the fetal back away from the probe.",
-      "answer": 7,
-      "why": "Probe is picking up the maternal pulse: compare with her pulse and reposition.",
-      "d": 3
-     }
-    ]
    },
    {
     "id": "osp-1",

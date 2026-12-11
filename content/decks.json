@@ -1877,6 +1877,62 @@
     "Delivery of the placenta (baby).",
     1,
     "gl1au0"
+   ],
+   [
+    "Eclampsia drill",
+    "First steps during an eclamptic convulsion?",
+    "Call help, left lateral, protect from injury, do not restrain; airway and oxygen when the convulsion stops.",
+    1,
+    "1mc9cc3"
+   ],
+   [
+    "Eclampsia drill",
+    "Magnesium sulphate regimen in this book?",
+    "4 g IV over 5–15 min, then 1 g/h for 24 hours after birth or the last fit.",
+    2,
+    "1eblxpa"
+   ],
+   [
+    "Eclampsia drill",
+    "How do you make the 4 g loading dose from 50% ampoules?",
+    "8 mL of 50% magnesium sulphate plus 12 mL saline = 20 mL, given over 5–15 min.",
+    3,
+    "1m0kwxu"
+   ],
+   [
+    "Eclampsia drill",
+    "Three checks before each hour of magnesium sulphate?",
+    "Knee jerk present, respiratory rate ≥ 12/min, urine ≥ 30 mL/h.",
+    2,
+    "1h9zq4v"
+   ],
+   [
+    "Eclampsia drill",
+    "Antidote for magnesium toxicity?",
+    "Calcium gluconate 10%, 10 mL IV over 10 min, with oxygen and airway support.",
+    1,
+    "2zzu5j"
+   ],
+   [
+    "Eclampsia drill",
+    "She fits again on magnesium sulphate. Next?",
+    "Extra 2 g magnesium sulphate IV.",
+    3,
+    "kv3shr"
+   ],
+   [
+    "Eclampsia drill",
+    "Which other causes of convulsions must be excluded in a malaria area?",
+    "Hypoglycaemia and cerebral malaria: check glucose and a malaria test.",
+    2,
+    "1e64bdf"
+   ],
+   [
+    "Eclampsia drill",
+    "Definitive treatment after eclampsia?",
+    "Delivery once stable (within 6–12 hours), any gestation; oxytocin, no ergometrine, in the third stage.",
+    1,
+    "168ynqr"
    ]
   ]
  },
@@ -4139,6 +4195,62 @@
     "Sheehan syndrome: pituitary necrosis with failure of lactation and amenorrhoea.",
     2,
     "1rfh5iv"
+   ],
+   [
+    "PPH drill",
+    "First action when called to a bleeding woman after birth?",
+    "Say it is PPH, note the time and call for help; then airway, breathing, circulation.",
+    1,
+    "1s7x825"
+   ],
+   [
+    "PPH drill",
+    "Resuscitation steps in PPH?",
+    "Lie flat, left tilt, oxygen 15 L/min, two 14–16 G cannulae, cross-match 4–6 units, warm crystalloid then blood.",
+    1,
+    "99sjsu"
+   ],
+   [
+    "PPH drill",
+    "Soft fundus above the umbilicus: first two actions?",
+    "Rub up the uterus to expel clots and give oxytocin 10 IU slow IV.",
+    1,
+    "10zfq6w"
+   ],
+   [
+    "PPH drill",
+    "Why catheterise in PPH?",
+    "A full bladder stops the uterus contracting; hourly urine shows perfusion (≥ 30 mL/h).",
+    2,
+    "1xhikn"
+   ],
+   [
+    "PPH drugs",
+    "Order of uterotonics in atonic PPH?",
+    "Oxytocin → ergometrine 0.5 mg → misoprostol 800 µg → carboprost 250 µg; TXA 1 g IV within 3 hours.",
+    2,
+    "czokke"
+   ],
+   [
+    "PPH drugs",
+    "Ergometrine and carboprost: main contraindications?",
+    "Ergometrine: hypertension, pre-eclampsia, heart disease. Carboprost: asthma.",
+    2,
+    "1j146qx"
+   ],
+   [
+    "PPH hands",
+    "How is bimanual compression done?",
+    "Fist in the anterior fornix, other hand presses the fundus down onto it; buys time for drugs or theatre.",
+    2,
+    "lmnto6"
+   ],
+   [
+    "PPH roles",
+    "Who does what in the PPH drill?",
+    "Anaesthetist: airway and cannulae; midwife: rubs uterus; another: drugs; scribe: times; runner: blood; you lead at the foot.",
+    2,
+    "1f8oh7z"
    ]
   ]
  },
@@ -5249,6 +5361,202 @@
     "Inlet widest transverse, outlet widest AP: internal rotation.",
     3,
     "1stvr5k"
+   ],
+   [
+    "Delivery",
+    "First steps of the delivery station?",
+    "Introduce, consent, chaperone, privacy, empty bladder, asepsis, check kit.",
+    1,
+    "lvk4ko"
+   ],
+   [
+    "Delivery",
+    "How should she push?",
+    "Only with contractions: deep breath, chin on chest, long push; rest between.",
+    1,
+    "tbaw8o"
+   ],
+   [
+    "Delivery",
+    "Why pant at crowning?",
+    "Slow birth of the head: fewer tears.",
+    2,
+    "1wbl8l4"
+   ],
+   [
+    "Delivery",
+    "Two hands at crowning?",
+    "Left hand keeps head flexed and slow; right hand with pad guards perineum.",
+    1,
+    "9ad0ev"
+   ],
+   [
+    "Delivery",
+    "Cord round the neck: action?",
+    "Loose: slip over the head. Tight: clamp twice and cut.",
+    2,
+    "1jw8igx"
+   ],
+   [
+    "Delivery",
+    "What is restitution?",
+    "The head untwists to face the mother's thigh, in line with the shoulders.",
+    2,
+    "7h6yvj"
+   ],
+   [
+    "Delivery",
+    "Delivering the shoulders?",
+    "Gentle traction downward for the anterior, then upward for the posterior.",
+    1,
+    "1qto90e"
+   ],
+   [
+    "Delivery",
+    "Why avoid strong lateral pulling on the head?",
+    "Brachial plexus (Erb) injury.",
+    2,
+    "13zgfr5"
+   ],
+   [
+    "Delivery",
+    "Immediate care of a well baby?",
+    "On mother's chest, dry, change towel, cover, cap; Apgar at 1 and 5 min.",
+    1,
+    "szifr3"
+   ],
+   [
+    "3rd stage",
+    "What must you exclude before oxytocin?",
+    "A second twin.",
+    2,
+    "b5o143"
+   ],
+   [
+    "3rd stage",
+    "Oxytocin dose in active management of the third stage?",
+    "10 IU IM within 1 minute of birth.",
+    1,
+    "do1t09"
+   ],
+   [
+    "3rd stage",
+    "No oxytocin available: what instead?",
+    "Misoprostol 600 µg orally.",
+    2,
+    "ffnk9a"
+   ],
+   [
+    "3rd stage",
+    "When to clamp the cord?",
+    "At 1–3 min in a well baby; at once if resuscitation needed.",
+    1,
+    "bw9tim"
+   ],
+   [
+    "3rd stage",
+    "How is controlled cord traction done?",
+    "With a contraction: left hand pushes uterus up, right pulls cord down and back.",
+    2,
+    "1ee4iyv"
+   ],
+   [
+    "3rd stage",
+    "What do you check on the placenta?",
+    "Complete cotyledons, whole membranes, no vessels to a gap, 3 cord vessels.",
+    1,
+    "ix9rt9"
+   ],
+   [
+    "3rd stage",
+    "Observation after delivery?",
+    "Pulse, blood pressure, fundus, bleeding every 30 min for at least 4 hours.",
+    1,
+    "pdejxv"
+   ],
+   [
+    "Episiotomy",
+    "Indications for episiotomy?",
+    "Instrumental delivery, breech, shoulder dystocia, fetal distress, rigid perineum, scarring.",
+    2,
+    "3tv5zx"
+   ],
+   [
+    "Episiotomy",
+    "Angle and length of mediolateral episiotomy?",
+    "60° from midline at crowning, 3–4 cm from the fourchette.",
+    2,
+    "lqvf53"
+   ],
+   [
+    "Episiotomy",
+    "Why not midline?",
+    "It can extend into the anal sphincter.",
+    2,
+    "vg13u0"
+   ],
+   [
+    "Episiotomy",
+    "Best time to cut?",
+    "At crowning, at the height of a contraction.",
+    1,
+    "5vk26j"
+   ],
+   [
+    "Episiotomy",
+    "Local anaesthetic used?",
+    "Lidocaine 1%, about 10 mL; aspirate before injecting.",
+    2,
+    "1w7yqi4"
+   ],
+   [
+    "Tears",
+    "Define a second degree tear.",
+    "Perineal muscles torn, anal sphincter intact (same as an episiotomy).",
+    1,
+    "ewjhkk"
+   ],
+   [
+    "Tears",
+    "3a vs 3b vs 3c?",
+    "3a < 50% EAS; 3b > 50% EAS; 3c internal sphincter torn too.",
+    3,
+    "1yk03e4"
+   ],
+   [
+    "Tears",
+    "Fourth degree tear?",
+    "Anal sphincter complex plus anorectal mucosa torn.",
+    1,
+    "ilhi69"
+   ],
+   [
+    "Repair",
+    "Where is the first stitch?",
+    "1 cm above the apex of the vaginal wound.",
+    2,
+    "gytqtu"
+   ],
+   [
+    "Repair",
+    "Layers of repair?",
+    "Vaginal mucosa continuous, perineal muscles, then skin subcuticular.",
+    2,
+    "10npx1j"
+   ],
+   [
+    "Repair",
+    "Two safety checks after repair?",
+    "PR for stitches in rectum; count swabs and needle.",
+    2,
+    "1lpta5v"
+   ],
+   [
+    "Repair",
+    "Where are 3rd and fourth degree tears repaired?",
+    "In theatre with good anaesthesia, by an experienced operator.",
+    2,
+    "1dsjm29"
    ]
   ]
  },
@@ -5478,6 +5786,202 @@
     "To let the pressure-damaged bladder heal and prevent vesicovaginal fistula.",
     3,
     "yd2xo9"
+   ],
+   [
+    "Partogram",
+    "When do you open the partogram?",
+    "In the active phase, at 4 cm; first X on the alert line.",
+    1,
+    "40rwjl"
+   ],
+   [
+    "Partogram",
+    "Describe the alert line.",
+    "Starts at 4 cm, rises 1 cm/h, reaching 10 cm at 6 hours.",
+    1,
+    "ihtq4y"
+   ],
+   [
+    "Partogram",
+    "Where is the action line?",
+    "Parallel to the alert line, 4 hours to its right.",
+    1,
+    "1kaudql"
+   ],
+   [
+    "Partogram",
+    "Symbol for cervical dilatation and how often?",
+    "X, by vaginal exam every 4 hours (every 2 hours on oxytocin).",
+    1,
+    "121jn29"
+   ],
+   [
+    "Partogram",
+    "How is descent recorded?",
+    "O = fifths of the head palpable above the brim, abdominal exam.",
+    2,
+    "1x9wy77"
+   ],
+   [
+    "Partogram",
+    "Liquor letters?",
+    "I intact, C clear, M meconium, B blood, A absent.",
+    1,
+    "ydletq"
+   ],
+   [
+    "Partogram",
+    "Moulding grades?",
+    "0 apart, +1 touching, +2 overlap reducible, +3 overlap not reducible.",
+    2,
+    "ssjvcq"
+   ],
+   [
+    "Partogram",
+    "How are contractions charted?",
+    "Boxes = number in 10 min; dots < 20 s, lines 20–40 s, solid > 40 s.",
+    2,
+    "kcj97t"
+   ],
+   [
+    "Partogram",
+    "Maternal observation intervals?",
+    "Pulse 30/min min, blood pressure 4 hours, temperature 2 hours, urine at each void.",
+    1,
+    "8qax89"
+   ],
+   [
+    "Partogram",
+    "Order for reading a partogram?",
+    "Who → fetus → progress → mother → verdict and plan.",
+    2,
+    "pyxah4"
+   ],
+   [
+    "Partogram",
+    "Primigravida, 4→5 cm in 4 hours, 2 weak contractions. Diagnosis and plan?",
+    "Slow progress from inefficient contractions: artificial rupture of membranes + oxytocin, vaginal examination after 2 hours.",
+    2,
+    "1a39pb4"
+   ],
+   [
+    "Partogram",
+    "Starting oxytocin regimen?",
+    "5 IU in 500 mL saline; 4 drops/min (2 mU/min), increase every 30 min.",
+    2,
+    "n2ywjl"
+   ],
+   [
+    "Partogram",
+    "Para 5, 7 cm static 4 hours, head 3/5, moulding +3, strong contractions. Diagnosis?",
+    "Obstructed labour: emergency caesarean section, no oxytocin.",
+    3,
+    "15olh74"
+   ],
+   [
+    "Partogram",
+    "Health centre: plot crosses the alert line. Action?",
+    "Refer to hospital before the action line.",
+    2,
+    "1482nk4"
+   ],
+   [
+    "Partogram",
+    "Why catheterise for 14 days after obstructed labour?",
+    "To prevent vesicovaginal fistula from pressure necrosis.",
+    3,
+    "yd2xo9"
+   ],
+   [
+    "CTG",
+    "How to apply a CTG?",
+    "Left tilt, find back, toco on fundus without gel, ultrasound with gel over the back.",
+    1,
+    "5mzlyn"
+   ],
+   [
+    "CTG",
+    "How to avoid recording the maternal pulse?",
+    "Feel her pulse and compare with the trace.",
+    2,
+    "iq5hfg"
+   ],
+   [
+    "CTG",
+    "What does DR C BRAVADO stand for?",
+    "Define risk, Contractions, Baseline rate, Variability, Accelerations, Decelerations, Overall.",
+    2,
+    "56rwt9"
+   ],
+   [
+    "CTG",
+    "Normal baseline and variability?",
+    "Baseline 110–160 bpm; variability 5–25 bpm.",
+    1,
+    "1vd3xs2"
+   ],
+   [
+    "CTG",
+    "Define an acceleration.",
+    "Rise of ≥ 15 bpm lasting ≥ 15 s; sign of a healthy fetus.",
+    1,
+    "e1q4yo"
+   ],
+   [
+    "CTG",
+    "Early deceleration: shape and cause?",
+    "U-shaped dip mirroring the contraction; head compression; normal.",
+    2,
+    "iz9pog"
+   ],
+   [
+    "CTG",
+    "Variable deceleration: shape and cause?",
+    "Abrupt V-shaped dip, any timing; cord compression; commonest.",
+    2,
+    "lw4fd3"
+   ],
+   [
+    "CTG",
+    "Late deceleration: timing and cause?",
+    "Nadir after the contraction peak; placental insufficiency.",
+    2,
+    "1k10xx2"
+   ],
+   [
+    "CTG",
+    "When is a CTG pathological?",
+    "One pathological feature or two suspicious ones.",
+    3,
+    "h2y1bb"
+   ],
+   [
+    "CTG",
+    "Fetal heart rate 80 for 4 min: first actions?",
+    "Help, left lateral, stop oxytocin, fluids, vaginal examination for cord prolapse.",
+    2,
+    "18e273j"
+   ],
+   [
+    "CTG",
+    "Prolonged bradycardia not recovering by 9 min?",
+    "Deliver: first stage category 1 caesarean section; fully dilated, instrumental.",
+    3,
+    "1gsw9bm"
+   ],
+   [
+    "CTG",
+    "Baseline 170, low variability, mother 38.6 °C. Cause?",
+    "Chorioamnionitis: antibiotics, antipyretic, plan delivery.",
+    3,
+    "3b2ula"
+   ],
+   [
+    "CTG",
+    "Paper speed of a standard CTG?",
+    "1 cm per minute.",
+    1,
+    "vyqqnl"
    ]
   ]
  },
@@ -6827,6 +7331,207 @@
    ]
   ]
  },
+ "oiv": {
+  "short": "Operative",
+  "cards": [
+   [
+    "Instrumental",
+    "Maternal indications for instrumental delivery?",
+    "Exhaustion, prolonged second stage, conditions where pushing is harmful (heart disease).",
+    2,
+    "14q927l"
+   ],
+   [
+    "Instrumental",
+    "Prolonged second stage definition?",
+    "Primi > 2 hours (3 hours epidural); multigravida > 1 hour (2 hours epidural).",
+    1,
+    "sr3pyy"
+   ],
+   [
+    "Instrumental",
+    "What does FORCEPS remind you to check?",
+    "Full dilatation, obstruction excluded, ruptured membranes, consent/catheter, explain/analgesia, position, station.",
+    2,
+    "1kuu4e5"
+   ],
+   [
+    "Instrumental",
+    "Maximum head palpable abdominally?",
+    "1/5.",
+    2,
+    "197noqa"
+   ],
+   [
+    "Instrumental",
+    "Highest acceptable station?",
+    "At the ischial spines (0); never above.",
+    2,
+    "1vgkp2l"
+   ],
+   [
+    "Instrumental",
+    "Low-cavity delivery definition?",
+    "Leading point at station +2 or below, not yet on the pelvic floor.",
+    2,
+    "1xzg5qp"
+   ],
+   [
+    "Ventouse",
+    "What is the flexion point?",
+    "On the sagittal suture, 3 cm in front of the posterior fontanelle.",
+    2,
+    "dt4jux"
+   ],
+   [
+    "Ventouse",
+    "Why place the cup on the flexion point?",
+    "It keeps the head flexed: smallest diameter, less failure.",
+    3,
+    "1lrfmj2"
+   ],
+   [
+    "Ventouse",
+    "Working vacuum pressure?",
+    "0.8 kg/cm², about 600 mmHg.",
+    2,
+    "a5yvj2"
+   ],
+   [
+    "Ventouse",
+    "When do you abandon a ventouse?",
+    "No descent, not delivered after 3 pulls, cup off twice, or > 15 min.",
+    2,
+    "1tcz3nc"
+   ],
+   [
+    "Ventouse",
+    "Contraindications to ventouse?",
+    "< 32 weeks (care at 32–36 weeks), face, brow, breech, unknown position, fetal bleeding disorder.",
+    2,
+    "do216f"
+   ],
+   [
+    "Ventouse",
+    "What is a chignon?",
+    "Artificial caput formed by the cup; settles in hours to days.",
+    1,
+    "q4ni26"
+   ],
+   [
+    "Ventouse",
+    "Serious ventouse injury?",
+    "Subgaleal haemorrhage: pale, shocked baby with soft scalp.",
+    2,
+    "xps87l"
+   ],
+   [
+    "Forceps",
+    "Use of Wrigley forceps?",
+    "Outlet/low delivery and the head at caesarean.",
+    1,
+    "1uq0ioq"
+   ],
+   [
+    "Forceps",
+    "Use of Kielland forceps?",
+    "Rotational delivery from OT or occipito-posterior; experienced operators only.",
+    2,
+    "54wesx"
+   ],
+   [
+    "Forceps",
+    "Which blade first?",
+    "The left blade, in the left hand, on the left side of the pelvis.",
+    1,
+    "1vjsusa"
+   ],
+   [
+    "Forceps",
+    "Checks of correct application?",
+    "Sagittal suture midline, PF 1 cm above shanks, fenestrations ≤ fingertip.",
+    3,
+    "wtr7cp"
+   ],
+   [
+    "Forceps",
+    "Forceps vs ventouse: maternal trauma?",
+    "More with forceps (3rd/4th tears).",
+    2,
+    "1sc79jd"
+   ],
+   [
+    "Forceps",
+    "Forceps vs ventouse: failure?",
+    "Ventouse fails more often.",
+    2,
+    "mow321"
+   ],
+   [
+    "Forceps",
+    "Typical forceps neonatal injury?",
+    "Facial bruising and facial nerve palsy.",
+    2,
+    "1kcu42m"
+   ],
+   [
+    "CS",
+    "Category 1 caesarean: definition and time?",
+    "Immediate threat to life of mother or fetus; within 30 min.",
+    1,
+    "kb1xt2"
+   ],
+   [
+    "CS",
+    "Category 2 caesarean?",
+    "Compromise, not immediately life-threatening; within 75 min.",
+    2,
+    "1nies4a"
+   ],
+   [
+    "CS",
+    "Perimortem caesarean timing?",
+    "Start by 4 min of arrest; baby out by 5 min.",
+    2,
+    "15tyagy"
+   ],
+   [
+    "CS",
+    "When is the prophylactic antibiotic given?",
+    "Before the skin incision: e.g. Cefuroxime 1.5 g IV.",
+    1,
+    "sexsz1"
+   ],
+   [
+    "CS",
+    "Why give an antacid before caesarean section?",
+    "Reduce acid aspiration (Mendelson syndrome) if GA is needed.",
+    2,
+    "11pnjc6"
+   ],
+   [
+    "CS",
+    "Thromboprophylaxis after emergency caesarean section?",
+    "Enoxaparin 40 mg subcutaneously daily for 10 days, mobilise, stockings.",
+    2,
+    "g1bnv0"
+   ],
+   [
+    "CS",
+    "Lower-segment caesarean section vs classical: scar rupture risk?",
+    "Lower-segment caesarean section 0.5–1%; classical 2–9%.",
+    2,
+    "ci5j17"
+   ],
+   [
+    "CS",
+    "Indications for a classical caesarean section?",
+    "No lower segment (very preterm), back-down transverse lie, fibroid, perimortem caesarean section.",
+    3,
+    "u39lrh"
+   ]
+  ]
+ },
  "cp": {
   "short": "Cord prolapse",
   "cards": [
@@ -7039,6 +7744,34 @@
     "As a controlled procedure in theatre, with the head held at the pelvic brim and the liquor released slowly.",
     3,
     "16eg12o"
+   ],
+   [
+    "Cord prolapse drill",
+    "Key hand action in cord prolapse?",
+    "Two fingers push the presenting part up and stay there until delivery; do not handle the cord.",
+    1,
+    "5saozi"
+   ],
+   [
+    "Cord prolapse drill",
+    "Positions for cord prolapse?",
+    "Knee-chest, or exaggerated left Sims for transfer (pillow under hip, head down).",
+    1,
+    "1ved2ei"
+   ],
+   [
+    "Cord prolapse drill",
+    "How much saline fills the bladder, and what before incision?",
+    "500 mL warm saline via Foley, clamped; empty the bladder before the uterine incision.",
+    2,
+    "hrovpv"
+   ],
+   [
+    "Cord prolapse drill",
+    "Route of delivery in cord prolapse?",
+    "Category 1 caesarean ≤ 30 min; instrumental if fully dilated with the head low.",
+    2,
+    "ywcohq"
    ]
   ]
  },
@@ -7691,6 +8424,34 @@
     "Postpartum haemorrhage.",
     1,
     "kxiylu"
+   ],
+   [
+    "SD drill",
+    "First manoeuvre in shoulder dystocia after calling help?",
+    "McRoberts: thighs pushed back onto the abdomen, with routine axial traction.",
+    1,
+    "1x659kh"
+   ],
+   [
+    "SD drill",
+    "Where and how is suprapubic pressure applied?",
+    "Heel of hand above the pubis, from the fetal back side, down and across; steady then rocking.",
+    2,
+    "79kynv"
+   ],
+   [
+    "SD drill",
+    "Three things never done in shoulder dystocia?",
+    "Fundal pressure, strong or sideways pulling on the head, and letting her keep pushing.",
+    1,
+    "1vhqwav"
+   ],
+   [
+    "SD drill",
+    "What must be documented after shoulder dystocia?",
+    "Times of head and body, anterior shoulder, each manoeuvre with time and person, baby's condition and gases.",
+    2,
+    "12wgov9"
    ]
   ]
  },
@@ -9762,780 +10523,9 @@
    ]
   ]
  },
- "opc": {
-  "short": "Partogram & CTG",
-  "cards": [
-   [
-    "Partogram",
-    "When do you open the partogram?",
-    "In the active phase, at 4 cm; first X on the alert line.",
-    1,
-    "40rwjl"
-   ],
-   [
-    "Partogram",
-    "Describe the alert line.",
-    "Starts at 4 cm, rises 1 cm/h, reaching 10 cm at 6 hours.",
-    1,
-    "ihtq4y"
-   ],
-   [
-    "Partogram",
-    "Where is the action line?",
-    "Parallel to the alert line, 4 hours to its right.",
-    1,
-    "1kaudql"
-   ],
-   [
-    "Partogram",
-    "Symbol for cervical dilatation and how often?",
-    "X, by vaginal exam every 4 hours (every 2 hours on oxytocin).",
-    1,
-    "121jn29"
-   ],
-   [
-    "Partogram",
-    "How is descent recorded?",
-    "O = fifths of the head palpable above the brim, abdominal exam.",
-    2,
-    "1x9wy77"
-   ],
-   [
-    "Partogram",
-    "Liquor letters?",
-    "I intact, C clear, M meconium, B blood, A absent.",
-    1,
-    "ydletq"
-   ],
-   [
-    "Partogram",
-    "Moulding grades?",
-    "0 apart, +1 touching, +2 overlap reducible, +3 overlap not reducible.",
-    2,
-    "ssjvcq"
-   ],
-   [
-    "Partogram",
-    "How are contractions charted?",
-    "Boxes = number in 10 min; dots < 20 s, lines 20–40 s, solid > 40 s.",
-    2,
-    "kcj97t"
-   ],
-   [
-    "Partogram",
-    "Maternal observation intervals?",
-    "Pulse 30/min min, blood pressure 4 hours, temperature 2 hours, urine at each void.",
-    1,
-    "8qax89"
-   ],
-   [
-    "Partogram",
-    "Order for reading a partogram?",
-    "Who → fetus → progress → mother → verdict and plan.",
-    2,
-    "pyxah4"
-   ],
-   [
-    "Partogram",
-    "Primigravida, 4→5 cm in 4 hours, 2 weak contractions. Diagnosis and plan?",
-    "Slow progress from inefficient contractions: artificial rupture of membranes + oxytocin, vaginal examination after 2 hours.",
-    2,
-    "1a39pb4"
-   ],
-   [
-    "Partogram",
-    "Starting oxytocin regimen?",
-    "5 IU in 500 mL saline; 4 drops/min (2 mU/min), increase every 30 min.",
-    2,
-    "n2ywjl"
-   ],
-   [
-    "Partogram",
-    "Para 5, 7 cm static 4 hours, head 3/5, moulding +3, strong contractions. Diagnosis?",
-    "Obstructed labour: emergency caesarean section, no oxytocin.",
-    3,
-    "15olh74"
-   ],
-   [
-    "Partogram",
-    "Health centre: plot crosses the alert line. Action?",
-    "Refer to hospital before the action line.",
-    2,
-    "1482nk4"
-   ],
-   [
-    "Partogram",
-    "Why catheterise for 14 days after obstructed labour?",
-    "To prevent vesicovaginal fistula from pressure necrosis.",
-    3,
-    "yd2xo9"
-   ],
-   [
-    "CTG",
-    "How to apply a CTG?",
-    "Left tilt, find back, toco on fundus without gel, ultrasound with gel over the back.",
-    1,
-    "5mzlyn"
-   ],
-   [
-    "CTG",
-    "How to avoid recording the maternal pulse?",
-    "Feel her pulse and compare with the trace.",
-    2,
-    "iq5hfg"
-   ],
-   [
-    "CTG",
-    "What does DR C BRAVADO stand for?",
-    "Define risk, Contractions, Baseline rate, Variability, Accelerations, Decelerations, Overall.",
-    2,
-    "56rwt9"
-   ],
-   [
-    "CTG",
-    "Normal baseline and variability?",
-    "Baseline 110–160 bpm; variability 5–25 bpm.",
-    1,
-    "1vd3xs2"
-   ],
-   [
-    "CTG",
-    "Define an acceleration.",
-    "Rise of ≥ 15 bpm lasting ≥ 15 s; sign of a healthy fetus.",
-    1,
-    "e1q4yo"
-   ],
-   [
-    "CTG",
-    "Early deceleration: shape and cause?",
-    "U-shaped dip mirroring the contraction; head compression; normal.",
-    2,
-    "iz9pog"
-   ],
-   [
-    "CTG",
-    "Variable deceleration: shape and cause?",
-    "Abrupt V-shaped dip, any timing; cord compression; commonest.",
-    2,
-    "lw4fd3"
-   ],
-   [
-    "CTG",
-    "Late deceleration: timing and cause?",
-    "Nadir after the contraction peak; placental insufficiency.",
-    2,
-    "1k10xx2"
-   ],
-   [
-    "CTG",
-    "When is a CTG pathological?",
-    "One pathological feature or two suspicious ones.",
-    3,
-    "h2y1bb"
-   ],
-   [
-    "CTG",
-    "Fetal heart rate 80 for 4 min: first actions?",
-    "Help, left lateral, stop oxytocin, fluids, vaginal examination for cord prolapse.",
-    2,
-    "18e273j"
-   ],
-   [
-    "CTG",
-    "Prolonged bradycardia not recovering by 9 min?",
-    "Deliver: first stage category 1 caesarean section; fully dilated, instrumental.",
-    3,
-    "1gsw9bm"
-   ],
-   [
-    "CTG",
-    "Baseline 170, low variability, mother 38.6 °C. Cause?",
-    "Chorioamnionitis: antibiotics, antipyretic, plan delivery.",
-    3,
-    "3b2ula"
-   ],
-   [
-    "CTG",
-    "Paper speed of a standard CTG?",
-    "1 cm per minute.",
-    1,
-    "vyqqnl"
-   ]
-  ]
- },
- "ond": {
-  "short": "Delivery",
-  "cards": [
-   [
-    "Delivery",
-    "First steps of the delivery station?",
-    "Introduce, consent, chaperone, privacy, empty bladder, asepsis, check kit.",
-    1,
-    "lvk4ko"
-   ],
-   [
-    "Delivery",
-    "How should she push?",
-    "Only with contractions: deep breath, chin on chest, long push; rest between.",
-    1,
-    "tbaw8o"
-   ],
-   [
-    "Delivery",
-    "Why pant at crowning?",
-    "Slow birth of the head: fewer tears.",
-    2,
-    "1wbl8l4"
-   ],
-   [
-    "Delivery",
-    "Two hands at crowning?",
-    "Left hand keeps head flexed and slow; right hand with pad guards perineum.",
-    1,
-    "9ad0ev"
-   ],
-   [
-    "Delivery",
-    "Cord round the neck: action?",
-    "Loose: slip over the head. Tight: clamp twice and cut.",
-    2,
-    "1jw8igx"
-   ],
-   [
-    "Delivery",
-    "What is restitution?",
-    "The head untwists to face the mother's thigh, in line with the shoulders.",
-    2,
-    "7h6yvj"
-   ],
-   [
-    "Delivery",
-    "Delivering the shoulders?",
-    "Gentle traction downward for the anterior, then upward for the posterior.",
-    1,
-    "1qto90e"
-   ],
-   [
-    "Delivery",
-    "Why avoid strong lateral pulling on the head?",
-    "Brachial plexus (Erb) injury.",
-    2,
-    "13zgfr5"
-   ],
-   [
-    "Delivery",
-    "Immediate care of a well baby?",
-    "On mother's chest, dry, change towel, cover, cap; Apgar at 1 and 5 min.",
-    1,
-    "szifr3"
-   ],
-   [
-    "3rd stage",
-    "What must you exclude before oxytocin?",
-    "A second twin.",
-    2,
-    "b5o143"
-   ],
-   [
-    "3rd stage",
-    "Oxytocin dose in active management of the third stage?",
-    "10 IU IM within 1 minute of birth.",
-    1,
-    "do1t09"
-   ],
-   [
-    "3rd stage",
-    "No oxytocin available: what instead?",
-    "Misoprostol 600 µg orally.",
-    2,
-    "ffnk9a"
-   ],
-   [
-    "3rd stage",
-    "When to clamp the cord?",
-    "At 1–3 min in a well baby; at once if resuscitation needed.",
-    1,
-    "bw9tim"
-   ],
-   [
-    "3rd stage",
-    "How is controlled cord traction done?",
-    "With a contraction: left hand pushes uterus up, right pulls cord down and back.",
-    2,
-    "1ee4iyv"
-   ],
-   [
-    "3rd stage",
-    "What do you check on the placenta?",
-    "Complete cotyledons, whole membranes, no vessels to a gap, 3 cord vessels.",
-    1,
-    "ix9rt9"
-   ],
-   [
-    "3rd stage",
-    "Observation after delivery?",
-    "Pulse, blood pressure, fundus, bleeding every 30 min for at least 4 hours.",
-    1,
-    "pdejxv"
-   ],
-   [
-    "Episiotomy",
-    "Indications for episiotomy?",
-    "Instrumental delivery, breech, shoulder dystocia, fetal distress, rigid perineum, scarring.",
-    2,
-    "3tv5zx"
-   ],
-   [
-    "Episiotomy",
-    "Angle and length of mediolateral episiotomy?",
-    "60° from midline at crowning, 3–4 cm from the fourchette.",
-    2,
-    "lqvf53"
-   ],
-   [
-    "Episiotomy",
-    "Why not midline?",
-    "It can extend into the anal sphincter.",
-    2,
-    "vg13u0"
-   ],
-   [
-    "Episiotomy",
-    "Best time to cut?",
-    "At crowning, at the height of a contraction.",
-    1,
-    "5vk26j"
-   ],
-   [
-    "Episiotomy",
-    "Local anaesthetic used?",
-    "Lidocaine 1%, about 10 mL; aspirate before injecting.",
-    2,
-    "1w7yqi4"
-   ],
-   [
-    "Tears",
-    "Define a second degree tear.",
-    "Perineal muscles torn, anal sphincter intact (same as an episiotomy).",
-    1,
-    "ewjhkk"
-   ],
-   [
-    "Tears",
-    "3a vs 3b vs 3c?",
-    "3a < 50% EAS; 3b > 50% EAS; 3c internal sphincter torn too.",
-    3,
-    "1yk03e4"
-   ],
-   [
-    "Tears",
-    "Fourth degree tear?",
-    "Anal sphincter complex plus anorectal mucosa torn.",
-    1,
-    "ilhi69"
-   ],
-   [
-    "Repair",
-    "Where is the first stitch?",
-    "1 cm above the apex of the vaginal wound.",
-    2,
-    "gytqtu"
-   ],
-   [
-    "Repair",
-    "Layers of repair?",
-    "Vaginal mucosa continuous, perineal muscles, then skin subcuticular.",
-    2,
-    "10npx1j"
-   ],
-   [
-    "Repair",
-    "Two safety checks after repair?",
-    "PR for stitches in rectum; count swabs and needle.",
-    2,
-    "1lpta5v"
-   ],
-   [
-    "Repair",
-    "Where are 3rd and fourth degree tears repaired?",
-    "In theatre with good anaesthesia, by an experienced operator.",
-    2,
-    "1dsjm29"
-   ]
-  ]
- },
- "oiv": {
-  "short": "Operative",
-  "cards": [
-   [
-    "Instrumental",
-    "Maternal indications for instrumental delivery?",
-    "Exhaustion, prolonged second stage, conditions where pushing is harmful (heart disease).",
-    2,
-    "14q927l"
-   ],
-   [
-    "Instrumental",
-    "Prolonged second stage definition?",
-    "Primi > 2 hours (3 hours epidural); multigravida > 1 hour (2 hours epidural).",
-    1,
-    "sr3pyy"
-   ],
-   [
-    "Instrumental",
-    "What does FORCEPS remind you to check?",
-    "Full dilatation, obstruction excluded, ruptured membranes, consent/catheter, explain/analgesia, position, station.",
-    2,
-    "1kuu4e5"
-   ],
-   [
-    "Instrumental",
-    "Maximum head palpable abdominally?",
-    "1/5.",
-    2,
-    "197noqa"
-   ],
-   [
-    "Instrumental",
-    "Highest acceptable station?",
-    "At the ischial spines (0); never above.",
-    2,
-    "1vgkp2l"
-   ],
-   [
-    "Instrumental",
-    "Low-cavity delivery definition?",
-    "Leading point at station +2 or below, not yet on the pelvic floor.",
-    2,
-    "1xzg5qp"
-   ],
-   [
-    "Ventouse",
-    "What is the flexion point?",
-    "On the sagittal suture, 3 cm in front of the posterior fontanelle.",
-    2,
-    "dt4jux"
-   ],
-   [
-    "Ventouse",
-    "Why place the cup on the flexion point?",
-    "It keeps the head flexed: smallest diameter, less failure.",
-    3,
-    "1lrfmj2"
-   ],
-   [
-    "Ventouse",
-    "Working vacuum pressure?",
-    "0.8 kg/cm², about 600 mmHg.",
-    2,
-    "a5yvj2"
-   ],
-   [
-    "Ventouse",
-    "When do you abandon a ventouse?",
-    "No descent, not delivered after 3 pulls, cup off twice, or > 15 min.",
-    2,
-    "1tcz3nc"
-   ],
-   [
-    "Ventouse",
-    "Contraindications to ventouse?",
-    "< 32 weeks (care at 32–36 weeks), face, brow, breech, unknown position, fetal bleeding disorder.",
-    2,
-    "do216f"
-   ],
-   [
-    "Ventouse",
-    "What is a chignon?",
-    "Artificial caput formed by the cup; settles in hours to days.",
-    1,
-    "q4ni26"
-   ],
-   [
-    "Ventouse",
-    "Serious ventouse injury?",
-    "Subgaleal haemorrhage: pale, shocked baby with soft scalp.",
-    2,
-    "xps87l"
-   ],
-   [
-    "Forceps",
-    "Use of Wrigley forceps?",
-    "Outlet/low delivery and the head at caesarean.",
-    1,
-    "1uq0ioq"
-   ],
-   [
-    "Forceps",
-    "Use of Kielland forceps?",
-    "Rotational delivery from OT or occipito-posterior; experienced operators only.",
-    2,
-    "54wesx"
-   ],
-   [
-    "Forceps",
-    "Which blade first?",
-    "The left blade, in the left hand, on the left side of the pelvis.",
-    1,
-    "1vjsusa"
-   ],
-   [
-    "Forceps",
-    "Checks of correct application?",
-    "Sagittal suture midline, PF 1 cm above shanks, fenestrations ≤ fingertip.",
-    3,
-    "wtr7cp"
-   ],
-   [
-    "Forceps",
-    "Forceps vs ventouse: maternal trauma?",
-    "More with forceps (3rd/4th tears).",
-    2,
-    "1sc79jd"
-   ],
-   [
-    "Forceps",
-    "Forceps vs ventouse: failure?",
-    "Ventouse fails more often.",
-    2,
-    "mow321"
-   ],
-   [
-    "Forceps",
-    "Typical forceps neonatal injury?",
-    "Facial bruising and facial nerve palsy.",
-    2,
-    "1kcu42m"
-   ],
-   [
-    "CS",
-    "Category 1 caesarean: definition and time?",
-    "Immediate threat to life of mother or fetus; within 30 min.",
-    1,
-    "kb1xt2"
-   ],
-   [
-    "CS",
-    "Category 2 caesarean?",
-    "Compromise, not immediately life-threatening; within 75 min.",
-    2,
-    "1nies4a"
-   ],
-   [
-    "CS",
-    "Perimortem caesarean timing?",
-    "Start by 4 min of arrest; baby out by 5 min.",
-    2,
-    "15tyagy"
-   ],
-   [
-    "CS",
-    "When is the prophylactic antibiotic given?",
-    "Before the skin incision: e.g. Cefuroxime 1.5 g IV.",
-    1,
-    "sexsz1"
-   ],
-   [
-    "CS",
-    "Why give an antacid before caesarean section?",
-    "Reduce acid aspiration (Mendelson syndrome) if GA is needed.",
-    2,
-    "11pnjc6"
-   ],
-   [
-    "CS",
-    "Thromboprophylaxis after emergency caesarean section?",
-    "Enoxaparin 40 mg subcutaneously daily for 10 days, mobilise, stockings.",
-    2,
-    "g1bnv0"
-   ],
-   [
-    "CS",
-    "Lower-segment caesarean section vs classical: scar rupture risk?",
-    "Lower-segment caesarean section 0.5–1%; classical 2–9%.",
-    2,
-    "ci5j17"
-   ],
-   [
-    "CS",
-    "Indications for a classical caesarean section?",
-    "No lower segment (very preterm), back-down transverse lie, fibroid, perimortem caesarean section.",
-    3,
-    "u39lrh"
-   ]
-  ]
- },
  "oem": {
-  "short": "Drills",
+  "short": "Newborn",
   "cards": [
-   [
-    "PPH drill",
-    "First action when called to a bleeding woman after birth?",
-    "Say it is PPH, note the time and call for help; then airway, breathing, circulation.",
-    1,
-    "1s7x825"
-   ],
-   [
-    "PPH drill",
-    "Resuscitation steps in PPH?",
-    "Lie flat, left tilt, oxygen 15 L/min, two 14–16 G cannulae, cross-match 4–6 units, warm crystalloid then blood.",
-    1,
-    "99sjsu"
-   ],
-   [
-    "PPH drill",
-    "Soft fundus above the umbilicus: first two actions?",
-    "Rub up the uterus to expel clots and give oxytocin 10 IU slow IV.",
-    1,
-    "10zfq6w"
-   ],
-   [
-    "PPH drill",
-    "Why catheterise in PPH?",
-    "A full bladder stops the uterus contracting; hourly urine shows perfusion (≥ 30 mL/h).",
-    2,
-    "1xhikn"
-   ],
-   [
-    "PPH drugs",
-    "Order of uterotonics in atonic PPH?",
-    "Oxytocin → ergometrine 0.5 mg → misoprostol 800 µg → carboprost 250 µg; TXA 1 g IV within 3 hours.",
-    2,
-    "czokke"
-   ],
-   [
-    "PPH drugs",
-    "Ergometrine and carboprost: main contraindications?",
-    "Ergometrine: hypertension, pre-eclampsia, heart disease. Carboprost: asthma.",
-    2,
-    "1j146qx"
-   ],
-   [
-    "PPH hands",
-    "How is bimanual compression done?",
-    "Fist in the anterior fornix, other hand presses the fundus down onto it; buys time for drugs or theatre.",
-    2,
-    "lmnto6"
-   ],
-   [
-    "PPH roles",
-    "Who does what in the PPH drill?",
-    "Anaesthetist: airway and cannulae; midwife: rubs uterus; another: drugs; scribe: times; runner: blood; you lead at the foot.",
-    2,
-    "1f8oh7z"
-   ],
-   [
-    "Eclampsia drill",
-    "First steps during an eclamptic convulsion?",
-    "Call help, left lateral, protect from injury, do not restrain; airway and oxygen when the convulsion stops.",
-    1,
-    "1mc9cc3"
-   ],
-   [
-    "Eclampsia drill",
-    "Magnesium sulphate regimen in this book?",
-    "4 g IV over 5–15 min, then 1 g/h for 24 hours after birth or the last fit.",
-    2,
-    "1eblxpa"
-   ],
-   [
-    "Eclampsia drill",
-    "How do you make the 4 g loading dose from 50% ampoules?",
-    "8 mL of 50% magnesium sulphate plus 12 mL saline = 20 mL, given over 5–15 min.",
-    3,
-    "1m0kwxu"
-   ],
-   [
-    "Eclampsia drill",
-    "Three checks before each hour of magnesium sulphate?",
-    "Knee jerk present, respiratory rate ≥ 12/min, urine ≥ 30 mL/h.",
-    2,
-    "1h9zq4v"
-   ],
-   [
-    "Eclampsia drill",
-    "Antidote for magnesium toxicity?",
-    "Calcium gluconate 10%, 10 mL IV over 10 min, with oxygen and airway support.",
-    1,
-    "2zzu5j"
-   ],
-   [
-    "Eclampsia drill",
-    "She fits again on magnesium sulphate. Next?",
-    "Extra 2 g magnesium sulphate IV.",
-    3,
-    "kv3shr"
-   ],
-   [
-    "Eclampsia drill",
-    "Which other causes of convulsions must be excluded in a malaria area?",
-    "Hypoglycaemia and cerebral malaria: check glucose and a malaria test.",
-    2,
-    "1e64bdf"
-   ],
-   [
-    "Eclampsia drill",
-    "Definitive treatment after eclampsia?",
-    "Delivery once stable (within 6–12 hours), any gestation; oxytocin, no ergometrine, in the third stage.",
-    1,
-    "168ynqr"
-   ],
-   [
-    "SD drill",
-    "First manoeuvre in shoulder dystocia after calling help?",
-    "McRoberts: thighs pushed back onto the abdomen, with routine axial traction.",
-    1,
-    "1x659kh"
-   ],
-   [
-    "SD drill",
-    "Where and how is suprapubic pressure applied?",
-    "Heel of hand above the pubis, from the fetal back side, down and across; steady then rocking.",
-    2,
-    "79kynv"
-   ],
-   [
-    "SD drill",
-    "Three things never done in shoulder dystocia?",
-    "Fundal pressure, strong or sideways pulling on the head, and letting her keep pushing.",
-    1,
-    "1vhqwav"
-   ],
-   [
-    "SD drill",
-    "What must be documented after shoulder dystocia?",
-    "Times of head and body, anterior shoulder, each manoeuvre with time and person, baby's condition and gases.",
-    2,
-    "12wgov9"
-   ],
-   [
-    "Cord prolapse drill",
-    "Key hand action in cord prolapse?",
-    "Two fingers push the presenting part up and stay there until delivery; do not handle the cord.",
-    1,
-    "5saozi"
-   ],
-   [
-    "Cord prolapse drill",
-    "Positions for cord prolapse?",
-    "Knee-chest, or exaggerated left Sims for transfer (pillow under hip, head down).",
-    1,
-    "1ved2ei"
-   ],
-   [
-    "Cord prolapse drill",
-    "How much saline fills the bladder, and what before incision?",
-    "500 mL warm saline via Foley, clamped; empty the bladder before the uterine incision.",
-    2,
-    "hrovpv"
-   ],
-   [
-    "Cord prolapse drill",
-    "Route of delivery in cord prolapse?",
-    "Category 1 caesarean ≤ 30 min; instrumental if fully dilated with the head low.",
-    2,
-    "ywcohq"
-   ],
    [
     "Newborn resus",
     "First steps for a floppy, non-breathing newborn?",

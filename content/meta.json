@@ -351,6 +351,26 @@
    "f": "c2s05p4x4_ht4"
   },
   {
+   "label": "2.5 · Eclampsia drill (OSCE station)",
+   "t": "ht",
+   "f": "c2s05p5_ht5"
+  },
+  {
+   "label": "2.5 · Eclampsia drill (OSCE station)",
+   "t": "ht",
+   "f": "c2s05p5x2_ht5"
+  },
+  {
+   "label": "2.5 · Eclampsia drill (OSCE station)",
+   "t": "ht",
+   "f": "c2s05p5x3_ht5"
+  },
+  {
+   "label": "2.5 · Eclampsia drill (OSCE station)",
+   "t": "ht",
+   "f": "c2s05p5x4_ht5"
+  },
+  {
    "label": "2.6 · Definition, Pathophysiology & Severe Malaria",
    "t": "ma",
    "f": "c2s06p1_ma1"
@@ -636,12 +656,12 @@
    "f": "c3s03p1x2_pph1"
   },
   {
-   "label": "3.3 · Management of Primary PPH",
+   "label": "3.3 · Definition, Causes & Risk Factors",
    "t": "pph",
    "f": "c3s03p2_pph2"
   },
   {
-   "label": "3.3 · Surgery, Other Causes & Prevention",
+   "label": "3.3 · Management of Primary PPH",
    "t": "pph",
    "f": "c3s03p3_pph3"
   },
@@ -654,6 +674,26 @@
    "label": "3.3 · Surgery, Other Causes & Prevention",
    "t": "pph",
    "f": "c3s03p3x3_pph3"
+  },
+  {
+   "label": "3.3 · PPH drill (OSCE station)",
+   "t": "pph",
+   "f": "c3s03p4_pph4"
+  },
+  {
+   "label": "3.3 · PPH drill (OSCE station)",
+   "t": "pph",
+   "f": "c3s03p4x2_pph4"
+  },
+  {
+   "label": "3.3 · PPH drill (OSCE station)",
+   "t": "pph",
+   "f": "c3s03p4x3_pph4"
+  },
+  {
+   "label": "3.3 · PPH drill (OSCE station)",
+   "t": "pph",
+   "f": "c3s03p4x4_pph4"
   },
   {
    "label": "3.4 · Definition, Types & Diagnosis",
@@ -776,7 +816,7 @@
    "f": "c4s01p3_nl3"
   },
   {
-   "label": "4.1 · Management: First & Second Stage",
+   "label": "4.1 · Engagement & Mechanism of Labour",
    "t": "nl",
    "f": "c4s01p4_nl4"
   },
@@ -799,6 +839,71 @@
    "label": "4.1 · Management: Third & Fourth Stage",
    "t": "nl",
    "f": "c4s01p5x4_nl5"
+  },
+  {
+   "label": "4.1 · Management: Third & Fourth Stage",
+   "t": "nl",
+   "f": "c4s01p6_nl6"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x2_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x3_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x4_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x5_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x6_nl7"
+  },
+  {
+   "label": "4.1 · Normal delivery station (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x7_nl7"
+  },
+  {
+   "label": "4.1 · Episiotomy and perineal repair (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x8_nl7"
+  },
+  {
+   "label": "4.1 · Episiotomy and perineal repair (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x9_nl7"
+  },
+  {
+   "label": "4.1 · Episiotomy and perineal repair (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x10_nl7"
+  },
+  {
+   "label": "4.1 · Episiotomy and perineal repair (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x11_nl7"
+  },
+  {
+   "label": "4.1 · Episiotomy and perineal repair (OSCE)",
+   "t": "nl",
+   "f": "c4s01p7x12_nl7"
   },
   {
    "label": "4.2 · Partogram",
@@ -829,6 +934,71 @@
    "label": "4.2 · Failure to Progress & Fetal Distress",
    "t": "ol",
    "f": "c4s02p3x3_ol3"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p4_ol4"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x2_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x3_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x4_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x5_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x6_ol5"
+  },
+  {
+   "label": "4.2 · Partogram station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x7_ol5"
+  },
+  {
+   "label": "4.2 · CTG station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x8_ol5"
+  },
+  {
+   "label": "4.2 · CTG station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x9_ol5"
+  },
+  {
+   "label": "4.2 · CTG station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x10_ol5"
+  },
+  {
+   "label": "4.2 · CTG station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x11_ol5"
+  },
+  {
+   "label": "4.2 · CTG station (OSCE)",
+   "t": "ol",
+   "f": "c4s02p5x12_ol5"
   },
   {
    "label": "4.3 · Definition, Risk Factors & Clinical Features",
@@ -1026,6 +1196,61 @@
    "f": "c4s08p3x4_mal3"
   },
   {
+   "label": "4.9 · Instrumental delivery: before you apply",
+   "t": "oiv",
+   "f": "c4s09p1_oiv1"
+  },
+  {
+   "label": "4.9 · Instrumental delivery: before you apply",
+   "t": "oiv",
+   "f": "c4s09p1x2_oiv1"
+  },
+  {
+   "label": "4.9 · Ventouse: cups, flexion point and pulls",
+   "t": "oiv",
+   "f": "c4s09p2_oiv2"
+  },
+  {
+   "label": "4.9 · Forceps and ventouse vs forceps",
+   "t": "oiv",
+   "f": "c4s09p3_oiv3"
+  },
+  {
+   "label": "4.9 · Forceps and ventouse vs forceps",
+   "t": "oiv",
+   "f": "c4s09p3x2_oiv3"
+  },
+  {
+   "label": "4.9 · Caesarean section: urgency, indications and consent",
+   "t": "oiv",
+   "f": "c4s09p4_oiv4"
+  },
+  {
+   "label": "4.9 · Caesarean section: preparation and types",
+   "t": "oiv",
+   "f": "c4s09p5_oiv5"
+  },
+  {
+   "label": "4.9 · Caesarean section: post-operative care",
+   "t": "oiv",
+   "f": "c4s09p6_oiv6"
+  },
+  {
+   "label": "4.9 · Caesarean section: post-operative care",
+   "t": "oiv",
+   "f": "c4s09p6x2_oiv6"
+  },
+  {
+   "label": "4.9 · Caesarean section: post-operative care",
+   "t": "oiv",
+   "f": "c4s09p6x3_oiv6"
+  },
+  {
+   "label": "4.9 · Caesarean section: post-operative care",
+   "t": "oiv",
+   "f": "c4s09p6x4_oiv6"
+  },
+  {
    "label": "Chapter 5 · Obstetric Emergencies",
    "t": "",
    "f": "k5_cover"
@@ -1046,7 +1271,7 @@
    "f": "c5s01p2_cp2"
   },
   {
-   "label": "5.1 · Delivery & Prevention",
+   "label": "5.1 · Immediate Management",
    "t": "cp",
    "f": "c5s01p3_cp3"
   },
@@ -1059,6 +1284,16 @@
    "label": "5.1 · Delivery & Prevention",
    "t": "cp",
    "f": "c5s01p3x3_cp3"
+  },
+  {
+   "label": "5.1 · Cord prolapse drill (OSCE station)",
+   "t": "cp",
+   "f": "c5s01p4_cp4"
+  },
+  {
+   "label": "5.1 · Cord prolapse drill (OSCE station)",
+   "t": "cp",
+   "f": "c5s01p4x2_cp4"
   },
   {
    "label": "5.2 · Definition, Classification & Causes",
@@ -1141,7 +1376,7 @@
    "f": "c5s04p1x2_sd1"
   },
   {
-   "label": "5.4 · Clinical Features & Complications",
+   "label": "5.4 · Definition, Pathophysiology & Risk Factors",
    "t": "sd",
    "f": "c5s04p2_sd2"
   },
@@ -1151,7 +1386,7 @@
    "f": "c5s04p3_sd3"
   },
   {
-   "label": "5.4 · Last Resort, Aftercare & Prevention",
+   "label": "5.4 · Management: HELPERR",
    "t": "sd",
    "f": "c5s04p4_sd4"
   },
@@ -1169,6 +1404,26 @@
    "label": "5.4 · Last Resort, Aftercare & Prevention",
    "t": "sd",
    "f": "c5s04p4x4_sd4"
+  },
+  {
+   "label": "5.4 · Shoulder dystocia drill (OSCE station)",
+   "t": "sd",
+   "f": "c5s04p5_sd5"
+  },
+  {
+   "label": "5.4 · Shoulder dystocia drill (OSCE station)",
+   "t": "sd",
+   "f": "c5s04p5x2_sd5"
+  },
+  {
+   "label": "5.4 · Shoulder dystocia drill (OSCE station)",
+   "t": "sd",
+   "f": "c5s04p5x3_sd5"
+  },
+  {
+   "label": "5.4 · Shoulder dystocia drill (OSCE station)",
+   "t": "sd",
+   "f": "c5s04p5x4_sd5"
   },
   {
    "label": "Chapter 6 · Puerperium & Maternal Health",
@@ -1716,404 +1971,149 @@
    "f": "c7s05p8x5_ov8"
   },
   {
-   "label": "7.6 · Partogram station: how to plot and read",
-   "t": "opc",
-   "f": "c7s06p1_opc1"
-  },
-  {
-   "label": "7.6 · Partogram station: how to plot and read",
-   "t": "opc",
-   "f": "c7s06p1x2_opc1"
-  },
-  {
-   "label": "7.6 · Worked partogram A: normal labour",
-   "t": "opc",
-   "f": "c7s06p2_opc2"
-  },
-  {
-   "label": "7.6 · Worked partogram A: normal labour",
-   "t": "opc",
-   "f": "c7s06p2x2_opc2"
-  },
-  {
-   "label": "7.6 · Worked partogram B: crossing the alert line",
-   "t": "opc",
-   "f": "c7s06p3_opc3"
-  },
-  {
-   "label": "7.6 · Worked partogram C: crossing the action line",
-   "t": "opc",
-   "f": "c7s06p4_opc4"
-  },
-  {
-   "label": "7.6 · Worked partogram C: crossing the action line",
-   "t": "opc",
-   "f": "c7s06p4x2_opc4"
-  },
-  {
-   "label": "7.6 · Worked partogram C: crossing the action line",
-   "t": "opc",
-   "f": "c7s06p4x3_opc4"
-  },
-  {
-   "label": "7.6 · CTG station: applying and reading",
-   "t": "opc",
-   "f": "c7s06p5_opc5"
-  },
-  {
-   "label": "7.6 · CTG traces: the decelerations",
-   "t": "opc",
-   "f": "c7s06p6_opc6"
-  },
-  {
-   "label": "7.6 · CTG: bradycardia, tachycardia & the action",
-   "t": "opc",
-   "f": "c7s06p7_opc7"
-  },
-  {
-   "label": "7.6 · CTG: bradycardia, tachycardia & the action",
-   "t": "opc",
-   "f": "c7s06p7x2_opc7"
-  },
-  {
-   "label": "7.6 · CTG: bradycardia, tachycardia & the action",
-   "t": "opc",
-   "f": "c7s06p7x3_opc7"
-  },
-  {
-   "label": "7.6 · CTG: bradycardia, tachycardia & the action",
-   "t": "opc",
-   "f": "c7s06p7x4_opc7"
-  },
-  {
-   "label": "7.7 · Delivery station: set-up and preparation",
-   "t": "ond",
-   "f": "c7s07p1_ond1"
-  },
-  {
-   "label": "7.7 · Delivery station: set-up and preparation",
-   "t": "ond",
-   "f": "c7s07p1x2_ond1"
-  },
-  {
-   "label": "7.7 · Delivering the baby: head to body",
-   "t": "ond",
-   "f": "c7s07p2_ond2"
-  },
-  {
-   "label": "7.7 · Third stage: cord, AMTSL and placenta",
-   "t": "ond",
-   "f": "c7s07p3_ond3"
-  },
-  {
-   "label": "7.7 · Third stage: cord, AMTSL and placenta",
-   "t": "ond",
-   "f": "c7s07p3x2_ond3"
-  },
-  {
-   "label": "7.7 · Episiotomy: indications and types",
-   "t": "ond",
-   "f": "c7s07p4_ond4"
-  },
-  {
-   "label": "7.7 · Episiotomy: the procedure and tear degrees",
-   "t": "ond",
-   "f": "c7s07p5_ond5"
-  },
-  {
-   "label": "7.7 · Episiotomy: the procedure and tear degrees",
-   "t": "ond",
-   "f": "c7s07p5x2_ond5"
-  },
-  {
-   "label": "7.7 · Repairing an episiotomy or 2nd degree tear",
-   "t": "ond",
-   "f": "c7s07p6_ond6"
-  },
-  {
-   "label": "7.7 · Repairing an episiotomy or 2nd degree tear",
-   "t": "ond",
-   "f": "c7s07p6x2_ond6"
-  },
-  {
-   "label": "7.7 · Repairing an episiotomy or 2nd degree tear",
-   "t": "ond",
-   "f": "c7s07p6x3_ond6"
-  },
-  {
-   "label": "7.7 · Repairing an episiotomy or 2nd degree tear",
-   "t": "ond",
-   "f": "c7s07p6x4_ond6"
-  },
-  {
-   "label": "7.7 · Repairing an episiotomy or 2nd degree tear",
-   "t": "ond",
-   "f": "c7s07p6x5_ond6"
-  },
-  {
-   "label": "7.8 · Instrumental delivery: before you apply",
-   "t": "oiv",
-   "f": "c7s08p1_oiv1"
-  },
-  {
-   "label": "7.8 · Instrumental delivery: before you apply",
-   "t": "oiv",
-   "f": "c7s08p1x2_oiv1"
-  },
-  {
-   "label": "7.8 · Ventouse: cups, flexion point and pulls",
-   "t": "oiv",
-   "f": "c7s08p2_oiv2"
-  },
-  {
-   "label": "7.8 · Forceps and ventouse vs forceps",
-   "t": "oiv",
-   "f": "c7s08p3_oiv3"
-  },
-  {
-   "label": "7.8 · Forceps and ventouse vs forceps",
-   "t": "oiv",
-   "f": "c7s08p3x2_oiv3"
-  },
-  {
-   "label": "7.8 · Caesarean section: urgency, indications and consent",
-   "t": "oiv",
-   "f": "c7s08p4_oiv4"
-  },
-  {
-   "label": "7.8 · Caesarean section: preparation and types",
-   "t": "oiv",
-   "f": "c7s08p5_oiv5"
-  },
-  {
-   "label": "7.8 · Caesarean section: post-operative care",
-   "t": "oiv",
-   "f": "c7s08p6_oiv6"
-  },
-  {
-   "label": "7.8 · Caesarean section: post-operative care",
-   "t": "oiv",
-   "f": "c7s08p6x2_oiv6"
-  },
-  {
-   "label": "7.8 · Caesarean section: post-operative care",
-   "t": "oiv",
-   "f": "c7s08p6x3_oiv6"
-  },
-  {
-   "label": "7.8 · Caesarean section: post-operative care",
-   "t": "oiv",
-   "f": "c7s08p6x4_oiv6"
-  },
-  {
-   "label": "7.9 · PPH drill: station & sequence",
+   "label": "7.6 · Newborn resuscitation",
    "t": "oem",
-   "f": "c7s09p1_oem1"
+   "f": "c7s06p1_oem1"
   },
   {
-   "label": "7.9 · PPH drill: station & sequence",
+   "label": "7.6 · Newborn resuscitation",
    "t": "oem",
-   "f": "c7s09p1x2_oem1"
+   "f": "c7s06p1x2_oem1"
   },
   {
-   "label": "7.9 · PPH drill: team, drugs & hands",
+   "label": "7.6 · Newborn resuscitation",
    "t": "oem",
-   "f": "c7s09p2_oem2"
+   "f": "c7s06p1x3_oem1"
   },
   {
-   "label": "7.9 · Eclampsia drill: station & sequence",
+   "label": "7.6 · Newborn resuscitation",
    "t": "oem",
-   "f": "c7s09p3_oem3"
+   "f": "c7s06p1x4_oem1"
   },
   {
-   "label": "7.9 · Eclampsia drill: station & sequence",
-   "t": "oem",
-   "f": "c7s09p3x2_oem3"
-  },
-  {
-   "label": "7.9 · Eclampsia drill: MgSO₄ & toxicity",
-   "t": "oem",
-   "f": "c7s09p4_oem4"
-  },
-  {
-   "label": "7.9 · Shoulder dystocia drill",
-   "t": "oem",
-   "f": "c7s09p5_oem5"
-  },
-  {
-   "label": "7.9 · Shoulder dystocia: hands & record",
-   "t": "oem",
-   "f": "c7s09p6_oem6"
-  },
-  {
-   "label": "7.9 · Shoulder dystocia: hands & record",
-   "t": "oem",
-   "f": "c7s09p6x2_oem6"
-  },
-  {
-   "label": "7.9 · Cord prolapse drill & breech link",
-   "t": "oem",
-   "f": "c7s09p7_oem7"
-  },
-  {
-   "label": "7.9 · Newborn resuscitation basics",
-   "t": "oem",
-   "f": "c7s09p8_oem8"
-  },
-  {
-   "label": "7.9 · Newborn resuscitation basics",
-   "t": "oem",
-   "f": "c7s09p8x2_oem8"
-  },
-  {
-   "label": "7.9 · Apgar score & drill wrap-up",
-   "t": "oem",
-   "f": "c7s09p9_oem9"
-  },
-  {
-   "label": "7.9 · Apgar score & drill wrap-up",
-   "t": "oem",
-   "f": "c7s09p9x2_oem9"
-  },
-  {
-   "label": "7.9 · Apgar score & drill wrap-up",
-   "t": "oem",
-   "f": "c7s09p9x3_oem9"
-  },
-  {
-   "label": "7.9 · Apgar score & drill wrap-up",
-   "t": "oem",
-   "f": "c7s09p9x4_oem9"
-  },
-  {
-   "label": "7.9 · Apgar score & drill wrap-up",
-   "t": "oem",
-   "f": "c7s09p9x5_oem9"
-  },
-  {
-   "label": "7.10 · Examination & labour tools",
+   "label": "7.7 · Examination & labour tools",
    "t": "osp",
-   "f": "c7s10p1_osp1"
+   "f": "c7s07p1_osp1"
   },
   {
-   "label": "7.10 · Delivery & operative instruments",
+   "label": "7.7 · Delivery & operative instruments",
    "t": "osp",
-   "f": "c7s10p2_osp2"
+   "f": "c7s07p2_osp2"
   },
   {
-   "label": "7.10 · Tamponade, contraception & bedside tests",
+   "label": "7.7 · Tamponade, contraception & bedside tests",
    "t": "osp",
-   "f": "c7s10p3_osp3"
+   "f": "c7s07p3_osp3"
   },
   {
-   "label": "7.10 · Drugs: uterotonics & hypertension",
+   "label": "7.7 · Drugs: uterotonics & hypertension",
    "t": "osp",
-   "f": "c7s10p4_osp4"
+   "f": "c7s07p4_osp4"
   },
   {
-   "label": "7.10 · Steroids, scans & delivery-room preparation",
+   "label": "7.7 · Steroids, scans & delivery-room preparation",
    "t": "osp",
-   "f": "c7s10p5_osp5"
+   "f": "c7s07p5_osp5"
   },
   {
-   "label": "7.10 · Spotter viva rules",
+   "label": "7.7 · Spotter viva rules",
    "t": "osp",
-   "f": "c7s10p6_osp6"
+   "f": "c7s07p6_osp6"
   },
   {
-   "label": "7.10 · Spotter viva rules",
+   "label": "7.7 · Spotter viva rules",
    "t": "osp",
-   "f": "c7s10p6x2_osp6"
+   "f": "c7s07p6x2_osp6"
   },
   {
-   "label": "7.11 · Principles & the Counselling Frame",
+   "label": "7.8 · Principles & the Counselling Frame",
    "t": "oco",
-   "f": "c7s11p1_oco1"
+   "f": "c7s08p1_oco1"
   },
   {
-   "label": "7.11 · Principles & the Counselling Frame",
+   "label": "7.8 · Principles & the Counselling Frame",
    "t": "oco",
-   "f": "c7s11p1x2_oco1"
+   "f": "c7s08p1x2_oco1"
   },
   {
-   "label": "7.11 · IUFD: Breaking the News & Options",
+   "label": "7.8 · IUFD: Breaking the News & Options",
    "t": "oco",
-   "f": "c7s11p2_oco2"
+   "f": "c7s08p2_oco2"
   },
   {
-   "label": "7.11 · IUFD: Her Questions & Aftercare",
+   "label": "7.8 · IUFD: Her Questions & Aftercare",
    "t": "oco",
-   "f": "c7s11p3_oco3"
+   "f": "c7s08p3_oco3"
   },
   {
-   "label": "7.11 · IUFD: Her Questions & Aftercare",
+   "label": "7.8 · IUFD: Her Questions & Aftercare",
    "t": "oco",
-   "f": "c7s11p3x2_oco3"
+   "f": "c7s08p3x2_oco3"
   },
   {
-   "label": "7.11 · Heart Disease: Before & During Pregnancy",
+   "label": "7.8 · Heart Disease: Before & During Pregnancy",
    "t": "oco",
-   "f": "c7s11p4_oco4"
+   "f": "c7s08p4_oco4"
   },
   {
-   "label": "7.11 · Heart Disease: Labour & After Birth",
+   "label": "7.8 · Heart Disease: Labour & After Birth",
    "t": "oco",
-   "f": "c7s11p5_oco5"
+   "f": "c7s08p5_oco5"
   },
   {
-   "label": "7.11 · Heart Disease: Labour & After Birth",
+   "label": "7.8 · Heart Disease: Labour & After Birth",
    "t": "oco",
-   "f": "c7s11p5x2_oco5"
+   "f": "c7s08p5x2_oco5"
   },
   {
-   "label": "7.11 · Epilepsy: Planning a Pregnancy",
+   "label": "7.8 · Epilepsy: Planning a Pregnancy",
    "t": "oco",
-   "f": "c7s11p6_oco6"
+   "f": "c7s08p6_oco6"
   },
   {
-   "label": "7.11 · Postpartum Contraception & Breastfeeding",
+   "label": "7.8 · Postpartum Contraception & Breastfeeding",
    "t": "oco",
-   "f": "c7s11p7_oco7"
+   "f": "c7s08p7_oco7"
   },
   {
-   "label": "7.11 · Postpartum Contraception & Breastfeeding",
+   "label": "7.8 · Postpartum Contraception & Breastfeeding",
    "t": "oco",
-   "f": "c7s11p7x2_oco7"
+   "f": "c7s08p7x2_oco7"
   },
   {
-   "label": "7.11 · Gestational Diabetes & Starting Insulin",
+   "label": "7.8 · Gestational Diabetes & Starting Insulin",
    "t": "oco",
-   "f": "c7s11p8_oco8"
+   "f": "c7s08p8_oco8"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9_oco9"
+   "f": "c7s08p9_oco9"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9x2_oco9"
+   "f": "c7s08p9x2_oco9"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9x3_oco9"
+   "f": "c7s08p9x3_oco9"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9x4_oco9"
+   "f": "c7s08p9x4_oco9"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9x5_oco9"
+   "f": "c7s08p9x5_oco9"
   },
   {
-   "label": "7.11 · Consent for Caesarean & Birth After Caesarean",
+   "label": "7.8 · Consent for Caesarean & Birth After Caesarean",
    "t": "oco",
-   "f": "c7s11p9x6_oco9"
+   "f": "c7s08p9x6_oco9"
   },
   {
    "label": "Rapid review",
@@ -2813,7 +2813,7 @@
   {
    "no": "2.5",
    "title": "Hypertensive disorders of pregnancy",
-   "sub": "Classification · pre-eclampsia · management · eclampsia & HELLP",
+   "sub": "Classification · pre-eclampsia · management · eclampsia & HELLP · eclampsia drill",
    "p": 63,
    "id": "ht",
    "ch": 2,
@@ -2823,7 +2823,7 @@
    "no": "2.6",
    "title": "Malaria in pregnancy",
    "sub": "Severe malaria · diagnosis · national protocol · IPTp",
-   "p": 71,
+   "p": 75,
    "id": "ma",
    "ch": 2,
    "cls": "c2"
@@ -2832,7 +2832,7 @@
    "no": "2.7",
    "title": "Cardiac disease in pregnancy",
    "sub": "Physiology · mitral stenosis · antenatal care · labour",
-   "p": 78,
+   "p": 82,
    "id": "cd",
    "ch": 2,
    "cls": "c2"
@@ -2841,7 +2841,7 @@
    "no": "2.8",
    "title": "Epilepsy in pregnancy",
    "sub": "Drug risks · differential of fits · management",
-   "p": 84,
+   "p": 88,
    "id": "ep",
    "ch": 2,
    "cls": "c2"
@@ -2850,7 +2850,7 @@
    "no": "2.9",
    "title": "Obstetric cholestasis",
    "sub": "Itching & bile acids · fetal risk · management",
-   "p": 88,
+   "p": 92,
    "id": "oc",
    "ch": 2,
    "cls": "c2"
@@ -2859,7 +2859,7 @@
    "no": "2.10",
    "title": "Acute fatty liver of pregnancy",
    "sub": "Features · liver disease comparison · management",
-   "p": 92,
+   "p": 96,
    "id": "af",
    "ch": 2,
    "cls": "c2"
@@ -2868,7 +2868,7 @@
    "no": "2.11",
    "title": "Thyroid disease in pregnancy",
    "sub": "Hyperthyroidism · hypothyroidism · postpartum thyroiditis",
-   "p": 96,
+   "p": 100,
    "id": "th",
    "ch": 2,
    "cls": "c2"
@@ -2877,7 +2877,7 @@
    "no": "2.12",
    "title": "HIV in pregnancy",
    "sub": "Transmission · ART · mode of delivery · newborn & feeding",
-   "p": 100,
+   "p": 104,
    "id": "hiv",
    "ch": 2,
    "cls": "c2"
@@ -2886,7 +2886,7 @@
    "no": "3.1",
    "title": "Bleeding in early pregnancy",
    "sub": "Miscarriage · ectopic pregnancy · molar pregnancy",
-   "p": 105,
+   "p": 109,
    "id": "eb",
    "ch": 3,
    "cls": "c3"
@@ -2895,7 +2895,7 @@
    "no": "3.2",
    "title": "Antepartum haemorrhage",
    "sub": "Initial management · praevia · abruption · accreta · vasa praevia · rupture",
-   "p": 114,
+   "p": 118,
    "id": "ap",
    "ch": 3,
    "cls": "c3"
@@ -2903,8 +2903,8 @@
   {
    "no": "3.3",
    "title": "Postpartum haemorrhage",
-   "sub": "Causes (4 Ts) · prevention · emergency management",
-   "p": 126,
+   "sub": "Causes (4 Ts) · prevention · emergency management · PPH drill",
+   "p": 130,
    "id": "pph",
    "ch": 3,
    "cls": "c3"
@@ -2913,7 +2913,7 @@
    "no": "3.4",
    "title": "Multiple pregnancy",
    "sub": "Chorionicity · complications · TTTS · delivery of twins",
-   "p": 132,
+   "p": 140,
    "id": "mp",
    "ch": 3,
    "cls": "c3"
@@ -2922,7 +2922,7 @@
    "no": "3.5",
    "title": "Fetal growth restriction",
    "sub": "SGA vs FGR · causes · Doppler monitoring · timing of delivery",
-   "p": 138,
+   "p": 146,
    "id": "fgr",
    "ch": 3,
    "cls": "c3"
@@ -2931,7 +2931,7 @@
    "no": "3.6",
    "title": "Intrauterine fetal death",
    "sub": "Causes · diagnosis · induction · aftercare",
-   "p": 143,
+   "p": 151,
    "id": "iufd",
    "ch": 3,
    "cls": "c3"
@@ -2940,7 +2940,7 @@
    "no": "3.7",
    "title": "Abnormal amniotic fluid",
    "sub": "AFI · polyhydramnios · oligohydramnios",
-   "p": 147,
+   "p": 155,
    "id": "lq",
    "ch": 3,
    "cls": "c3"
@@ -2948,8 +2948,8 @@
   {
    "no": "4.1",
    "title": "Normal labour",
-   "sub": "Stages · mechanism · management of each stage",
-   "p": 152,
+   "sub": "Stages · mechanism · management of each stage · normal delivery and episiotomy stations",
+   "p": 160,
    "id": "nl",
    "ch": 4,
    "cls": "c4"
@@ -2957,8 +2957,8 @@
   {
    "no": "4.2",
    "title": "Monitoring in labour",
-   "sub": "Partogram · CTG · failure to progress · obstructed labour",
-   "p": 161,
+   "sub": "Partogram · CTG · failure to progress · obstructed labour · partogram and CTG stations",
+   "p": 182,
    "id": "ol",
    "ch": 4,
    "cls": "c4"
@@ -2967,7 +2967,7 @@
    "no": "4.3",
    "title": "Preterm labour",
    "sub": "Risk & prediction · tocolysis · steroids · MgSO₄",
-   "p": 167,
+   "p": 201,
    "id": "ptl",
    "ch": 4,
    "cls": "c4"
@@ -2976,7 +2976,7 @@
    "no": "4.4",
    "title": "Prelabour rupture of membranes",
    "sub": "Diagnosis · PPROM · term PROM · chorioamnionitis",
-   "p": 174,
+   "p": 208,
    "id": "prom",
    "ch": 4,
    "cls": "c4"
@@ -2985,7 +2985,7 @@
    "no": "4.5",
    "title": "Prolonged pregnancy",
    "sub": "Dating · risks · sweep & induction",
-   "p": 180,
+   "p": 214,
    "id": "pp",
    "ch": 4,
    "cls": "c4"
@@ -2994,7 +2994,7 @@
    "no": "4.6",
    "title": "Induction of labour",
    "sub": "Indications · Bishop score · methods · complications",
-   "p": 184,
+   "p": 218,
    "id": "iol",
    "ch": 4,
    "cls": "c4"
@@ -3003,7 +3003,7 @@
    "no": "4.7",
    "title": "Breech presentation",
    "sub": "Types · ECV · vaginal breech delivery · manoeuvres",
-   "p": 190,
+   "p": 224,
    "id": "br",
    "ch": 4,
    "cls": "c4"
@@ -3012,8 +3012,17 @@
    "no": "4.8",
    "title": "Malpresentations & malpositions",
    "sub": "OP · face · brow · transverse & unstable lie",
-   "p": 199,
+   "p": 233,
    "id": "mal",
+   "ch": 4,
+   "cls": "c4"
+  },
+  {
+   "no": "4.9",
+   "title": "Operative delivery",
+   "sub": "Ventouse · forceps · caesarean section",
+   "p": 240,
+   "id": "oiv",
    "ch": 4,
    "cls": "c4"
   },
@@ -3021,7 +3030,7 @@
    "no": "5.1",
    "title": "Cord prolapse",
    "sub": "Risk factors · diagnosis · emergency drill",
-   "p": 207,
+   "p": 252,
    "id": "cp",
    "ch": 5,
    "cls": "c5"
@@ -3030,7 +3039,7 @@
    "no": "5.2",
    "title": "Uterine inversion",
    "sub": "Causes · shock · replacement",
-   "p": 213,
+   "p": 260,
    "id": "ui",
    "ch": 5,
    "cls": "c5"
@@ -3039,7 +3048,7 @@
    "no": "5.3",
    "title": "Amniotic fluid embolism",
    "sub": "Collapse & DIC · differential · resuscitation",
-   "p": 221,
+   "p": 268,
    "id": "afe",
    "ch": 5,
    "cls": "c5"
@@ -3048,7 +3057,7 @@
    "no": "5.4",
    "title": "Shoulder dystocia",
    "sub": "Risk factors · HELPERR drill · complications",
-   "p": 227,
+   "p": 274,
    "id": "sd",
    "ch": 5,
    "cls": "c5"
@@ -3057,7 +3066,7 @@
    "no": "6.1",
    "title": "Normal puerperium",
    "sub": "Involution · lochia · breastfeeding · contraception",
-   "p": 236,
+   "p": 287,
    "id": "np",
    "ch": 6,
    "cls": "c6"
@@ -3066,7 +3075,7 @@
    "no": "6.2",
    "title": "Puerperal pyrexia & sepsis",
    "sub": "Causes by day · Sepsis Six · antibiotics",
-   "p": 246,
+   "p": 297,
    "id": "ps",
    "ch": 6,
    "cls": "c6"
@@ -3075,7 +3084,7 @@
    "no": "6.3",
    "title": "Postpartum mood disorders",
    "sub": "Blues · depression · psychosis",
-   "p": 255,
+   "p": 306,
    "id": "pmd",
    "ch": 6,
    "cls": "c6"
@@ -3084,7 +3093,7 @@
    "no": "6.4",
    "title": "Maternal mortality",
    "sub": "Definitions · causes · three delays · prevention",
-   "p": 264,
+   "p": 315,
    "id": "mm",
    "ch": 6,
    "cls": "c6"
@@ -3093,7 +3102,7 @@
    "no": "7.1",
    "title": "The OSCE station",
    "sub": "Station types · opening & closing · communication · consent",
-   "p": 271,
+   "p": 322,
    "id": "oa",
    "ch": 7,
    "cls": "c7"
@@ -3102,7 +3111,7 @@
    "no": "7.2",
    "title": "Focused history stations",
    "sub": "Full long-case history · hypertension · early bleeding · APH · anaemia · diabetes · malaria",
-   "p": 281,
+   "p": 332,
    "id": "oh",
    "ch": 7,
    "cls": "c7"
@@ -3111,7 +3120,7 @@
    "no": "7.3",
    "title": "Obstetric abdominal examination",
    "sub": "General exam · inspection · fundal height · Leopold grips · fifths · fetal heart",
-   "p": 303,
+   "p": 354,
    "id": "oe",
    "ch": 7,
    "cls": "c7"
@@ -3120,7 +3129,7 @@
    "no": "7.4",
    "title": "Blood pressure & urine testing",
    "sub": "Cuff · Korotkoff sounds · dipstick protein & sugar",
-   "p": 318,
+   "p": 369,
    "id": "obp",
    "ch": 7,
    "cls": "c7"
@@ -3129,49 +3138,22 @@
    "no": "7.5",
    "title": "Speculum & vaginal examination",
    "sub": "Cusco & Sims · swabs · dilatation · station · position · Bishop",
-   "p": 329,
+   "p": 380,
    "id": "ov",
    "ch": 7,
    "cls": "c7"
   },
   {
    "no": "7.6",
-   "title": "Partogram & CTG stations",
-   "sub": "Plotting · alert & action lines · reading a CTG",
-   "p": 344,
-   "id": "opc",
-   "ch": 7,
-   "cls": "c7"
-  },
-  {
-   "no": "7.7",
-   "title": "Normal delivery & episiotomy",
-   "sub": "Conducting delivery · AMTSL · episiotomy · tear repair",
-   "p": 358,
-   "id": "ond",
-   "ch": 7,
-   "cls": "c7"
-  },
-  {
-   "no": "7.8",
-   "title": "Operative delivery stations",
-   "sub": "Ventouse · forceps · caesarean section",
-   "p": 371,
-   "id": "oiv",
-   "ch": 7,
-   "cls": "c7"
-  },
-  {
-   "no": "7.9",
-   "title": "Emergency drills",
-   "sub": "PPH · eclampsia · shoulder dystocia · cord prolapse · newborn",
-   "p": 382,
+   "title": "Newborn resuscitation",
+   "sub": "Newborn resuscitation drill · the sequence · Apgar score",
+   "p": 395,
    "id": "oem",
    "ch": 7,
    "cls": "c7"
   },
   {
-   "no": "7.10",
+   "no": "7.7",
    "title": "Instruments, drugs & spotters",
    "sub": "What it is · what it is used for · viva questions",
    "p": 399,
@@ -3180,7 +3162,7 @@
    "cls": "c7"
   },
   {
-   "no": "7.11",
+   "no": "7.8",
    "title": "Counselling stations",
    "sub": "Bad news · IUFD · heart disease · epilepsy · contraception",
    "p": 406,
