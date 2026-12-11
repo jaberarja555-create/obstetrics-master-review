@@ -945,3 +945,20 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   Chapter covers list only the topic names (no sub-lines). Pictures are drawn at most 1.3 × their file. No see-through layer in the PDF: the
   h2 fade ends in white, picture labels are solid white with no shadow, the SMRA logo and mark are put on white (`flat()` → build/print/flat/).
   Result: 251-page PDF (245 body pages), no title below 60 % with less than ~100 px under it, 44 mid-topic pages more than 60 px short.
+
+## OSCE stations moved into their chapters (owner, 11 Dec 2026: «some topics feel repeated in the OSCE section, move and merge them»)
+- App and print: PPH drill → end of 3.3 (pph), eclampsia drill → 2.5 (ht), shoulder dystocia drill → 5.4 (sd), cord prolapse drill → 5.1 (cp),
+  normal delivery + episiotomy stations (old 7.7 ond) → end of 4.1 (nl), partogram + CTG stations (old 7.6 opc) → end of 4.2 (ol), each under its
+  own sub-title (h2.mzsub) with page labels «… (OSCE station)»; operative delivery (oiv) is topic **4.9**; 7.6 = Newborn resuscitation (oem);
+  chapter 7 = oa oh oe obp ov oem osp oco (7.1–7.8). Topics ond and opc no longer exist (47 topics). Moved app blocks have ids `<topic>:1000+old`
+  (sub-titles `:999`); figures and section numbers of the changed topics were renumbered in reading order. Flashcards (by deck section),
+  questions (oem-1/2 pph, oem-3/4 ht, oem-5 sd, oem-6 cp; ond → nl, opc → ol; all moved to their chapter's group) and Rapid Review sources
+  (content/rr) follow their topics; platform/js/courses.js obstetrics part refreshed. Done with a one-off script, then merge_pieces,
+  measure_blocks.js, paginate (EVEN=1 … TOPICS="ht pph nl ol cp sd oem"), chapter_covers, the Rapid Review flow and fill.js.
+- Reviewers (owner, same day): رحمه حسن and مهج مجاهد (جامعة شندي) replace الحسين ابراهيم and محمد عوض احمد عمر on page 004 and the poster
+  ab_reviewers.jpg (cards re-arranged: 7 small cards, the last centred; the new name drawn in Cairo Bold).
+- Print only (owner: «the book print features go only to the PDF»): **each chapter has its own light colour** (build.py `CH_LIGHT`, `ch_pal`:
+  --tb tab, --tbl light bar, --tbline table grid; titles, table headers, list letters); **a glossary after each chapter cover** (`ch_glossary`,
+  `.tt.bm.glo`, words of that chapter only; the book-end Glossary is gone); **Contents = a textbook contents on one page** (render.js: two
+  columns, chapter heading with a number tab in its colour, «Glossary of the chapter», topics with dotted leaders and page numbers);
+  a number at the start of a table cell keeps its word on the same line («1. Fundal grip»: build.py, no-break space). PDF 264 pages.
