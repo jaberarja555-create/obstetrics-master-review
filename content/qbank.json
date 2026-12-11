@@ -903,7 +903,7 @@
      "Peptic ulcer",
      "Oesophageal varices",
      "Bleeding disorder from liver failure",
-     "Mallory-Weiss tear"
+     "Mallory–Weiss tear"
     ],
     "answer": 4,
     "why": "Fresh streaks of blood after forceful retching, with a stable Hb, fit a mucosal tear at the oesophagogastric junction. Varices need portal hypertension and bleed heavily.",
@@ -1773,7 +1773,7 @@
      "Hydralazine 5 mg IV over 10–15 minutes"
     ],
     "answer": 4,
-    "why": "Severe blood pressure (160/110 or more) is lowered now with IV hydralazine (or IV labetalol), repeated every 15 min. Methyldopa and twice-daily nifedipine are too slow; ACE inhibitors and diuretics are never used.",
+    "why": "Severe blood pressure (160/110 or more) is lowered now with IV hydralazine (or IV labetalol), repeated every 15 min (max 20 mg). Methyldopa and twice-daily nifedipine are too slow; ACE inhibitors and diuretics are never used.",
     "d": 2
    },
    {
@@ -2725,7 +2725,7 @@
      "Capillary blood glucose"
     ],
     "answer": 4,
-    "why": "Hypoglycaemia in liver failure can kill quietly and causes drowsiness and sweating; check glucose first and every 1–2 hours.",
+    "why": "Hypoglycaemia in liver failure can cause death without warning and causes drowsiness and sweating; check glucose first and every 1–2 hours.",
     "d": 2
    },
    {
@@ -3303,7 +3303,7 @@
      "Exclusive breastfeeding for 6 months while she takes ART"
     ],
     "answer": 4,
-    "why": "Exclusive breastfeeding on maternal ART is safest where diarrhoea and malnutrition kill more babies than HIV; mixed feeding damages the gut and raises transmission.",
+    "why": "Exclusive breastfeeding on maternal ART is safest where diarrhoea and malnutrition cause more infant deaths than HIV; mixed feeding damages the gut and raises transmission.",
     "d": 2
    },
    {
@@ -3625,7 +3625,7 @@
      "Misoprostol 800 µg vaginally, repeated after 3 hours if needed"
     ],
     "answer": 4,
-    "why": "CRL ≥ 7 mm with no heart confirms a missed miscarriage; the medical regimen under 13 weeks is 800 µg vaginally (or 600 µg sublingually), repeated after 3 hours. 600 µg oral once is the regimen for incomplete miscarriage.",
+    "why": "CRL ≥ 7 mm with no heart suggests a missed miscarriage (confirmed by a second opinion or a repeat scan at least 7 days later); the medical regimen under 13 weeks is 800 µg vaginally (or 600 µg sublingually), repeated after 3 hours. 600 µg oral once is the regimen for incomplete miscarriage.",
     "d": 3
    },
    {
