@@ -742,3 +742,9 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
   label per group. A picture had landed inside the last step of a `.ladder` (7.2 kick chart beside the PPROM step): figures never go inside a
   ladder step; the same happened inside a «What to say» box in 7.9 (newborn pictures in the Arabic line): every page was checked with a script and no picture now sits inside a text line, table cell, list item, step or say-box. Plain words (17 Nov 2026): "Marks hinge on", look-alikes, commoner, plateaus, undelivered, stale, jittery, errs, earns, floods,
   perplexed, deluded, fooled, extras, bloods, tummy … replaced across pages, Rapid Review, cards and questions.
+- **Text review for print and app (owner, 11 Dec 2026: «perfection level … real textbook standard»):** the print text (content/print/short,
+  branch ccr-6365750d-48evi6) was read word by word in all 7 chapters; the same corrections went into the app (pages, cards, questions,
+  content/rr): Marfan aortic root 4.5 cm, diclofenac 12-hourly (max 150 mg/day), vaginal pH 3.8–4.5, BP target 135/85 (NICE) everywhere,
+  hydralazine max 20 mg, missed miscarriage confirmed by a second opinion or repeat scan. Book-page box labels are Common mistake /
+  Next step in management / Common mistakes / Clinical caution (no «Exam trap», «Best next step»); the Rapid Review keeps its exam labels.
+  «PE» = pre-eclampsia on every page except 2.3 and 5.3 (terms.json by_topic): write «pulmonary embolism» in full elsewhere.
