@@ -178,6 +178,7 @@ const OUT = path.join(ROOT, 'build/print');
       const cov = s.querySelector('.cov');
       if (cov) out.push({ n: cov.querySelector('.cno').textContent.replace(/\D/g, ''), name: cov.querySelector('h1').textContent, style: s.getAttribute('style') || '', page: i + 1, topics: [] });
       s.querySelectorAll('.tt:not(.bm)').forEach(t => { const c = out[out.length - 1]; if (c) c.topics.push({ no: t.querySelector('span').textContent, title: t.querySelector('b').textContent, page: i + 1 }); });
+      if (s.querySelector('.tt.glo')) { const c = out[out.length - 1]; if (c && !c.glo) c.glo = i + 1; }
     });
     // the book's lists (owner, 2 Dec 2026): Abbreviations before chapter 1, the Glossary after the last chapter
     const at = h => [...document.querySelectorAll('.pg')].findIndex(s => s.dataset.head === h);
@@ -191,46 +192,54 @@ const OUT = path.join(ROOT, 'build/print');
   const shots = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a00e_refs'].filter(f => fs.existsSync(path.join(FR, f + '.png')));
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const css = fs.readFileSync(path.join(OUT, 'obs_print.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
-  // Contents = ONE page laid out as in the app (owner, 2 Dec 2026: «organise the contents in the beginning as in the app, in one perfect
-  // page»; then «the colours are bad for printing»): per chapter a heading bar, its topics as tiles three to a row (number, title, page),
-  // Abbreviations first and Glossary last; in the print book's own colours (the light blue and black of the topic titles: a blue number
-  // tab and a light blue bar, white tiles with a thin border; no photographs, no colour gradients). The list is scaled to fill the page
-  // down to its footer (transform, measured as drawn).
+  // Contents = ONE page in the style of a printed textbook (owner, 11 Dec 2026: «the content area should be like in a textbook, with nice
+  // design, in one page»): two columns; each chapter a heading (its number on a tab in the chapter's own light colour, «Chapter N», the
+  // title in the book's serif, its first page) over its glossary and its topics, each a line with a dotted leader to the page number.
+  // Abbreviations open the list. The list is scaled to fill the page down to its footer (transform, measured as drawn).
   const chs = toc.filter(c => !c.bm), lists = toc.filter(c => c.bm);
-  const glo = lists.find(c => c.name === 'Glossary');
-  chs.forEach((c, i) => { c.end = i + 1 < chs.length ? chs[i + 1].page - 1 : (glo ? glo.page - 1 : c.page); });
+  chs.forEach((c, i) => { c.end = i + 1 < chs.length ? chs[i + 1].page - 1 : c.topics.length ? c.topics[c.topics.length - 1].page : c.page; });
   const ntop = chs.reduce((a, c) => a + c.topics.length, 0);
-  const listCard = c => `<div class="tc-c tc-x"><div class="tc-t"><b>${esc(c.name)}</b><span class="ld"></span><em>${c.page}</em></div></div>`;
-  const chapCard = c => `<div class="tc-c"><div class="tc-b"><span class="ey">Chapter ${c.n}</span><div class="bt"><b>${esc(c.name)}</b><span class="mt">${c.topics.length} topics · pages ${c.page}–${c.end}</span></div></div>` +
-      `<div class="tc-g">${c.topics.map(t => `<div class="tc-t"><i>${esc(t.no)}</i><b>${esc(t.title)}</b><em>${t.page}</em></div>`).join('')}</div></div>`;
+  const row = (no, title, pg, cls) => `<div class="cl ${cls || ''}">${no ? `<i>${esc(no)}</i>` : ''}<b>${esc(title)}</b><span class="ld"></span><em>${pg}</em></div>`;
+  const chapBlock = c => `<div class="cc" style="${c.style}"><div class="ch"><span class="cn">${c.n}</span><div class="ct"><small>Chapter ${c.n}</small><b>${esc(c.name)}</b></div><em>${c.page}</em></div>` +
+      (c.glo ? row('', 'Glossary of the chapter', c.glo, 'gl') : '') + c.topics.map(t => row(t.no, t.title, t.page)).join('') + '</div>';
+  const lines = c => 2.2 + (c.glo ? 1 : 0) + c.topics.length;
+  const tot = chs.reduce((a, c) => a + lines(c), 0) + 1;
+  let left = [], right = [], acc = 1;
+  chs.forEach(c => { if (acc + lines(c) / 2 <= tot / 2 || !left.length) { left.push(c); acc += lines(c); } else right.push(c); });
   const front = `<!doctype html><html><head><meta charset="utf-8"><style>${css}
     .fp{width:210mm;height:297mm;break-after:page;overflow:hidden}.fp img{width:100%;height:100%;object-fit:cover;display:block}
-    .ctc{position:relative;width:210mm;height:297mm;padding:9mm 12.5mm 0;break-after:page;overflow:hidden;background:#fff}
-    .ctc-h{position:relative;height:21mm;border-radius:2.6mm;background:#eef1f7;border-bottom:.8mm solid #c99a3b;display:flex;align-items:center;padding:0 6mm}
-    .ctc-h b{display:block;font:700 25pt/1 'Src',serif;color:#1c2b4a}
-    .ctc-h span{display:block;margin-top:1.6mm;font:700 7.4pt Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#4b5563}
-    .ctc-h img{position:absolute;right:5mm;top:50%;height:16mm;transform:translateY(-50%)}
-    .ctc-l{margin-top:5mm;display:flex;flex-direction:column;gap:9px;transform-origin:0 0}
-    .tc-b{display:flex;align-items:stretch;color:#1c1917}
-    .tc-b .ey{position:relative;z-index:1;display:flex;align-items:center;background:var(--tb);color:#fff;border-radius:6px 0 0 6px;
-      padding:5px 18px 5px 10px;font:800 7.6pt Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;
-      clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
-    .tc-b .bt{flex:1;display:flex;align-items:center;gap:10px;margin-left:-11px;padding:5px 14px 5px 20px;background:var(--tbl);border-radius:0 18px 18px 0}
-    .tc-b b{flex:1;font:800 11.5pt Inter,sans-serif;color:#1c1917}
-    .tc-b .mt{font:600 7.4pt Inter,sans-serif;color:#3f4b5b}
-    .tc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px 0 0 4px}
-    .tc-t{display:flex;align-items:center;gap:6px;padding:3px 8px 3px 4px;border-radius:5px;background:#fff;border:.6pt solid #cfdceb;min-height:21px}
-    .tc-t i{flex:none;font:800 7.4pt Inter,sans-serif;font-style:normal;color:#1c1917;background:var(--tbl);border-radius:3px;padding:2px 4px;min-width:25px;text-align:center}
-    .tc-t b{flex:1;font:600 8pt/1.2 Inter,sans-serif;color:#1c1917}
-    .tc-t em{font:700 7.8pt Inter,sans-serif;font-style:normal;color:#1c1917}
-    .tc-x .tc-t{border:0;border-radius:0 18px 18px 0;background:var(--tbl);border-left:4px solid var(--tb);padding:5px 14px 5px 10px}
-    .tc-x .tc-t b{flex:none;font:800 10pt Inter,sans-serif}.tc-x .ld{flex:1;border-bottom:1pt dotted #8ea4bd;margin:0 4px 3px}.tc-x em{font-size:9pt}
-    .ctc-f{position:absolute;left:12.5mm;right:12.5mm;bottom:7mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
+    .ctc{position:relative;width:210mm;height:297mm;padding:11mm 14mm 0;break-after:page;overflow:hidden;background:#fff}
+    .ctc-h{position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:3mm;border-bottom:1.2pt solid #1c2b4a}
+    .ctc-h b{display:block;font:700 30pt/1 'Src',serif;color:#1c2b4a;letter-spacing:.01em}
+    .ctc-h span{display:block;margin-top:2mm;font:700 7.2pt Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6b7280}
+    .ctc-h img{height:15mm}
+    .ctc-l{margin-top:5mm;transform-origin:0 0}
+    .ctc-ab{margin-bottom:3.5mm}
+    .ctc-c{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}
+    .ctc-c>div{display:flex;flex-direction:column;gap:4.2mm}
+    .cl{display:flex;align-items:baseline;gap:2mm;font:400 9pt/1.38 'Src',serif;color:#1c1917;padding:.55mm 0}
+    .cl i{flex:none;width:8.5mm;font:700 7.8pt Inter,sans-serif;font-style:normal;color:#374151}
+    .cl b{font-weight:400;flex:0 1 auto}
+    .cl .ld{flex:1 1 4mm;min-width:4mm;border-bottom:1pt dotted #9aa3ad;transform:translateY(-.8mm)}
+    .cl em{flex:none;font:700 8.4pt Inter,sans-serif;font-style:normal;color:#1c1917;min-width:6mm;text-align:right}
+    .cl.gl b{font-style:italic;color:#374151}
+    .cl.ab b{font:700 10.5pt 'Src',serif}
+    .cc .ch{display:flex;align-items:center;gap:3mm;padding:1.6mm 0 1.6mm 0;margin-bottom:1.4mm;background:linear-gradient(90deg,var(--tbl) 0,var(--tbl) 55%,#fff 100%);border-radius:1.4mm 0 0 1.4mm}
+    .cc .cn{flex:none;width:9mm;align-self:stretch;display:flex;align-items:center;justify-content:center;background:var(--tb);color:#fff;
+      font:800 13pt/1 Inter,sans-serif;border-radius:1.4mm 0 0 1.4mm;margin:-1.6mm 0}
+    .cc .ct{flex:1;min-width:0}
+    .cc .ct small{display:block;font:800 6.6pt Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#4b5563}
+    .cc .ct b{display:block;font:700 11.6pt/1.2 'Src',serif;color:#1c1917}
+    .cc .ch em{flex:none;font:800 9pt Inter,sans-serif;font-style:normal;color:#1c1917}
+    .cc .cl{padding-left:1.2mm}
+    .cc .cl i{color:var(--tb);filter:brightness(.72)}
+    .ctc-f{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
       font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
     </style></head><body>` +
     shots.map(f => `<div class="fp"><img src="front/${f}.png"></div>`).join('') +
     `<section class="ctc"><div class="ctc-h"><div><b>Contents</b><span>Obstetrics Master Review · ${chs.length} chapters · ${ntop} topics</span></div><img src="flat/smra-mark.png" alt=""></div>` +
-    `<div class="ctc-l">${lists.filter(c => c !== glo).map(listCard).join('')}${chs.map(chapCard).join('')}${glo ? listCard(glo) : ''}</div>` +
+    `<div class="ctc-l"><div class="ctc-ab">${lists.map(c => row('', c.name, c.page, 'ab')).join('')}</div>` +
+    `<div class="ctc-c"><div>${left.map(chapBlock).join('')}</div><div>${right.map(chapBlock).join('')}</div></div></div>` +
     `<div class="ctc-f"><span>Obstetrics Master Review · 4th edition · 2026</span><span>Student Master Note Series</span></div></section></body></html>`;
   fs.writeFileSync(path.join(OUT, 'front.html'), front);
   const f = await b.newPage();

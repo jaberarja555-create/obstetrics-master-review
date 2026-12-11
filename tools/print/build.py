@@ -734,10 +734,10 @@ ul.b>li::before{background:#57534e}
 table.t{border-top:1.4pt solid var(--tb);border-bottom:.9pt solid var(--tb)}
 table.t th{background:var(--tbl);color:#1c1917;border-bottom:.7pt solid var(--tb)}
 /* a visible grid so every cell is clearly divided (owner, 29 Nov 2026: «lines inside tables must be visible») */
-table.t th,table.t td{border:.55pt solid #a9bccf!important}
+table.t th,table.t td{border:.55pt solid var(--tbline,#a9bccf)!important}
 table.t th{border-top:1.4pt solid var(--tb)!important;border-bottom:.8pt solid var(--tb)!important}
 table.t tr:last-child td{border-bottom:.9pt solid var(--tb)!important}
-table.t td[rowspan]{border-left:.55pt solid #a9bccf}
+table.t td[rowspan]{border-left:.55pt solid var(--tbline,#a9bccf)}
 table.t td.hl{color:#1c1917}
 .ladder .st{background:#f5f5f4;border-left-color:#d6d3d1}
 .ladder .st.dark{border-left-color:#44403c}
@@ -765,6 +765,10 @@ figure figcaption .fn,.cap b{color:#1c1917}
    indented under the term); letter headings are light blue bars like the book's table headers, text black. paginate.js lays out
    the columns (.lcs > .lc): full pages fill every column, the last page is balanced. */
 .tt.bm b{margin-left:0;border-radius:6mm;padding-left:4.4mm}
+/* each chapter's glossary (owner, 11 Dec 2026): its title bar in the chapter's light colour with the chapter named at the right */
+.tt.glo b{justify-content:space-between;border-left:1.6mm solid var(--tb)}
+.tt.glo b small{font:800 7.4pt Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4b5563}
+.topic.glo .gll .lt{border-left-color:var(--tb)}
 .gll,.abl{display:block!important;margin:3mm 0 0}
 .lcs{display:flex;align-items:flex-start}
 .lcs>.lc{flex:1 1 0;min-width:0;display:flow-root}
@@ -853,6 +857,18 @@ figure,.fig{margin:4.5mm 0 6mm!important}
 
 
 # one colour scheme for the whole print book, from the cover's navy (owner, 29 Nov 2026: «all the chapters the same design, not like the app»)
+# each chapter keeps its own light colour (owner, 11 Dec 2026: «each chapter in the Obstetric keep their light unique color»):
+# the tab (--tb) and the light bar (--tbl) of topic and section titles, table headers and list letters take the chapter's hue
+CH_LIGHT = {1: ('#e0a03a', '#fbefd9', '#d9b27a'), 2: ('#8b6fd1', '#eee8fa', '#b3a3dd'), 3: ('#c9558f', '#fae6f0', '#d9a0bd'),
+            4: ('#5b9bd5', '#e4f0fa', '#a9bccf'), 5: ('#e07b54', '#fce9e0', '#e0ab95'), 6: ('#4caf7d', '#e2f4ea', '#9ccdb2'),
+            7: ('#3aa7b8', '#def2f5', '#92cbd5')}
+
+
+def ch_pal(ch):
+    tb, tbl, line = CH_LIGHT.get(ch, ('#5b9bd5', '#e4f0fa', '#a9bccf'))
+    return PRINT_PAL + ';--tb:%s;--tbl:%s;--tbline:%s' % (tb, tbl, line)
+
+
 PRINT_PAL = '--ch:#1f3a5f;--ch-dark:#14263f;--ch-mid:#4a6a92;--ch-tint:#e6ecf4;--ch-tint-2:#f3f6fa;--ch-line:#c9d5e4;--ch-line2:#dfe6ef;--ch-wash:#fafbfd'
 
 
@@ -943,6 +959,13 @@ def ab_section(used):
         return '<div class="ge"><b>%s</b><span>%s</span></div>' % (html.escape(k), html.escape(mean))
     return ('<section class="chap bm" data-head="Abbreviations" style="%s"><div class="tt bm"><b>Abbreviations</b></div>'
             '<div class="tsub">Each abbreviation is also written in full the first time it appears in a chapter.</div><div class="abl">%s</div></section>' % (BM_STYLE, lettered(items, fmt)))
+
+
+def ch_glossary(gloss, ch, name):
+    items = sorted(gloss.items(), key=lambda x: sortkey(x[0]))
+    return ('<article class="topic glo"><div class="tt bm glo"><b>Glossary<small>Chapter %d</small></b></div>'
+            '<div class="tsub">The medical words of this chapter, each with a short explanation, in alphabetical order.</div>'
+            '<div class="gll">%s</div></article>' % (ch, lettered(items, lambda k, v: '<div class="ge"><b>%s</b> %s</div>' % (html.escape(k), html.escape(v)))))
 
 
 def gl_section(gloss):
@@ -1057,7 +1080,7 @@ def build(chs):
         order, topics = merge(ch)
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
-        h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, PRINT_PAL, ch, html.escape(info['name']))]
+        h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, ch_pal(ch), ch, html.escape(info['name']))]
         many = len(tps) > 5
         h.append('<section class="cov"%s><div class="ctop"><img src="%s" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
@@ -1076,6 +1099,10 @@ def build(chs):
             soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
             root = soup.select_one('.tb')
             join_tables(root)
+            for cell in root.select('table td, table th'):
+                first = next((x for x in cell.descendants if isinstance(x, NavigableString) and x.strip()), None)
+                if first is not None and re.match(r'\s*\d+[.)]\s', str(first)):
+                    first.replace_with(re.sub(r'^(\s*\d+[.)])\s+', '\\1\u00a0', str(first)))
             tidy_labels(root)
             tidy_boxes(root)
             # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
@@ -1090,13 +1117,17 @@ def build(chs):
             fl = mark_floats(root, fl)
             h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
                 t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
+        # each chapter keeps its own glossary, just after its cover page (owner, 11 Dec 2026)
+        cg = {}
         for term, mean in terms.gloss.items():
             name, d = gl_entry(term, mean)
+            cg.setdefault(name, d)
             gloss.setdefault(name, d)
+        if cg:
+            h.insert(2, ch_glossary(cg, ch, info['name']))
         h.append('</section>')
         out.append(''.join(h))
     out.insert(0, ab_section(used))
-    out.append(gl_section(gloss))
     doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Obstetrics Master Review · print</title><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(out))
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'obs_print.html')
