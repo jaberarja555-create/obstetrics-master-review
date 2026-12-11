@@ -1,0 +1,118 @@
+/* International Exams pages (js/intl.js). Every exam paints itself with its own colours: --ip main, --ip2 deep, --iacc accent, --itint light. */
+.intl{--ip:#0b2a5b;--ip2:#061a3a;--iacc:#c8102e;--itint:#eaf0f9;--isoft:#f6f8fc;max-width:1100px;margin:0 auto;padding:4px 2px 18px;color:#14233b}
+.intl h1,.intl h2{font-family:Poppins,Cairo,system-ui,sans-serif;margin:0}
+.intl .iflag{width:30px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
+.intl .iflag.big{width:46px;margin-inline-end:10px;vertical-align:-4px}
+.intl svg{width:20px;height:20px;flex:none}
+
+/* hub hero */
+.ihero{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;border-radius:22px;overflow:hidden;
+  background:linear-gradient(120deg,#061a3a,#0b2a5b 55%,#123b7a);color:#fff;min-height:190px;box-shadow:0 14px 30px rgba(6,26,58,.18)}
+.ihero-tx{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px;z-index:1}
+.ihero-tx h1{font-size:clamp(22px,3.4vw,34px);line-height:1.15;font-weight:800}
+.ihero-tx p{margin:0;color:#d5e0f2;font-size:14px;max-width:44ch}
+.ichip{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#c8102e;color:#fff;border-radius:999px;padding:5px 12px;font:700 12.5px Poppins,Cairo,sans-serif}
+.ichip svg{width:16px;height:16px}
+.ihero-art{position:relative}
+.ihero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
+html[dir=rtl] .ihero-art img{-webkit-mask-image:linear-gradient(to left,transparent,#000 30%);mask-image:linear-gradient(to left,transparent,#000 30%)}
+@media (hover:none){.ihero-art img{-webkit-mask-image:none;mask-image:none}}
+
+.ihead{display:flex;align-items:center;gap:12px;margin:20px 2px 12px}
+.ihead-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fdecef;color:#c8102e;flex:none}
+.ihead-ic svg{width:24px;height:24px}
+.ihead h2{font-size:20px;font-weight:800}
+.ihead p{margin:2px 0 0;color:#5b6b82;font-size:13px}
+
+/* exam cards */
+.iex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.iex{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;border-radius:20px;text-decoration:none;color:inherit;overflow:hidden;
+  background:linear-gradient(180deg,var(--isoft),#fff 60%);border:1px solid color-mix(in srgb,var(--ip) 16%,#fff);box-shadow:0 8px 20px rgba(15,35,70,.07);min-height:230px}
+.iex::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--ip),var(--iacc))}
+.iex-art{height:84px;margin:-14px -14px 4px;overflow:hidden;background:var(--itint)}
+.iex-art img{width:100%;height:100%;object-fit:cover;display:block}
+.iex-lock{position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#b07a14;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.iex-lock svg{width:16px;height:16px}
+.iex-top{display:flex;align-items:center;gap:9px}
+.iex-top b{font:800 22px/1 Poppins,sans-serif;color:var(--ip);letter-spacing:.01em}
+.iex-full{font-size:12.5px;color:#4a5a72;line-height:1.35;min-height:2.7em}
+.iex-parts{display:flex;flex-wrap:wrap;gap:5px}
+.iex-parts i{font:600 11.5px Poppins,sans-serif;font-style:normal;padding:3px 9px;border-radius:999px;background:var(--itint);color:var(--ip)}
+.iex-parts i.on{background:var(--ip);color:#fff}
+.iex-go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:9px 10px;background:var(--ip);color:#fff;font:700 13.5px Poppins,Cairo,sans-serif}
+.iex-go svg{width:16px;height:16px}
+html[dir=rtl] .iex-go svg,html[dir=rtl] .iprog-h a svg{transform:scaleX(-1)}
+.iex:hover{border-color:color-mix(in srgb,var(--ip) 40%,#fff)}
+.isoon{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border:1.5px dashed #b9c6da;border-radius:18px;background:#fbfcfe;color:#33445e}
+.isoon svg{width:30px;height:30px;color:#c8102e}
+.isoon b{display:block;font:700 15px Poppins,Cairo,sans-serif}.isoon small{color:#64748b}
+
+/* exam page */
+.ixh{position:relative;border-radius:22px;overflow:hidden;min-height:170px;background:linear-gradient(110deg,var(--ip2),var(--ip));color:#fff;display:flex;align-items:flex-end}
+.ixh-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.ixh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--ip2) 92%,transparent),color-mix(in srgb,var(--ip) 25%,transparent) 75%)}
+.ixh-tx{position:relative;z-index:1;padding:16px 20px 18px;display:flex;flex-direction:column;gap:4px}
+.ixh-tx h1{font-size:clamp(28px,5vw,42px);font-weight:800;display:flex;align-items:center}
+.ixh-tx p{margin:0;color:#e4ebf6;font-size:14px}.ixh-tx small{color:#c5d2e6}
+.ixh-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font:600 12.5px Poppins,Cairo,sans-serif;margin-bottom:6px}
+.ixh-back svg{width:15px;height:15px}
+.ixh-back.dark{background:var(--itint);color:var(--ip)}
+html[dir=ltr] .ixh-back.dark svg{transform:scaleX(-1)}
+.ipt{display:flex;gap:6px;margin:14px 0 6px;padding:5px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(15,35,70,.06);overflow-x:auto;scrollbar-width:none}
+.ipt a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:12px;text-decoration:none;color:var(--ip);font:700 14px Poppins,sans-serif;white-space:nowrap}
+.ipt a.on{background:var(--ip);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--ip) 30%,transparent)}
+.ipt a i{display:inline-grid;opacity:.6}.ipt a i svg{width:13px;height:13px}
+.ipnote{margin:4px 4px 12px;color:#55657c;font-size:13px}
+.isecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.isec{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#fff;text-decoration:none;color:inherit;
+  border:1px solid color-mix(in srgb,var(--ip) 12%,#fff);box-shadow:0 6px 16px rgba(15,35,70,.06);min-height:150px}
+.isec-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--itint);color:var(--ip)}
+.isec-ic svg{width:26px;height:26px}
+.isec b{font:800 17px Poppins,Cairo,sans-serif;color:var(--ip)}
+.isec small{color:#5b6b82;font-size:12.5px;line-height:1.4}
+.isec em{position:absolute;top:12px;inset-inline-end:12px;font:700 11px Poppins,Cairo,sans-serif;font-style:normal;padding:3px 9px;border-radius:999px}
+.isec .ilive{background:#e3f6ec;color:#0e7c4a}.isec .isoonb{background:#fff4e0;color:#a5650c}
+.isec.live{background:linear-gradient(150deg,var(--ip2),var(--ip));border-color:transparent}
+.isec.live b,.isec.live small{color:#fff}.isec.live .isec-ic{background:rgba(255,255,255,.14);color:#fff}
+.iprog{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(15,35,70,.06)}
+.iprog-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.iprog-h b{font:700 15px Poppins,Cairo,sans-serif}
+.iprog-h a{display:inline-flex;align-items:center;gap:4px;color:var(--ip);font:700 13px Poppins,Cairo,sans-serif;text-decoration:none}
+.iprog-h a svg{width:15px;height:15px}
+.iprog-b{display:flex;align-items:center;gap:18px;margin-top:10px}
+.iprog-b ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.iprog-b li{background:var(--isoft);border-radius:14px;padding:10px;text-align:center}
+.iprog-b li b{display:block;font:800 19px Poppins,sans-serif;color:var(--ip)}.iprog-b li span{font-size:12px;color:#5b6b82}
+.iring{width:84px;height:84px;flex:none}
+.iring-b{fill:none;stroke:var(--itint);stroke-width:7}.iring-f{fill:none;stroke:var(--iacc);stroke-width:7;stroke-linecap:round}
+.iring text{font:800 15px Poppins,sans-serif;fill:var(--ip)}
+.imute{color:#64748b;margin:8px 0 0;font-size:13px}
+.isecp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 18px;border-radius:22px;background:#fff;box-shadow:0 8px 22px rgba(15,35,70,.07)}
+.isecp .ixh-back{align-self:flex-start}
+.isecp-ic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:var(--itint);color:var(--ip)}.isecp-ic svg{width:38px;height:38px}
+.isecp h1{font-size:24px;color:var(--ip)}.isecp p{margin:0;color:#55657c;max-width:46ch}
+.isecp-soon{padding:8px 14px;border-radius:12px;background:#fff4e0;color:#8a5408;font-weight:600;font-size:13.5px}
+.intl-home{margin:6px 0 14px}.intl-in .ihead{margin-top:6px}
+
+@media (max-width:640px){
+  .ihero{grid-template-columns:1fr;min-height:0}.ihero-art{height:120px;order:-1}
+  .ihero-art img{-webkit-mask-image:none;mask-image:none}
+  .ihero-tx{padding:16px}
+  .iex-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .iex{min-height:0;padding:12px 11px 10px}.iex-art{height:64px;margin:-12px -11px 2px}
+  .iex-top b{font-size:18px}.iex .iflag{width:24px}
+  .iex-full{font-size:11.5px}.iex-parts i{font-size:10.5px;padding:2px 7px}
+  .iex-go{font-size:12.5px;padding:8px}
+  .isecs{grid-template-columns:1fr 1fr;gap:10px}.isec{min-height:0;padding:13px}
+  .isec b{font-size:15px}.isec small{font-size:11.5px}
+  .iprog-b{flex-direction:column;align-items:stretch}.iring{align-self:center}
+}
+@media (max-width:360px){.iex-grid,.isecs{grid-template-columns:1fr}}
+:root[data-theme=dark] .intl{color:#e6edf7}
+:root[data-theme=dark] .iex,:root[data-theme=dark] .isec:not(.live),:root[data-theme=dark] .iprog,:root[data-theme=dark] .ipt,:root[data-theme=dark] .isecp,:root[data-theme=dark] .isoon{background:#13223a;border-color:#22385a;color:#e6edf7}
+:root[data-theme=dark] .iex-top b,:root[data-theme=dark] .isec:not(.live) b,:root[data-theme=dark] .iprog-b li b,:root[data-theme=dark] .ipt a:not(.on){color:#cfe0ff}
+:root[data-theme=dark] .iex-full,:root[data-theme=dark] .isec small,:root[data-theme=dark] .ihead p,:root[data-theme=dark] .ipnote{color:#a8b8d0}
+:root[data-theme=dark] .iprog-b li{background:#1a2c48}
+.intl svg.iring{width:84px;height:84px}
+.ihero-art img{object-position:center 40%}
+@media (min-width:1000px){.isecs{grid-template-columns:repeat(5,1fr)}}

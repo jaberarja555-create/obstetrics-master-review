@@ -1,0 +1,4 @@
+# Question files are paid content: never commit them (the bank will be encrypted before launch).
+*
+!.gitignore
+!README.md
