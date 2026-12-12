@@ -1,0 +1,98 @@
+{
+  "_": "Print book front pages (owner, 12 Dec 2026): About the authors, About this edition, Reviewers, References. Book only: nothing about the app's flashcards or counts, except the short note on the app in About this edition. Drawn by tools/print/frontmatter.js (same file in the Obstetrics and Surgery repos). The authors' text is the app page 002 in Modern Standard Arabic.",
+  "book": "Obstetrics Master Review",
+  "edition": "4th edition",
+  "edition_ar": "الطبعة الرابعة",
+  "year": "2026",
+  "photo": "assets/img/authors.jpg",
+  "authors": {
+    "names": [["د. عبدالجليل عبدالكريم ارجا", "Dr. Abdaljalil Abdalkareem Arja"], ["د. العباس عبدالرحمن", "Dr. Alabass Abdulrahman"]],
+    "line": "خرّيجا كلية الطب، جامعة شندي · مؤسِّسا سلسلة <span class=\"en\">Student Master Note</span>",
+    "sections": [
+      {"t": "من نحن", "p": ["نحن خرّيجا كلية الطب بجامعة شندي، ومؤسِّسا سلسلة <span class=\"en\">Student Master Note</span>. قضينا سنوات في قاعات الدراسة، وسهرنا الليالي قبل الامتحانات، ورأينا بأعيننا كيف يضيع وقت الطالب بين المراجع المطوّلة والملخّصات المتفرّقة؛ لذلك قرّرنا أن نُعِدّ المرجع الذي تمنّينا أن يكون بين أيدينا حين كنّا طلابًا."]},
+      {"t": "عن الكتاب", "p": ["كتاب <span class=\"en\">Obstetrics Master Review</span> هو الطبعة الرابعة من كتابنا في التوليد. بنيناه على الطبعة الثالثة، وحدّثناه وفق البروتوكولات السودانية وأحدث توصيات منظمة الصحة العالمية والكلية الملكية لأطباء النساء والتوليد. يُعرض كل موضوع في صفحات قليلة: لماذا يحدث، وما الذي نجده في الفحص، والجرعات المعمول بها في مستشفياتنا، ويختم الكتاب بمحطات <span class=\"en\">OSCE</span> بصور حقيقية."]},
+      {"t": "أهدافنا", "ul": [
+        "أن يفهم الطالب المرض قبل أن يحفظه: لماذا يحدث، وكيف يظهر، وماذا نفعل.",
+        "أن نربط المراجع العالمية بالواقع الذي نراه في أقسام الولادة في السودان.",
+        "أن نوفّر وقت الطالب، ونركّز على ما يأتي في أسئلة الاختيار من متعدّد ومحطات <span class=\"en\">OSCE</span>.",
+        "أن تكون المعلومة صحيحة ومحدّثة وفق أحدث الإرشادات."
+      ]},
+      {"t": "نيّتنا", "quote": 1, "p": ["نسأل الله أن يكون هذا العمل خالصًا لوجهه الكريم، وعلمًا يُنتفع به، وصدقة جارية لنا ولأهلنا ولأساتذتنا. فإن وجدت فيه فائدة فلا تنسنا من دعوة صالحة، وإن وجدت خطأً فراسلنا لنصحّحه في الطبعة القادمة."]},
+      {"t": "خطّتنا القادمة", "ul": [
+        "كتب أخرى في سلسلة <span class=\"en\">Student Master Note</span> على النهج نفسه.",
+        "تحديث الكتاب باستمرار بملاحظاتكم، أنتم الطلاب والأساتذة."
+      ]},
+      {"t": "كلمة في حقّ المؤلّفين", "tribute": 1, "p": ["من يتابع العمل في هذا الكتاب من الداخل يرى طبيبين شابّين لا يرضيان بالسهل: يراجعان كل سطر، ويسألان عن كل معلومة: أهي صحيحة؟ أتأتي في الامتحان؟ أهذا ما نفعله فعلًا في أقسام الولادة عندنا؟ رتّبا الصفحات وصمّماها مرّة بعد مرّة حتى صارت كما أراداها لزملائهما. هذا الكتاب ثمرة إيمانهما بأن العلم يُشارَك، وبأن طالب الطب في السودان يستحقّ أفضل الأدوات."]}
+    ]
+  },
+  "about": {
+    "sections": [
+      {"t": "هذه الطبعة", "p": [
+        "هذه هي <b>الطبعة الرابعة</b> من الكتاب، وتغطّي مادة التوليد لطلاب الطب في <b>7 فصول</b>: الحمل الطبيعي ومتابعة الحمل، والأمراض المصاحبة للحمل، والحمل عالي الخطورة، والولادة، وطوارئ التوليد، والنفاس وصحة الأم، ومحطات <span class=\"en\">OSCE</span>.",
+        "المحتوى مبنيّ على الطبعة الثالثة من الكتاب، وعلى البروتوكولات المعمول بها في المستشفيات السودانية، وتمّت مراجعته على توصيات منظمة الصحة العالمية والكلية الملكية لأطباء النساء والتوليد؛ وحيث تختلف الممارسة المحلية عن الإرشادات تُذكر في ملاحظة قصيرة. ويُكتب كل اختصار كاملًا أوّل مرة يرد فيها في الفصل، وتُشرح الكلمات الصعبة جدًا بإيجاز عند أوّل ظهور لها، وفي أوّل الكتاب قائمة بالاختصارات كلّها."
+      ]},
+      {"app": 1},
+      {"two": [
+        {"t": "إخلاء المسؤولية", "p": [
+          "هذا الكتاب وسيلة مراجعة لطلاب الطب، ولا يغني عن المراجع الأساسية، ولا عن التدريب السريري، ولا عن توجيه الأطباء المشرفين.",
+          "بذل المؤلفان كل جهد لضمان دقة المعلومات وحداثتها، لكن الطب علم متجدّد والخطأ وارد. يجب التحقق من جرعات الأدوية وخطط العلاج من الإرشادات الحالية وبروتوكولات المستشفى قبل استخدامها مع المرضى. ولا يتحمّل المؤلفان أي مسؤولية عن ضرر أو خسارة تنتج عن استخدام هذا المحتوى."
+        ]},
+        {"t": "حقوق النشر والملكية الفكرية", "cr": 1, "p": [
+          "جميع الحقوق محفوظة للمؤلفَين. هذا الكتاب بكل محتواه — النصوص والجداول والرسومات — ملكية فكرية خاصة بهما، وهو ثمرة سنوات من العمل."
+        ]}
+      ]},
+      {"t": "يُمنع منعًا باتًّا دون إذن مكتوب من المؤلفَين", "ban": 1, "ul": [
+        "نسخ أي جزء من الكتاب أو طباعته أو تصويره أو نشر صور منه.",
+        "تحويله إلى ملف <span class=\"en\">PDF</span> أو أي نسخة إلكترونية أخرى.",
+        "نشره أو مشاركته في مجموعات واتساب أو تيليجرام أو فيسبوك أو أي منصة أخرى.",
+        "بيعه أو توزيعه أو استخدامه في دورات أو ملخّصات تجارية."
+      ], "after": "لا نُحِلّ لأحد نسخ هذا الكتاب أو تداوله دون إذننا. شراؤك للنسخة الأصلية يدعم المؤلفَين ويضمن استمرار السلسلة وتحديثها."},
+      {"t": "شكر وتقدير", "p": [
+        "الحمد لله الذي بنعمته تتمّ الصالحات. نشكر والدينا على دعمهم الدائم، وأساتذتنا في كلية الطب بجامعة شندي الذين علّمونا النساء والتوليد في العنابر وغرف الولادة وقاعات المحاضرات، والزملاء الذين أفادت ملخّصاتهم أجيالًا من الطلاب. وشكرًا لكل طالب يقرأ هذا الكتاب: أسئلتكم وملاحظاتكم تجعل الطبعة القادمة أفضل — راسلونا على واتساب <b class=\"en\">0116984258</b>."
+      ]}
+    ]
+  },
+  "reviewers": {
+    "intro": "راجع هؤلاء الزملاء هذه الطبعة قبل نشرها، وأرسلوا تصحيحاتهم وأسئلتهم ومقترحاتهم، فجعلت ملاحظاتهم الكتاب أوضح وأدقّ.",
+    "list": [
+      ["ساره ناصر", "جامعة شندي", "Shendi University"],
+      ["شيماء فتح الرحمن", "جامعة شندي", "Shendi University"],
+      ["سعاد عثمان", "جامعة شندي", "Shendi University"],
+      ["مهج مجاهد", "جامعة شندي", "Shendi University"],
+      ["رحمه حسن", "جامعة شندي", "Shendi University"],
+      ["ملاك عبدالله", "جامعة شندي", "Shendi University"],
+      ["أريج يوسف", "جامعة أفريقيا العالمية", "International University of Africa"],
+      ["امنيه بكري علي", "جامعة الأحفاد للبنات", "Ahfad University for Women"]
+    ],
+    "thanks": "شكرًا لمراجعينا على وقتهم وملاحظاتهم القيّمة. وإن وجدت أي خطأ أو كان لديك اقتراح فراسلنا: ملاحظتك تجعل الطبعة القادمة أفضل."
+  },
+  "refs": {
+    "intro": "The sources of this edition: lecture records and notes, textbooks, cases and the national and international guidelines it follows.",
+    "groups": [
+      {"t": "Lecture records and notes", "items": [
+        ["Dr. Abd Elmuein", "", "Precise summary of his lecture records, based on the most updated guidelines in obstetric management."],
+        ["Dr. Osman Abdallah", "", "Precise summary of his records, with a focus on how questions are asked in the exam and on the most important information."],
+        ["Dr. Nadine Alaa Sherif", "compiled by Reem Abd Alhakium", "Lecture notes in obstetrics and gynaecology."],
+        ["Tmbool's Notes", "", "Additional information from this lecture note, which has helped many students achieve high grades."],
+        ["Khartoum University sheet", "", "Lecture note summarising the doctors' records at the University of Khartoum, based on high-yield exam information."]
+      ]},
+      {"t": "Textbooks", "items": [
+        ["Oxford Handbook of Obstetrics", "", "Up-to-date information and practical advice on the diagnosis and management of common problems and emergencies."],
+        ["Practical Cases in Obstetrics and Gynecology", "edited by Kanan Yelikar", "Case-based approach to history, examination and management."],
+        ["Obstetrics Simplified", "", "High-yield notes on the pathophysiology of obstetric abnormalities."]
+      ]},
+      {"t": "OSCE, cases and questions", "items": [
+        ["Ebedya Notebook", "", "History and examination based on the checklist questions of previous OSCE exams."],
+        ["Easy Way Notebook", "", "Further source for history and examination."],
+        ["University of Khartoum: OBS Cases", "", "Clinical cases collected and solved by the 6th study group, Batch 89 (Qayasir)."],
+        ["Obstetrics MCQ collections", "", "Round tests and past exam questions, used to check that every exam point is covered."]
+      ]},
+      {"t": "Guidelines", "items": [
+        ["Sudan Federal Ministry of Health", "", "National obstetric protocols and the national malaria treatment protocol: doses and management used in Sudanese hospitals."],
+        ["World Health Organization (WHO)", "", "Recommendations on antenatal care, intrapartum care, postpartum haemorrhage, pre-eclampsia and maternal mortality."],
+        ["Royal College of Obstetricians and Gynaecologists (RCOG)", "", "Green-top guidelines, used where the national protocols are silent."]
+      ]}
+    ],
+    "foot": "We acknowledge the contribution of these teachers, authors and organisations to medical education."
+  }
+}

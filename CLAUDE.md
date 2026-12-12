@@ -962,3 +962,25 @@ or the books' Supabase. Branch `ccr-38b3f943-ba1ode` (preview https://ccr-38b3f9
   `.tt.bm.glo`, words of that chapter only; the book-end Glossary is gone); **Contents = a textbook contents on one page** (render.js: two
   columns, chapter heading with a number tab in its colour, «Glossary of the chapter», topics with dotted leaders and page numbers);
   a number at the start of a table cell keeps its word on the same line («1. Fundal grip»: build.py, no-break space). PDF 264 pages.
+
+## Print book: front pages, no glossary (owner, 12 Dec 2026, for the Obstetrics and Surgery print books)
+«Make the authors, references, about this edition and reviewers pages like the Obstetrics ones; information about the app such as the
+flashcards does not belong there; in About this edition say the book is also an app on every device, with its link, and what it adds;
+reviewers with no head or deputy; references as source + short description with a nice design in both books (I really liked the Surgery
+Contents). No glossary: only the very difficult words get a short, direct meaning the first time they appear; common words such as
+hypovolaemia or necrosis need none.»
+- **Front pages** = the app's cover (tools/print/front_shots.js now takes only `a00_cover`), then About the authors, About this edition,
+  Reviewers and References drawn as real text by tools/print/frontmatter.js (the SAME file in surgery-rapid-review) in the design of the
+  print Contents (English serif title, book line in small capitals, Arabic title + SMRA mark, a rule; section titles = the Contents chapter
+  bar, mirrored for Arabic; footer band; each page scaled to end above its footer), then the Contents. Texts in content/print/front.json:
+  the authors' page 002 in Modern Standard Arabic without the flashcards / question bank / drugs guide; About this edition without
+  the drugs section, the audio lectures or the subscription paragraph, with a box «الكتاب تطبيقًا على كل أجهزتك» (what the app adds, the link
+  studentmasterreview.com and a QR code, content/print/app-qr.svg); reviewers as equal cards (the name أريج يوسف corrected, اريح was a typo; the
+  app page 004 still has the typo); the 15 references in four groups (lecture records and notes, textbooks, OSCE/cases/questions,
+  guidelines) with their own descriptions.
+- **No glossary pages**: build.py `hard_first` writes the meaning of a word from content/print/hardwords.json ([forms, meaning], about 65
+  words: liquor, lochia, quickening, ballottement, moulding, restitution…) in brackets the first time it appears in each chapter; not in
+  titles, box titles, wide tables, drawings, picture labels or captions, not inside brackets; not when the sentence explains it («, a …»,
+  «is a …», a colon or bracket that shares a word with the meaning, a table row label); a bracket after the word that does not explain it
+  takes the meaning first («quickening (the first fetal movements felt by the mother; 16–20 weeks)»). The «Glossary of the chapter» row
+  is gone from the Contents. build/print/hardwords_used.json lists every word used and skipped.

@@ -1,9 +1,9 @@
-// Print book: the app's front pages (cover, about the authors, about this edition, reviewers, references) as print-quality pictures
+// Print book: the app's cover as a print-quality picture
 // (816 × 1152 px pages × 3 = 2448 × 3456, about 300 dpi on A4: the app page has the A4 shape). Needs the review copy:
 //   OBS_KEY=<any 32-byte base64 key, for checking only> python3 build.py && node tools/print/front_shots.js
 const path = require('path'), { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
-const PAGES = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a00e_refs'];
+const PAGES = ['a00_cover'];   // the other front pages are written for the print book (tools/print/frontmatter.js, owner 12 Dec 2026)
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 900, height: 1300 }, deviceScaleFactor: 3 });

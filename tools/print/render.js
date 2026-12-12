@@ -189,7 +189,11 @@ const OUT = path.join(ROOT, 'build/print');
   });
   const fs = require('fs'), FR = path.join(OUT, 'front');
   require('child_process').execFileSync('python3', ['-c', "import sys; sys.path.insert(0, '" + __dirname + "'); import build; build.flat('ishrah/img/mr/smra-mark.webp')"]);
-  const shots = ['a00_cover', 'a00b_authors', 'a00b1_about', 'a00b2_reviewers', 'a00e_refs'].filter(f => fs.existsSync(path.join(FR, f + '.png')));
+  // the app's cover as a picture; About the authors, About this edition, Reviewers and References are written for the print book
+  // (owner, 12 Dec 2026: tools/print/frontmatter.js, texts in content/print/front.json)
+  const shots = ['a00_cover'].filter(f => fs.existsSync(path.join(FR, f + '.png')));
+  if (!shots.length) console.log('WARNING: no cover picture; run node tools/print/front_shots.js first');
+  const fm = require('./frontmatter'), FM = fm.build(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/print/front.json'), 'utf8')), { root: ROOT });
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const css = fs.readFileSync(path.join(OUT, 'obs_print.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
   // Contents = ONE page in the style of a printed textbook (owner, 11 Dec 2026: «the content area should be like in a textbook, with nice
@@ -235,8 +239,8 @@ const OUT = path.join(ROOT, 'build/print');
     .cc .cl i{color:var(--tb);filter:brightness(.72)}
     .ctc-f{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
       font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
-    </style></head><body>` +
-    shots.map(f => `<div class="fp"><img src="front/${f}.png"></div>`).join('') +
+    ${FM.css}</style></head><body>` +
+    shots.map(f => `<div class="fp"><img src="front/${f}.png"></div>`).join('') + FM.html +
     `<section class="ctc"><div class="ctc-h"><div><b>Contents</b><span>Obstetrics Master Review · ${chs.length} chapters · ${ntop} topics</span></div><img src="flat/smra-mark.png" alt=""></div>` +
     `<div class="ctc-l"><div class="ctc-ab">${lists.map(c => row('', c.name, c.page, 'ab')).join('')}</div>` +
     `<div class="ctc-c"><div>${left.map(chapBlock).join('')}</div><div>${right.map(chapBlock).join('')}</div></div></div>` +
@@ -244,6 +248,7 @@ const OUT = path.join(ROOT, 'build/print');
   fs.writeFileSync(path.join(OUT, 'front.html'), front);
   const f = await b.newPage();
   await f.goto('file://' + path.join(OUT, 'front.html'), { waitUntil: 'load' }); await f.evaluate(() => document.fonts.ready);
+  console.log('front pages (scale, mm over the foot):', (await f.evaluate(fm.fit)).map(x => x.k + (x.over > 0 ? ' OVER ' + x.over : '')).join(' · '));
   // the contents fill the page: the largest scale at which the list still ends above the footer
   const z = await f.evaluate(() => {
     const l = document.querySelector('.ctc-l'), ft = document.querySelector('.ctc-f'); if (!l) return 0;

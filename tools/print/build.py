@@ -949,6 +949,112 @@ def gl_entry(term, mean):
     return [term[:1].upper() + term[1:], d]
 
 
+# ---------------------------------------------------------------- very difficult words: a short meaning at the first use
+# owner, 12 Dec 2026: «no glossary; only the very difficult words get a short, direct meaning the first time they appear; common words such
+# as hypovolaemia or necrosis need none». content/print/hardwords.json = [forms, meaning]; written in brackets after the word the first time
+# it appears in each chapter (as the abbreviations are); not in titles, box titles, wide tables, drawings, picture labels or captions, not
+# inside brackets, and not when the sentence explains the word itself («liquor (amniotic fluid)», «lochia, the discharge …», «… is …»), a
+# table row label (its row explains it) or already holds its meaning. Same rules as the Surgery print book.
+HW = json.load(open(os.path.join(ROOT, 'content', 'print', 'hardwords.json'), encoding='utf-8'))['words']
+HW_OF = {f.lower().replace('’', "'"): i for i, (fs, m) in enumerate(HW) for f in fs}
+HW_RE = re.compile(r'(?<![\w\-])(%s)(?![\w\-])' % '|'.join(re.escape(f).replace("'", "['’]") for f in sorted(HW_OF, key=len, reverse=True)), re.I)
+HW_EXPLAINED = re.compile(r'^\s*(,\s*(a|an|the|i\.e\.|that is|meaning)\b|\s(is|are)\s+(a|an|the)\b|\s(means|refers to|describes)\b)', re.I)
+HW_STOP = {'with', 'from', 'that', 'into', 'like', 'when', 'than', 'their', 'there', 'this', 'which', 'the', 'and', 'for', 'are', 'its', 'not', 'one'}
+HW_SKIP_TAGS = ('h1', 'h2', 'h3', 'h4', 'h5', 'th', 'svg', 'figure', 'figcaption')
+HW_SKIP_CLS = {'tt', 'tsub', 'bh', 'lbt', 'fk', 'abx', 'ar', 'cov', 'ge', 'mh', 'sn', 'fn'}
+HW_USED, HW_SKIP = [], []
+
+
+def hw_stems(t):
+    return {w[:4] for w in re.findall(r'[a-z]{3,}', t.lower()) if w not in HW_STOP}
+
+
+def hw_follow(node, block, n=110):
+    """the text that follows a text piece inside its block (the next pieces, across bold and spans)"""
+    out, x = '', node.next_element
+    while x is not None and len(out) < n:
+        if isinstance(x, Tag) and x is not block and block is not None and block not in x.parents:
+            break
+        if isinstance(x, NavigableString):
+            out += str(x)
+        x = x.next_element
+    return out
+
+
+def hard_first(root, seen, ch):
+    """the meaning goes in brackets after the word; when the word already has a bracket that does not explain it («quickening (16–20
+    weeks)») the meaning opens that bracket («quickening (the first fetal movements felt by the mother; 16–20 weeks)»)"""
+    root.smooth()        # one text piece where the app's marks were unwrapped
+    for node in list(root.find_all(string=True)):
+        if not node.strip():
+            continue
+        if node.find_parent(HW_SKIP_TAGS) is not None or any(set(x.get('class') or []) & HW_SKIP_CLS for x in node.parents if isinstance(x, Tag)):
+            continue
+        td = node.find_parent('td')
+        tr = td.find_parent('tr') if td is not None else None
+        if tr is not None and len(tr.find_all(['td', 'th'], recursive=False)) > 3:
+            continue
+        block = node.find_parent(['p', 'li', 'td', 'div'])
+        ctx = (tr if tr is not None else block).get_text(' ').lower() if block is not None else ''
+        txt = str(node)
+        out, last, changed = [], 0, False
+        for m in HW_RE.finditer(txt):
+            i = HW_OF.get(m.group(1).lower().replace('’', "'"))
+            if i is None or i in seen:
+                continue
+            mean = HW[i][1]
+            after = txt[m.end():]
+            if len(after.strip()) < 40:
+                after += hw_follow(node, block)
+            st = hw_stems(mean)
+            why, into = '', None
+            br = re.match(r'^(\s*)\(([^()]*)', after)
+            if br:
+                if st & hw_stems(br.group(2)[:80]):
+                    why = 'explained in the bracket after it'
+                elif m.end() + len(br.group(1)) < len(txt) and txt[m.end() + len(br.group(1))] == '(':
+                    into = m.end() + len(br.group(1)) + 1          # the bracket is in this text piece: the meaning opens it
+                else:
+                    why = 'a bracket follows it'
+            elif HW_EXPLAINED.match(after):
+                why = 'explained after it'
+            elif re.match(r'^\s*[:=–—-]', after) and st & hw_stems(after[:80]):
+                why = 'explained after it'
+            elif td is not None and td.find_previous_sibling(['td', 'th']) is None and len(tr.find_all(['td', 'th'], recursive=False)) > 1 \
+                    and len(ctx) - len(td.get_text(' ')) > 30:
+                why = 'row label explained by its row'
+            else:
+                keys = [w for w in re.findall(r'[a-z]{4,}', mean.lower()) if w not in HW_STOP]
+                if keys and sum(w in ctx for w in keys) >= max(2, len(keys) * 0.6):
+                    why = 'meaning already in the block'
+            if why:
+                seen.add(i)
+                HW_SKIP.append((ch, HW[i][0][0], why, (txt[max(0, m.start() - 60):m.end()] + after[:40]).replace('\n', ' ')))
+                continue
+            before = ''
+            for x in node.previous_elements:
+                if x is block:
+                    break
+                if isinstance(x, NavigableString):
+                    before = str(x) + before
+            before += txt[:m.start()]
+            if before.count('(') > before.count(')'):
+                continue
+            seen.add(i)
+            HW_USED.append((ch, HW[i][0][0], (before[-70:] + '[' + m.group(1) + ']' + after[:50]).replace('\n', ' ')))
+            if into is not None:
+                out.append(html.escape(txt[last:into], quote=False))
+                out.append('%s; ' % html.escape(mean, quote=False))
+                last = into
+            else:
+                out.append(html.escape(txt[last:m.end()], quote=False))
+                out.append(' <span class="abx"><small>(%s)</small></span>' % html.escape(mean, quote=False))
+                last = m.end()
+            changed = True
+        if changed:
+            out.append(html.escape(txt[last:], quote=False))
+            node.replace_with(BeautifulSoup(''.join(out), 'html.parser'))
+
 BM_STYLE = '--ch:#1f3a68;--ch-dark:#10203d;--ch-mid:#4a6aa5;--ch-tint:#e6ecf6;--ch-tint-2:#f3f6fb;--ch-line:#cdd8ea;--ch-line2:#e3e9f3;--ch-wash:#fafbfe'
 
 
@@ -1072,9 +1178,10 @@ def build(chs):
     COL = chapter_colours()
     out = []
     fl = 0
-    used, gloss = {}, {}        # every abbreviation (listed at the front) and every explained word (one glossary at the back)
+    used = {}        # every abbreviation (listed at the front); no glossary (owner, 12 Dec 2026): very difficult words are explained at their first use
     for ch in chs:
         terms = Terms()
+        hw_seen = set()
         info = next(c for c in M['chapters'] if c['n'] == ch)
         tps = [t for t in M['topics'] if t.get('ch') == ch]
         order, topics = merge(ch)
@@ -1113,18 +1220,11 @@ def build(chs):
             for k, fn in enumerate(root.select('figure figcaption .fn'), 1):
                 fn.string = 'Figure %s.%d' % (t['no'], k)
             terms.run(root)
+            hard_first(root, hw_seen, ch)
             ab_scan(root, t['id'], used)
             fl = mark_floats(root, fl)
             h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
                 t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
-        # each chapter keeps its own glossary, just after its cover page (owner, 11 Dec 2026)
-        cg = {}
-        for term, mean in terms.gloss.items():
-            name, d = gl_entry(term, mean)
-            cg.setdefault(name, d)
-            gloss.setdefault(name, d)
-        if cg:
-            h.insert(2, ch_glossary(cg, ch, info['name']))
         h.append('</section>')
         out.append(''.join(h))
     out.insert(0, ab_section(used))
@@ -1132,7 +1232,8 @@ def build(chs):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'obs_print.html')
     open(p, 'w', encoding='utf-8').write(doc)
-    print(p)
+    json.dump({'used': HW_USED, 'skipped': HW_SKIP}, open(os.path.join(OUT, 'hardwords_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print(p, '· very difficult words explained', len(HW_USED))
 
 
 if __name__ == '__main__':
