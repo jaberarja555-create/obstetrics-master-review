@@ -51,7 +51,7 @@ jobs:
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          psql "$DB" 2> >(sed -E "s#[^ \"]*@#***@#g" >&2) -tA -F ' ' -c "select book, encode(sha256(convert_to(k, 'UTF8')), 'hex') from obs_book_keys where book = 'med'" | while read b h; do
+          psql "$DB" 2> >(sed -E "s#[^ \"]*@#***@#g" >&2) -tA -F ' ' -c "select book, encode(sha256(convert_to(k, 'UTF8')), 'hex') from obs_book_keys where book in ('med', 'pex')" | while read b h; do
             [ -n "$h" ] && echo "::notice title=key_hash ${b}::${h}"
           done
       - name: Inspect structure

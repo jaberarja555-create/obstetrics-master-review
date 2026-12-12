@@ -769,3 +769,12 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
 - Reviewers (owner, same day): رحمه حسن and مهج مجاهد (جامعة شندي) replace الحسين ابراهيم and محمد عوض احمد عمر on page 004 and the poster
   ab_reviewers.jpg (cards re-arranged: 7 small cards, the last centred; the new name drawn in Cairo Bold).
 - Print-only changes of the same day (chapter colours, chapter glossaries, textbook Contents) are on branch ccr-6365750d-48evi6 (tools/print).
+
+## Permanent Exam in the shared subscription system (owner, 12 Dec 2026: "where does the exam subscription go? I don't see it in the Master
+## Review control app … no option to adjust the request … forcing an image … plan types not like the books")
+- Book id `pex` (codes PEX-…), added to every obs_* function by migration 030 (same method as 028). Its key in `obs_book_keys` is the exam
+  bank's own AES key, written by the SMRA deploy (ishrah.yml → `tools/ishrah/exam_key_transport.py store-books`, needs the repository secret
+  SUPABASE_DB_URL; never printed; the Supabase workflow prints only its SHA-256).
+- The exam app (SMRA branch, ishrah/exam/js/app.js) sends requests like the books: 3 months · Annual · Lifetime, receipt optional, edit or
+  cancel a waiting request, link numbers for another device. Admin: book filter and chip «Permanent Exam» (`pex`), prices of its requests from
+  `exam_plans` in site_static/licence-config.js (keep them equal to the PLANS of the exam app).
