@@ -778,3 +778,10 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
 - The exam app (SMRA branch, ishrah/exam/js/app.js) sends requests like the books: 3 months · Annual · Lifetime, receipt optional, edit or
   cancel a waiting request, link numbers for another device. Admin: book filter and chip «Permanent Exam» (`pex`), prices of its requests from
   `exam_plans` in site_static/licence-config.js (keep them equal to the PLANS of the exam app).
+
+## Four plans for every app (owner, 12 Dec 2026: «15 for month, 30 for 3 month, 50 for year, 100 for life»)
+- Plans: `m1` = 1 month 15,000 SDG · `month` = 3 months 30,000 · `year` = annual 50,000 · `life` = lifetime 100,000, the same in every book,
+  the Permanent Exam and the Medicine book (site_static/licence-config.js `plans` and `exam_plans`; Surgery/Pediatrics tools/v2book.json
+  `plans`; SMRA ishrah/exam/js/app.js `PLANS`, ishrah/bk/medicine). Migration 031 adds `m1` to every obs_* function (allowed plan lists,
+  end date now + 1 month, merge rank life > year > month > m1); the admin shows «1 month» in every plan select. The plan id `month`
+  keeps its meaning of 3 months (migration 029), so existing subscriptions are unchanged.

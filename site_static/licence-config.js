@@ -9,12 +9,14 @@ window.OBS_CFG={
  "bankak": "4674587",
  "bankak_name": "سعاد عبدالكريم",
  "exam_plans": [
-  {"id": "month", "ar": "3 أشهر", "en": "3 months", "price": "50,000 SD"},
-  {"id": "year", "ar": "سنوي", "en": "Annual", "price": "100,000 SD"},
-  {"id": "life", "ar": "مدى الحياة", "en": "Lifetime", "price": "200,000 SD"}
+  {"id": "m1", "ar": "شهر", "en": "1 month", "price": "15,000 SD"},
+  {"id": "month", "ar": "3 أشهر", "en": "3 months", "price": "30,000 SD"},
+  {"id": "year", "ar": "سنوي", "en": "Annual", "price": "50,000 SD"},
+  {"id": "life", "ar": "مدى الحياة", "en": "Lifetime", "price": "100,000 SD"}
  ],
  "plans": [
-  {"id": "month", "ar": "3 أشهر", "en": "3 months", "price": "15,000 SD"},
+  {"id": "m1", "ar": "شهر", "en": "1 month", "price": "15,000 SD"},
+  {"id": "month", "ar": "3 أشهر", "en": "3 months", "price": "30,000 SD"},
   {"id": "year", "ar": "سنوي", "en": "Annual", "price": "50,000 SD"},
   {"id": "life", "ar": "مدى الحياة", "en": "Lifetime", "price": "100,000 SD"}
  ]
