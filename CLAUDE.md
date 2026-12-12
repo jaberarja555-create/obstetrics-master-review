@@ -477,6 +477,14 @@ https://srg.studentmasterreview.com and https://ped.studentmasterreview.com (Wor
   hosts routed to local builds: device numbers, names and settings arrive. A student whose move carried nothing can still join with
   «مشترك على جهاز آخر» (owner approves with «Link to…»).
 
+- **Old addresses switched off (owner, 12 Dec 2026, his reminder of 13 Nov):** student-master-review.pages.dev (platform/index.html)
+  and obstetrics-master-review.pages.dev (head script of src/shell.html) only redirect to `/moved.html` (platform/moved.html,
+  site_static/moved.html): «استخدم studentmasterreview.com» with a link; no app and no data move, and the old service worker and caches
+  of that address are removed. Previews, books.studentmasterreview.com and obs.studentmasterreview.com (book and admin.html) are not
+  touched. The owner switches off the workers.dev addresses of surgery-master-review and pediatrics-master-review in Cloudflare; nothing
+  live needs them (SMRA's /books proxy uses srg./ped./obs., old-code activation goes through Supabase and the book's own address; the
+  admin's `WK` old-codes helper is dead code).
+
 ## Later on 13 Nov 2026 (owner)
 - **Student's own name everywhere (migration 015):** the name a student types (Settings → profile, or the platform profile) replaces the
   name the owner wrote: v2.tools.js `pushName` → `obs_set_name(dev, name)` rewrites the name part of the note (phone kept) of the device's
