@@ -76,8 +76,7 @@ const css = `
 .fm .fm-ri{font-size:11pt;line-height:1.9}
 .fm .fm-rg{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm}
 .fm .fm-rv{display:flex;align-items:center;gap:4mm;padding:4.2mm 4.6mm;border:.6pt solid #c9d5e4;border-inline-start:1.6mm solid var(--tb);border-radius:1.8mm;background:#fff}
-.fm .fm-rv .fm-av{flex:none;width:13mm;height:13mm;border-radius:50%;background:var(--tbl);border:.8pt solid var(--tb);display:flex;align-items:center;justify-content:center;
-  font:700 15pt/1 'Cairo',sans-serif;color:#1c2b4a}
+.fm .fm-rv .fm-av{flex:none;width:17mm;height:17mm;display:block}
 .fm .fm-rv .fm-t{flex:1;min-width:0}
 .fm .fm-rv b{display:block;font:700 13.2pt/1.45 'Cairo',sans-serif;color:#1c1917}
 .fm .fm-rv .fm-r{display:block;font:400 8.6pt/1.5 'Cairo',sans-serif;color:#6b7280}
@@ -132,9 +131,22 @@ function build(D, o) {
   out.push(page('fmp-au', 'About the authors', 'عن المؤلفين', 'rtl', hero + A.sections.map(sec).join('')));
   out.push(page('fmp-ed', 'About this edition', 'عن هذه الطبعة', 'rtl', D.about.sections.map(sec).join('')));
   const R = D.reviewers;
-  const initial = n => n.trim().charAt(0).replace('ا', 'ا');
+  // a person drawn in navy and gold in a round frame, as on the app's reviewers page (owner, 12 Dec 2026: «instead of the letter,
+  // something nicer, like pictures»); the fourth field of a reviewer is 'f' or 'm'
+  const SIL = {
+    m: '<path d="M8 100C10 80 20 72 36 69L50 74 64 69C80 72 90 80 92 100z" fill="#1f3a5f"/><path d="M38 68l12 24 12-24-5-3H43z" fill="#fff"/>' +
+       '<path d="M46.5 76h7l2 4-5.5 14-5.5-14z" fill="#c9a24a"/><path d="M42 55h16v11l-8 5-8-5z" fill="#1f3a5f"/>' +
+       '<ellipse cx="34.5" cy="42" rx="3.6" ry="6" fill="#1f3a5f"/><ellipse cx="65.5" cy="42" rx="3.6" ry="6" fill="#1f3a5f"/>' +
+       '<ellipse cx="50" cy="40" rx="16" ry="19.5" fill="#1f3a5f"/>',
+    f: '<path d="M24 72c-6-14-5-32 0-42 5-11 15-16 26-16s21 5 26 16c5 10 6 28 0 42z" fill="#1f3a5f"/><path d="M10 100c2-18 12-26 26-29l14 9 14-9c14 3 24 11 26 29z" fill="#1f3a5f"/>' +
+       '<path d="M43 55h14v14l-7 7-7-7z" fill="#fff"/><ellipse cx="50" cy="42" rx="14.5" ry="17.5" fill="#fff"/>' +
+       '<path d="M35.4 41c-1-13 6-19 14.6-19 9 0 15.6 6 14.6 19-4-6-10-10-17-10-3 4-7 7-12.2 10z" fill="#1f3a5f"/><path d="M50 80l3 6-3 6-3-6z" fill="#c9a24a"/>',
+  };
+  const avatar = (g, k) => `<svg class="fm-av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fmav${k}"><circle cx="50" cy="50" r="42"/></clipPath></defs>` +
+    `<circle cx="50" cy="50" r="49" fill="#c9a24a"/><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="43.5" fill="#1f3a5f"/>` +
+    `<circle cx="50" cy="50" r="42" fill="#e4ecf5"/><g clip-path="url(#fmav${k})">${SIL[g === 'm' ? 'm' : 'f']}</g></svg>`;
   out.push(page('fmp-rv', 'Reviewers', 'فريق المراجعة', 'rtl', `<div class="fm-fs fm-ri fm-fp">${R.intro}</div>` +
-    `<div class="fm-fs fm-rg">${R.list.map(([n, ua, ue]) => `<div class="fm-rv"><span class="fm-av">${initial(n)}</span><div class="fm-t"><b>${n}</b><span class="fm-r">عضو فريق المراجعة · ${D.edition_ar}</span><span class="fm-u">${ua}</span><span class="fm-ue">${ue}</span></div></div>`).join('')}</div>` +
+    `<div class="fm-fs fm-rg">${R.list.map(([n, ua, ue, g], k) => `<div class="fm-rv">${avatar(g, k)}<div class="fm-t"><b>${n}</b><span class="fm-r">عضو فريق المراجعة · ${D.edition_ar}</span><span class="fm-u">${ua}</span><span class="fm-ue">${ue}</span></div></div>`).join('')}</div>` +
     `<div class="fm-fs fm-fq">${T('شكر وتقدير')}${ps([R.thanks])}</div>`));
   // references: groups in two columns, divided by their number of lines
   const F = D.refs, G = F.groups;

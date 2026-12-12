@@ -975,8 +975,9 @@ hypovolaemia or necrosis need none.»
   bar, mirrored for Arabic; footer band; each page scaled to end above its footer), then the Contents. Texts in content/print/front.json:
   the authors' page 002 in Modern Standard Arabic without the flashcards / question bank / drugs guide; About this edition without
   the drugs section, the audio lectures or the subscription paragraph, with a box «الكتاب تطبيقًا على كل أجهزتك» (what the app adds, the link
-  studentmasterreview.com and a QR code, content/print/app-qr.svg); reviewers as equal cards (the name أريج يوسف corrected, اريح was a typo; the
-  app page 004 still has the typo); the 15 references in four groups (lecture records and notes, textbooks, OSCE/cases/questions,
+  studentmasterreview.com and a QR code, content/print/app-qr.svg); reviewers as equal cards, each with a person drawn in navy and gold in a round frame
+  (owner: «instead of the letter, something nicer»; 4th field 'f' or 'm') (the name أريج يوسف corrected, اريح was a typo; page 004 of the app
+  corrected too, with امنيه بكري علي; the owner's About poster ab_reviewers.jpg still shows a head and deputy and a name, رنا عوض, that is not on page 004); the 15 references in four groups (lecture records and notes, textbooks, OSCE/cases/questions,
   guidelines) with their own descriptions.
 - **No glossary pages**: build.py `hard_first` writes the meaning of a word from content/print/hardwords.json ([forms, meaning], about 65
   words: liquor, lochia, quickening, ballottement, moulding, restitution…) in brackets the first time it appears in each chapter; not in
