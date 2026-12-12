@@ -1060,3 +1060,13 @@ Read the section «HANDOVER 2» at the end of medicine-master-review/CLAUDE.md (
 Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion bites, also in Pediatrics) instead of shortening important topics. Owner confirmed: app AND pdf; ETAT and status epilepticus move to related chapters (details in medicine CLAUDE.md).
 (Medicine: emergency chapter removed, shock / sepsis and septic shock / anaphylaxis move to Cardiology, poisoning and bites dropped;
 ≤ 250 pages is a target, not a reason to cut content), the state of each print book and the commands.
+
+## Obstetrics print book goes to the printer first (owner, 12 Dec 2026: «for now I have decided to print only the Obstetric book»)
+- The print book is the WHOLE book again, OSCE included («Bring the OSCE part back»): `python3 tools/print/build.py 1 2 3 4 5 6 7 && node tools/print/render.js`
+  (no PART) → 247-page PDF. front.json says 7 chapters, listed in English (`chapters` in the first About-this-edition section).
+- About the authors: «خطّتنا القادمة» and «كلمة في حقّ المؤلّفين» removed; instead «كتب أخرى في السلسلة» = the Surgery, Medicine and Pediatric
+  covers on a shelf (frontmatter.js `shelf`, assets/img/series_*.jpg) with the line that they are apps on SMRA (studentmasterreview.com) and can be
+  ordered in print through WhatsApp 0116984258. WHO, RCOG, MCQ, OSCE and the app's Question bank / Flashcards / Rapid Review are written in English.
+- OSCE «What to say» Arabic cells read right to left (`table.t td.ar`). «call senior help» → «call for experienced help» (app page too); HELLP meaning tidied.
+- The chapter order, plain names and picture removals decided for Pediatrics (its CLAUDE.md) will go to all apps later (owner).
+- tools/print/frontmatter.js here now has `shelf` and `chapters`; copy it to the other repos when their front pages are next built.
