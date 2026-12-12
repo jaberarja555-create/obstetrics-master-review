@@ -45,7 +45,7 @@ const css = `
 .fm .fm-fh .fm-nm{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4mm}
 .fm .fm-fh .fm-n b{display:block;font:700 17pt/1.35 'Cairo',sans-serif;color:#1c2b4a}
 .fm .fm-fh .fm-n i{display:block;font:600 9.6pt/1.3 Inter,sans-serif;font-style:normal;color:#4b5563;direction:ltr;text-align:right}
-.fm .fm-fh .fm-ln{margin-top:1mm;padding-top:3mm;border-top:.6pt solid #c9d5e4;font:400 10.4pt/1.7 'Cairo',Inter,sans-serif;color:#374151}
+.fm .fm-fh .fm-ln{margin-top:1mm;padding-top:3mm;border-top:.6pt solid #c9d5e4;font:400 10.4pt/1.7 'Cairo',Inter,sans-serif;color:#374151;text-align:right;text-align-last:right}
 .fm .fm-fc{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
 .fm .fm-fc>div{padding:3mm 3.4mm;border:.6pt solid #c9d5e4;border-top:1.4pt solid var(--tb);border-radius:0 0 1.6mm 1.6mm;font-size:9.8pt;line-height:1.75;text-align:right}
 .fm .fm-fc b{display:block;margin-bottom:1mm;font:700 11pt/1.4 'Cairo',sans-serif;color:#1c2b4a}
