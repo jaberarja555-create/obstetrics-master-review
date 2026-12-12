@@ -236,7 +236,7 @@ const OUT = path.join(ROOT, 'build/print');
     .cc .ct b{display:block;font:700 11.6pt/1.2 'Src',serif;color:#1c1917}
     .cc .ch em{flex:none;font:800 9pt Inter,sans-serif;font-style:normal;color:#1c1917}
     .cc .cl{padding-left:1.2mm}
-    .cc .cl i{color:var(--tb);filter:brightness(.72)}
+    .cc .cl i{color:color-mix(in srgb,var(--tb) 72%,#000)}
     .ctc-f{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
       font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
     ${FM.css}</style></head><body>` +
