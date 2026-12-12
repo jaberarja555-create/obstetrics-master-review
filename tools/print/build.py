@@ -16,6 +16,8 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PAGES = os.path.join(ROOT, 'content', 'pages')
 OUT = os.path.join(ROOT, 'build', 'print')
+PART = os.environ.get('PART', '')          # main = the book without OSCE · osce = only the OSCE parts (for the OSCE book)
+OSCE_SEC = re.compile(r'\(OSCE\b|OSCE station', re.I)
 IMG = '../../assets/img/'
 TEXT_MM = 176.0          # the text width on A4 with 17 mm side margins
 PIC_MM = 52.0            # tallest picture row
@@ -1166,7 +1168,14 @@ def short_blocks(tid, orig):
         out.append(html.escape(s[last:], quote=False))
         node.replace_with(BeautifulSoup(''.join(out), 'html.parser'))
     blks = []
-    for i, sec in enumerate(soup.find_all('sec', recursive=False), 1):
+    secs = soup.find_all('sec', recursive=False)
+    # PART=main: the OSCE stations inside a topic go to the separate OSCE book (owner, 12 Dec 2026: «all the OSCE as one separate pdf
+    # book»); PART=osce keeps only them
+    if PART == 'main':
+        secs = [x for x in secs if not OSCE_SEC.search(x.get('t', ''))]
+    elif PART == 'osce' and any(OSCE_SEC.search(x.get('t', '')) for x in secs):
+        secs = [x for x in secs if OSCE_SEC.search(x.get('t', ''))]
+    for i, sec in enumerate(secs, 1):
         b = BeautifulSoup('<div class="blk" data-id="%s:s%d"><div class="mrow c1"><div class="mb"><div class="mh"><span class="mhn">%d</span>%s</div>'
                           '<div class="mc">%s</div></div></div></div>' % (tid, i, i, sec.get('t', ''), sec.decode_contents()), 'html.parser').div
         blks.append(b)

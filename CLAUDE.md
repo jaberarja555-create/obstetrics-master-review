@@ -989,3 +989,10 @@ hypovolaemia or necrosis need none.»
   «is a …», a colon or bracket that shares a word with the meaning, a table row label); a bracket after the word that does not explain it
   takes the meaning first («quickening (the first fetal movements felt by the mother; 16–20 weeks)»). The «Glossary of the chapter» row
   is gone from the Contents. build/print/hardwords_used.json lists every word used and skipped.
+
+## Print books without OSCE + one OSCE book (owner, 12 Dec 2026: «all the OSCE as one separate pdf book … print for obstetrics, surgery,
+## pediatrics and medicine without OSCE, about 200 pages each, 250 the maximum, and a small OSCE book»)
+- `PART=main python3 tools/print/build.py 1 2 3 4 5 6 && node tools/print/render.js` = the Obstetrics print book without chapter 7 and
+  without the OSCE stations inside topics (every short-text `<sec>` whose title says "(OSCE…" or "OSCE station": PPH, eclampsia,
+  shoulder dystocia and cord prolapse drills, normal delivery and episiotomy, partogram and CTG stations). 175-page PDF (6 front + 169).
+  `PART=osce` keeps only those sections (and chapter 7) for the OSCE book. front.json says the OSCE stations are in a separate book.
