@@ -21,12 +21,30 @@ const out = Buffer.concat([iv, ct, tag]);
 fs.writeFileSync(path.join(HERE, '..', 'js', 'data.enc'), out);
 console.log('wrote js/data.enc', out.length, 'bytes (plain', plain.length + ')');
 
-/* free preview: a spread of real questions so a student can try before paying. Keeps the app usable while locked. */
+/* free preview (owner, 12 Dec 2026: 50 free questions): real questions spread over the subjects (each subject at least 5, with an
+   explanation when possible), plus the list of subjects and papers (titles and counts only) so the locked app shows the whole bank.
+   The deploy makes the same file from data.enc (tools/ishrah/exam_key_transport.py sample), so both stay alike. */
 const data = JSON.parse(plain.toString('utf8'));
-const qs = data.questions || [];
-const N = 20, step = Math.max(1, Math.floor(qs.length / N));
-const pick = [];
-for (let i = 0; i < qs.length && pick.length < N; i += step) { const q = qs[i]; if (q && q.q && (q.o || q.options)) pick.push(q); }
-const sample = { sample: true, total: data.total || qs.length, questions: pick, subjects: data.subjects || [] };
+const qs = (data.questions || []).filter(q => q && q.q && q.o && !q.b && q.a != null);
+const N = 50, by = {};
+qs.forEach(q => (by[q.s] = by[q.s] || []).push(q));
+const tot = qs.length || 1, want = {};
+Object.keys(by).forEach(k => { want[k] = Math.max(5, Math.round(N * by[k].length / tot)); });
+const sum = () => Object.values(want).reduce((a, b) => a + b, 0);
+while (sum() > N) { const k = Object.keys(want).sort((a, b) => want[b] - want[a])[0]; want[k]--; }
+while (sum() < N) { const k = Object.keys(by).sort((a, b) => by[b].length / want[b] - by[a].length / want[a])[0]; want[k]++; }
+let pick = [];
+Object.keys(by).forEach(k => { const v = by[k], good = v.filter(q => (q.e || '').trim()).length ? v.filter(q => (q.e || '').trim()) : v;
+  const n = Math.min(want[k], good.length), step = Math.max(1, Math.floor(good.length / Math.max(1, n)));
+  pick = pick.concat(good.filter((q, i) => i % step === 0).slice(0, n)); });
+/* whole free papers (owner, 12 Dec 2026): of each group the first paper of at most 120 questions (else the smallest), at most 2 */
+const free = [];
+(data.groups || []).forEach(g => { const xs = (data.exams || []).filter(x => x.group === g && x.n); if (!xs.length || free.length >= 2) return;
+  const fit = xs.filter(x => x.n <= 120); free.push((fit[0] || xs.slice().sort((a, b) => a.n - b.n)[0]).id); });
+const have = new Set(pick.map(q => q.g));
+qs.forEach(q => { if (!have.has(q.g) && (q.x || []).some(i => free.includes(i))) { pick.push(q); have.add(q.g); } });
+pick.sort((a, b) => (a.g || 0) - (b.g || 0));
+const exams = (data.exams || []).map(x => ({ id: x.id, title: x.title, group: x.group, n: x.n }));
+const sample = { sample: true, total: data.total || (data.questions || []).length, questions: pick, subjects: data.subjects || [], exams, groups: data.groups || [], free };
 fs.writeFileSync(path.join(HERE, '..', 'js', 'data.sample.js'), 'window.EXAM_SAMPLE=' + JSON.stringify(sample) + ';');
 console.log('wrote js/data.sample.js', pick.length, 'preview questions');

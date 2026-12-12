@@ -2040,3 +2040,34 @@ every screen was opened at 320 px (small phone) and 820×1180 (tablet). Fixed:
 - Medicine has no deployment of its own: SMRA serves its build from `bk/medicine/` (functions/books `LOCAL`), at /books/medicine/ like the
   other books. Update it from the Medicine project: build, then `tools/to_smra.sh <this checkout>` and release SMRA as usual.
 - Subscription: the shared book system (book 'med', codes MMR-, migration 028 in tools/supabase/migrations on main); first topic of each chapter free.
+
+## Permanent Exam redesign and the books' subscription system (owner, 12 Dec 2026)
+Owner: «where do these subscriptions go, I didn't see them in the Master Review control app; no option to adjust the request; the receipt is
+forced; the plans are not like the other books; by subject says no questions; making an exam and the questions area look bad; scan and make it
+perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Khartoum on the Nile, the Meroe pyramids, SMRA logo with
+«Permanent Exam», side menu with the Sudan map; Home on one screen), «the free app must have 50 questions for free», «some free exams too».
+- **Design** (`exam/css/exam.css` rewritten, `exam/js/app.js` rewritten): header art cut from his picture (`exam/img/sd/h3-l.webp` flag +
+  skyline, `h3-r.webp` pyramids, bell/avatar painted out), side menu ≥ 900 px (cream pill for the current place, `map3.webp` at its foot,
+  always on the LEFT, also in Arabic), phones: bottom bar Home · Exams · Subjects · Progress · More. Home = free-version card (subscribed: the
+  mock exam card) · results card (accuracy ring, answered, right, wrong, day streak, not tried) · six subject cards with their pictures
+  (`s-<subject>.webp`, alpha fade baked on one side) · overall progress bar. Sizes inside Home are em-based and `fit()` scales them (`--hk`
+  0.75–1.16) so Home never scrolls (360×640 may scroll a few px). Arabic is right-to-left now (`html[dir]`); questions, options and
+  explanations stay left-to-right (English). Class `.fl` = arrow icons mirrored in Arabic: never use it for anything else.
+- **Pages:** Exams (mock card, group tabs, paper tiles with «مجاني» / «للمشتركين»), Subjects, **exam builder** `#build/<kind>/<id>` (mode,
+  questions all/unused/mistakes/favourites, level, number, order; sticky Start bar; settings in `ex-bset`, mock `ex-bsetm`; an empty set shows
+  a clear message, never «لا توجد أسئلة»), **question screen** (top bar, progress line, question map sheet, favourite, highlighter, keyboard
+  A–E / Enter / arrows), result with **review answers / mistakes only** (`ex-last`), Progress (by subject · weak areas · my tests), Favourites,
+  More, Subscription `#sub`, Payment `#pay`. Settings sheet: look, text size, language (the colour choice is gone).
+- **Free version:** `tools/ishrah/exam_key_transport.py sample` (deploy) writes `exam/js/data.sample.js` = 50 questions spread over the
+  subjects + whole free papers (first paper ≤ 120 questions of each group, at most 2) with `exams` and `free`; locked papers open `#sub`.
+- **Subscription = the books' shared system, book `pex`** (Supabase kgdmjeffeq…, public key in app.js): `obs_request_submit` (plan month = 3
+  months / year / life, receipt optional), `obs_request_update` / `obs_request_cancel` while it waits, `obs_request_status` + `obs_check` on
+  opening, on return, every 45 s while waiting and every 10 min; approval in the Master Review admin (book filter «Permanent Exam») opens the
+  bank by itself; the key is kept in `ex-k` (offline) and dropped when `obs_check` says none / off / expired. «أضف جهازًا آخر» (`obs_pair_new`)
+  and «مشترك على جهاز آخر؟» (`obs_pair_use`, or a name + phone device request). Device id `ex-sdev` (32 hex). Bankak 4674587 سعاد عبدالكريم.
+  Plans 50,000 / 100,000 / 200,000 SDG (PLANS in app.js and `exam_plans` in obstetrics site_static/licence-config.js). A key given by the SMRA
+  platform to an SMRA buyer (`{exam:'state'}`) still opens the bank. The database side is obstetrics-master-review migration 030 (adds 'pex'
+  to the book lists, prefix PEX-) and `exam_key_transport.py store-books` (puts the exam key in `obs_book_keys` at every deploy).
+- Tests (scratchpad style): serve `ishrah/` on a port, route `exam/js/data.sample.js` to a fake sample and the Supabase host to a mock; scan
+  every page at 390×844, 360×640, 820×1180, 1180×820, 1366×768, 1440×900 for text cut off or past the screen edge; run the subscription
+  journey (request → pending → edit → cancel → approval opens → expired locks → link number) with a test data.enc made with a random key.

@@ -163,11 +163,16 @@ jobs:
         if: always()
         env:
           DB: ${{ secrets.ISHRAH_DB_URL }}
+          BOOKS_DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           if ! command -v psql >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null; fi
           python3 -c "import cryptography" 2>/dev/null || pip install -q cryptography
           python3 tools/ishrah/exam_key_transport.py pub
+          # the free preview (50 real questions + the list of papers), made from the encrypted bank in the runner only
+          python3 tools/ishrah/exam_key_transport.py sample
           python3 tools/ishrah/exam_key_transport.py store
+          # the same key for the books' shared subscription system (book 'pex', owner 12 Dec 2026); never printed
+          python3 tools/ishrah/exam_key_transport.py store-books
       - name: Phone alerts check (counts only, no personal data)
         if: always()
         env:
