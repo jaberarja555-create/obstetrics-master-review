@@ -5,15 +5,19 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'build/print');
+// PART=osce (owner, 12 Dec 2026: «all the OSCE as one separate pdf book»): the Obstetrics part of the OSCE book (build.py PART=osce),
+// with the OSCE book's running head, page numbers from START, written to obs_print_osce.pdf + .json; no front pages
+const PART = process.env.PART || '', START = +(process.env.START || 1), SRC = PART === 'osce' ? 'obs_print_osce.html' : 'obs_print.html';
+const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : '<b>Obstetrics Master Review</b> · 4th edition';
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 800, height: 1000 } });
-  await p.goto('file://' + path.join(OUT, 'obs_print.html'), { waitUntil: 'load' });
+  await p.goto('file://' + path.join(OUT, SRC), { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
   const TAG = process.env.TAG ? '_' + process.env.TAG : '', HM = Math.floor(262.6 * 96 / 25.4);
   const fs0 = require('fs');
-  const load = async () => { await p.goto('file://' + path.join(OUT, 'obs_print.html'), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250); };
+  const load = async () => { await p.goto('file://' + path.join(OUT, SRC), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250); };
   // every title on one line (Surgery print rule, owner, 9 Dec 2026: «some titles are so long that they split into 2 lines, which is bad»): a
   // title that wraps is set a little smaller, step by step, down to its floor; one that still wraps there is listed
   const FIT = [['.cov h1', .6], ['.cov li span', .72], ['.tt b', .7], ['h2', .74], ['h3', .78], ['h4', .78], ['.box .bh', .8]];
@@ -150,17 +154,17 @@ const OUT = path.join(ROOT, 'build/print');
       .filter(x => x[1] > 15).map(x => 'p' + x[0] + ':' + x[1] + 'mm').join(' ');
   });
   // each text area goes on a sheet with its own running head (the chapter of that page) and its page number; covers have neither
-  await p.evaluate(() => {
+  await p.evaluate(([BOOKHEAD, START]) => {
     let n = 0;
     document.querySelectorAll('.pg').forEach(pg => {
       n++;
       const sh = document.createElement('div'); sh.className = 'sheet'; pg.before(sh); sh.appendChild(pg);
       if (pg.querySelector('.cov')) return;
-      sh.insertAdjacentHTML('afterbegin', '<div class="rh"><span><b>Obstetrics Master Review</b> · 4th edition</span><span></span></div>');
+      sh.insertAdjacentHTML('afterbegin', '<div class="rh"><span>' + BOOKHEAD + '</span><span></span></div>');
       sh.querySelector('.rh span:last-child').textContent = pg.dataset.head || '';
-      sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Note Series</span><b>' + n + '</b></div>');
+      sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Note Series</span><b>' + (n + START - 1) + '</b></div>');
     });
-  });
+  }, [BOOKHEAD, START]);
   // anything wider than the sheet made Chrome shrink EVERY page to fit (about 83 %: the footer sat at 81 % of the page, owner 1 Dec 2026:
   // «text doesn't fit the page»): list it, clip it, and print at the CSS page size with no shrinking
   const wide = await p.evaluate(() => { const W = document.querySelector('.sheet').getBoundingClientRect().width, out = [];
@@ -187,6 +191,13 @@ const OUT = path.join(ROOT, 'build/print');
     if (at('Glossary') >= 0) out.push({ n: '', name: 'Glossary', style: st, page: at('Glossary') + 1, topics: [], bm: 1 });
     return out;
   });
+  if (PART === 'osce') {          // the OSCE part: its pages and topics (numbered from START) for the OSCE book's Contents
+    const fs = require('fs'), sh = x => x + START - 1, pages = await p.evaluate(() => document.querySelectorAll('.pg').length);
+    fs.copyFileSync(path.join(OUT, 'body.pdf'), path.join(OUT, 'obs_print_osce.pdf'));
+    fs.writeFileSync(path.join(OUT, 'obs_print_osce.json'), JSON.stringify({ subject: 'Obstetrics', pages, start: START,
+      chapters: toc.map(c => ({ n: c.n, name: c.name, page: sh(c.page), last: sh(pages), topics: c.topics.map(t => ({ no: t.no, title: t.title, page: sh(t.page) })) })) }));
+    console.log('obs_print_osce.pdf: pages', START, '–', sh(pages)); await b.close(); return;
+  }
   const fs = require('fs'), FR = path.join(OUT, 'front');
   require('child_process').execFileSync('python3', ['-c', "import sys; sys.path.insert(0, '" + __dirname + "'); import build; build.flat('ishrah/img/mr/smra-mark.webp')"]);
   // the app's cover as a picture; About the authors, About this edition, Reviewers and References are written for the print book
@@ -195,7 +206,7 @@ const OUT = path.join(ROOT, 'build/print');
   if (!shots.length) console.log('WARNING: no cover picture; run node tools/print/front_shots.js first');
   const fm = require('./frontmatter'), FM = fm.build(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/print/front.json'), 'utf8')), { root: ROOT });
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const css = fs.readFileSync(path.join(OUT, 'obs_print.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
+  const css = fs.readFileSync(path.join(OUT, SRC), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
   // Contents = ONE page in the style of a printed textbook (owner, 11 Dec 2026: «the content area should be like in a textbook, with nice
   // design, in one page»): two columns; each chapter a heading (its number on a tab in the chapter's own light colour, «Chapter N», the
   // title in the book's serif, its first page) over its glossary and its topics, each a line with a dotted leader to the page number.

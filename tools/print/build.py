@@ -18,6 +18,12 @@ PAGES = os.path.join(ROOT, 'content', 'pages')
 OUT = os.path.join(ROOT, 'build', 'print')
 PART = os.environ.get('PART', '')          # main = the book without OSCE · osce = only the OSCE parts (for the OSCE book)
 OSCE_SEC = re.compile(r'\(OSCE\b|OSCE station', re.I)
+OSCE_NO = int(os.environ.get('OSCE_NO', '0') or 0)   # PART=osce: the chapter number of Obstetrics in the OSCE book
+# PART=osce: the Obstetrics part of the OSCE book = chapter 7 (OSCE) and the OSCE station sections of other topics, in exam order
+OSCE_PLAN = [('oa', ''), ('oh', ''), ('oe', ''), ('obp', ''), ('ov', ''), ('nl', 'Normal Delivery & Episiotomy'), ('ol', 'Partogram & CTG'),
+             ('pph', 'Postpartum Haemorrhage Drill'), ('ht', 'Eclampsia Drill'), ('sd', 'Shoulder Dystocia Drill'), ('cp', 'Cord Prolapse Drill'),
+             ('oem', ''), ('osp', ''), ('oco', '')]
+OSCE_WHOLE = {t for t, title in OSCE_PLAN if not title}     # chapter 7 topics: printed whole
 IMG = '../../assets/img/'
 TEXT_MM = 176.0          # the text width on A4 with 17 mm side margins
 PIC_MM = 52.0            # tallest picture row
@@ -1173,8 +1179,11 @@ def short_blocks(tid, orig):
     # book»); PART=osce keeps only them
     if PART == 'main':
         secs = [x for x in secs if not OSCE_SEC.search(x.get('t', ''))]
-    elif PART == 'osce' and any(OSCE_SEC.search(x.get('t', '')) for x in secs):
+    elif PART == 'osce' and tid not in OSCE_WHOLE and any(OSCE_SEC.search(x.get('t', '')) for x in secs):
         secs = [x for x in secs if OSCE_SEC.search(x.get('t', ''))]
+    if PART == 'osce' and tid not in OSCE_WHOLE:   # in the OSCE book every section is a station: «(OSCE station)» is not repeated in its title
+        for x in secs:
+            x['t'] = re.sub(r'\s*\((?:OSCE station|OSCE)\)|\s*OSCE station:?', '', x.get('t', '')).strip()
     for i, sec in enumerate(secs, 1):
         b = BeautifulSoup('<div class="blk" data-id="%s:s%d"><div class="mrow c1"><div class="mb"><div class="mh"><span class="mhn">%d</span>%s</div>'
                           '<div class="mc">%s</div></div></div></div>' % (tid, i, i, sec.get('t', ''), sec.decode_contents()), 'html.parser').div
@@ -1182,7 +1191,40 @@ def short_blocks(tid, orig):
     return blks
 
 
+def topic_article(t, tno, title, ch, orig, terms, hw_seen, used, fl):
+    """one topic of the print book as an <article> (its own figure numbers, abbreviations and hard words)"""
+    body = []
+    short = short_blocks(t['id'], orig)
+    for b in (short if short is not None else orig):
+        tidy(b, ch)
+        body.append(section_html(b, tno, ch))
+    soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
+    root = soup.select_one('.tb')
+    join_tables(root)
+    for cell in root.select('table td, table th'):
+        first = next((x for x in cell.descendants if isinstance(x, NavigableString) and x.strip()), None)
+        if first is not None and re.match(r'\s*\d+[.)]\s', str(first)):
+            first.replace_with(re.sub(r'^(\s*\d+[.)])\s+', '\\1\u00a0', str(first)))
+    tidy_labels(root)
+    tidy_boxes(root)
+    # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
+    split_pictures(root)
+    size_pictures(root)
+    # figures are numbered again in reading order within each topic (the print book keeps only some of the app's figures,
+    # so the app's numbers would skip: owner, 3 Dec 2026 «in the organized way we did»)
+    for k, fn in enumerate(root.select('figure figcaption .fn'), 1):
+        fn.string = 'Figure %s.%d' % (tno, k)
+    terms.run(root)
+    hard_first(root, hw_seen, ch)
+    ab_scan(root, t['id'], used)
+    fl = mark_floats(root, fl)
+    return ('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
+        tno, html.escape(title), html.escape('' if PART == 'osce' else t.get('sub', '')), root.decode_contents())), fl
+
+
 def build(chs):
+    if PART == 'osce':
+        return build_osce()
     M = meta()
     COL = chapter_colours()
     out = []
@@ -1207,33 +1249,8 @@ def build(chs):
         for t in tps:
             if t['id'] not in topics:
                 continue
-            body = []
-            short = short_blocks(t['id'], topics[t['id']])
-            for b in (short if short is not None else topics[t['id']]):
-                tidy(b, ch)
-                body.append(section_html(b, t['no'], ch))
-            soup = BeautifulSoup('<div class="tb">%s</div>' % ''.join(body), 'html.parser')
-            root = soup.select_one('.tb')
-            join_tables(root)
-            for cell in root.select('table td, table th'):
-                first = next((x for x in cell.descendants if isinstance(x, NavigableString) and x.strip()), None)
-                if first is not None and re.match(r'\s*\d+[.)]\s', str(first)):
-                    first.replace_with(re.sub(r'^(\s*\d+[.)])\s+', '\\1\u00a0', str(first)))
-            tidy_labels(root)
-            tidy_boxes(root)
-            # boxes are never put side by side any more (owner, 29 Nov 2026: a narrow distinguishing box showed broken dotted lines)
-            split_pictures(root)
-            size_pictures(root)
-            # figures are numbered again in reading order within each topic (the print book keeps only some of the app's figures,
-            # so the app's numbers would skip: owner, 3 Dec 2026 «in the organized way we did»)
-            for k, fn in enumerate(root.select('figure figcaption .fn'), 1):
-                fn.string = 'Figure %s.%d' % (t['no'], k)
-            terms.run(root)
-            hard_first(root, hw_seen, ch)
-            ab_scan(root, t['id'], used)
-            fl = mark_floats(root, fl)
-            h.append('<article class="topic"><div class="tt"><span>%s</span><b>%s</b></div><div class="tsub">%s</div>%s</article>' % (
-                t['no'], html.escape(t['title']), html.escape(t.get('sub', '')), root.decode_contents()))
+            art, fl = topic_article(t, t['no'], t['title'], ch, topics[t['id']], terms, hw_seen, used, fl)
+            h.append(art)
         h.append('</section>')
         out.append(''.join(h))
     out.insert(0, ab_section(used))
@@ -1244,6 +1261,47 @@ def build(chs):
     json.dump({'used': HW_USED, 'skipped': HW_SKIP}, open(os.path.join(OUT, 'hardwords_used.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(p, '· very difficult words explained', len(HW_USED))
 
+
+
+def build_osce():
+    """PART=osce: the Obstetrics part of the OSCE book (owner, 12 Dec 2026: «all the OSCE as one separate pdf book»): one chapter
+    numbered OSCE_NO, its topics from OSCE_PLAN numbered N.1, N.2 …; no abbreviations list (the OSCE book spells words out at first use)"""
+    M = meta()
+    n = OSCE_NO or 7
+    used, terms, hw_seen, fl = {}, Terms(), set(), 0
+    byid = {t['id']: t for t in M['topics']}
+    merged = {}
+    arts, names = [], []
+    for k, (tid, title) in enumerate(OSCE_PLAN, 1):
+        t = byid[tid]
+        ch = t['ch']
+        if ch not in merged:
+            merged[ch] = merge(ch)[1]
+        tno = '%d.%d' % (n, k)
+        art, fl = topic_article(t, tno, title or t['title'], 7, merged[ch][tid], terms, hw_seen, used, fl)
+        arts.append(art)
+        names.append((tno, title or t['title']))
+    # cross-references to topics of this part take their OSCE book numbers ("(7.2)" → "(4.2)", "(4.2)" Partogram → "(4.7)")
+    old = {byid[tid]['no']: '%d.%d' % (n, k) for k, (tid, _) in enumerate(OSCE_PLAN, 1)}
+    def ref(m):
+        return re.sub(r'\d\.\d{1,2}', lambda x: old.get(x.group(0), x.group(0)), m.group(0))
+    arts = [re.sub(r'\((?:see )?\d\.\d{1,2}(?:\s*(?:[–,]|and)\s*\d\.\d{1,2})*\)', ref, x) for x in arts]
+    arts = [x.replace('instrumental delivery (4.5–4.14)', 'instrumental delivery (4.5, 4.6)') for x in arts]   # speculum and VE, delivery
+    cov = 'chcov7.jpg'
+    cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban7.jpg'
+    h = ['<section class="chap c7" style="%s" data-head="Chapter %d · Obstetrics">' % (ch_pal(7), n)]
+    h.append('<section class="cov" style="--cc:2"><div class="ctop"><img src="%s" alt="SMRA"><div><b>OSCE Master Review</b><span>Student Master Note Series · 1st edition · 2026</span></div></div>'
+             '<div class="cno">Chapter %d</div><h1>Obstetrics</h1><div class="cpic"><img src="%s" alt=""></div>'
+             '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>From Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
+             flat('ishrah/img/mr/logo-smra.webp'), n, cover,
+             ''.join('<li><i>%s</i><span>%s</span><em data-pg="%s"></em></li>' % (no, html.escape(tt), no) for no, tt in names), n))
+    h += arts
+    h.append('</section>')
+    doc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>OSCE Master Review · Obstetrics</title><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(h))
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, 'obs_print_osce.html')
+    open(p, 'w', encoding='utf-8').write(doc)
+    print(p, '· topics', len(arts))
 
 if __name__ == '__main__':
     build([int(x) for x in sys.argv[1:]] or [1])
