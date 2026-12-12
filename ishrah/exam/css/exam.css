@@ -417,7 +417,8 @@ html[data-theme=dark] .sbx.ok,html[data-theme=dark] .sbx.wait,html[data-theme=da
 .sbx li .ic,.inc li .ic{color:var(--ok);margin-top:.15em}
 .sbx .row{justify-content:flex-start;margin-top:8px}
 .sh2{margin:6px 2px 0;font-size:1.05em}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.plans{grid-template-columns:1fr}}
 .pln{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;border:2px solid var(--bd);background:var(--card);box-shadow:var(--sh);text-align:start}
 .pln i{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none}

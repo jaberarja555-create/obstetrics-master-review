@@ -2065,7 +2065,9 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
   opening, on return, every 45 s while waiting and every 10 min; approval in the Master Review admin (book filter «Permanent Exam») opens the
   bank by itself; the key is kept in `ex-k` (offline) and dropped when `obs_check` says none / off / expired. «أضف جهازًا آخر» (`obs_pair_new`)
   and «مشترك على جهاز آخر؟» (`obs_pair_use`, or a name + phone device request). Device id `ex-sdev` (32 hex). Bankak 4674587 سعاد عبدالكريم.
-  Plans 50,000 / 100,000 / 200,000 SDG (PLANS in app.js and `exam_plans` in obstetrics site_static/licence-config.js). A key given by the SMRA
+  Plans (owner, 12 Dec 2026, the same in every app): 1 month 15,000 (`m1`) · 3 months 30,000 (`month`) · annual 50,000 · lifetime
+  100,000 SDG (PLANS in app.js, `exam_plans` in obstetrics site_static/licence-config.js; obstetrics migration 031 adds `m1`; the Medicine book
+  bk/medicine/index.html carries the same four). A key given by the SMRA
   platform to an SMRA buyer (`{exam:'state'}`) still opens the bank. The database side is obstetrics-master-review migration 030 (adds 'pex'
   to the book lists, prefix PEX-) and `exam_key_transport.py store-books` (puts the exam key in `obs_book_keys` at every deploy).
 - Tests (scratchpad style): serve `ishrah/` on a port, route `exam/js/data.sample.js` to a fake sample and the Supabase host to a mock; scan

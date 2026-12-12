@@ -1,5 +1,5 @@
 /* SMRA Permanent Exam — offline shell. Bump C when files change. */
-var C='ex-v24';
+var C='ex-v25';
 var FILES=['./','index.html','../js/instpop.js','css/exam.css','js/data.sample.js','js/data.enc','js/app.js','../fonts/poppins-latin-600-normal.woff2','../fonts/poppins-latin-700-normal.woff2','../fonts/poppins-latin-800-normal.woff2','../fonts/cairo-arabic-400-normal.woff2','../fonts/cairo-arabic-600-normal.woff2','../fonts/cairo-arabic-700-normal.woff2','img/sd/h3-l.webp','img/sd/h3-r.webp','img/sd/map3.webp','img/sd/steth.webp','img/sd/s-med.webp','img/sd/s-surg.webp','img/sd/s-paed.webp','img/sd/s-obg.webp','img/sd/s-comm.webp','img/sd/s-other.webp','img/logo-smra.webp','manifest.webmanifest','img/ex-192.png','img/ex-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES).catch(function(){});}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return /^ex-v/.test(x)&&x!==C;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});

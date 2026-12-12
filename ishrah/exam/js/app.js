@@ -513,7 +513,7 @@
   /* ================= SUBSCRIPTION through the books' system (book 'pex') ================= */
   var SBU = 'https://kgdmjeffeqfdlfnjnnek.supabase.co', SBK = 'sb_publishable_aUgkKc4QpItV4yKKViVFCg_dipnUdDl', BOOK = 'pex';
   var BANK = { acc: '4674587', name: 'سعاد عبدالكريم' };
-  var PLANS = [{ id: 'month', ar: '3 أشهر', en: '3 months', price: 50000 }, { id: 'year', ar: 'سنة كاملة', en: 'One year', price: 100000 }, { id: 'life', ar: 'مدى الحياة', en: 'Lifetime', price: 200000 }];
+  var PLANS = [{ id: 'm1', ar: 'شهر', en: '1 month', price: 15000 }, { id: 'month', ar: '3 أشهر', en: '3 months', price: 30000 }, { id: 'year', ar: 'سنة كاملة', en: 'One year', price: 50000 }, { id: 'life', ar: 'مدى الحياة', en: 'Lifetime', price: 100000 }];
   function plan(id) { if (id === 'device') return { id: 'device', ar: 'ربط جهاز', en: 'Link a device', price: 0 }; return PLANS.filter(function (p) { return p.id === id; })[0] || PLANS[0]; }
   function money(n) { return N(n) + A(' ج.س', ' SDG'); }
   function rpc(name, args) {
