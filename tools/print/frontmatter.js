@@ -2,7 +2,7 @@
 // reviewers pages like the Obstetrics ones … information about the app, not the book, such as the flashcards, has no place there …
 // in About this edition say that the book is also an app on every device, with its link … reviewers like Obstetrics, no head or deputy
 // … references as source + short description, with a nice design in both books: I really liked the Surgery Contents»).
-// The SAME file is in obstetrics-master-review and surgery-rapid-review; each book gives its texts in content/print/front.json.
+// The SAME file is in obstetrics-master-review, surgery-rapid-review and medicine-master-review (a book with no reviewers yet has no Reviewers page); each book gives its texts in content/print/front.json.
 //   const fm = require('./frontmatter'); const { css, html, count } = fm.build(data, { root: ROOT });
 //   … put css in the front page's <style> and html after the cover; after loading: await page.evaluate(fm.fit)
 // Each page: the Contents header (English title in the book's serif, the book line in small capitals, the Arabic title and the SMRA
@@ -140,7 +140,7 @@ function build(D, o) {
   const avatar = (g, k) => `<svg class="fm-av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fmav${k}"><circle cx="50" cy="50" r="42"/></clipPath></defs>` +
     `<circle cx="50" cy="50" r="49" fill="#c9a24a"/><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="43.5" fill="#1f3a5f"/>` +
     `<circle cx="50" cy="50" r="42" fill="#e4ecf5"/><g clip-path="url(#fmav${k})">${SIL[g === 'm' ? 'm' : 'f']}</g></svg>`;
-  out.push(page('fmp-rv', 'Reviewers', 'فريق المراجعة', 'rtl', `<div class="fm-fs fm-ri fm-fp">${R.intro}</div>` +
+  if (R && R.list && R.list.length) out.push(page('fmp-rv', 'Reviewers', 'فريق المراجعة', 'rtl', `<div class="fm-fs fm-ri fm-fp">${R.intro}</div>` +
     `<div class="fm-fs fm-rg">${R.list.map(([n, ua, ue, g], k) => `<div class="fm-rv">${avatar(g, k)}<div class="fm-t"><b>${n}</b><span class="fm-r">عضو فريق المراجعة · ${D.edition_ar}</span><span class="fm-u">${ua}</span><span class="fm-ue">${ue}</span></div></div>`).join('')}</div>` +
     `<div class="fm-fs fm-fq">${T('شكر وتقدير')}${ps([R.thanks])}</div>`));
   // references: groups in two columns, divided by their number of lines
