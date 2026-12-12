@@ -977,7 +977,11 @@ hypovolaemia or necrosis need none.»
   the drugs section, the audio lectures or the subscription paragraph, with a box «الكتاب تطبيقًا على كل أجهزتك» (what the app adds, the link
   studentmasterreview.com and a QR code, content/print/app-qr.svg); reviewers as equal cards, each with a person drawn in navy and gold in a round frame
   (owner: «instead of the letter, something nicer»; 4th field 'f' or 'm') (the name أريج يوسف corrected, اريح was a typo; page 004 of the app
-  corrected too, with امنيه بكري علي; the owner's About poster ab_reviewers.jpg still shows a head and deputy and a name, رنا عوض, that is not on page 004); the 15 references in four groups (lecture records and notes, textbooks, OSCE/cases/questions,
+  corrected too, with امنيه بكري علي). App, same day (owner: «the Obstetrics book the same as Surgery, without badges, photos or
+  distinguished member; no real pictures»): page 004 avatars are the new drawn woman in a headscarf, its thanks line in standard Arabic,
+  and the About poster ab_reviewers.jpg / abt_reviewers.jpg is now a picture of page 004 (the owner's poster had a head, a deputy, «عضوة
+  مميزة» badges, a photo and a name, رنا عوض, that is not on page 004). The drawings (man with hair, suit and gold tie; woman in a
+  headscarf; navy and gold, no real photos) are the same in the print book (frontmatter.js SIL) and in Surgery's tools/frontpages.py; the 15 references in four groups (lecture records and notes, textbooks, OSCE/cases/questions,
   guidelines) with their own descriptions.
 - **No glossary pages**: build.py `hard_first` writes the meaning of a word from content/print/hardwords.json ([forms, meaning], about 65
   words: liquor, lochia, quickening, ballottement, moulding, restitution…) in brackets the first time it appears in each chapter; not in

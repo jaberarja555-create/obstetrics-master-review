@@ -134,13 +134,8 @@ function build(D, o) {
   // a person drawn in navy and gold in a round frame, as on the app's reviewers page (owner, 12 Dec 2026: «instead of the letter,
   // something nicer, like pictures»); the fourth field of a reviewer is 'f' or 'm'
   const SIL = {
-    m: '<path d="M8 100C10 80 20 72 36 69L50 74 64 69C80 72 90 80 92 100z" fill="#1f3a5f"/><path d="M38 68l12 24 12-24-5-3H43z" fill="#fff"/>' +
-       '<path d="M46.5 76h7l2 4-5.5 14-5.5-14z" fill="#c9a24a"/><path d="M42 55h16v11l-8 5-8-5z" fill="#1f3a5f"/>' +
-       '<ellipse cx="34.5" cy="42" rx="3.6" ry="6" fill="#1f3a5f"/><ellipse cx="65.5" cy="42" rx="3.6" ry="6" fill="#1f3a5f"/>' +
-       '<ellipse cx="50" cy="40" rx="16" ry="19.5" fill="#1f3a5f"/>',
-    f: '<path d="M24 72c-6-14-5-32 0-42 5-11 15-16 26-16s21 5 26 16c5 10 6 28 0 42z" fill="#1f3a5f"/><path d="M10 100c2-18 12-26 26-29l14 9 14-9c14 3 24 11 26 29z" fill="#1f3a5f"/>' +
-       '<path d="M43 55h14v14l-7 7-7-7z" fill="#fff"/><ellipse cx="50" cy="42" rx="14.5" ry="17.5" fill="#fff"/>' +
-       '<path d="M35.4 41c-1-13 6-19 14.6-19 9 0 15.6 6 14.6 19-4-6-10-10-17-10-3 4-7 7-12.2 10z" fill="#1f3a5f"/><path d="M50 80l3 6-3 6-3-6z" fill="#c9a24a"/>',
+    m: '<path d="M45.2 60h9.6v12h-9.6z" fill="#4a6a92"/><g transform="translate(50 46) scale(1.1) translate(-50 -40)"><ellipse cx="50" cy="40" rx="13" ry="15.5" fill="#4a6a92"/><path d="M36.6 39c-.6-10 5.6-16.5 13.4-16.5s14 6.5 13.4 16.5c-1.5-5-4-8-7-9.2-4 1.5-10 1.8-15 .8-2.6 1.6-4.2 4.4-4.8 8.4z" fill="#1f3a5f"/></g><path d="M13 100C14 85 26 75 43 72h14c17 3 29 13 30 28z" fill="#1f3a5f"/><path d="M43.5 72.2 50 86l6.5-13.8z" fill="#fff"/><path d="M48.3 73.5h3.4l.9 2.4-1.3 1.2 1.7 9.5L50 89.6l-3-3 1.7-9.5-1.3-1.2z" fill="#c9a24a"/><path d="M43 72l7 15-3.5 2.5L38 74z" fill="#14263f"/><path d="M57 72l-7 15 3.5 2.5L62 74z" fill="#14263f"/>',
+    f: '<path d="M50 23c-12 0-19.5 9-19.5 21 0 9 3 16 7 21-11 3-20 12-21.5 35h68c-1.5-23-10.5-32-21.5-35 4-5 7-12 7-21 0-12-7.5-21-19.5-21z" fill="#1f3a5f"/><ellipse cx="50" cy="45" rx="11" ry="13.5" fill="#4a6a92"/><circle cx="50" cy="67" r="1.8" fill="#c9a24a"/>',
   };
   const avatar = (g, k) => `<svg class="fm-av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="fmav${k}"><circle cx="50" cy="50" r="42"/></clipPath></defs>` +
     `<circle cx="50" cy="50" r="49" fill="#c9a24a"/><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="43.5" fill="#1f3a5f"/>` +
