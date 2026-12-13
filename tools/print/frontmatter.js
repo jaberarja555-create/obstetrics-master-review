@@ -13,16 +13,16 @@ const fs = require('fs'), path = require('path');
 const esc = s => String(s).replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/</g, '&lt;');
 
 const css = `
-.fm{position:relative;width:210mm;height:297mm;padding:11mm 14mm 0;break-after:page;overflow:hidden;background:#fff;color:#1c1917}
+.fm{position:relative;width:176mm;height:250mm;padding:9mm 11mm 0;break-after:page;overflow:hidden;background:#fff;color:#1c1917}
 .fm *{box-sizing:border-box}
 .fm-h{position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:3mm;border-bottom:1.2pt solid #1c2b4a}
-.fm-h b{display:block;font:700 30pt/1 'Src',serif;color:#1c2b4a;letter-spacing:.01em}
-.fm-h span{display:block;margin-top:2mm;font:700 7.2pt Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6b7280}
-.fm-hr{display:flex;align-items:flex-end;gap:4mm}
-.fm-hr em{font:700 15pt/1.2 'Cairo',sans-serif;font-style:normal;color:#1c2b4a;padding-bottom:1mm}
-.fm-hr img{height:15mm}
+.fm-h b{display:block;white-space:nowrap;font:700 23pt/1 'Src',serif;color:#1c2b4a;letter-spacing:.01em}
+.fm-h span{display:block;margin-top:2mm;white-space:nowrap;font:700 6.6pt Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6b7280}
+.fm-hr{display:flex;align-items:flex-end;gap:3mm}
+.fm-hr em{white-space:nowrap;font:700 13pt/1.2 'Cairo',sans-serif;font-style:normal;color:#1c2b4a;padding-bottom:1mm}
+.fm-hr img{height:13mm}
 .fm-l{margin-top:6mm;transform-origin:0 0}
-.fm-f{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
+.fm-f{position:absolute;left:11mm;right:11mm;bottom:6.5mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
   font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
 .fm .en{font-family:Inter,sans-serif;unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .fm [dir=rtl]{font:400 10.4pt/1.85 'Cairo',Inter,sans-serif;text-align:justify}
@@ -175,7 +175,10 @@ function build(D, o) {
   const hero = `<div class="fm-fs fm-fh"><img src="${photo}" alt=""><div class="fm-nm">${A.names.map(([ar, en]) => `<div class="fm-n"><b>${ar}</b><i>${en}</i></div>`).join('')}<div class="fm-ln">${A.line}</div></div></div>`;
   const out = [];
   out.push(page('fmp-au', 'About the authors', 'عن المؤلفين', 'rtl', hero + A.sections.map(sec).join('')));
-  out.push(page('fmp-ed', 'About this edition', 'عن هذه الطبعة', 'rtl', D.about.sections.map(sec).join('')));
+  // a section marked page 2 goes on a page of its own (B5 print, owner 13 Dec 2026: About this edition no longer fitted one page)
+  out.push(page('fmp-ed', 'About this edition', 'عن هذه الطبعة', 'rtl', D.about.sections.filter(s => s.page !== 2).map(sec).join('')));
+  const P2 = D.about.sections.filter(s => s.page === 2);
+  if (P2.length) out.push(page('fmp-ed2', (D.about.page2 || {}).en || 'About this edition', (D.about.page2 || {}).ar || 'عن هذه الطبعة', 'rtl', P2.map(sec).join('')));
   const R = D.reviewers;
   // a person drawn in navy and gold in a round frame, as on the app's reviewers page (owner, 12 Dec 2026: «instead of the letter,
   // something nicer, like pictures»); the fourth field of a reviewer is 'f' or 'm'

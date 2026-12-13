@@ -1086,8 +1086,10 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
   Master Note Series»: they are the owner's pictures.
 - Owner, 13 Dec 2026: the covers say «Student Master Review Series» too: the series line of assets/img/cover5*.jpg (book page 1 and print
   cover), v2_cover_*.jpg (app Home card) and series_*.jpg (the shelf) was painted out and redrawn by tools/print/cover_text.py.
-- **Chapter edge tabs, double-sided (owner, 13 Dec 2026):** render.js puts a block of the chapter's colour (`--tb`, 6 mm wide, one height per
-  chapter, the chapter number in white) at the OUTER edge of every page of a chapter, its cover too: right on odd pages, left on even pages;
-  the running head and page number are mirrored on even pages (`.sheet.vs`). Positions go to build/print/tabs.json. merge.py adds a blank
-  page if the front matter is odd (the body must start on a right-hand page). No bleed file (owner, same day: «leave the print bleed»; a
-  version with 3 mm bleed is in git history, commit 7f24da8, if a print shop asks for one).
+- Edge tabs (owner, 13 Dec 2026) were added and then removed the same day at his word, with the bleed file (both in git history, 7f24da8).
+- **B5 (owner, 13 Dec 2026: «I am planning to print the book on B5 papers»; printed in Egypt → ISO B5 176 × 250 mm; same text size):**
+  sheet 176 × 250 mm, text area 148 × 220 mm at 14 mm sides / 15 mm top (build.py TEXT_MM, .pg/.sheet/.rh/.rf, .cov 220 mm; paginate.js
+  HMAX; render.js HM, PDF width/height, front and Contents pages; frontmatter.js .fm). About this edition is two pages now (front.json
+  `about.page2`, sections with "page": 2 → «Disclaimer and copyright»). Front-page titles one line (23 pt). In tables of 5+ columns only
+  headers ≤ 14 characters stay on one line; render.js STOPS when anything runs past the right edge of its text area (`CUTOK=1` lists only).
+  PDF 318 pages (7 front + 311). For another size change these same numbers.

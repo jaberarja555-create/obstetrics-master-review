@@ -1,6 +1,6 @@
 // Obstetrics print book: our own page maker (owner, 29 Nov 2026: «a main title starts at the end of a page, some information starts on a
 // new page as one line»; Chrome's own page breaking ignored «keep this sentence with the table», and every rule moved the blank space
-// elsewhere). Runs inside the page (render.js). Every chapter becomes .pg sheets of exactly one A4 text area (176 × 262.6 mm).
+// elsewhere). Runs inside the page (render.js). Every chapter becomes .pg sheets of exactly one B5 text area (148 × 220 mm).
 // Rules brought over from the Surgery print book (owner, 11 Dec 2026: «these changes also I want them in the Obstetric pdf»):
 //  · a paragraph that does not fit is cut between lines (at least 2 lines on each side), a list between items, a table between rows
 //    (header repeated; a table up to TABWHOLE is not cut, a cut one keeps 3 rows on each side, a tall row is cut between its lines), a long box
@@ -13,7 +13,7 @@
 window.paginate = function () {
   // H = where the current topic's pages are cut (HMAX, or less when the topic is shared evenly over its pages: window.__hlim);
   // the room left is still filled to the real foot (HMAX)
-  const MM = 96 / 25.4, HMAX = Math.floor(262.6 * MM), SPREAD = 12, LXPAGE = window.__lxpage || 3.5;
+  const MM = 96 / 25.4, HMAX = Math.floor(220 * MM), SPREAD = 12, LXPAGE = window.__lxpage || 3.5;
   // owner, 10 Dec 2026 («a lot of titles appear down in the page and some topics in a new page … not organized well»): every topic opens
   // a new page; a title (section, part band, small title) never starts in the lowest part of a page (below HEADMAX) and keeps at least
   // three lines, items or rows of what it introduces with it; a table of up to TABWHOLE px is never cut, a longer one keeps at least
