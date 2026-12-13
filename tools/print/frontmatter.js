@@ -92,6 +92,10 @@ const css = `
 .fm .fm-chl{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 8mm;margin:2mm 0 1mm;padding:2.4mm 4mm;background:#f7fafd;border-radius:1.6mm;direction:ltr}
 .fm .fm-chl span{font:600 9.8pt/1.45 Inter,sans-serif;color:#1c1917;text-align:left}
 .fm .fm-chl span b{display:inline-block;min-width:5.5mm;color:var(--tb);font-weight:800}
+/* a long chapter list (Surgery, 18 chapters) in three columns so the page keeps a readable size */
+.fm .fm-chl.c3{grid-template-columns:1fr 1fr 1fr;gap:.8mm 5mm;padding:2mm 3mm}
+.fm .fm-chl.c3 span{font-size:8.8pt}
+.fm .fm-chl.c3 span b{min-width:5mm}
 .fm .fm-fa{display:flex;gap:6mm;align-items:center;padding:4mm 5mm;border:1pt solid var(--tb);border-radius:2.4mm;background:#f7fafd}
 .fm .fm-fa .fm-tx{flex:1;min-width:0}
 .fm .fm-fa .fm-qr{flex:none;width:34mm;text-align:center}
@@ -168,7 +172,7 @@ function build(D, o) {
     if (s.cards) return `<div class="fm-fs fm-fc">${s.cards.map(([t, p]) => `<div><b>${t}</b>${p}</div>`).join('')}</div>`;
     if (s.two) return `<div class="fm-fs fm-f2">${s.two.map(x => `<div>${T(x.t)}${x.cr ? `<div class="fm-cr">© ${D.year} Dr. Abdaljalil Abdalkareem Arja &amp; Dr. Alabass Abdulrahman · Student Master Review Series</div>` : ''}${ps(x.p)}${x.ban ? `<div class="fm-bn"><b>${x.ban.t}</b>${ul(x.ban.ul)}<p class="fm-fp fm-af">${x.ban.after}</p></div>` : ''}</div>`).join('')}</div>`;
     const cls = s.quote ? ' fm-fq' : s.tribute ? ' fm-fw' : s.ban ? ' fm-ban' : '';
-    const chl = s.chapters ? `<div class="fm-chl">${s.chapters.map((c, k) => `<span><b>${k + 1}</b>${c}</span>`).join('')}</div>` : '';
+    const chl = s.chapters ? `<div class="fm-chl${s.chapters.length > 9 ? ' c3' : ''}">${s.chapters.map((c, k) => `<span><b>${k + 1}</b>${c}</span>`).join('')}</div>` : '';
     return `<div class="fm-fs${cls}">${T(s.t)}${ps(s.p)}${chl}${ps(s.p2)}${ul(s.ul)}${s.after ? `<p class="fm-fp fm-af">${s.after}</p>` : ''}</div>`;
   };
   const A = D.authors;
