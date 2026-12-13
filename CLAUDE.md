@@ -1080,4 +1080,8 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
 - Owner, 13 Dec 2026 (later): spotter tables have no empty slot: the Partogram sheet, CTG machine and CTG strip cards are full-width rows
   (`tr.spw`, picture 34 mm high) with pictures assets/img/osp_partogram.jpg and osp_ctgstrip.jpg (the app's drawings, made into pictures).
   Instruments, drugs & spotters close the print book: build.py `PRINT_LAST` / `PRINT_TITLE` make Counselling 7.7 and the spotters 7.8.
+- Owner, 13 Dec 2026 (evening): the CTG strip card is out of the print spotters; the series is «Student Master Review» (not Note) in every
+  print text and footer; front pages use English terms: Obstetrics, local protocols, local hospitals, protocols (for الإرشادات), guidelines
+  (for توصيات); «لا نُحِلّ لأحد…» removed (it repeated the ban list). The cover pictures (book cover, series covers) still print «Student
+  Master Note Series»: they are the owner's pictures.
 

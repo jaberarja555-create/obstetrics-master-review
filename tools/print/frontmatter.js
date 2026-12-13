@@ -143,7 +143,7 @@ function build(D, o) {
   const qr = fs.readFileSync(path.join(root, 'content/print/app-qr.svg'), 'utf8').replace(/<svg /, '<svg aria-hidden="true" ');
   const photo = 'file://' + path.join(root, D.photo);
   const head = (en, ar) => `<div class="fm-h"><div><b>${en}</b><span>${esc(line)}</span></div><div class="fm-hr"><em>${ar}</em><img src="flat/smra-mark.png" alt=""></div></div>`;
-  const foot = `<div class="fm-f"><span>${esc(line)}</span><span>Student Master Note Series</span></div>`;
+  const foot = `<div class="fm-f"><span>${esc(line)}</span><span>Student Master Review Series</span></div>`;
   const page = (cls, en, ar, dir, body) => `<section class="fm ${cls}">${head(en, ar)}<div class="fm-l" dir="${dir}"${dir === 'rtl' ? ' lang="ar"' : ' lang="en"'}>${body}</div>${foot}</section>`;
   const ps = a => (a || []).map(x => `<p class="fm-fp">${x}</p>`).join('');
   const ul = a => a ? `<div class="fm-fl">${a.map(x => `<div class="fm-fi">${x}</div>`).join('')}</div>` : '';
@@ -166,7 +166,7 @@ function build(D, o) {
     if (s.shelf) return `<div class="fm-fs fm-sh">${T(s.t)}<div class="fm-sw"><div class="fm-sb">${s.shelf.map(([f]) => `<figure><img src="file://${path.join(root, f)}" alt=""></figure>`).join('')}</div>` +
       `<div class="fm-sl"></div><div class="fm-sn">${s.shelf.map(([, n]) => `<span>${n}</span>`).join('')}</div></div>${ps(s.p)}</div>`;
     if (s.cards) return `<div class="fm-fs fm-fc">${s.cards.map(([t, p]) => `<div><b>${t}</b>${p}</div>`).join('')}</div>`;
-    if (s.two) return `<div class="fm-fs fm-f2">${s.two.map(x => `<div>${T(x.t)}${x.cr ? `<div class="fm-cr">© ${D.year} Dr. Abdaljalil Abdalkareem Arja &amp; Dr. Alabass Abdulrahman · Student Master Note Series</div>` : ''}${ps(x.p)}${x.ban ? `<div class="fm-bn"><b>${x.ban.t}</b>${ul(x.ban.ul)}<p class="fm-fp fm-af">${x.ban.after}</p></div>` : ''}</div>`).join('')}</div>`;
+    if (s.two) return `<div class="fm-fs fm-f2">${s.two.map(x => `<div>${T(x.t)}${x.cr ? `<div class="fm-cr">© ${D.year} Dr. Abdaljalil Abdalkareem Arja &amp; Dr. Alabass Abdulrahman · Student Master Review Series</div>` : ''}${ps(x.p)}${x.ban ? `<div class="fm-bn"><b>${x.ban.t}</b>${ul(x.ban.ul)}<p class="fm-fp fm-af">${x.ban.after}</p></div>` : ''}</div>`).join('')}</div>`;
     const cls = s.quote ? ' fm-fq' : s.tribute ? ' fm-fw' : s.ban ? ' fm-ban' : '';
     const chl = s.chapters ? `<div class="fm-chl">${s.chapters.map((c, k) => `<span><b>${k + 1}</b>${c}</span>`).join('')}</div>` : '';
     return `<div class="fm-fs${cls}">${T(s.t)}${ps(s.p)}${chl}${ps(s.p2)}${ul(s.ul)}${s.after ? `<p class="fm-fp fm-af">${s.after}</p>` : ''}</div>`;

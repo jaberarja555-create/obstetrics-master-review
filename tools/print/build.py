@@ -1252,7 +1252,7 @@ def build(chs):
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch
         h = ['<section class="chap c%d" style="%s" data-head="Chapter %d · %s">' % (ch, ch_pal(ch), ch, html.escape(info['name']))]
         many = len(tps) > 5
-        h.append('<section class="cov"%s><div class="ctop"><img src="%s" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Note Series · 4th edition · 2026</span></div></div>'
+        h.append('<section class="cov"%s><div class="ctop"><img src="%s" alt="SMRA"><div><b>Obstetrics Master Review</b><span>Student Master Review Series · 4th edition · 2026</span></div></div>'
                  '<div class="cno">Chapter %d</div><h1>%s</h1><div class="cpic"><img src="%s" alt=""></div>'
                  '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
                  ' style="--cc:2"' if many else '', flat('ishrah/img/mr/logo-smra.webp'), ch, html.escape(info['name']), cover,
@@ -1302,7 +1302,7 @@ def build_osce():
     cov = 'chcov7.jpg'
     cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban7.jpg'
     h = ['<section class="chap c7" style="%s" data-head="Chapter %d · Obstetrics">' % (ch_pal(7), n)]
-    h.append('<section class="cov" style="--cc:2"><div class="ctop"><img src="%s" alt="SMRA"><div><b>OSCE Master Review</b><span>Student Master Note Series · 1st edition · 2026</span></div></div>'
+    h.append('<section class="cov" style="--cc:2"><div class="ctop"><img src="%s" alt="SMRA"><div><b>OSCE Master Review</b><span>Student Master Review Series · 1st edition · 2026</span></div></div>'
              '<div class="cno">Chapter %d</div><h1>Obstetrics</h1><div class="cpic"><img src="%s" alt=""></div>'
              '<div class="cin"><h3>In this chapter</h3><ol>%s</ol></div><div class="cbot"><span>From Obstetrics Master Review</span><span>Chapter %d</span></div></section>' % (
              flat('ishrah/img/mr/logo-smra.webp'), n, cover,

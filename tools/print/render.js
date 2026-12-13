@@ -162,7 +162,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
       if (pg.querySelector('.cov')) return;
       sh.insertAdjacentHTML('afterbegin', '<div class="rh"><span>' + BOOKHEAD + '</span><span></span></div>');
       sh.querySelector('.rh span:last-child').textContent = pg.dataset.head || '';
-      sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Note Series</span><b>' + (n + START - 1) + '</b></div>');
+      sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Review Series</span><b>' + (n + START - 1) + '</b></div>');
     });
   }, [BOOKHEAD, START]);
   // anything wider than the sheet made Chrome shrink EVERY page to fit (about 83 %: the footer sat at 81 % of the page, owner 1 Dec 2026:
@@ -255,7 +255,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
     `<section class="ctc"><div class="ctc-h"><div><b>Contents</b><span>Obstetrics Master Review · ${chs.length} chapters · ${ntop} topics</span></div><img src="flat/smra-mark.png" alt=""></div>` +
     `<div class="ctc-l"><div class="ctc-ab">${lists.map(c => row('', c.name, c.page, 'ab')).join('')}</div>` +
     `<div class="ctc-c"><div>${left.map(chapBlock).join('')}</div><div>${right.map(chapBlock).join('')}</div></div></div>` +
-    `<div class="ctc-f"><span>Obstetrics Master Review · 4th edition · 2026</span><span>Student Master Note Series</span></div></section></body></html>`;
+    `<div class="ctc-f"><span>Obstetrics Master Review · 4th edition · 2026</span><span>Student Master Review Series</span></div></section></body></html>`;
   fs.writeFileSync(path.join(OUT, 'front.html'), front);
   const f = await b.newPage();
   await f.goto('file://' + path.join(OUT, 'front.html'), { waitUntil: 'load' }); await f.evaluate(() => document.fonts.ready);
