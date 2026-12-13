@@ -725,6 +725,7 @@ figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 .endm h2{border:0;margin:2mm 0}
 .ar,[dir=rtl]{font-family:'Cairo','Src',sans-serif}
 table.t td.ar,table.t th.ar{direction:rtl;text-align:right}
+table.t.spt td:empty{border:0!important;background:none!important}
 
 /* black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured: keep the chapter pages white and black, only specific
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour

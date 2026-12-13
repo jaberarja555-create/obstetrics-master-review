@@ -70,13 +70,19 @@ const css = `
    area in About this edition; the books, the QR code and the app link together in line; the words about the apps and how to get the
    other books together»): the shelf picture (tools/print/shelf.py), then the QR code and link, then the text */
 .fm .fm-se{padding:3.4mm 5mm 4mm;border:1pt solid var(--tb);border-radius:3mm;background:#eaf2fb}
-.fm .fm-se .fm-sr{display:flex;align-items:center;justify-content:center;gap:6mm;margin:1.4mm 0 2mm;direction:ltr}
-.fm .fm-se .fm-sr>img{flex:none;height:48mm;width:auto;display:block}
+.fm .fm-se .fm-sr{display:flex;align-items:stretch;height:53mm;justify-content:center;gap:5mm;margin:1.4mm 0 2.4mm;direction:ltr}
+.fm .fm-se .fm-sr>.fm-qr{justify-content:center}
+.fm .fm-se .fm-sr>img{flex:none;box-sizing:border-box;height:100%;width:auto;aspect-ratio:129/60.7;max-height:none;display:block;object-fit:contain;padding:1.6mm 3mm 0;background:#fff;border:.8pt solid #c9d5e4;border-top:2pt solid #c9a227;border-radius:2.4mm}
 .fm .fm-se .fm-fl{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 6mm}
-.fm .fm-se .fm-qr{flex:none;width:33mm;text-align:center;padding:2.4mm 1.6mm;background:#fff;border:.6pt solid #c9d5e4;border-radius:2mm}
-.fm .fm-se .fm-qr svg{display:block;width:27mm;height:27mm;margin:0 auto 1.4mm}
-.fm .fm-se .fm-qr a{display:block;font:700 8.2pt/1.3 Inter,sans-serif;color:#1c2b4a;text-decoration:none}
-.fm .fm-se .fm-qr small{display:block;margin-top:.6mm;font:400 7.8pt/1.4 'Cairo',sans-serif;color:#4b5563;direction:rtl}
+/* the QR card (owner, 13 Dec 2026: «this barcode and app link look disorganised»): title, code, the link in a navy band, a short hint;
+   every line centred and kept inside the card */
+.fm .fm-se .fm-qr{flex:none;width:46mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:2.6mm 2.4mm 2.4mm;
+  background:#fff;border:.8pt solid #c9d5e4;border-top:2pt solid #c9a227;border-radius:2.4mm;text-align:center}
+.fm .fm-se .fm-qr b{display:block;font:700 10pt/1.3 'Cairo',sans-serif;color:#1c2b4a;direction:rtl;margin-bottom:1.6mm}
+.fm .fm-se .fm-qr svg{display:block;width:28mm;height:28mm;margin:0 0 2mm}
+.fm .fm-se .fm-qr a{display:block;width:100%;box-sizing:border-box;padding:1.3mm 0;background:#1c2b4a;color:#fff;border-radius:1.2mm;
+  font:700 7.6pt/1.2 Inter,sans-serif;letter-spacing:0;white-space:nowrap;text-decoration:none;direction:ltr}
+.fm .fm-se .fm-qr small{display:block;margin-top:1.2mm;font:400 8pt/1.4 'Cairo',sans-serif;color:#4b5563;direction:rtl}
 .fm .fm-se .fm-ord{margin-top:2mm;padding:2mm 3mm;background:#fff;border-inline-start:1.2mm solid #c9a227;border-radius:1.4mm}
 /* the ban list inside the copyright box (owner, 13 Dec 2026: the page had grown with the series panel) */
 .fm .fm-f2 .fm-bn{margin-top:2.4mm;padding:2.4mm 3mm;background:#f3f6fa;border-radius:1.4mm}
@@ -152,9 +158,9 @@ function build(D, o) {
     if (s.series) {
       const out = path.join(root, 'build/print/flat/shelf.png');
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      require('child_process').execFileSync('python3', [path.join(root, 'tools/print/shelf.py'), out, '#eaf2fb', ...s.shelf.map(([f]) => path.join(root, f))]);
+      require('child_process').execFileSync('python3', [path.join(root, 'tools/print/shelf.py'), out, '#ffffff', ...s.shelf.map(([f]) => path.join(root, f))]);
       return `<div class="fm-fs fm-se">${T(s.t)}<div class="fm-sr"><img src="flat/shelf.png" alt="">` +
-        `<div class="fm-qr">${qr}<a href="https://studentmasterreview.com">studentmasterreview.com</a><small>امسح الرمز أو افتح الرابط</small></div></div>` +
+        `<div class="fm-qr"><b>حمّل التطبيق</b>${qr}<a href="https://studentmasterreview.com">studentmasterreview.com</a><small>امسح الرمز بكاميرا الهاتف</small></div></div>` +
         `${ps(s.p)}${ul(s.ul)}<div class="fm-ord">${ps(s.p2)}</div></div>`;
     }
     if (s.shelf) return `<div class="fm-fs fm-sh">${T(s.t)}<div class="fm-sw"><div class="fm-sb">${s.shelf.map(([f]) => `<figure><img src="file://${path.join(root, f)}" alt=""></figure>`).join('')}</div>` +

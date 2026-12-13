@@ -1075,5 +1075,6 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
   edition: one panel «الكتاب تطبيقًا، وكتب أخرى في السلسلة» = the series shelf (tools/print/shelf.py draws covers, navy shelf, gold
   brackets as one opaque picture), the QR code and link in one row, then the app features and how to get the other books. «شكر وتقدير»
   moved to About the authors; the ban list sits in the copyright box, without «نشر صور منه» and the WhatsApp / Telegram / Facebook line.
-  PDF 245 pages.
+  PDF 245 pages. Same day: the urine dipstick spotter card removed too; the shelf and the QR code are two white cards of one height
+  (gold top edge; QR card: «حمّل التطبيق», code, the link in a navy band, hint) so the link stays inside its card.
 
