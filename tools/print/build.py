@@ -726,6 +726,7 @@ figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 .ar,[dir=rtl]{font-family:'Cairo','Src',sans-serif}
 table.t td.ar,table.t th.ar{direction:rtl;text-align:right}
 table.t.spt td:empty{border:0!important;background:none!important}
+table.t.spt tr.spw td.sp img{width:auto;height:34mm;max-width:100%;margin:0 auto}
 
 /* black-and-white chapter pages (owner, 29 Nov 2026: «the pages still look coloured: keep the chapter pages white and black, only specific
    things get colours, and reduce the density of the design-A bars»). Colour stays only on: the photos and drawings, a thin chapter colour
@@ -1226,7 +1227,10 @@ def topic_article(t, tno, title, ch, orig, terms, hw_seen, used, fl):
 
 # print-only topic titles (owner, 13 Dec 2026: «Urine dipstick will not come as an OSCE station»: the dipstick moved to 1.3 Antenatal care,
 # 7.4 keeps the blood pressure station only)
-PRINT_TITLE = {'obp': {'title': 'Blood pressure measurement', 'sub': 'Cuff · Korotkoff sounds · grading the blood pressure'}}
+PRINT_TITLE = {'obp': {'title': 'Blood pressure measurement', 'sub': 'Cuff · Korotkoff sounds · grading the blood pressure'},
+               # Instruments, drugs & spotters close the book (owner, 13 Dec 2026): counselling becomes 7.7
+               'oco': {'no': '7.7'}, 'osp': {'no': '7.8'}}
+PRINT_LAST = ['osp']
 
 
 def build(chs):
@@ -1242,6 +1246,7 @@ def build(chs):
         hw_seen = set()
         info = next(c for c in M['chapters'] if c['n'] == ch)
         tps = [dict(t, **PRINT_TITLE.get(t['id'], {})) for t in M['topics'] if t.get('ch') == ch]
+        tps.sort(key=lambda t: t['id'] in PRINT_LAST)
         order, topics = merge(ch)
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch

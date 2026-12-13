@@ -1077,4 +1077,7 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
   moved to About the authors; the ban list sits in the copyright box, without «نشر صور منه» and the WhatsApp / Telegram / Facebook line.
   PDF 245 pages. Same day: the urine dipstick spotter card removed too; the shelf and the QR code are two white cards of one height
   (gold top edge; QR card: «حمّل التطبيق», code, the link in a navy band, hint) so the link stays inside its card.
+- Owner, 13 Dec 2026 (later): spotter tables have no empty slot: the Partogram sheet, CTG machine and CTG strip cards are full-width rows
+  (`tr.spw`, picture 34 mm high) with pictures assets/img/osp_partogram.jpg and osp_ctgstrip.jpg (the app's drawings, made into pictures).
+  Instruments, drugs & spotters close the print book: build.py `PRINT_LAST` / `PRINT_TITLE` make Counselling 7.7 and the spotters 7.8.
 
