@@ -25,8 +25,7 @@ OSCE_PLAN = [('oa', ''), ('oh', ''), ('oe', ''), ('obp', ''), ('ov', ''), ('nl',
              ('oem', ''), ('osp', ''), ('oco', '')]
 OSCE_WHOLE = {t for t, title in OSCE_PLAN if not title}     # chapter 7 topics: printed whole
 IMG = '../../assets/img/'
-# B5 (owner, 13 Dec 2026: «I am planning to print the book on B5 papers»; printed in Egypt, ISO B5 176 × 250 mm), same text size
-TEXT_MM = 148.0          # the text width on B5 with 14 mm side margins
+TEXT_MM = 176.0          # the text width on A4 with 17 mm side margins
 PIC_MM = 52.0            # tallest picture row
 PIC_TALL = {'ap_vasa_ill.jpg': 80.0}   # pictures whose own labels need more height to be read (owner's pictures, 3 Dec 2026)
 MIN_PT = 7.0             # smallest label size allowed in a drawing
@@ -202,9 +201,8 @@ def tidy(root, ch):
         # line (owner, 29 Nov 2026: «the table title bar looks disorganised»: «Weeks from / LMP» broke while its neighbours did not)
         for cg in t.find_all('colgroup'):
             cg.decompose()
-        # B5 (13 Dec 2026): in a table of 5 or more columns only short headers stay on one line, or the table runs past the text
         for th in t.select('thead th'):
-            if len(th.get_text(' ', strip=True)) <= (14 if cols >= 5 else 30):
+            if len(th.get_text(' ', strip=True)) <= 30:
                 th['class'] = th.get('class', []) + ['nw']
 
 
@@ -554,7 +552,7 @@ CSS = r"""
 @font-face{font-family:'Inter';src:url(../../assets/fonts/print/inter-800.ttf) format('truetype');font-weight:800}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/print/cairo-400.ttf) format('truetype');font-weight:100 500;unicode-range:U+0600-06FF,U+FB50-FEFF}
 @font-face{font-family:'Cairo';src:url(../../assets/fonts/print/cairo-700.ttf) format('truetype');font-weight:501 900;unicode-range:U+0600-06FF,U+FB50-FEFF}
-@page{size:176mm 250mm;margin:0}
+@page{size:A4;margin:0}
 :root{--ink:#1c1917;--muted:#57534e;--ink-2:#44403c;--rule:#d6d3d1;--line:#e7e5e4;--gold:#b7791f;--gold-soft:#fdf3dc;--hi:#fde68a;
   --trap:#c2410c;--trap-bg:#fff;--guide:#1d4ed8;--guide-bg:#fff;--next-bg:#fff}
 *{box-sizing:border-box}
@@ -566,7 +564,7 @@ p{margin:0 0 5pt;text-align:justify}
 .chap:first-child{break-before:auto}
 /* chapter opening: the chapter picture with its title, then its topics */
 /* chapter cover: a page of its own (owner, 29 Nov 2026) */
-.cov{height:220mm;display:flex;flex-direction:column}
+.cov{height:262mm;display:flex;flex-direction:column}
 .cov .ctop{display:flex;align-items:center;justify-content:space-between;gap:5mm;padding-bottom:4mm;border-bottom:.6pt solid var(--line)}
 .cov .ctop img{height:19mm;width:auto}
 .cov .ctop div{text-align:right}
@@ -703,15 +701,15 @@ figure.fside>.fps{flex:none;justify-content:flex-start}
 figure.fside>figcaption{flex:0 1 auto;max-width:82mm;margin:0;text-align:left;padding-left:4mm;border-left:1.2pt solid var(--ch-line)}
 figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 .fwrap{display:block}
-/* sheets made by paginate.js: one B5 text area each */
-.pg{width:148mm;height:220mm;overflow:hidden;position:relative}
+/* sheets made by paginate.js: one A4 text area each */
+.pg{width:176mm;height:262.6mm;overflow:hidden;position:relative}
 /* the printed sheet: running head (this page's own chapter), the text area, the page number */
-.sheet{width:176mm;height:250mm;position:relative;overflow:hidden;break-after:page}
+.sheet{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
 .sheet:last-child{break-after:auto}
-.sheet>.pg{position:absolute;top:15mm;left:14mm}
-.sheet .rh{position:absolute;top:7mm;left:14mm;right:14mm;display:flex;justify-content:space-between;padding-bottom:1.4mm;border-bottom:.5pt solid #d6d3d1;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
+.sheet>.pg{position:absolute;top:18mm;left:17mm}
+.sheet .rh{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;padding-bottom:1.4mm;border-bottom:.5pt solid #d6d3d1;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
 .sheet .rh b{color:#44403c}
-.sheet .rf{position:absolute;bottom:6.5mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
+.sheet .rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
 .sheet .rf b{color:#44403c}
 .tt.bm b{border-radius:1.6mm}
 .pg>:first-child{margin-top:0!important}

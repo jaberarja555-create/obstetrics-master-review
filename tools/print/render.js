@@ -15,7 +15,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
   await p.goto('file://' + path.join(OUT, SRC), { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
-  const TAG = process.env.TAG ? '_' + process.env.TAG : '', HM = Math.floor(220 * 96 / 25.4);
+  const TAG = process.env.TAG ? '_' + process.env.TAG : '', HM = Math.floor(262.6 * 96 / 25.4);
   const fs0 = require('fs');
   const load = async () => { await p.goto('file://' + path.join(OUT, SRC), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250); };
   // every title on one line (Surgery print rule, owner, 9 Dec 2026: «some titles are so long that they split into 2 lines, which is bad»): a
@@ -169,16 +169,16 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
   // «text doesn't fit the page»): list it, clip it, and print at the CSS page size with no shrinking
   const wide = await p.evaluate(() => { const W = document.querySelector('.sheet').getBoundingClientRect().width, out = [];
     document.querySelectorAll('.sheet *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.right > W + 2 && out.length < 8) out.push('page ' + ([...document.querySelectorAll('.sheet')].indexOf(e.closest('.sheet')) + 1) + ' ' + (e.getAttribute('src') || e.className || e.tagName) + ' ' + Math.round(r.right)); });
-    document.documentElement.style.cssText += ';width:176mm;overflow:hidden'; document.body.style.cssText += ';width:176mm;overflow:hidden;margin:0'; return out; });
+    document.documentElement.style.cssText += ';width:210mm;overflow:hidden'; document.body.style.cssText += ';width:210mm;overflow:hidden;margin:0'; return out; });
   if (wide.length) { console.error('STOP: wider than the page, Chrome would shrink every page:', wide.join(' · ')); process.exit(1); }
-  // anything running past the right edge of its text area is cut off by it (B5, 13 Dec 2026: a wide table lost its last column)
+  // anything running past the right edge of its text area is cut off by it (13 Dec 2026: on a narrower page a wide table lost its last column)
   const cut = await p.evaluate(() => { const out = [];
     document.querySelectorAll('.pg').forEach((g, i) => { const R = g.getBoundingClientRect().right;
       g.querySelectorAll('table,figure,img,svg,.box,p,li').forEach(e => { const r = e.getBoundingClientRect();
         if (r.width && r.right > R + 1.5 && !e.parentElement.closest('table,figure,svg')) out.push('page ' + (i + 1) + ' ' + e.tagName + '.' + (e.className.baseVal ?? e.className) + ' +' + Math.round(r.right - R) + 'px ' + (e.textContent || '').trim().slice(0, 40)); }); });
     return out; });
   if (cut.length) { console.error('STOP: past the right edge of the text:', cut.length, '\n' + cut.join('\n')); if (!process.env.CUTOK) process.exit(1); }
-  await p.pdf({ path: path.join(OUT, 'body.pdf'), preferCSSPageSize: true, scale: 1, width: '176mm', height: '250mm', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+  await p.pdf({ path: path.join(OUT, 'body.pdf'), preferCSSPageSize: true, scale: 1, format: 'A4', printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   console.log('pages', n, '· page feet more than 15 mm short:', report || 'none');
 
   // front matter (owner, 29 Nov 2026: «where are the book cover, about the authors, the contents…»): the app's own front pages as
@@ -213,7 +213,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
   if (!shots.length) console.log('WARNING: no cover picture; run node tools/print/front_shots.js first');
   const fm = require('./frontmatter'), FM = fm.build(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/print/front.json'), 'utf8')), { root: ROOT });
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const css = fs.readFileSync(path.join(OUT, SRC), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:176mm 250mm;margin:0}');
+  const css = fs.readFileSync(path.join(OUT, SRC), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@page\{[^}]*\}/, '@page{size:A4;margin:0}');
   // Contents = ONE page in the style of a printed textbook (owner, 11 Dec 2026: «the content area should be like in a textbook, with nice
   // design, in one page»): two columns; each chapter a heading (its number on a tab in the chapter's own light colour, «Chapter N», the
   // title in the book's serif, its first page) over its glossary and its topics, each a line with a dotted leader to the page number.
@@ -229,12 +229,12 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
   let left = [], right = [], acc = 1;
   chs.forEach(c => { if (acc + lines(c) / 2 <= tot / 2 || !left.length) { left.push(c); acc += lines(c); } else right.push(c); });
   const front = `<!doctype html><html><head><meta charset="utf-8"><style>${css}
-    .fp{width:176mm;height:250mm;break-after:page;overflow:hidden}.fp img{width:100%;height:100%;object-fit:cover;display:block}
-    .ctc{position:relative;width:176mm;height:250mm;padding:9mm 11mm 0;break-after:page;overflow:hidden;background:#fff}
+    .fp{width:210mm;height:297mm;break-after:page;overflow:hidden}.fp img{width:100%;height:100%;object-fit:cover;display:block}
+    .ctc{position:relative;width:210mm;height:297mm;padding:11mm 14mm 0;break-after:page;overflow:hidden;background:#fff}
     .ctc-h{position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:3mm;border-bottom:1.2pt solid #1c2b4a}
-    .ctc-h b{display:block;white-space:nowrap;font:700 23pt/1 'Src',serif;color:#1c2b4a;letter-spacing:.01em}
-    .ctc-h span{display:block;margin-top:2mm;white-space:nowrap;font:700 6.6pt Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6b7280}
-    .ctc-h img{height:13mm}
+    .ctc-h b{display:block;font:700 30pt/1 'Src',serif;color:#1c2b4a;letter-spacing:.01em}
+    .ctc-h span{display:block;margin-top:2mm;font:700 7.2pt Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6b7280}
+    .ctc-h img{height:15mm}
     .ctc-l{margin-top:5mm;transform-origin:0 0}
     .ctc-ab{margin-bottom:3.5mm}
     .ctc-c{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}
@@ -255,7 +255,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
     .cc .ch em{flex:none;font:800 9pt Inter,sans-serif;font-style:normal;color:#1c1917}
     .cc .cl{padding-left:1.2mm}
     .cc .cl i{color:color-mix(in srgb,var(--tb) 72%,#000)}
-    .ctc-f{position:absolute;left:11mm;right:11mm;bottom:6.5mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
+    .ctc-f{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;border-top:.5pt solid #d6dce5;padding-top:2mm;
       font:700 6.8pt Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b7280}
     ${FM.css}</style></head><body>` +
     shots.map(f => `<div class="fp"><img src="front/${f}.png"></div>`).join('') + FM.html +
@@ -277,7 +277,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
     set(lo); return lo;
   });
   console.log('contents scale', z.toFixed(3));
-  await f.pdf({ path: path.join(OUT, 'front.pdf'), width: '176mm', height: '250mm', preferCSSPageSize: true, scale: 1, printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
+  await f.pdf({ path: path.join(OUT, 'front.pdf'), format: 'A4', preferCSSPageSize: true, scale: 1, printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   require('child_process').execFileSync('python3', [path.join(__dirname, 'merge.py')], { stdio: 'inherit' });
   await b.close();
 })();

@@ -1087,9 +1087,6 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
 - Owner, 13 Dec 2026: the covers say «Student Master Review Series» too: the series line of assets/img/cover5*.jpg (book page 1 and print
   cover), v2_cover_*.jpg (app Home card) and series_*.jpg (the shelf) was painted out and redrawn by tools/print/cover_text.py.
 - Edge tabs (owner, 13 Dec 2026) were added and then removed the same day at his word, with the bleed file (both in git history, 7f24da8).
-- **B5 (owner, 13 Dec 2026: «I am planning to print the book on B5 papers»; printed in Egypt → ISO B5 176 × 250 mm; same text size):**
-  sheet 176 × 250 mm, text area 148 × 220 mm at 14 mm sides / 15 mm top (build.py TEXT_MM, .pg/.sheet/.rh/.rf, .cov 220 mm; paginate.js
-  HMAX; render.js HM, PDF width/height, front and Contents pages; frontmatter.js .fm). About this edition is two pages now (front.json
-  `about.page2`, sections with "page": 2 → «Disclaimer and copyright»). Front-page titles one line (23 pt). In tables of 5+ columns only
-  headers ≤ 14 characters stay on one line; render.js STOPS when anything runs past the right edge of its text area (`CUTOK=1` lists only).
-  PDF 318 pages (7 front + 311). For another size change these same numbers.
+- B5 (owner, 13 Dec 2026) was tried (ISO B5 176 × 250 mm, 318 pages; commit 4781072 has every number that changes) and dropped the same
+  day: «No go back to A4». The print book is A4 again, exactly as before the edge tabs (245 pages). Kept from that try: render.js STOPS when
+  anything runs past the right edge of its text area (`CUTOK=1` only lists).
