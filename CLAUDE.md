@@ -1084,4 +1084,5 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
   print text and footer; front pages use English terms: Obstetrics, local protocols, local hospitals, protocols (for الإرشادات), guidelines
   (for توصيات); «لا نُحِلّ لأحد…» removed (it repeated the ban list). The cover pictures (book cover, series covers) still print «Student
   Master Note Series»: they are the owner's pictures.
-
+- Owner, 13 Dec 2026: the covers say «Student Master Review Series» too: the series line of assets/img/cover5*.jpg (book page 1 and print
+  cover), v2_cover_*.jpg (app Home card) and series_*.jpg (the shelf) was painted out and redrawn by tools/print/cover_text.py.
