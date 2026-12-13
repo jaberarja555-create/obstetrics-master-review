@@ -1223,6 +1223,11 @@ def topic_article(t, tno, title, ch, orig, terms, hw_seen, used, fl):
         tno, html.escape(title), html.escape('' if PART == 'osce' else t.get('sub', '')), root.decode_contents())), fl
 
 
+# print-only topic titles (owner, 13 Dec 2026: «Urine dipstick will not come as an OSCE station»: the dipstick moved to 1.3 Antenatal care,
+# 7.4 keeps the blood pressure station only)
+PRINT_TITLE = {'obp': {'title': 'Blood pressure measurement', 'sub': 'Cuff · Korotkoff sounds · grading the blood pressure'}}
+
+
 def build(chs):
     if PART == 'osce':
         return build_osce()
@@ -1235,7 +1240,7 @@ def build(chs):
         terms = Terms()
         hw_seen = set()
         info = next(c for c in M['chapters'] if c['n'] == ch)
-        tps = [t for t in M['topics'] if t.get('ch') == ch]
+        tps = [dict(t, **PRINT_TITLE.get(t['id'], {})) for t in M['topics'] if t.get('ch') == ch]
         order, topics = merge(ch)
         cov = 'chcov%d.jpg' % ch
         cover = IMG + cov if os.path.exists(os.path.join(ROOT, 'assets', 'img', cov)) else IMG + 'ban%d.jpg' % ch

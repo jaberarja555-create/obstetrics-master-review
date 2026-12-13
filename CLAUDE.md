@@ -1070,3 +1070,10 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
 - OSCE «What to say» Arabic cells read right to left (`table.t td.ar`). «call senior help» → «call for experienced help» (app page too); HELLP meaning tidied.
 - The chapter order, plain names and picture removals decided for Pediatrics (its CLAUDE.md) will go to all apps later (owner).
 - tools/print/frontmatter.js here now has `shelf` and `chapters`; copy it to the other repos when their front pages are next built.
+- Owner, 13 Dec 2026: the urine dipstick is not an OSCE station: its print section left 7.4 (now «Blood pressure measurement», build.py
+  `PRINT_TITLE`) and became a short section «Testing the urine» in 1.3 (content/print/short/anc.html); the spotter card stays. About this
+  edition: one panel «الكتاب تطبيقًا، وكتب أخرى في السلسلة» = the series shelf (tools/print/shelf.py draws covers, navy shelf, gold
+  brackets as one opaque picture), the QR code and link in one row, then the app features and how to get the other books. «شكر وتقدير»
+  moved to About the authors; the ban list sits in the copyright box, without «نشر صور منه» and the WhatsApp / Telegram / Facebook line.
+  PDF 245 pages.
+

@@ -66,6 +66,22 @@ const css = `
 .fm .fm-sh .fm-sn{display:flex;gap:8mm;padding:0 7mm;margin-top:1.4mm}
 .fm .fm-sh .fm-sn span{width:28mm;text-align:center;font:700 8pt/1.25 Inter,sans-serif;color:#1c2b4a;direction:ltr}
 .fm .fm-sh .fm-fp{margin-top:3mm}
+/* the book as an app and the other books of the series in one panel (owner, 13 Dec 2026: «merge the app box and the other books in one
+   area in About this edition; the books, the QR code and the app link together in line; the words about the apps and how to get the
+   other books together»): the shelf picture (tools/print/shelf.py), then the QR code and link, then the text */
+.fm .fm-se{padding:3.4mm 5mm 4mm;border:1pt solid var(--tb);border-radius:3mm;background:#eaf2fb}
+.fm .fm-se .fm-sr{display:flex;align-items:center;justify-content:center;gap:6mm;margin:1.4mm 0 2mm;direction:ltr}
+.fm .fm-se .fm-sr>img{flex:none;height:48mm;width:auto;display:block}
+.fm .fm-se .fm-fl{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 6mm}
+.fm .fm-se .fm-qr{flex:none;width:33mm;text-align:center;padding:2.4mm 1.6mm;background:#fff;border:.6pt solid #c9d5e4;border-radius:2mm}
+.fm .fm-se .fm-qr svg{display:block;width:27mm;height:27mm;margin:0 auto 1.4mm}
+.fm .fm-se .fm-qr a{display:block;font:700 8.2pt/1.3 Inter,sans-serif;color:#1c2b4a;text-decoration:none}
+.fm .fm-se .fm-qr small{display:block;margin-top:.6mm;font:400 7.8pt/1.4 'Cairo',sans-serif;color:#4b5563;direction:rtl}
+.fm .fm-se .fm-ord{margin-top:2mm;padding:2mm 3mm;background:#fff;border-inline-start:1.2mm solid #c9a227;border-radius:1.4mm}
+/* the ban list inside the copyright box (owner, 13 Dec 2026: the page had grown with the series panel) */
+.fm .fm-f2 .fm-bn{margin-top:2.4mm;padding:2.4mm 3mm;background:#f3f6fa;border-radius:1.4mm}
+.fm .fm-f2 .fm-bn>b{display:block;margin-bottom:1mm;font:700 10.4pt/1.5 'Cairo',sans-serif;color:#1c2b4a}
+.fm .fm-f2 .fm-bn .fm-af{margin-top:1.4mm;font-weight:700;color:#1c2b4a}
 /* about this edition */
 .fm .fm-chl{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 8mm;margin:2mm 0 1mm;padding:2.4mm 4mm;background:#f7fafd;border-radius:1.6mm;direction:ltr}
 .fm .fm-chl span{font:600 9.8pt/1.45 Inter,sans-serif;color:#1c1917;text-align:left}
@@ -133,10 +149,18 @@ function build(D, o) {
     `</div><div class="fm-qr">${qr}<a href="https://studentmasterreview.com">studentmasterreview.com</a><small>امسح الرمز أو افتح الرابط</small></div></div>`;
   const sec = s => {
     if (s.app) return app();
+    if (s.series) {
+      const out = path.join(root, 'build/print/flat/shelf.png');
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      require('child_process').execFileSync('python3', [path.join(root, 'tools/print/shelf.py'), out, '#eaf2fb', ...s.shelf.map(([f]) => path.join(root, f))]);
+      return `<div class="fm-fs fm-se">${T(s.t)}<div class="fm-sr"><img src="flat/shelf.png" alt="">` +
+        `<div class="fm-qr">${qr}<a href="https://studentmasterreview.com">studentmasterreview.com</a><small>امسح الرمز أو افتح الرابط</small></div></div>` +
+        `${ps(s.p)}${ul(s.ul)}<div class="fm-ord">${ps(s.p2)}</div></div>`;
+    }
     if (s.shelf) return `<div class="fm-fs fm-sh">${T(s.t)}<div class="fm-sw"><div class="fm-sb">${s.shelf.map(([f]) => `<figure><img src="file://${path.join(root, f)}" alt=""></figure>`).join('')}</div>` +
       `<div class="fm-sl"></div><div class="fm-sn">${s.shelf.map(([, n]) => `<span>${n}</span>`).join('')}</div></div>${ps(s.p)}</div>`;
     if (s.cards) return `<div class="fm-fs fm-fc">${s.cards.map(([t, p]) => `<div><b>${t}</b>${p}</div>`).join('')}</div>`;
-    if (s.two) return `<div class="fm-fs fm-f2">${s.two.map(x => `<div>${T(x.t)}${x.cr ? `<div class="fm-cr">© ${D.year} Dr. Abdaljalil Abdalkareem Arja &amp; Dr. Alabass Abdulrahman · Student Master Note Series</div>` : ''}${ps(x.p)}</div>`).join('')}</div>`;
+    if (s.two) return `<div class="fm-fs fm-f2">${s.two.map(x => `<div>${T(x.t)}${x.cr ? `<div class="fm-cr">© ${D.year} Dr. Abdaljalil Abdalkareem Arja &amp; Dr. Alabass Abdulrahman · Student Master Note Series</div>` : ''}${ps(x.p)}${x.ban ? `<div class="fm-bn"><b>${x.ban.t}</b>${ul(x.ban.ul)}<p class="fm-fp fm-af">${x.ban.after}</p></div>` : ''}</div>`).join('')}</div>`;
     const cls = s.quote ? ' fm-fq' : s.tribute ? ' fm-fw' : s.ban ? ' fm-ban' : '';
     const chl = s.chapters ? `<div class="fm-chl">${s.chapters.map((c, k) => `<span><b>${k + 1}</b>${c}</span>`).join('')}</div>` : '';
     return `<div class="fm-fs${cls}">${T(s.t)}${ps(s.p)}${chl}${ps(s.p2)}${ul(s.ul)}${s.after ? `<p class="fm-fp fm-af">${s.after}</p>` : ''}</div>`;
