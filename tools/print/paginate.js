@@ -29,6 +29,9 @@ window.paginate = function () {
   // needs only UNDERHUGE (three lines) under it and must start in the upper 62 % of the page (72 % with four lines under it)
   const GAPHUGE = 300, UNDERHUGE = 80;
   const SQOVER = 120, SQMIN = -2.5;      // a page may be set closer when the end of a section runs over by less than SQOVER px
+  // (owner, 13 Dec 2026: «let us do what we did on the Surgery book»): a topic follows on the same page when at least TTROOM is left
+  // under its title band (a topic used to open a new page); chapter covers keep their own page
+  const TTROOM = window.__ttroom || 62 * MM;
   const EXPLMAX = 400, FIGSWAP = window.__figswap || GAPBIG, FIGTEXT = !window.__nofigtext, FIGMOVE = window.__figmove != null ? window.__figmove : GAPBIG;                   // a picture and the text after it (up to EXPLMAX px) stay on one page
   let H = HMAX;
   const HLIM = window.__hlim || {}, TABP = window.__tabp || {}, STUBS = {}, CUTX = window.__cutx || {};
@@ -276,6 +279,7 @@ window.paginate = function () {
     const BLK = '.box,figure,.fig,.fsb,table,.ladder,.pair';
     const open = kids.map((k, i) => {
       if (!i || kids[i - 1].matches('h2,h3,h4,.tt,.tsub')) return 0;
+      if (k.matches('.tt')) return 2.5;
       if (k.matches('h2')) return 2;
       if (k.matches('h3,h4')) return 1.5;
       return k.matches(BLK) || kids[i - 1].matches(BLK) ? 1 : 0;
@@ -357,7 +361,7 @@ window.paginate = function () {
         if (b.matches('.tt')) { tpName = b.dataset.tp || ''; tpK = before ? -1 : 0; setHT(); H = HT; }     // a topic is cut at its own limit (shared evenly over its pages)
         chain.forEach(c => pg.appendChild(c));
         let ok = fits(pg);
-        if (b.matches('.tt') && before) ok = false;                        // every topic opens a new page
+        if (b.matches('.tt') && before && ok && H - (chain[0].getBoundingClientRect().top - pg.getBoundingClientRect().top) < TTROOM) ok = false;   // room for the start of the topic
         if (ok && before && chain[0].getBoundingClientRect().top - pg.getBoundingClientRect().top > HEADMAX) ok = false;   // no title low on a page
         // below HEADSOFT: only with its whole section, or with its section filling the page to within SECGAP of the foot
         let lowBad = false, lowY = 0, lowUnder = 0;
@@ -463,6 +467,7 @@ window.paginate = function () {
         }
         if (window.__dbg && b.dataset.tp === window.__dbg) console.log('chain', chain.map(c => c.textContent.trim().slice(0, 30)).join(' | '), 'ok', ok, 'used', Math.round(used(pg)), 'next', next && next.tagName, next && Math.round(next.getBoundingClientRect().height));
         if (!ok && before) { chain.forEach(c => c.remove()); if (b.matches('.tt')) pg.dataset.tend = '1'; turn(); chain.forEach(c => pg.appendChild(c)); }
+        else if (b.matches('.tt') && tpK < 0) { tpK = 0; setHT(); }
         chain.forEach(c => { c.dataset.keep = '1'; });
         i = j; continue;
       }

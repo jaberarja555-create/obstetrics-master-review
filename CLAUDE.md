@@ -1090,3 +1090,6 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
 - B5 (owner, 13 Dec 2026) was tried (ISO B5 176 × 250 mm, 318 pages; commit 4781072 has every number that changes) and dropped the same
   day: «No go back to A4». The print book is A4 again, exactly as before the edge tabs (245 pages). Kept from that try: render.js STOPS when
   anything runs past the right edge of its text area (`CUTOK=1` only lists).
+- Owner, 13 Dec 2026 («let us do what we did on the Surgery book»): a topic now follows on the same page when at least 62 mm is left under
+  its title band (paginate.js `TTROOM`, as in Surgery; chapter covers keep their own page), and each page counts for more in a topic's layout
+  choice (render.js `PAGEW`, default 360). A4 kept, text size kept at 10.8 pt (Surgery went to 10.4 pt). PDF 245 → 240 pages.

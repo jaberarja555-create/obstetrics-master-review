@@ -50,7 +50,7 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
   // on a page, section ends carried to the top of the next page and pictures parted from their text count too.
   const ABSORB = 85, CUTS = [1, 0.97, 0.94, 0.91, 0.88, 0.85, 0.82];
   const SEPW = (+process.env.SEPW || 210) ** 2;
-  const cost = t => t.gaps.reduce((a, g) => a + Math.max(0, g - ABSORB) ** 2, 0) + (t.fill < 40 ? ((40 - t.fill) * 10) ** 2 : 0) + t.pages * 240 ** 2 + t.stubs * 150 ** 2 + t.low
+  const cost = t => t.gaps.reduce((a, g) => a + Math.max(0, g - ABSORB) ** 2, 0) + (t.fill < 40 ? ((40 - t.fill) * 10) ** 2 : 0) + t.pages * (+process.env.PAGEW || 360) ** 2 + t.stubs * 150 ** 2 + t.low
     + (t.tails || []).reduce((a, h) => a + ((190 - h) * 2) ** 2, 0)
     + (t.seps || []).reduce((a, x) => a + (x.k === 'apart' ? SEPW : SEPW / 2), 0);
   let tight = [], hlim = {}, tabp = {};
