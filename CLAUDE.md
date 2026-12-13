@@ -1086,3 +1086,8 @@ Owner (latest): remove unpopular, non-examined topics (poisoning, snake/scorpion
   Master Note Series»: they are the owner's pictures.
 - Owner, 13 Dec 2026: the covers say «Student Master Review Series» too: the series line of assets/img/cover5*.jpg (book page 1 and print
   cover), v2_cover_*.jpg (app Home card) and series_*.jpg (the shelf) was painted out and redrawn by tools/print/cover_text.py.
+- **Chapter edge tabs, double-sided (owner, 13 Dec 2026):** render.js puts a block of the chapter's colour (`--tb`, 6 mm wide, one height per
+  chapter, the chapter number in white) at the OUTER edge of every page of a chapter, its cover too: right on odd pages, left on even pages;
+  the running head and page number are mirrored on even pages (`.sheet.vs`). Positions go to build/print/tabs.json. merge.py adds a blank
+  page if the front matter is odd (the body must start on a right-hand page) and also writes **obs_print_bleed.pdf** for the print shop:
+  216 × 303 mm pages (3 mm bleed, TrimBox = A4), the cover enlarged to the bleed edge, every tab carried on into the bleed.

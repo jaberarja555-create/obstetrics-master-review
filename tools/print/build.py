@@ -711,6 +711,10 @@ figure.fside>figcaption .fn{display:block;margin-bottom:.8mm}
 .sheet .rh b{color:#44403c}
 .sheet .rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font:600 7.6pt Inter,'Cairo',sans-serif;color:#78716c}
 .sheet .rf b{color:#44403c}
+.sheet.vs .rh,.sheet.vs .rf{flex-direction:row-reverse}
+.sheet .etab{position:absolute;display:flex;align-items:center;justify-content:center;z-index:5}
+.sheet .etab.r{right:0;border-radius:1.6mm 0 0 1.6mm}.sheet .etab.l{left:0;border-radius:0 1.6mm 1.6mm 0}
+.sheet .etab b{font:800 10pt/1 Inter,sans-serif;color:#fff}
 .tt.bm b{border-radius:1.6mm}
 .pg>:first-child{margin-top:0!important}
 .pg .cov{height:100%}

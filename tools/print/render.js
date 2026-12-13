@@ -154,17 +154,33 @@ const BOOKHEAD = PART === 'osce' ? '<b>OSCE Master Review</b> · 1st edition' : 
       .filter(x => x[1] > 15).map(x => 'p' + x[0] + ':' + x[1] + 'mm').join(' ');
   });
   // each text area goes on a sheet with its own running head (the chapter of that page) and its page number; covers have neither
-  await p.evaluate(([BOOKHEAD, START]) => {
-    let n = 0;
-    document.querySelectorAll('.pg').forEach(pg => {
+  // chapter edge tabs (owner, 13 Dec 2026: «add the edge tabs, double sided»): every page of a chapter, its cover too, carries a block of
+  // the chapter's colour at its OUTER edge (right on odd pages, left on even pages: the body starts on a right-hand page), one height per
+  // chapter, so the closed book shows a coloured stripe per chapter on its fore-edge. Page number and running head go to the outer side.
+  const tabs = await p.evaluate(([BOOKHEAD, START]) => {
+    let n = 0, ch = null;
+    const all = [...document.querySelectorAll('.pg')], NCH = all.filter(g => g.querySelector('.cov')).length || 1;
+    const T0 = 22, T1 = 275, SLOT = (T1 - T0) / NCH, TH = SLOT - 3, TW = 6, tabs = [];
+    all.forEach(pg => {
       n++;
       const sh = document.createElement('div'); sh.className = 'sheet'; pg.before(sh); sh.appendChild(pg);
-      if (pg.querySelector('.cov')) return;
+      const right = (n + START - 1) % 2 === 1;
+      if (!right) sh.classList.add('vs');
+      const cov = pg.querySelector('.cov');
+      if (cov) ch = { no: +cov.querySelector('.cno').textContent.replace(/\D/g, ''), col: getComputedStyle(cov).getPropertyValue('--tb').trim() || '#5b9bd5', k: ch ? ch.k + 1 : 0 };
+      if (ch) {
+        const top = T0 + ch.k * SLOT;
+        sh.insertAdjacentHTML('beforeend', `<div class="etab ${right ? 'r' : 'l'}" style="top:${top}mm;height:${TH}mm;width:${TW}mm;background:${ch.col}"><b>${ch.no}</b></div>`);
+        tabs.push({ page: n, right, col: ch.col, top, h: TH });
+      }
+      if (cov) return;
       sh.insertAdjacentHTML('afterbegin', '<div class="rh"><span>' + BOOKHEAD + '</span><span></span></div>');
       sh.querySelector('.rh span:last-child').textContent = pg.dataset.head || '';
       sh.insertAdjacentHTML('beforeend', '<div class="rf"><span>Student Master Review Series</span><b>' + (n + START - 1) + '</b></div>');
     });
+    return tabs;
   }, [BOOKHEAD, START]);
+  require('fs').writeFileSync(path.join(OUT, 'tabs.json'), JSON.stringify(tabs));
   // anything wider than the sheet made Chrome shrink EVERY page to fit (about 83 %: the footer sat at 81 % of the page, owner 1 Dec 2026:
   // «text doesn't fit the page»): list it, clip it, and print at the CSS page size with no shrinking
   const wide = await p.evaluate(() => { const W = document.querySelector('.sheet').getBoundingClientRect().width, out = [];
