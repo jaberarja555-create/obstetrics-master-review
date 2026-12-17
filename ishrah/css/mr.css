@@ -3258,3 +3258,26 @@ html[data-theme="dark"] body .steps3 .on>span{background:#0b1a16;color:#fff}
 :root[data-theme=dark] .mrc2[data-pg="control-ticket"] .cmsg:not(.st)>div{background:#13332c;border-color:#264c42;color:#e4f1ed}
 /* the dashboard button beside Back in the admin and the studio */
 .mh-top .mh-dash .ico{width:16px;height:16px}
+
+/* the Clinical library in parts (owner, 17 Dec 2026): part tiles, then each part under its own heading (js/library.js PARTS) */
+.lparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 18px}
+.lpart{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px;border-radius:18px;border:1.5px solid #d7e8e3;background:#fff;
+  font:inherit;text-align:start;cursor:pointer;color:#06463b;box-shadow:0 6px 16px -12px rgba(6,70,59,.4);transition:transform .15s,border-color .15s,box-shadow .15s}
+.lpart:hover{transform:translateY(-2px);border-color:#0d6b5c}
+.lpart>i{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:#e6f2ef;color:#0d6b5c}
+.lpart>i .ico{width:22px;height:22px}
+.lpart>b{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.lpart>small{flex:none;min-width:26px;padding:2px 8px;border-radius:999px;background:#f1f6f4;font-size:12px;font-weight:800;text-align:center;color:#4a6660}
+.lpart.on{background:linear-gradient(160deg,#0d6b5c,#06463b);border-color:transparent;color:#fff;box-shadow:0 12px 24px -14px rgba(6,70,59,.7)}
+.lpart.on>i{background:rgba(255,255,255,.16);color:#e9c46a}.lpart.on>small{background:rgba(255,255,255,.18);color:#fff}
+.lpsec{margin:0 0 22px}
+.lpsec>header{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 0 10px;border-bottom:2px solid #e0eeea}
+.lpsec>header>span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;background:#0d6b5c;color:#fff}
+.lpsec>header>span .ico{width:20px;height:20px}
+.lpsec>header h2{margin:0;font-size:18px;font-weight:800;color:#06463b}
+.lpsec>header small{padding:2px 9px;border-radius:999px;background:#e6f2ef;font-size:12px;font-weight:800;color:#0d6b5c}
+.lpsec>header .link{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#0d6b5c}
+@media (max-width:600px){.lparts{grid-template-columns:repeat(2,1fr);gap:8px}.lpart{min-height:56px;padding:8px 10px;border-radius:15px}.lpart>i{width:34px;height:34px}.lpart>b{font-size:13px}}
+:root[data-theme=dark] .lpart{background:#0f2a24;border-color:#21463c;color:#e4f1ed}
+:root[data-theme=dark] .lpart>i{background:#13332c;color:#7fd1bf}:root[data-theme=dark] .lpart>small{background:#13332c;color:#a9c4bd}
+:root[data-theme=dark] .lpsec>header{border-color:#21463c}:root[data-theme=dark] .lpsec>header h2{color:#e4f1ed}

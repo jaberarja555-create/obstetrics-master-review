@@ -305,10 +305,32 @@
     photos.forEach(function (photo) { var url = urls.get(photo.dataset.libraryCover); if (url && photo.isConnected) photo.src = url; });
   };
 
+  /* the Clinical library in parts (owner, 17 Dec 2026: «the clinical part must be divided into medicine, pediatric, obstetric and surgery
+     and series resources»): a row of part tiles, and «All» shows each part under its own heading (three books each, «عرض الكل» opens
+     the part). A series (a group of sheets or books) is shown only under «Series»; files of other clinical subjects (psychiatry,
+     radiology…) under «Other clinical subjects». The chosen part is kept for the visit (T.part). */
+  var PARTS = [['medicine', 's_heart', 'الباطنية', 'Internal Medicine'], ['pediatrics', 's_baby', 'طب الأطفال', 'Pediatrics'],
+    ['obgyn', 's_obgyn', 'النساء والتوليد', 'Obstetrics & Gynaecology'], ['surgery', 's_scalpel', 'الجراحة', 'Surgery'],
+    ['series', 'layers', 'السلاسل والمجموعات', 'Series'], ['other', 'grid', 'مواد إكلينيكية أخرى', 'Other clinical subjects']];
+  function clinicalLibrary() { var s = IS.mySection && IS.mySection(); return !!(s && s.id === 'clinical'); }
+  function partOf(f) {
+    if (f.series_id || f._parts) return 'series';
+    var subs = fileSubjects(f);
+    for (var i = 0; i < 4; i++) if (subs.indexOf(PARTS[i][0]) >= 0) return PARTS[i][0];
+    return 'other';
+  }
+  function partBar(rows) {
+    var n = {}; IS.seriesCollapse(rows.slice()).forEach(function (f) { var p = partOf(f); n[p] = (n[p] || 0) + 1; });
+    return '<nav class="lparts" aria-label="' + esc(A('أقسام المكتبة', 'Library parts')) + '"><button type="button" class="lpart' + (T.part ? '' : ' on') + '" data-lpart="">' +
+      '<i>' + ic('grid') + '</i><b>' + esc(A('الكل', 'All')) + '</b><small>' + N(IS.seriesCollapse(rows.slice()).length) + '</small></button>' +
+      PARTS.filter(function (p) { return p[0] !== 'other' || n.other; }).map(function (p) {
+        return '<button type="button" class="lpart lp-' + p[0] + (T.part === p[0] ? ' on' : '') + '" data-lpart="' + p[0] + '"><i>' + ic(p[1]) + '</i><b>' + esc(A(p[2], p[3])) + '</b><small>' + N(n[p[0]] || 0) + '</small></button>';
+      }).join('') + '</nav>';
+  }
   IS.page('library', async function (tab) {
     if (tab && tab.charAt(0) === '@') { T.sp = tab === '@all' ? '' : tab.slice(1); tab = T.k; } if (IS.SPEC) T.sp = IS.SPEC;
     var scope = IS.SPEC + '/' + ((IS.mySection() || {}).id || '');
-    if (T.scope !== scope) { T.scope = scope; T.k = 'all'; T.sort = 'new'; IS.LCOLL = null; }
+    if (T.scope !== scope) { T.scope = scope; T.k = 'all'; T.sort = 'new'; T.part = ''; IS.LCOLL = null; }
     T.k = tab || T.k || 'all';
     if (IS.loadBuys) await IS.loadBuys();
     var fs = (await DB.q('files', { eq: { status: 'published' }, order: ['published_at', false] })).filter(function (f) { return f.kind !== 'master_review' && (!T.sp || fspec(f) === T.sp) && IS.inStudySpace(f); }), me = IS.ME;
@@ -350,14 +372,28 @@
       }).join('') + '</select>' +
       '<button class="btn pri" data-act="share-file">' + ic('upload') + esc(A('شارك ملفًا', 'Share a file')) + '</button>' +
       (me ? '<a class="btn ghost" href="#library/uploads">' + ic('upload') + esc(A('ملفاتي المرفوعة', 'My uploads')) +
-        '</a><a class="btn ghost" href="#sales">' + ic('cart') + esc(A('مبيعاتي', 'My sales')) + '</a>' : '') + '</div><div id="lres">' + renderFiles(list.slice()) + '</div>' +
+        '</a><a class="btn ghost" href="#sales">' + ic('cart') + esc(A('مبيعاتي', 'My sales')) + '</a>' : '') + '</div>' + (clinicalLibrary() ? '<div id="lpartbar">' + partBar(list) + '</div>' : '') + '<div id="lres">' + renderFiles(list.slice()) + '</div>' +
       (me ? '<div class="library-extra">' + collBox() + '</div>' : '');
     IS.after = function () {
       var sel = {}, fill = function () {
         var w = IS.norm(($('#lq') || {}).value || '').split(' ').filter(Boolean), subs = Object.keys(sel).filter(function (k) { return sel[k]; }), coll = IS.LCOLL;
         var r = list.filter(function (f) { if (subs.length && !fileSubjects(f).some(function (id) { return subs.includes(id); })) return false; if (coll && (coll.items || []).indexOf(f.id) < 0) return false;
           if (w.length) { var hay = IS.norm([f.title, f.about, f.author, f.series_title].concat(IS.librarySubjectNames(f), f.tags || [], kind(f.kind).slice(2), +f.price > 0 ? ['paid', 'مدفوع'] : ['free', 'مجاني']).join(' ')); if (!w.every(function (x) { return hay.indexOf(x) >= 0; })) return false; } return true; });
-        $('#lres').innerHTML = renderFiles(r, coll);
+        var clin = clinicalLibrary();
+        if (clin) { var pb = $('#lpartbar'); if (pb) pb.innerHTML = partBar(r); }
+        if (clin && T.part) {
+          var parts1 = IS.seriesCollapse(r.slice()).filter(function (f) { return partOf(f) === T.part; });
+          $('#lres').innerHTML = renderFiles([].concat.apply([], parts1.map(function (f) { return f._parts || [f]; })), coll);
+        } else if (clin && !coll && r.length) {
+          var all = IS.seriesCollapse(r.slice());
+          $('#lres').innerHTML = PARTS.map(function (p) {
+            var rows = all.filter(function (f) { return partOf(f) === p[0]; }); if (!rows.length) return '';
+            rows.sort(function (a, b) { return (T.sort === 'new' ? 0 : IS.ratingSort(a, b, T.sort)) || publishedTime(b).localeCompare(publishedTime(a)); });
+            return '<section class="lpsec lp-' + p[0] + '"><header><span>' + ic(p[1]) + '</span><h2>' + esc(A(p[2], p[3])) + '</h2><small>' + N(rows.length) + '</small>' +
+              (rows.length > 3 ? '<button type="button" class="link" data-lpart="' + p[0] + '">' + esc(A('عرض الكل', 'Show all')) + ic('chev', 'fl') + '</button>' : '') + '</header>' +
+              '<div class="grid g4 files">' + rows.slice(0, 3).map(function (f) { return f._parts ? IS.seriesCard(f) : fileCard(f); }).join('') + '</div></section>';
+          }).join('');
+        } else $('#lres').innerHTML = renderFiles(r, coll);
         IS.hydrateLibraryCovers($('#lres')).catch(function () {});
         if (IS.hydrateFeedReactions) IS.hydrateFeedReactions($('#lres'));
       };
@@ -367,6 +403,9 @@
       });
       if (IS.LTAG) { $('#lq').value = IS.LTAG; IS.LTAG = ''; }
       IS.libFill = fill; fill(); $('#lq').oninput = fill;
+      var main0 = $('#lres') && $('#lres').parentNode;
+      if (main0 && clinicalLibrary()) main0.addEventListener('click', function (e) { var b = e.target.closest('[data-lpart]'); if (!b) return; e.preventDefault(); T.part = b.getAttribute('data-lpart'); fill();
+        var bar = $('#lpartbar'); if (bar && b.closest('.lpsec')) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       $('#library-sort').onchange = function () { T.sort = this.value; fill(); };
       IS.$$('[data-lf]').forEach(function (i) { i.onchange = function () { sel[i.value] = i.checked; fill(); }; });
     };
