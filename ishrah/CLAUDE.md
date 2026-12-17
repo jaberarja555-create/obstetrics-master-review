@@ -2073,3 +2073,18 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
 - Tests (scratchpad style): serve `ishrah/` on a port, route `exam/js/data.sample.js` to a fake sample and the Supabase host to a mock; scan
   every page at 390×844, 360×640, 820×1180, 1180×820, 1366×768, 1440×900 for text cut off or past the screen edge; run the subscription
   journey (request → pending → edit → cancel → approval opens → expired locks → link number) with a test data.enc made with a random key.
+
+## 17 Dec 2026 (owner)
+- **Upload form:** the cover hint no longer overlaps «مصدر المحتوى» (app.css `.fimg` collided with the field label class: `.fl.fimg` override in mr.css);
+  the source field label is «رابط المصدر أو تفاصيل الإذن» (the creator's name is already asked above).
+- **Files over 50 MB for the team:** regular users keep 50 MB; team members with `ish_do('library','add')` upload up to 2 GB. `DB.upload('library', f)`
+  sends a file over 50 MB to `DB.bigUpload`: `functions/api/lib.js` `?big=start|part|done|abort` (R2 multipart, 16 MB pieces, signed with the
+  existing HMAC), then a few-byte stand-in is written at the same path in Supabase `library` (service key), so `files.path`, the storage read rule
+  and signing work as before and GET serves the real bytes from R2. Not yet tried against the live R2 (try one large file first).
+- **Admin pages:** every control/studio page uses the new frame (`IS.pageFrame`), also `control-ticket` (restyled: subject card, bubbles, reply card)
+  and the two-step code page (`IS.mfaGate`, framed as 'mfa' with no bottom bar: centred card, emblem, six code boxes `.otp6`, sign out). The old
+  glass shell and side bar no longer show in the admin. Header button «لوحة التحكم» (`.mh-dash`; «لوحة الاستوديو» in the studio) beside Back and options.
+- **Clinical library in parts** (js/library.js `PARTS`): tiles All · Internal Medicine · Pediatrics · Obstetrics & Gynaecology · Surgery · Series ·
+  Other clinical subjects (only when it has files); «All» shows each part under its own heading (three cards, «عرض الكل»). A series shows only under Series.
+- Local tests: the local copy talks to the REAL Supabase (fglawgpusfbgkokpnoej is allowed); block it in Playwright (`p.route(/supabase/, r => r.abort())`)
+  to use the practice store.
