@@ -2358,7 +2358,7 @@ html body .pst>.pstf{position:absolute!important;inset:0;width:100%!important;he
 html body .mrh .feed-card .feed-image:not(:has(.library-cover)){background:#ebebeb}
 
 /* picture fields (owner, 21 Nov 2026): the picture large above its button, the new one shown at once */
-.fl.fimg{display:flex;flex-direction:column;gap:8px}
+.fl.fimg{display:flex;flex-direction:column;gap:8px;aspect-ratio:auto;max-height:none;height:auto;background:none;overflow:visible}
 .fl.fimg>img.thumb{display:block;width:100%;max-width:460px;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:14px;border:1px solid #e0e2e1;background:#f1f1f1;margin:0;box-shadow:0 4px 12px rgba(34,42,41,.1)}
 .fl.fimg>img.thumb[hidden]{display:none}
 .fl.fimg-r>img.thumb{width:110px;height:110px;aspect-ratio:1;border-radius:50%}

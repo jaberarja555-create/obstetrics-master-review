@@ -62,7 +62,7 @@
        ['permission', 'users', A('عمل شخص آخر بإذنه', 'Someone else\u2019s work, with permission'), A('ينشر مجانًا مع ذكر صاحبه.', 'Shared free, crediting the creator.')],
        ['free_source', 'open', A('مادة مجانية مرخّصة', 'Free licensed material'), A('ترخيصها يسمح بإعادة النشر. ينشر مجانًا مع ذكر المصدر.', 'Its licence allows sharing. Free, with the source.')]]
         .map(function (o) { return '<label class="rorg-o"><input type="radio" name="rights_origin" value="' + o[0] + '" required' + (org === o[0] ? ' checked' : '') + '><span class="rorg-i">' + ic(o[1]) + '</span><span class="rorg-t"><b>' + esc(o[2]) + '</b><small>' + esc(o[3]) + '</small></span></label>'; }).join('') +
-      '</div><label class="fl" data-rights-source' + (org && org !== 'original' ? '' : ' hidden') + '><span>' + esc(A('اسم صاحب العمل، ورابط المصدر أو تفاصيل الإذن', 'Creator\u2019s name, and the source link or the permission details')) +
+      '</div><label class="fl" data-rights-source' + (org && org !== 'original' ? '' : ' hidden') + '><span>' + esc(A('رابط المصدر أو تفاصيل الإذن', 'Source link or permission details')) +
       '</span><textarea name="rights_source" rows="2" maxlength="500"' + (org && org !== 'original' ? ' required' : ' disabled') + '>' + esc(f.rights_source || '') + '</textarea></label>' +
       '<label class="chk"><input type="checkbox" name="rights_confirmed" value="yes" required' + (f.rights_confirmed ? ' checked' : '') + '><span>' +
       esc(A('أؤكد أن لي حق مشاركة كل ما في هذا الرفع، وأنني اتبعت القواعد أعلاه.',
