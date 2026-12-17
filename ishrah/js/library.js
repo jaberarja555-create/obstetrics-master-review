@@ -483,7 +483,7 @@
       '"></label>' + (f.id ? '' : libraryKindField(f)) + librarySubjectField(f, scoped) +
       '<label class="fl"><span>' + esc(A('المؤلف أو المصدر', 'Author or source')) + '</span><input name="author" maxlength="120" value="' + esc(f.author || '') +
       '"></label><label class="fl"><span>' + esc(A('وصف قصير', 'Short description')) + '</span><textarea name="about" rows="2" maxlength="600">' + esc(f.about || '') + '</textarea></label>' +
-      '<label class="fl file"><span>' + esc(A('الملف (حتى 50 ميغابايت)', 'File (up to 50 MB)')) + (f.id ? '' : ' *') +
+      '<label class="fl file"><span>' + esc(A('الملف', 'File') + ' (' + IS.libraryLimitText() + ')') + (f.id ? '' : ' *') +
       '</span><input type="file" name="file" data-library-upload accept="' + IS.libraryFileAccept +
       '"' + (f.id ? '' : ' required') + '><small>' + esc(A('PDF أو صورة أو نص أو ملف Office.', 'PDF, image, text or Office file.')) + '</small></label>' +
       '<label class="fl file" data-reading-upload hidden><span>' + esc(A('نسخة PDF للقراءة داخل التطبيق', 'PDF reading copy')) +
@@ -511,14 +511,18 @@
     if (!DB.live && row.status === 'published') row.published_at = new Date().toISOString();
     return row;
   };
+  /* the 50 MB limit is for regular users; team members who may add library files upload up to 2 GB (owner, 17 Dec 2026; DB.bigUpload) */
+  IS.libraryBig = function () { return !!(DB.live && IS.can && IS.can('library', 'add')); };
+  IS.libraryMaxBytes = function () { return IS.libraryBig() ? 2048 * 1048576 : 50 * 1048576; };
+  IS.libraryLimitText = function () { return IS.libraryBig() ? A('حتى 2 غيغابايت', 'up to 2 GB') : A('حتى 50 ميغابايت', 'up to 50 MB'); };
   IS.validateLibraryFiles = function (original, reading, cover) {
     var suffix = extension(original), type = DOCUMENT_TYPES[suffix];
     if (original && !Object.hasOwn(DOCUMENT_TYPES, suffix)) throw new Error(A('اختر ملفًا مدعومًا.', 'Choose a supported file.'));
     if (IS.libraryNeedsReadingCopy(original) && extension(reading) !== 'pdf') {
       throw new Error(A('أرفق نسخة PDF للقراءة.', 'Add the PDF reading copy.'));
     }
-    if ([original, reading].some(function (file) { return file && (!file.size || file.size > 50 * 1048576); })) {
-      throw new Error(A('اختر ملفات بحجم لا يتجاوز 50 ميغابايت لكل ملف.', 'Choose files up to 50 MB each.'));
+    if ([original, reading].some(function (file) { return file && (!file.size || file.size > IS.libraryMaxBytes()); })) {
+      throw new Error(IS.libraryBig() ? A('اختر ملفات بحجم لا يتجاوز 2 غيغابايت لكل ملف.', 'Choose files up to 2 GB each.') : A('اختر ملفات بحجم لا يتجاوز 50 ميغابايت لكل ملف.', 'Choose files up to 50 MB each.'));
     }
     if (cover && (!/^image\/(jpeg|png|webp|gif)$/.test(cover.type) || !cover.size || cover.size > 50 * 1048576)) {
       throw new Error(A('اختر صورة غلاف مدعومة بحجم 50 ميغابايت أو أقل.', 'Choose a JPEG, PNG, WebP or GIF cover up to 50 MB.'));

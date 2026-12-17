@@ -20,8 +20,60 @@ async function hmac(env, msg) {
 }
 const enc = (p) => p.split('/').map(encodeURIComponent).join('/');
 
+/* Files over 50 MB from the team (owner, 17 Dec 2026: «admins can upload more than 50 MB; the 50 MB is only for regular users»).
+   Supabase's free plan refuses any single file over 50 MB, so a large file goes straight into R2 in pieces (R2 multipart upload, 16 MB each,
+   so no request comes near Cloudflare's 100 MB body limit), and a tiny stand-in object is written at the same path in Supabase's `library`
+   bucket. The stand-in keeps everything else as it was: the path is listed in `files`, Supabase's storage rule still decides who may read
+   it (POST above signs it), and GET serves the real bytes because R2 already holds `library/<path>`. Only team members whose role allows
+   adding library files (ish_do('library','add'), checked with their own sign-in) may start such an upload; up to 2 GB a file.
+   POST ?big=start {name, type, size}                → {path, id, sig, part}
+   PUT  ?big=part&path=&id=&sig=&n=  body = piece n  → {n, etag}
+   POST ?big=done {path, id, sig, type, parts:[{n,etag}]} → {path}
+   POST ?big=abort {path, id, sig}                   → {ok} */
+const BIG_MAX = 2 * 1024 * 1024 * 1024, PART = 16 * 1024 * 1024;
+async function bigStart(request, env, body) {
+  const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); if (!tok) return J({ error: 'sign in' }, 401);
+  const u = await fetch(env.SUPABASE_URL + '/auth/v1/user', { headers: { apikey: env.SUPABASE_ANON_KEY, authorization: 'Bearer ' + tok } });
+  if (!u.ok) return J({ error: 'sign in' }, 401); const me = await u.json();
+  const ok = await fetch(env.SUPABASE_URL + '/rest/v1/rpc/ish_do', { method: 'POST', headers: { 'content-type': 'application/json', apikey: env.SUPABASE_ANON_KEY, authorization: 'Bearer ' + tok }, body: JSON.stringify({ p: 'library', act: 'add' }) });
+  if (!ok.ok || (await ok.json()) !== true) return J({ error: 'not allowed' }, 403);
+  const size = +body.size || 0; if (!size) return J({ error: 'length required' }, 411); if (size > BIG_MAX) return J({ error: 'too big' }, 413);
+  const ext = (String(body.name || '').split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6) || 'bin';
+  const type = /^[\w.+-]+\/[\w.+-]+$/.test(body.type || '') ? body.type : 'application/octet-stream';
+  const path = me.id + '/' + crypto.randomUUID() + '.' + ext;
+  const mp = await env.MEDIA.createMultipartUpload('library/' + path, { httpMetadata: { contentType: type } });
+  return J({ path, id: mp.uploadId, sig: await hmac(env, 'big|' + path + '|' + mp.uploadId), part: PART });
+}
+async function bigCheck(env, path, id, sig) { return SAFE.test(path || '') && !path.includes('..') && !!id && sig === await hmac(env, 'big|' + path + '|' + id); }
+export async function onRequestPut({ request, env }) {
+  if (!env.MEDIA) return J({ error: 'storage not set up' }, 501);
+  const q = new URL(request.url).searchParams, path = q.get('path') || '', id = q.get('id') || '', n = +q.get('n') || 0;
+  if (q.get('big') !== 'part' || !n || n > 10000 || !(await bigCheck(env, path, id, q.get('sig')))) return J({ error: 'bad request' }, 400);
+  const len = +request.headers.get('content-length') || 0; if (!len || len > PART + 1024) return J({ error: 'bad piece' }, 400);
+  const mp = env.MEDIA.resumeMultipartUpload('library/' + path, id);
+  const part = await mp.uploadPart(n, request.body);
+  return J({ n: part.partNumber, etag: part.etag });
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.MEDIA) return J({ error: 'storage not set up' }, 501);
+  const big = new URL(request.url).searchParams.get('big');
+  if (big) {
+    let b; try { b = await request.json(); } catch (e) { return J({ error: 'bad request' }, 400); }
+    if (big === 'start') return bigStart(request, env, b);
+    if (!(await bigCheck(env, b.path, b.id, b.sig))) return J({ error: 'bad request' }, 400);
+    const mp = env.MEDIA.resumeMultipartUpload('library/' + b.path, b.id);
+    if (big === 'abort') { await mp.abort().catch(() => {}); return J({ ok: true }); }
+    if (big !== 'done') return J({ error: 'bad request' }, 400);
+    const parts = (b.parts || []).map(x => ({ partNumber: +x.n, etag: String(x.etag || '') })).sort((x, y) => x.partNumber - y.partNumber);
+    if (!parts.length) return J({ error: 'no pieces' }, 400);
+    await mp.complete(parts);
+    /* the stand-in in Supabase (a few bytes, same type), written with the service key into the uploader's own folder */
+    const type = /^[\w.+-]+\/[\w.+-]+$/.test(b.type || '') ? b.type : 'application/octet-stream';
+    const st = await fetch(env.SUPABASE_URL + '/storage/v1/object/library/' + enc(b.path), { method: 'POST', headers: Object.assign({ 'content-type': type, 'x-upsert': 'true' }, svc(env)), body: 'r2' });
+    if (!st.ok) { await env.MEDIA.delete('library/' + b.path).catch(() => {}); return J({ error: 'stand-in failed ' + st.status }, 502); }
+    return J({ path: b.path });
+  }
   let body; try { body = await request.json(); } catch (e) { return J({ error: 'bad request' }, 400); }
   const paths = [...new Set((body.paths || []).filter(p => typeof p === 'string' && SAFE.test(p) && !p.includes('..')))].slice(0, 200);
   if (!paths.length) return J({ urls: {} });

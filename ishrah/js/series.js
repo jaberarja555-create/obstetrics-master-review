@@ -210,7 +210,7 @@
       IS.libraryKindField({}) + IS.librarySubjectField({}, true) +
       '<label class="fl"><span>' + esc(A('المؤلف أو المصدر', 'Author or source')) + '</span><input name="author" maxlength="120"></label>' +
       '<label class="fl"><span>' + esc(A('وصف قصير', 'Short description')) + '</span><textarea name="about" rows="2" maxlength="600"></textarea></label>' +
-      '<label class="fl file"><span>' + esc(A('الملفات (كل ملف حتى 50 ميغابايت)', 'Files (up to 50 MB each)')) + ' *</span><input type="file" name="files" multiple data-series-files accept="' + IS.libraryFileAccept + '"><small>' +
+      '<label class="fl file"><span>' + esc(A('الملفات (كل ملف ', 'Files (each ') + IS.libraryLimitText() + ')') + ' *</span><input type="file" name="files" multiple data-series-files accept="' + IS.libraryFileAccept + '"><small>' +
       esc(A('رتّب الأجزاء واختر صورة غلاف لكل جزء، أو استخدم أول صفحة أو شريحة. أرفق نسخة PDF لكل ملف Office.', 'Arrange the parts and choose a cover for each one, or use its first page or slide. Add a PDF copy for each Office file.')) + '</small></label>' +
       IS.sellFields({}, true) + '<ol class="sorder" id="sorder"></ol><p class="sprog mut" id="sprog" hidden></p>' +
       '<p class="note">' + ic('shield') + '<span>' + esc(A('يراجع فريق المحتوى الملفات قبل نشرها. ارفع فقط ما تملك حق مشاركته.', 'The content team reviews the files before publishing. Upload only what you have the right to share.')) + '</span></p>' +

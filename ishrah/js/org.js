@@ -476,8 +476,19 @@
   };
   IS.mfaGate = function () {
     if (IS.area !== 'control' || !IS.team()) return '';
-    if (IS.MFA_NEEDED) return '<div class="page"><div class="gate">' + ic('shield') + '<h1 tabindex="-1">' + IS.T('التحقق بخطوتين', 'Two-step verification') + '</h1><p>' + esc(A('اكتب الرمز المكوّن من 6 أرقام من تطبيق المصادقة على هاتفك.', 'Enter the 6-digit code from the authenticator app on your phone.')) + '</p>' +
-      '<form class="form otp" data-form="mfacode"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required dir="ltr" placeholder="••••••"><button class="btn pri">' + esc(A('تحقق', 'Verify')) + '</button></form></div></div>';
+    /* the code page in the platform's own look (owner, 17 Dec 2026: «this page is still bad looking and old»): a centred card with the
+       emblem, six code boxes (typing, pasting and the phone's one-time-code fill all work), a short help line and «تسجيل الخروج» */
+    if (IS.MFA_NEEDED) {
+      var cells = ''; for (var c = 0; c < 6; c++) cells += '<input class="otp-c" inputmode="numeric" maxlength="1" dir="ltr"' + (c ? '' : ' autocomplete="one-time-code" autofocus') + ' aria-label="' + esc(A('الرقم ', 'Digit ') + (c + 1)) + '">';
+      return '<div class="page mfa2-pg"><section class="mfa2"><div class="mfa2-top"><img src="img/mr/smra-mark.webp" alt="" class="mfa2-logo"><span class="mfa2-sh">' + ic('shield') + '</span></div>' +
+        '<h1 tabindex="-1">' + IS.T('التحقق بخطوتين', 'Two-step verification') + '</h1>' +
+        '<p class="mfa2-sub">' + esc(A('لحماية لوحة الإدارة، اكتب الرمز المكوّن من 6 أرقام الظاهر الآن في تطبيق المصادقة على هاتفك.', 'To protect the admin panel, enter the 6-digit code shown now in the authenticator app on your phone.')) + '</p>' +
+        '<form class="mfa2-f" data-form="mfacode" novalidate><input type="hidden" name="code"><div class="otp6" dir="ltr">' + cells + '</div>' +
+        '<button class="btn pri wide mfa2-go">' + ic('shield') + esc(A('تحقق وادخل', 'Verify and continue')) + '</button></form>' +
+        '<ul class="mfa2-tips"><li>' + ic('clock') + '<span>' + esc(A('يتغيّر الرمز كل 30 ثانية؛ إذا رُفض اكتب الرمز الجديد.', 'The code changes every 30 seconds; if it is refused, type the new one.')) + '</span></li>' +
+        '<li>' + ic('phone') + '<span>' + esc(A('افتح Google Authenticator أو Microsoft Authenticator وابحث عن حساب المنصة.', 'Open Google Authenticator or Microsoft Authenticator and find the platform account.')) + '</span></li></ul>' +
+        '<button type="button" class="mfa2-out" data-act="logout">' + ic('logout') + esc(A('تسجيل الخروج', 'Sign out')) + '</button></section></div>';
+    }
     if (IS.MFA_SETUP) return '<div class="page">' + mfaSetup(true) + '</div>';
     return '';
   };
@@ -498,10 +509,35 @@
     if (!DB.live) await DB.upd('profiles', uid(), { mfa_on: true }); else await DB.upd('profiles', uid(), { mfa_on: true }).catch(function () {});
     await IS.loadMe(); await IS.mfaCheck(); IS.audit(A('تفعيل المصادقة الثنائية', 'turn on 2FA')); IS.toast(A('فُعّلت المصادقة الثنائية', '2FA is on')); IS.route();
   };
-  IS.SUB.mfacode = async function (d) {
+  function otpCells(box) { return Array.prototype.slice.call(box.querySelectorAll('.otp-c')); }
+  function otpSync(box) { var f = box.closest('form'), v = otpCells(box).map(function (x) { return x.value; }).join(''); f.elements.code.value = v; box.classList.toggle('full', v.length === 6); return v; }
+  function otpFill(box, from, text) {
+    var cs = otpCells(box), digits = String(text || '').replace(/\D/g, '').slice(0, 6 - from).split('');
+    digits.forEach(function (d, k) { cs[from + k].value = d; });
+    var next = cs[Math.min(5, from + digits.length)]; if (next) next.focus();
+    if (otpSync(box).length === 6) { var f = box.closest('form'); if (f.requestSubmit) f.requestSubmit(); else f.querySelector('button').click(); }
+  }
+  document.addEventListener('input', function (e) {
+    var x = e.target; if (!x.classList || !x.classList.contains('otp-c')) return;
+    var box = x.closest('.otp6'), i = otpCells(box).indexOf(x), v = x.value; x.value = '';
+    otpFill(box, i, v); if (!v) otpSync(box);
+  });
+  document.addEventListener('keydown', function (e) {
+    var x = e.target; if (!x.classList || !x.classList.contains('otp-c')) return;
+    var cs = otpCells(x.closest('.otp6')), i = cs.indexOf(x);
+    if (e.key === 'Backspace' && !x.value && i > 0) { cs[i - 1].value = ''; cs[i - 1].focus(); otpSync(x.closest('.otp6')); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' && i > 0) cs[i - 1].focus(); else if (e.key === 'ArrowRight' && i < 5) cs[i + 1].focus();
+  });
+  document.addEventListener('paste', function (e) {
+    var x = e.target; if (!x.classList || !x.classList.contains('otp-c')) return;
+    e.preventDefault(); var box = x.closest('.otp6'); otpCells(box).forEach(function (c) { c.value = ''; });
+    otpFill(box, 0, (e.clipboardData || window.clipboardData).getData('text'));
+  });
+  IS.SUB.mfacode = async function (d, form) {
+    var clear = function () { var b = form && form.querySelector('.otp6'); if (!b) return; otpCells(b).forEach(function (c) { c.value = ''; }); otpSync(b); b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 600); otpCells(b)[0].focus(); };
     d.code = String(d.code || '').replace(/\D/g, '');
     if (d.code.length !== 6) return IS.toast(A('اكتب الرمز المكوّن من 6 أرقام من تطبيق المصادقة.', 'Enter the 6-digit code from your authenticator app.'), true);
-    try { await MFA.verify((IS.MFA_STATE || {}).factor, d.code); } catch (e) { return IS.toast(A('الرمز غير صحيح.', 'Wrong code.'), true); }
+    try { await MFA.verify((IS.MFA_STATE || {}).factor, d.code); } catch (e) { clear(); return IS.toast(A('الرمز غير صحيح. اكتب الرمز الجديد من التطبيق.', 'Wrong code. Type the new code from the app.'), true); }
     await IS.mfaCheck(); IS.audit(A('دخول بالتحقق بخطوتين', 'sign-in with 2FA')); if (IS.closeSheet) IS.closeSheet(); IS.route();
   };
   IS.page('security', async function () {

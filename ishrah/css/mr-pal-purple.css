@@ -3190,3 +3190,39 @@ html[data-theme="dark"] body .rp-empty{background:rgba(255,255,255,.05);color:#b
 html[data-theme="dark"] body .mrx :is(.ob-extra,.ban-x) .bnums :is(span,b,small){color:#d6d0e2!important}
 html[data-theme="dark"] body :is(.tabs>button[aria-selected="true"],.tabs>a.on,.steps3 .on,.ntag){color:#110c19}
 html[data-theme="dark"] body .steps3 .on>span{background:#110c19;color:#fff}
+
+/* two-step verification page of the control app (owner, 17 Dec 2026: «this page is still bad looking and old"): a centred card in the
+   platform's colours with the emblem, six code boxes, help lines and sign out (js/org.js IS.mfaGate) */
+.page.mfa2-pg{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 140px);min-height:calc(100dvh - 140px);padding:24px 14px}
+.mfa2{position:relative;width:100%;max-width:440px;box-sizing:border-box;padding:34px 30px 22px;border-radius:26px;background:#fff;text-align:center;
+  border:1px solid #ddd8e7;box-shadow:0 24px 60px -24px rgba(35,11,65,.45),0 2px 6px rgba(35,11,65,.06);overflow:hidden}
+.mfa2::before{content:"";position:absolute;inset:0 0 auto 0;height:118px;background:linear-gradient(160deg,#391464,#230b41);z-index:0}
+.mfa2>*{position:relative;z-index:1}
+.mfa2-top{display:flex;justify-content:center;margin:0 0 16px}
+.mfa2-logo{width:96px;height:96px;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-sizing:border-box;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.mfa2-sh{position:absolute;bottom:-4px;inset-inline-start:calc(50% + 26px);width:34px;height:34px;border-radius:50%;background:#391464;color:#fff;
+  display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.mfa2-sh .ico{width:17px;height:17px}
+.mfa2 h1{margin:0 0 8px;font-size:23px;font-weight:800;color:#230b41}
+.mfa2-sub{margin:0 auto 20px;max-width:340px;font-size:14px;line-height:1.75;color:#564c64}
+.mfa2-f{display:flex;flex-direction:column;gap:16px}
+.otp6{display:flex;justify-content:center;gap:8px}
+.otp6 .otp-c{width:48px;height:58px;box-sizing:border-box;padding:0;border-radius:14px;border:1.5px solid #d5d0df;background:#f6f5fa;text-align:center;
+  font:inherit;font-size:26px;font-weight:800;color:#230b41;caret-color:#391464;transition:border-color .15s,box-shadow .15s,background .15s}
+.otp6 .otp-c:nth-child(3){margin-inline-end:10px}
+.otp6 .otp-c:focus{outline:none;border-color:#391464;background:#fff;box-shadow:0 0 0 4px rgba(57,20,100,.14)}
+.otp6.full .otp-c{border-color:#391464;background:#fff}
+.otp6.bad{animation:otpShake .45s}.otp6.bad .otp-c{border-color:#d64545}
+@keyframes otpShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.mfa2-go{height:50px;border-radius:14px;font-size:15.5px;font-weight:800;gap:8px}
+.mfa2-tips{list-style:none;margin:20px 0 0;padding:14px 14px 4px;border-top:1px solid #e8e5ee;text-align:start}
+.mfa2-tips li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:12.8px;line-height:1.65;color:#564c64}
+.mfa2-tips .ico{flex:none;width:18px;height:18px;margin-top:2px;color:#391464}
+.mfa2-out{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:8px 14px;border:0;border-radius:999px;background:none;
+  font:inherit;font-size:13px;font-weight:700;color:#b23b3b;cursor:pointer}
+.mfa2-out:hover{background:#fdeeee}.mfa2-out .ico{width:16px;height:16px}
+@media (max-width:420px){.mfa2{padding:28px 18px 18px;border-radius:22px}.otp6{gap:6px}.otp6 .otp-c{width:40px;height:52px;font-size:22px;border-radius:12px}.otp6 .otp-c:nth-child(3){margin-inline-end:6px}}
+:root[data-theme=dark] .mfa2{background:#1a1128;border-color:#2f2443}
+:root[data-theme=dark] .mfa2 h1{color:#e8e5f0}:root[data-theme=dark] .mfa2-sub,:root[data-theme=dark] .mfa2-tips li{color:#b3abc2}
+:root[data-theme=dark] .otp6 .otp-c{background:#150d21;border-color:#392d4f;color:#e8e5f0}
+:root[data-theme=dark] .mfa2-tips{border-color:#2f2443}:root[data-theme=dark] .mfa2-sh{border-color:#1a1128}

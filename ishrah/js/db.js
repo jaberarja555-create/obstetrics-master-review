@@ -532,7 +532,38 @@
       upsert: async function (t, row) { forgetFor(t); return chk(await sb.from(t).upsert(row).select(cols(t)).single()); },
       upd: async function (t, id, p) { forgetFor(t); return chk(await sb.from(t).update(p).eq('id', id).select(cols(t)).single()); },
       del: async function (t, id) { forgetFor(t); chk(await sb.from(t).delete().eq('id', id)); },
+      /* a library file over 50 MB from the team goes straight to R2 in 16 MB pieces (functions/api/lib.js ?big=; owner, 17 Dec 2026) */
+      bigUpload: async function (file) {
+        var tk = await token(), H = { 'content-type': 'application/json', authorization: 'Bearer ' + tk };
+        var r = await fetch('/api/lib?big=start', { method: 'POST', headers: H, body: JSON.stringify({ name: file.name || '', type: file.type || '', size: file.size }) });
+        if (!r.ok) throw new Error(r.status === 403 ? (window.IS && IS.A ? IS.A('رفع الملفات الكبيرة متاح للإدارة فقط.', 'Large files are for the team only.') : 'Large files are for the team only.') : 'upload ' + r.status + ' ' + await r.text());
+        var s = await r.json(), parts = [], n = 0, q = '&path=' + encodeURIComponent(s.path) + '&id=' + encodeURIComponent(s.id) + '&sig=' + encodeURIComponent(s.sig);
+        try {
+          for (var off = 0; off < file.size; off += s.part) {
+            n++; var piece = file.slice(off, Math.min(file.size, off + s.part)), done = null;
+            for (var tries = 0; tries < 4 && !done; tries++) {
+              try {
+                var pr = await fetch('/api/lib?big=part&n=' + n + q, { method: 'PUT', body: piece });
+                if (pr.ok) done = await pr.json(); else if (pr.status < 500) throw new Error('piece ' + pr.status);
+              } catch (e) { if (tries === 3 || /piece 4/.test(e.message)) throw e; }
+              if (!done) await new Promise(function (ok) { setTimeout(ok, 2000 * (tries + 1)); });
+            }
+            if (!done) throw new Error('network');
+            parts.push(done);
+            window.dispatchEvent(new CustomEvent('ish-upload', { detail: { loaded: Math.min(file.size, off + s.part), total: file.size } }));
+          }
+          var d = await fetch('/api/lib?big=done', { method: 'POST', headers: H, body: JSON.stringify({ path: s.path, id: s.id, sig: s.sig, type: file.type || '', parts: parts }) });
+          if (!d.ok) throw new Error('upload ' + d.status + ' ' + await d.text());
+        } catch (e) {
+          fetch('/api/lib?big=abort', { method: 'POST', headers: H, body: JSON.stringify({ path: s.path, id: s.id, sig: s.sig }) }).catch(function () {});
+          window.dispatchEvent(new CustomEvent('ish-upload', { detail: { done: true } }));
+          throw e;
+        }
+        window.dispatchEvent(new CustomEvent('ish-upload', { detail: { done: true } }));
+        return s.path;
+      },
       upload: async function (bucket, file) {
+        if (bucket === 'library' && file.size > 50 * 1048576) return this.bigUpload(file);
         var ext = (file.name || '').split('.').pop() || 'jpg', path = UID + '/' + uuid() + '.' + ext.toLowerCase();
         /* the upload reports its progress (owner, 20 Nov 2026: "it takes a long time to upload a file or make or edit a post"): the button of the
            form shows «جارٍ الرفع 45٪» (event ish-upload); if this way fails, the normal upload is used */
