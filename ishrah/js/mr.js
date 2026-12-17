@@ -224,6 +224,9 @@
       /* search is the students' search: not offered inside the studio and control (it took you out of them, owner 21 Nov 2026) */
       (IS.area === 'control' || IS.area === 'studio' ? '' : '<a class="mh-b ghost" href="#search" aria-label="' + esc(A('بحث', 'Search')) + '">' + HI.search + '</a>') +
       '<button type="button" class="mh-b ghost" data-act="mrfeat" aria-label="' + esc(A('المزايا', 'Features')) + '">' + HI.grid + '</button>' +
+      /* inside the admin and the studio: one tap back to their main page, beside Back and the options (owner, 17 Dec 2026) */
+      (IS.area === 'control' ? '<a class="mh-area mh-dash" href="#control" aria-label="' + esc(A('لوحة التحكم', 'Control panel')) + '">' + ic('home') + '<span>' + esc(A('لوحة التحكم', 'Control panel')) + '</span></a>' :
+        IS.area === 'studio' ? '<a class="mh-area mh-dash" href="#studio" aria-label="' + esc(A('لوحة الاستوديو', 'Studio dashboard')) + '">' + ic('home') + '<span>' + esc(A('لوحة الاستوديو', 'Studio dashboard')) + '</span></a>' : '') +
       /* one tap to the admin (owner, 21 Nov 2026: «لوحة التحكم لا تظهر… خلّي الوصول للتحكم ساهل»): team members see «الإدارة», lecturers «الاستوديو» */
       (IS.area === 'student' && m ? (IS.team && IS.team() ? '<a class="mh-area" href="#control" aria-label="' + esc(A('لوحة التحكم', 'Control panel')) + '">' + ic('crown') + '<span>' + esc(A('الإدارة', 'Admin')) + '</span></a>' :
         IS.LEC ? '<a class="mh-area" href="#studio" aria-label="' + esc(A('استوديو المحاضر', 'Lecturer studio')) + '">' + ic('studio') + '<span>' + esc(A('الاستوديو', 'Studio')) + '</span></a>' : '') : '') + '</div>' +
@@ -639,10 +642,12 @@
       esc(A('حساب جديد', 'Create account')) + '</button></div></section></div>';
   }
   IS.pageFrame = function (name, html) {
-    if ((IS.area === 'control' || IS.area === 'studio') && !/class="mrx/.test(html) && !/^control-ticket$/.test(name)) {
-      var studio = IS.area === 'studio';
+    /* every admin page uses this frame, also the conversation page and the two-step code page (owner, 17 Dec 2026: «all admin pages are
+       bad and old»: those two still showed the old glass shell with the blurred photo); the code page has no bottom bar */
+    if ((IS.area === 'control' || IS.area === 'studio') && !/class="mrx/.test(html)) {
+      var studio = IS.area === 'studio', bare = name === 'mfa';
       return '<div class="mrx mrh mra mrc2' + (studio ? ' mrs2' : '') + '" data-pg="' + esc(name) + '"><div class="mh-bg" aria-hidden="true"></div>' + DEFS + '<div class="mh-page">' + htop().replace('href="#pick-section"', 'href="#home"') +
-        '<div class="mh-tools"></div><div class="mh-old">' + html + '</div></div>' + (studio ? snav(name) : cnav(name)) + '</div>';
+        '<div class="mh-tools"></div><div class="mh-old">' + html + '</div></div>' + (bare ? '' : studio ? snav(name) : cnav(name)) + '</div>';
     }
     if (IS.area !== 'student' || /class="mrx/.test(html) || /^(cert|pick|pick-section)$/.test(name)) return html;
     if (!IS.ME && /<div class="gate">/.test(html)) html = mrGate(name);

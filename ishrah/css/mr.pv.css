@@ -3226,3 +3226,36 @@ html[data-theme="dark"] body .steps3 .on>span{background:var(--pm249,#0b1a16);co
 :root[data-theme=dark] .mfa2 h1{color:var(--pm180,#e4f1ed)}:root[data-theme=dark] .mfa2-sub,:root[data-theme=dark] .mfa2-tips li{color:var(--pm162,#a9c4bd)}
 :root[data-theme=dark] .otp6 .otp-c{background:var(--pm256,#0b231e);border-color:var(--pm257,#2a5248);color:var(--pm180,#e4f1ed)}
 :root[data-theme=dark] .mfa2-tips{border-color:var(--pm55,#21463c)}:root[data-theme=dark] .mfa2-sh{border-color:var(--pm255,#0f2a24)}
+
+/* the conversation page of the admin inbox inside the new frame (owner, 17 Dec 2026: «all admin pages are bad and old»):
+   the subject in a card, clear message bubbles (student white, team tinted), the reply box as one card */
+.mrc2[data-pg="control-ticket"] .mh-old>.crumb{margin-bottom:10px}
+.mrc2[data-pg="control-ticket"] .fhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 16px;padding:18px 20px;
+  border-radius:20px;background:#fff;border:1px solid var(--pm250,#d7e8e3);box-shadow:0 10px 26px -18px var(--pm258,rgba(6,70,59,.35))}
+.mrc2[data-pg="control-ticket"] .fhead h1{margin:0 0 6px;font-size:22px;color:var(--pm31,#06463b)}
+.mrc2[data-pg="control-ticket"] .fhead p.mut{margin:0 0 6px;font-size:13px;line-height:1.7}
+.mrc2[data-pg="control-ticket"] .chat{display:flex;flex-direction:column;gap:12px;margin:0 0 16px;padding:18px;border-radius:20px;background:var(--pm259,#f3f9f7);border:1px solid var(--pm260,#e0eeea);min-height:140px}
+.mrc2[data-pg="control-ticket"] .cmsg{display:flex;align-items:flex-end;gap:10px;max-width:78%}
+.mrc2[data-pg="control-ticket"] .cmsg>div{min-width:180px;padding:11px 15px 8px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid var(--pm261,#dbe9e5);box-shadow:0 4px 12px -8px var(--pm68,rgba(6,70,59,.3))}
+.mrc2[data-pg="control-ticket"] .cmsg.st{align-self:flex-end;flex-direction:row-reverse}
+.mrc2[data-pg="control-ticket"] .cmsg.st>div{border-radius:18px 18px 6px 18px;background:linear-gradient(160deg,var(--pm30,#0d6b5c),var(--pm262,#0a5548));border-color:transparent;color:#fff}
+.mrc2[data-pg="control-ticket"] .cmsg.st>div b{color:#e9c46a}.mrc2[data-pg="control-ticket"] .cmsg.st>div small{color:rgba(255,255,255,.75)}
+.mrc2[data-pg="control-ticket"] .cmsg.lc>div{background:#fff8e8;border-color:#f0d9a6;color:#3d2e0c}
+.mrc2[data-pg="control-ticket"] .cmsg>div b{display:block;font-size:13px;margin:0 0 3px}
+.mrc2[data-pg="control-ticket"] .cmsg>div p{margin:0;font-size:14.5px;line-height:1.75}
+.mrc2[data-pg="control-ticket"] .cmsg>div small{display:block;margin-top:4px;font-size:11px;opacity:.8}
+.mrc2[data-pg="control-ticket"] form.box{padding:14px;border-radius:20px;background:#fff;border:1px solid var(--pm250,#d7e8e3);box-shadow:0 10px 26px -18px var(--pm258,rgba(6,70,59,.35))}
+.mrc2[data-pg="control-ticket"] form.box textarea{border-radius:14px;min-height:84px;font-size:14.5px}
+.mrc2[data-pg="control-ticket"] form.box .row.sp{gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mrc2[data-pg="control-ticket"] form.box .row.sp>.row{gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.mrc2[data-pg="control-ticket"] form.box .sel{max-width:280px;height:40px;border-radius:12px}
+.mrc2[data-pg="control-ticket"] form.box .btn.pri{height:42px;padding:0 22px;border-radius:12px}
+@media (max-width:600px){.mrc2[data-pg="control-ticket"] .cmsg{max-width:92%}.mrc2[data-pg="control-ticket"] .cmsg>div{min-width:0}
+  .mrc2[data-pg="control-ticket"] .fhead{padding:14px}.mrc2[data-pg="control-ticket"] .fhead h1{font-size:19px}.mrc2[data-pg="control-ticket"] .chat{padding:12px}
+  .mrc2[data-pg="control-ticket"] form.box .sel{max-width:none;width:100%}.mrc2[data-pg="control-ticket"] form.box .btn.pri{width:100%}}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] :is(.fhead,form.box){background:var(--pm255,#0f2a24);border-color:var(--pm55,#21463c)}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .fhead h1{color:var(--pm180,#e4f1ed)}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .chat{background:var(--pm256,#0b231e);border-color:var(--pm55,#21463c)}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .cmsg:not(.st)>div{background:var(--pm263,#13332c);border-color:var(--pm264,#264c42);color:var(--pm180,#e4f1ed)}
+/* the dashboard button beside Back in the admin and the studio */
+.mh-top .mh-dash .ico{width:16px;height:16px}

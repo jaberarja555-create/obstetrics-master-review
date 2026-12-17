@@ -3226,3 +3226,36 @@ html[data-theme="dark"] body .steps3 .on>span{background:#0b131a;color:#fff}
 :root[data-theme=dark] .mfa2 h1{color:#e4ebf1}:root[data-theme=dark] .mfa2-sub,:root[data-theme=dark] .mfa2-tips li{color:#a9b7c4}
 :root[data-theme=dark] .otp6 .otp-c{background:#0b1623;border-color:#2a3f52;color:#e4ebf1}
 :root[data-theme=dark] .mfa2-tips{border-color:#213546}:root[data-theme=dark] .mfa2-sh{border-color:#0f1c2a}
+
+/* the conversation page of the admin inbox inside the new frame (owner, 17 Dec 2026: «all admin pages are bad and old»):
+   the subject in a card, clear message bubbles (student white, team tinted), the reply box as one card */
+.mrc2[data-pg="control-ticket"] .mh-old>.crumb{margin-bottom:10px}
+.mrc2[data-pg="control-ticket"] .fhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 16px;padding:18px 20px;
+  border-radius:20px;background:#fff;border:1px solid #d7e1e8;box-shadow:0 10px 26px -18px rgba(6,34,70,.35)}
+.mrc2[data-pg="control-ticket"] .fhead h1{margin:0 0 6px;font-size:22px;color:#062246}
+.mrc2[data-pg="control-ticket"] .fhead p.mut{margin:0 0 6px;font-size:13px;line-height:1.7}
+.mrc2[data-pg="control-ticket"] .chat{display:flex;flex-direction:column;gap:12px;margin:0 0 16px;padding:18px;border-radius:20px;background:#f3f7f9;border:1px solid #e0e8ee;min-height:140px}
+.mrc2[data-pg="control-ticket"] .cmsg{display:flex;align-items:flex-end;gap:10px;max-width:78%}
+.mrc2[data-pg="control-ticket"] .cmsg>div{min-width:180px;padding:11px 15px 8px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid #dbe3e9;box-shadow:0 4px 12px -8px rgba(6,34,70,.3)}
+.mrc2[data-pg="control-ticket"] .cmsg.st{align-self:flex-end;flex-direction:row-reverse}
+.mrc2[data-pg="control-ticket"] .cmsg.st>div{border-radius:18px 18px 6px 18px;background:linear-gradient(160deg,#0d356b,#0a2b55);border-color:transparent;color:#fff}
+.mrc2[data-pg="control-ticket"] .cmsg.st>div b{color:#e9c46a}.mrc2[data-pg="control-ticket"] .cmsg.st>div small{color:rgba(255,255,255,.75)}
+.mrc2[data-pg="control-ticket"] .cmsg.lc>div{background:#fff8e8;border-color:#f0d9a6;color:#3d2e0c}
+.mrc2[data-pg="control-ticket"] .cmsg>div b{display:block;font-size:13px;margin:0 0 3px}
+.mrc2[data-pg="control-ticket"] .cmsg>div p{margin:0;font-size:14.5px;line-height:1.75}
+.mrc2[data-pg="control-ticket"] .cmsg>div small{display:block;margin-top:4px;font-size:11px;opacity:.8}
+.mrc2[data-pg="control-ticket"] form.box{padding:14px;border-radius:20px;background:#fff;border:1px solid #d7e1e8;box-shadow:0 10px 26px -18px rgba(6,34,70,.35)}
+.mrc2[data-pg="control-ticket"] form.box textarea{border-radius:14px;min-height:84px;font-size:14.5px}
+.mrc2[data-pg="control-ticket"] form.box .row.sp{gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mrc2[data-pg="control-ticket"] form.box .row.sp>.row{gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.mrc2[data-pg="control-ticket"] form.box .sel{max-width:280px;height:40px;border-radius:12px}
+.mrc2[data-pg="control-ticket"] form.box .btn.pri{height:42px;padding:0 22px;border-radius:12px}
+@media (max-width:600px){.mrc2[data-pg="control-ticket"] .cmsg{max-width:92%}.mrc2[data-pg="control-ticket"] .cmsg>div{min-width:0}
+  .mrc2[data-pg="control-ticket"] .fhead{padding:14px}.mrc2[data-pg="control-ticket"] .fhead h1{font-size:19px}.mrc2[data-pg="control-ticket"] .chat{padding:12px}
+  .mrc2[data-pg="control-ticket"] form.box .sel{max-width:none;width:100%}.mrc2[data-pg="control-ticket"] form.box .btn.pri{width:100%}}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] :is(.fhead,form.box){background:#0f1c2a;border-color:#213546}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .fhead h1{color:#e4ebf1}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .chat{background:#0b1623;border-color:#213546}
+:root[data-theme=dark] .mrc2[data-pg="control-ticket"] .cmsg:not(.st)>div{background:#132333;border-color:#263a4c;color:#e4ebf1}
+/* the dashboard button beside Back in the admin and the studio */
+.mh-top .mh-dash .ico{width:16px;height:16px}
