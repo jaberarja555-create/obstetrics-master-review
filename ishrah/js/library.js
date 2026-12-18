@@ -324,10 +324,33 @@
     if (x && x.p && PARTS.some(function (p) { return p[0] === x.p; })) return x.p;
     if (f._mr) return f._mr.id === 'obstetrics' ? 'obgyn' : f._mr.id;
     if (f.series_id || f._parts) return 'series';
-    var subs = fileSubjects(f);
-    for (var i = 0; i < 4; i++) if (subs.indexOf(PARTS[i][0]) >= 0) return PARTS[i][0];
+    var subs = fileSubjects(f), four = PARTS.slice(0, 4).map(function (p) { return p[0]; });
+    for (var i = 0; i < subs.length; i++) if (four.indexOf(subs[i]) >= 0) return subs[i];   /* the uploader's first subject wins */
     return 'other';
   }
+  /* «where to put it» while uploading (owner, 19 Dec 2026: «I should be able to choose where to put the book while uploading»): English
+     pills of the library parts. A subject part puts that subject first (so the file goes there for everyone); for the team the choice is
+     also written into settings.lib_layout, which can also place a file under Other or a series in a subject panel. */
+  IS.libShelfField = function (series) {
+    if (!clinicalLibrary()) return '';
+    return '<fieldset class="sellf lshelf"><legend>' + esc(A('مكانه في المكتبة', 'Place in the library')) + '</legend><div class="lshelf-o">' +
+      PARTS.filter(function (p) { return series || p[0] !== 'series'; }).map(function (p) {
+        return '<label><input type="radio" name="shelf" value="' + p[0] + '"' + (series && p[0] === 'series' ? ' checked' : '') + '><span lang="en" dir="ltr">' + ic(p[1]) + esc(p[2]) + '</span></label>';
+      }).join('') + '</div><small>' + esc(series ? A('تظهر المجموعة ككتاب واحد في المكان الذي تختاره.', 'The group shows as one book in the place you choose.') :
+        A('اختياري. إن لم تختر، يوضع حسب المادة.', 'Optional. If you leave it, it goes by its subject.')) + '</small></fieldset>';
+  };
+  IS.applyShelf = function (shelf, meta) {
+    if (!shelf || ['medicine', 'pediatrics', 'obgyn', 'surgery'].indexOf(shelf) < 0 || !IS.subj(shelf) || !meta) return meta;
+    var sub = IS.subj(shelf); if (meta.spec && (sub.spec !== meta.spec || sub.cat !== meta.cat)) return meta;
+    meta.subjects = [shelf].concat((meta.subjects || []).filter(function (x) { return x !== shelf; })); meta.subject = shelf;
+    return meta;
+  };
+  IS.placeShelf = async function (key, shelf) {
+    if (!shelf || !key || !canArrange() || !PARTS.some(function (p) { return p[0] === shelf; })) return;
+    var lay = {}; try { lay = JSON.parse(IS.SET.lib_layout || '{}') || {}; } catch (e) {}
+    lay[key] = Object.assign({}, lay[key] || {}, { p: shelf });
+    try { await DB.upsert('settings', { id: 'lib_layout', value: JSON.stringify(lay) }); IS.SET.lib_layout = JSON.stringify(lay); } catch (e) {}
+  };
   /* the Master Review books as library items (their cards come from js/books.js) */
   function mrItems(words, subs) {
     if (!IS.BOOKS || !IS.bookCard || IS.SPEC !== 'medicine' || T.k !== 'all') return [];
@@ -643,7 +666,7 @@
 
   function fileFields(f, scoped) {
     return '<label class="fl"><span>' + esc(A('العنوان', 'Title')) + ' *</span><input name="title" required maxlength="160" value="' + esc(f.title || '') +
-      '"></label>' + (f.id ? '' : libraryKindField(f)) + librarySubjectField(f, scoped) +
+      '"></label>' + (f.id ? '' : libraryKindField(f)) + librarySubjectField(f, scoped) + (f.id ? '' : IS.libShelfField(false)) +
       '<label class="fl"><span>' + esc(A('المؤلف أو المصدر', 'Author or source')) + '</span><input name="author" maxlength="120" value="' + esc(f.author || '') +
       '"></label><label class="fl"><span>' + esc(A('وصف قصير', 'Short description')) + '</span><textarea name="about" rows="2" maxlength="600">' + esc(f.about || '') + '</textarea></label>' +
       '<label class="fl file"><span>' + esc(A('الملف', 'File') + ' (' + IS.libraryLimitText() + ')') + (f.id ? '' : ' *') +
@@ -669,7 +692,7 @@
   IS.saveFile = async function (data, form, extra) {
     var original = form.elements.file.files[0], cover = form.elements.cover.files[0];
     var row = Object.assign({ title: data.title, kind: data.kind, author: data.author || '', about: data.about || '' },
-      IS.librarySubjectMetadata(data.subjects), IS.readSell ? IS.readSell(data) : {}, extra);
+      IS.applyShelf(data.shelf, IS.librarySubjectMetadata(data.subjects)), IS.readSell ? IS.readSell(data) : {}, extra);
     await IS.attachLibraryFiles(row, original, form.elements.reading.files[0], cover);
     if (!DB.live && row.status === 'published') row.published_at = new Date().toISOString();
     return row;
@@ -695,12 +718,15 @@
   IS.attachLibraryFiles = async function (row, original, reading, cover) {
     var type = IS.validateLibraryFiles(original, reading, cover), metadata;
     if (original) {
-      if (reading || type === 'application/pdf') {
-        metadata = await pdfMetadata(reading || original, !cover).catch(function () { return null; });
-        if (reading && !metadata) throw new Error(A('تعذّر فتح نسخة PDF. اختر نسخة صالحة.', 'The reading copy could not be opened. Choose a valid PDF.'));
+      if (reading) {
+        metadata = await pdfMetadata(reading, !cover).catch(function () { return null; });
+        if (!metadata) throw new Error(A('تعذّر فتح نسخة PDF. اختر نسخة صالحة.', 'The reading copy could not be opened. Choose a valid PDF.'));
       }
       var file = typedFile(original, type);
+      /* a PDF is read for its pages and cover WHILE it uploads, not before (owner, 19 Dec 2026: uploads felt slow) */
+      var metaP = !reading && type === 'application/pdf' ? pdfMetadata(original, !cover).catch(function () { return null; }) : null;
       row.path = await DB.upload('library', /^image\//.test(type) ? await IS.shrink(file, 2000, 0.85) : file);
+      if (metaP) metadata = await metaP;
       row.mime = type;
       row.size = original.size;
       row.pages = metadata ? metadata.pages : 0;
@@ -711,7 +737,8 @@
   };
   IS.SUB.sharefile = async function (data, form) {
     var row = await IS.saveFile(data, form, { owner_id: IS.ME.id, owner_name: IS.ME.name, status: IS.can('library', 'approve') ? 'published' : 'pending' });
-    await DB.ins('files', row);
+    var made = await DB.ins('files', row);
+    await IS.placeShelf((made && made.id) || row.id, data.shelf);
     IS.closeSheet();
     IS.toast(row.status === 'published' ? A('نُشر الملف', 'File published') : A('شكرًا! سيُنشر بعد المراجعة.', 'Thank you! It will be published after review.'));
     IS.refresh();

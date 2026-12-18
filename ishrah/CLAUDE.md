@@ -2103,3 +2103,12 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
   «رابط المصدر أو تفاصيل الإذن» (js/sell.js; `rights_source` is sent as null). Content origin, the rights tick and «paid = own work only» stay.
   `075_no_source_field.sql` takes the "source required" check out of the upload guard and the two revision functions by rewriting their
   current definitions in place (tested on a local Postgres: 3 functions changed, running it again changes nothing).
+- **Faster library uploads (owner, 19 Dec 2026: «a 20 MB file takes a long time»):** every library file over 1 MB now goes through the nearest
+  Cloudflare server into R2 (`DB.bigUpload`, functions/api/lib.js `?big=`): 5 MB pieces (16 MB over 200 MB), three at a time, each piece retried
+  up to 5 times on its own, progress per piece. Anyone signed in may upload up to 50 MB this way, the team up to 2 GB (403 for others over 50 MB).
+  If the function is not there (501/404) the old single upload to Supabase is used. A PDF is read for pages and cover while it uploads.
+  Tested with a stand-in server (21 MB → 5 pieces, a failing piece retried).
+- **Choose the place while uploading (owner, 19 Dec 2026):** Clinical upload forms (one file and a group) have «مكانه في المكتبة» with English
+  pills Medicine · Pediatrics · Obstetrics & Gynaecology · Surgery · (Series for a group, the default) · Other (`IS.libShelfField`). A subject
+  choice puts that subject first (`IS.applyShelf`; `partOf` now takes the file's FIRST subject among the four), so it lands there for everyone;
+  for the team the choice is also saved in `settings.lib_layout` (`IS.placeShelf`).

@@ -30,19 +30,26 @@ const enc = (p) => p.split('/').map(encodeURIComponent).join('/');
    PUT  ?big=part&path=&id=&sig=&n=  body = piece n  → {n, etag}
    POST ?big=done {path, id, sig, type, parts:[{n,etag}]} → {path}
    POST ?big=abort {path, id, sig}                   → {ok} */
-const BIG_MAX = 2 * 1024 * 1024 * 1024, PART = 16 * 1024 * 1024;
+/* Every library upload now comes this way (owner, 19 Dec 2026: «uploading a 20 MB file takes a long time»): one long upload to Supabase in
+   Ireland was slow from Sudan and started again from zero when the connection dropped. Through the nearest Cloudflare server, in 5 MB pieces
+   sent three at a time, each piece retried on its own. Anyone signed in may upload up to 50 MB (the old limit); the team up to 2 GB.
+   R2 needs every piece except the last to be the same size and at least 5 MB. */
+const BIG_MAX = 2 * 1024 * 1024 * 1024, USER_MAX = 50 * 1024 * 1024, PART = 16 * 1024 * 1024, SMALL_PART = 5 * 1024 * 1024;
 async function bigStart(request, env, body) {
   const tok = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); if (!tok) return J({ error: 'sign in' }, 401);
   const u = await fetch(env.SUPABASE_URL + '/auth/v1/user', { headers: { apikey: env.SUPABASE_ANON_KEY, authorization: 'Bearer ' + tok } });
   if (!u.ok) return J({ error: 'sign in' }, 401); const me = await u.json();
   const ok = await fetch(env.SUPABASE_URL + '/rest/v1/rpc/ish_do', { method: 'POST', headers: { 'content-type': 'application/json', apikey: env.SUPABASE_ANON_KEY, authorization: 'Bearer ' + tok }, body: JSON.stringify({ p: 'library', act: 'add' }) });
-  if (!ok.ok || (await ok.json()) !== true) return J({ error: 'not allowed' }, 403);
-  const size = +body.size || 0; if (!size) return J({ error: 'length required' }, 411); if (size > BIG_MAX) return J({ error: 'too big' }, 413);
+  const team = ok.ok && (await ok.json()) === true;
+  const size = +body.size || 0; if (!size) return J({ error: 'length required' }, 411);
+  if (!team && size > USER_MAX) return J({ error: 'not allowed' }, 403);
+  if (size > BIG_MAX) return J({ error: 'too big' }, 413);
+  const part = size > 200 * 1024 * 1024 ? PART : SMALL_PART;
   const ext = (String(body.name || '').split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6) || 'bin';
   const type = /^[\w.+-]+\/[\w.+-]+$/.test(body.type || '') ? body.type : 'application/octet-stream';
   const path = me.id + '/' + crypto.randomUUID() + '.' + ext;
   const mp = await env.MEDIA.createMultipartUpload('library/' + path, { httpMetadata: { contentType: type } });
-  return J({ path, id: mp.uploadId, sig: await hmac(env, 'big|' + path + '|' + mp.uploadId), part: PART });
+  return J({ path, id: mp.uploadId, sig: await hmac(env, 'big|' + path + '|' + mp.uploadId), part });
 }
 async function bigCheck(env, path, id, sig) { return SAFE.test(path || '') && !path.includes('..') && !!id && sig === await hmac(env, 'big|' + path + '|' + id); }
 export async function onRequestPut({ request, env }) {

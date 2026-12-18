@@ -207,7 +207,7 @@
   IS.seriesForm = function () {
     return '<form class="form" data-form="shareseries"><label class="fl"><span>' + esc(A('اسم السلسلة أو المجموعة', 'Series or group name')) + ' *</span><input name="series_title" required maxlength="160" placeholder="' +
       esc(A('مثال: شيتات الباطنية – أمراض القلب', 'e.g. Internal medicine sheets – Cardiology')) + '"></label>' +
-      IS.libraryKindField({}) + IS.librarySubjectField({}, true) +
+      IS.libraryKindField({}) + IS.librarySubjectField({}, true) + IS.libShelfField(true) +
       '<label class="fl"><span>' + esc(A('المؤلف أو المصدر', 'Author or source')) + '</span><input name="author" maxlength="120"></label>' +
       '<label class="fl"><span>' + esc(A('وصف قصير', 'Short description')) + '</span><textarea name="about" rows="2" maxlength="600"></textarea></label>' +
       '<label class="fl file"><span>' + esc(A('الملفات (كل ملف ', 'Files (each ') + IS.libraryLimitText() + ')') + ' *</span><input type="file" name="files" multiple data-series-files accept="' + IS.libraryFileAccept + '"><small>' +
@@ -294,7 +294,8 @@
     if (!form.seriesId) {
       var sale;
       try { sale = IS.readSell(data); } catch (error) { return IS.toast(error.message, true); }
-      var metadata = IS.librarySubjectMetadata(data.subjects);
+      var metadata = IS.applyShelf(data.shelf, IS.librarySubjectMetadata(data.subjects));
+      form.seriesShelf = data.shelf;
       var status = IS.can('library', 'approve') ? 'published' : 'pending';
       form.seriesId = uuid();
       form.seriesMetadata = Object.assign({ kind: data.kind, author: data.author || '', about: data.about || '', owner_id: IS.ME.id,
@@ -324,6 +325,7 @@
         }
         part.saved = true;
       }
+      if (form.seriesShelf && form.seriesShelf !== 'series') await IS.placeShelf('s:' + form.seriesId, form.seriesShelf);
       if (!form.isConnected) return;
       IS.resetSeries();
       IS.closeSheet();

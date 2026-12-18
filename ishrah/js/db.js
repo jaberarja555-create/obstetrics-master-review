@@ -212,7 +212,7 @@
     }
     /* library files and covers come from Cloudflare R2 (owner, 22 Nov 2026: free downloads); permission is still Supabase's own storage rule.
        If the R2 function does not answer, the old Supabase signed address is used, so nothing stops working. */
-    var LIBR2 = true;
+    var LIBR2 = true, R2UP = true;
     async function libUrls(paths) {
       if (!LIBR2 || !paths.length) return null;
       try {
@@ -536,25 +536,38 @@
       bigUpload: async function (file) {
         var tk = await token(), H = { 'content-type': 'application/json', authorization: 'Bearer ' + tk };
         var r = await fetch('/api/lib?big=start', { method: 'POST', headers: H, body: JSON.stringify({ name: file.name || '', type: file.type || '', size: file.size }) });
-        if (!r.ok) throw new Error(r.status === 403 ? (window.IS && IS.A ? IS.A('رفع الملفات الكبيرة متاح للإدارة فقط.', 'Large files are for the team only.') : 'Large files are for the team only.') : 'upload ' + r.status + ' ' + await r.text());
-        var s = await r.json(), parts = [], n = 0, q = '&path=' + encodeURIComponent(s.path) + '&id=' + encodeURIComponent(s.id) + '&sig=' + encodeURIComponent(s.sig);
-        try {
-          for (var off = 0; off < file.size; off += s.part) {
-            n++; var piece = file.slice(off, Math.min(file.size, off + s.part)), done = null;
-            for (var tries = 0; tries < 4 && !done; tries++) {
-              try {
-                var pr = await fetch('/api/lib?big=part&n=' + n + q, { method: 'PUT', body: piece });
-                if (pr.ok) done = await pr.json(); else if (pr.status < 500) throw new Error('piece ' + pr.status);
-              } catch (e) { if (tries === 3 || /piece 4/.test(e.message)) throw e; }
-              if (!done) await new Promise(function (ok) { setTimeout(ok, 2000 * (tries + 1)); });
+        if (!r.ok) { var er = new Error(r.status === 403 ? (window.IS && IS.A ? IS.A('رفع الملفات الكبيرة متاح للإدارة فقط.', 'Large files are for the team only.') : 'Large files are for the team only.') : 'upload ' + r.status + ' ' + await r.text());
+          er.r2off = r.status === 501 || r.status === 404; er.team = r.status === 403; throw er; }
+        var s = await r.json(), q = '&path=' + encodeURIComponent(s.path) + '&id=' + encodeURIComponent(s.id) + '&sig=' + encodeURIComponent(s.sig);
+        /* pieces go three at a time, each with its own progress and retries (owner, 19 Dec 2026: «a 20 MB file takes a long time») */
+        var total = Math.max(1, Math.ceil(file.size / s.part)), parts = new Array(total), loaded = new Array(total).fill(0), next = 0, last = 0;
+        function prog() { var now = Date.now(); if (now - last < 150) return; last = now;
+          window.dispatchEvent(new CustomEvent('ish-upload', { detail: { loaded: Math.min(file.size, loaded.reduce(function (a, b) { return a + b; }, 0)), total: file.size } })); }
+        function putPiece(n) {
+          return new Promise(function (ok, no) {
+            var x = new XMLHttpRequest(); x.open('PUT', '/api/lib?big=part&n=' + n + q); x.timeout = 240000;
+            x.upload.onprogress = function (e) { loaded[n - 1] = e.loaded; prog(); };
+            x.onload = function () { if (x.status >= 200 && x.status < 300) { try { loaded[n - 1] = Math.min(s.part, file.size - (n - 1) * s.part); prog(); ok(JSON.parse(x.responseText)); } catch (e) { no(new Error('piece')); } }
+              else { var e = new Error('piece ' + x.status); e.st = x.status; no(e); } };
+            x.onerror = x.ontimeout = function () { no(new Error('network')); };
+            x.send(file.slice((n - 1) * s.part, Math.min(file.size, n * s.part)));
+          });
+        }
+        async function worker() {
+          while (next < total) {
+            var n = ++next;
+            for (var tries = 0; ; tries++) {
+              try { parts[n - 1] = await putPiece(n); break; }
+              catch (e) { loaded[n - 1] = 0; if ((e.st && e.st < 500) || tries >= 5) throw e; await new Promise(function (ok) { setTimeout(ok, 1500 * (tries + 1)); }); }
             }
-            if (!done) throw new Error('network');
-            parts.push(done);
-            window.dispatchEvent(new CustomEvent('ish-upload', { detail: { loaded: Math.min(file.size, off + s.part), total: file.size } }));
           }
+        }
+        try {
+          await Promise.all([worker(), worker(), worker()].slice(0, Math.min(3, total)));
           var d = await fetch('/api/lib?big=done', { method: 'POST', headers: H, body: JSON.stringify({ path: s.path, id: s.id, sig: s.sig, type: file.type || '', parts: parts }) });
           if (!d.ok) throw new Error('upload ' + d.status + ' ' + await d.text());
         } catch (e) {
+          next = total;
           fetch('/api/lib?big=abort', { method: 'POST', headers: H, body: JSON.stringify({ path: s.path, id: s.id, sig: s.sig }) }).catch(function () {});
           window.dispatchEvent(new CustomEvent('ish-upload', { detail: { done: true } }));
           throw e;
@@ -564,6 +577,12 @@
       },
       upload: async function (bucket, file) {
         if (bucket === 'library' && file.size > 50 * 1048576) return this.bigUpload(file);
+        /* library files over 1 MB go through Cloudflare in pieces (faster from Sudan, a dropped connection loses one piece only); if that way
+           is not available the old single upload to Supabase is used */
+        if (bucket === 'library' && file.size > 1048576 && R2UP) {
+          try { return await this.bigUpload(file); }
+          catch (e) { if (e.team) throw e; if (e.r2off) R2UP = false; }
+        }
         var ext = (file.name || '').split('.').pop() || 'jpg', path = UID + '/' + uuid() + '.' + ext.toLowerCase();
         /* the upload reports its progress (owner, 20 Nov 2026: "it takes a long time to upload a file or make or edit a post"): the button of the
            form shows «جارٍ الرفع 45٪» (event ish-upload); if this way fails, the normal upload is used */
