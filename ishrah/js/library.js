@@ -381,17 +381,33 @@
     return '<a class="lbk" href="#file/' + esc(f.id) + '" title="' + esc(f.title) + '"><span class="lbk-c">' + IS.libraryCover(f) + '</span></a>';
   }
   function shelf(rows) { return '<div class="lsh-row">' + rows.map(bookLink).join('') + '</div><div class="lsh-board" aria-hidden="true"></div>'; }
+  /* every series stands in the Series panel as ONE book (owner, 19 Dec 2026: «the series book appears as one book; when pressed it shows all
+     the series in a shelf, same for Master Review and Case Files»); Master Review uses the owner's series cover img/books/master-review.webp.
+     Tapping a series book opens its shelf under the row (T.ser = 'mr' or 's:' + series id); tapping it again closes it. */
+  function serBook(k, cover, title, count, unit) {
+    return '<div class="lsh-grp lsh-one' + (T.ser === k ? ' on' : '') + '"><h3 lang="en" dir="auto">' + esc(title) + '</h3><div class="lsh-row">' +
+      '<button type="button" class="lbk lbk-ser" data-lser="' + esc(k) + '" aria-expanded="' + (T.ser === k) + '" title="' + esc(title) + '"><span class="lbk-c">' + cover +
+      '<span class="lbk-n">' + ic('layers') + N(count) + '</span></span></button></div><div class="lsh-board" aria-hidden="true"></div>' +
+      '<span class="lsh-n">' + ic(unit === 'b' ? 'open' : 'layers') + N(count) + ' ' + esc(unit === 'b' ? A('كتب', 'books') : A('أجزاء', 'parts')) + '</span></div>';
+  }
   function shelfView(items, lay, searching) {
     var mr = items.filter(function (f) { return f._mr; }), series = ordered(items.filter(function (f) { return !f._mr && partOf(f, lay) === 'series'; }), lay);
-    var h = '';
+    var h = '', open = '';
+    if (T.ser && !(T.ser === 'mr' ? mr.length : series.some(function (f) { return f._parts && 's:' + f.series_id === T.ser; }))) T.ser = '';
     if (mr.length || series.length) {
-      h += '<section class="lsh lsh-series"><header class="lsh-h"><span>' + ic('layers') + '</span><h2 lang="en">Series</h2></header><div class="lsh-body">' +
-        (mr.length ? '<div class="lsh-grp lsh-mr"><h3 lang="en">' + ic('open') + 'Master Review</h3>' + shelf(mr) +
-          '<span class="lsh-n">' + ic('open') + N(mr.length) + ' ' + esc(A('كتب', 'books')) + '</span></div>' : '') +
-        series.map(function (f) {
-          return '<div class="lsh-grp lsh-one"><h3 lang="en" dir="auto">' + ic('file') + esc(f.series_title || f._parts[0].title) + '</h3>' + shelf([f]) +
-            '<span class="lsh-n">' + ic('layers') + N(f._parts.length) + ' ' + esc(A('أجزاء', 'parts')) + '</span></div>';
-        }).join('') + '</div></section>';
+      var books = (mr.length ? [serBook('mr', '<img src="' + IS.U('img/books/master-review.webp') + '" alt="Master Review Series" loading="lazy" decoding="async">', 'Master Review', mr.length, 'b')] : [])
+        .concat(series.map(function (f) {
+          if (!f._parts) return '<div class="lsh-grp lsh-one"><h3 lang="en" dir="auto">' + esc(f.title) + '</h3>' + shelf([f]) + '</div>';
+          return serBook('s:' + f.series_id, IS.libraryCover(IS.seriesFace(f._parts[0])), f.series_title || f._parts[0].title, f._parts.length, 'p');
+        }));
+      if (T.ser === 'mr') open = '<div class="lsh-open"><header><h3 lang="en">' + ic('open') + 'Master Review Series</h3><button type="button" class="lsh-x" data-lser="mr" aria-label="' + esc(A('إغلاق', 'Close')) + '">&times;</button></header>' + shelf(mr) + '</div>';
+      else if (T.ser) {
+        var sf = series.find(function (f) { return f._parts && 's:' + f.series_id === T.ser; });
+        open = '<div class="lsh-open"><header><h3 lang="en" dir="auto">' + ic('layers') + esc(sf.series_title || sf._parts[0].title) + '</h3><a class="lsh-all" href="#series/' + esc(sf.series_id) + '">' +
+          esc(A('صفحة السلسلة', 'Series page')) + ic('chev', 'fl') + '</a><button type="button" class="lsh-x" data-lser="' + esc(T.ser) + '" aria-label="' + esc(A('إغلاق', 'Close')) + '">&times;</button></header>' +
+          shelf(sf._parts) + '</div>';
+      }
+      h += '<section class="lsh lsh-series"><header class="lsh-h"><span>' + ic('layers') + '</span><h2 lang="en">Series</h2></header><div class="lsh-body">' + books.join('') + '</div>' + open + '</section>';
     }
     var panels = PARTS.filter(function (p) { return p[0] !== 'series'; }).map(function (p) {
       var rows = ordered(items.filter(function (f) { return partOf(f, lay) === p[0] && !(f._mr && p[0] === 'series'); }), lay);
@@ -488,6 +504,8 @@
       }
       if (main0 && clinicalLibrary()) {
         main0.addEventListener('click', function (e) {
+          var sr = e.target.closest('[data-lser]');
+          if (sr) { e.preventDefault(); var sk = sr.getAttribute('data-lser'); T.ser = T.ser === sk ? '' : sk; fill(); if (T.ser) { var op = $('.lsh-open'); if (op) op.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return; }
           var o = e.target.closest('[data-lorg]');
           if (o) { e.preventDefault(); T.org = !T.org; fill(); return; }
           var mv = e.target.closest('[data-lmove]');

@@ -2096,3 +2096,6 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
   Series panel AND in their subject's panel. Dr. Maiada's Medicine cases default to Medicine (`DEF_LAYOUT`). **Arrange library** (team with
   settings edit): each book gets a part chooser and ↑ / ↓; saved in `settings.lib_layout` ({key: {p, o}}, key = file id, 's:' + series id or
   'mr:' + book id). Searches hide empty panels.
+- **A series is one book on the shelf (owner, 19 Dec 2026):** in the Series panel every series (Master Review, Case Files, any uploaded
+  series) stands as ONE cover with its count; tapping it opens that series' books on a shelf under the row (`T.ser`, `serBook`, `.lsh-open`;
+  tapping again or × closes; a file series also links to its series page). Master Review uses the owner's cover `img/books/master-review.webp`.
