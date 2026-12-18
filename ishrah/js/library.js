@@ -306,26 +306,102 @@
   };
 
   /* the Clinical library in parts (owner, 17 Dec 2026: «the clinical part must be divided into medicine, pediatric, obstetric and surgery
-     and series resources»): a row of part tiles, and «All» shows each part under its own heading (three books each, «عرض الكل» opens
-     the part). A series (a group of sheets or books) is shown only under «Series»; files of other clinical subjects (psychiatry,
-     radiology…) under «Other clinical subjects». The chosen part is kept for the visit (T.part). */
-  var PARTS = [['medicine', 's_heart', 'الباطنية', 'Internal Medicine'], ['pediatrics', 's_baby', 'طب الأطفال', 'Pediatrics'],
-    ['obgyn', 's_obgyn', 'النساء والتوليد', 'Obstetrics & Gynaecology'], ['surgery', 's_scalpel', 'الجراحة', 'Surgery'],
-    ['series', 'layers', 'السلاسل والمجموعات', 'Series'], ['other', 'grid', 'مواد إكلينيكية أخرى', 'Other clinical subjects']];
+     and series resources»; 19 Dec 2026: «still looks disorganized … it is just Series, not Series and groups … the group names in English
+     only … as admin I should be able to organise where to put and move the books»). One row of English part tabs; «All» shows each part
+     under its own heading with the Master Review book of that subject first (the separate shelf above the library is gone here); a
+     series (a group of sheets or books) is shown under «Series»; files of other clinical subjects under «Other». The part and the order
+     of every book are set by an admin in «Arrange library» and kept in settings.lib_layout ({key: {p: part, o: place}}; key = file id,
+     's:' + series id, or 'mr:' + Master Review book id). DEF_LAYOUT holds the owner's own choices for files whose subject says nothing. */
+  var PARTS = [['medicine', 's_heart', 'Medicine'], ['pediatrics', 's_baby', 'Pediatrics'], ['obgyn', 's_obgyn', 'Obstetrics & Gynaecology'],
+    ['surgery', 's_scalpel', 'Surgery'], ['series', 'layers', 'Series'], ['other', 'grid', 'Other']];
+  var DEF_LAYOUT = { '1055747b-867a-433c-8be1-28140e126cc4': { p: 'medicine' } };   /* Medicine cases, Dr. Maiada (owner, 19 Dec 2026) */
   function clinicalLibrary() { var s = IS.mySection && IS.mySection(); return !!(s && s.id === 'clinical'); }
-  function partOf(f) {
+  function layout() { var m = {}; try { m = JSON.parse(IS.SET.lib_layout || '{}') || {}; } catch (e) {} return Object.assign({}, DEF_LAYOUT, m); }
+  function canArrange() { return !!(IS.ME && IS.can && IS.can('settings', 'edit')); }
+  function keyOf(f) { return f._mr ? 'mr:' + f._mr.id : f._parts ? 's:' + f.series_id : f.id; }
+  function partOf(f, lay) {
+    var x = (lay || layout())[keyOf(f)];
+    if (x && x.p && PARTS.some(function (p) { return p[0] === x.p; })) return x.p;
+    if (f._mr) return f._mr.id === 'obstetrics' ? 'obgyn' : f._mr.id;
     if (f.series_id || f._parts) return 'series';
     var subs = fileSubjects(f);
     for (var i = 0; i < 4; i++) if (subs.indexOf(PARTS[i][0]) >= 0) return PARTS[i][0];
     return 'other';
   }
-  function partBar(rows) {
-    var n = {}; IS.seriesCollapse(rows.slice()).forEach(function (f) { var p = partOf(f); n[p] = (n[p] || 0) + 1; });
-    return '<nav class="lparts" aria-label="' + esc(A('أقسام المكتبة', 'Library parts')) + '"><button type="button" class="lpart' + (T.part ? '' : ' on') + '" data-lpart="">' +
-      '<i>' + ic('grid') + '</i><b>' + esc(A('الكل', 'All')) + '</b><small>' + N(IS.seriesCollapse(rows.slice()).length) + '</small></button>' +
-      PARTS.filter(function (p) { return p[0] !== 'other' || n.other; }).map(function (p) {
-        return '<button type="button" class="lpart lp-' + p[0] + (T.part === p[0] ? ' on' : '') + '" data-lpart="' + p[0] + '"><i>' + ic(p[1]) + '</i><b>' + esc(A(p[2], p[3])) + '</b><small>' + N(n[p[0]] || 0) + '</small></button>';
-      }).join('') + '</nav>';
+  /* the Master Review books as library items (their cards come from js/books.js) */
+  function mrItems(words, subs) {
+    if (!IS.BOOKS || !IS.bookCard || IS.SPEC !== 'medicine' || T.k !== 'all') return [];
+    return IS.BOOKS.filter(function (b) {
+      var part = b.id === 'obstetrics' ? 'obgyn' : b.id;
+      if (subs && subs.length && subs.indexOf(part) < 0) return false;
+      if (words && words.length) { var hay = IS.norm([b.en, b.ar, b.subject, 'master review'].join(' ')); if (!words.every(function (x) { return hay.indexOf(x) >= 0; })) return false; }
+      return true;
+    }).map(function (b) { return { id: 'mr:' + b.id, title: b.en, _mr: b }; });
+  }
+  function ordered(rows, lay) {
+    return rows.slice().sort(function (a, b) {
+      var oa = (lay[keyOf(a)] || {}).o, ob = (lay[keyOf(b)] || {}).o;
+      if (oa != null || ob != null) return (oa == null ? 1e9 : oa) - (ob == null ? 1e9 : ob);
+      if (!!a._mr !== !!b._mr) return a._mr ? -1 : 1;
+      if (a._mr) return 0;
+      return (T.sort === 'new' ? 0 : IS.ratingSort(a, b, T.sort)) || publishedTime(b).localeCompare(publishedTime(a));
+    });
+  }
+  function itemCard(f) {
+    var c = f._mr ? IS.bookCard(f._mr) : f._parts ? IS.seriesCard(f) : fileCard(f);
+    if (!T.org) return c;
+    var k = keyOf(f), lay = T.lay || layout(), p = partOf(f, lay);
+    return '<div class="lit"><div class="lorg" data-lkey="' + esc(k) + '" lang="en" dir="ltr"><select data-lsetpart aria-label="Group">' +
+      PARTS.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === p ? ' selected' : '') + '>' + esc(x[2]) + '</option>'; }).join('') +
+      '</select><button type="button" class="lmv" data-lmove="-1" title="Move earlier" aria-label="Move earlier">&#8593;</button>' +
+      '<button type="button" class="lmv" data-lmove="1" title="Move later" aria-label="Move later">&#8595;</button></div>' + c + '</div>';
+  }
+  /* the shelf view (owner, 19 Dec 2026, his picture «the way I expect my library design»): one wide «Series» panel (the Master Review
+     books on one shelf, each other series as a cover with its number of parts), then a panel per subject (Medicine, Surgery, Pediatrics,
+     Obstetrics & Gynaecology; Other only when it has books) with a navy title band, «Show all» and the covers standing on a wooden shelf.
+     «Show all» lists that part with the full cards; admins switch on «Arrange library» to move books between parts and reorder them. */
+  function partBar() {
+    if (T.part) {
+      return '<div class="lshbar"><button type="button" class="btn ghost sm" data-lpart="">' + ic('grid') + esc(A('كل المكتبة', 'Whole library')) + '</button>' + arrBtn() + '</div>';
+    }
+    return canArrange() ? '<div class="lshbar">' + (T.org ? '<b>' + esc(A('ترتيب المكتبة', 'Arrange library')) + '</b>' : '') + arrBtn() + '</div>' : '';
+  }
+  function arrBtn() {
+    return canArrange() ? '<button type="button" class="lpart larr' + (T.org ? ' on' : '') + '" data-lorg><i>' + ic(T.org ? 'check' : 'edit') + '</i><b>' +
+      esc(T.org ? A('تم', 'Done') : A('ترتيب المكتبة', 'Arrange library')) + '</b></button>' : '';
+  }
+  function bookLink(f) {
+    if (f._mr) return '<a class="lbk" href="#book/' + esc(f._mr.id) + '" title="' + esc(f._mr.en) + '"><span class="lbk-c"><img src="' + IS.U('img/books/' + f._mr.id + '.webp') +
+      '" alt="' + esc(f._mr.en) + '" loading="lazy" decoding="async"></span></a>';
+    if (f._parts) {
+      var first = f._parts[0];
+      return '<a class="lbk" href="#series/' + esc(f.series_id) + '" title="' + esc(f.series_title || first.title) + '"><span class="lbk-c">' + IS.libraryCover(IS.seriesFace(first)) +
+        '<span class="lbk-n">' + ic('layers') + N(f._parts.length) + '</span></span></a>';
+    }
+    return '<a class="lbk" href="#file/' + esc(f.id) + '" title="' + esc(f.title) + '"><span class="lbk-c">' + IS.libraryCover(f) + '</span></a>';
+  }
+  function shelf(rows) { return '<div class="lsh-row">' + rows.map(bookLink).join('') + '</div><div class="lsh-board" aria-hidden="true"></div>'; }
+  function shelfView(items, lay, searching) {
+    var mr = items.filter(function (f) { return f._mr; }), series = ordered(items.filter(function (f) { return !f._mr && partOf(f, lay) === 'series'; }), lay);
+    var h = '';
+    if (mr.length || series.length) {
+      h += '<section class="lsh lsh-series"><header class="lsh-h"><span>' + ic('layers') + '</span><h2 lang="en">Series</h2></header><div class="lsh-body">' +
+        (mr.length ? '<div class="lsh-grp lsh-mr"><h3 lang="en">' + ic('open') + 'Master Review</h3>' + shelf(mr) +
+          '<span class="lsh-n">' + ic('open') + N(mr.length) + ' ' + esc(A('كتب', 'books')) + '</span></div>' : '') +
+        series.map(function (f) {
+          return '<div class="lsh-grp lsh-one"><h3 lang="en" dir="auto">' + ic('file') + esc(f.series_title || f._parts[0].title) + '</h3>' + shelf([f]) +
+            '<span class="lsh-n">' + ic('layers') + N(f._parts.length) + ' ' + esc(A('أجزاء', 'parts')) + '</span></div>';
+        }).join('') + '</div></section>';
+    }
+    var panels = PARTS.filter(function (p) { return p[0] !== 'series'; }).map(function (p) {
+      var rows = ordered(items.filter(function (f) { return partOf(f, lay) === p[0] && !(f._mr && p[0] === 'series'); }), lay);
+      if (!rows.length && (searching || p[0] === 'other')) return '';
+      return '<section class="lsh lsh-sub lp-' + p[0] + '"><header class="lsh-h"><span>' + ic(p[1]) + '</span><h2 lang="en">' + esc(p[2]) + '</h2>' +
+        (rows.length ? '<button type="button" class="lsh-all" data-lpart="' + p[0] + '">' + esc(A('عرض الكل', 'Show all')) + ' <small>' + N(rows.length) + '</small>' + ic('chev', 'fl') + '</button>' : '') +
+        '</header><div class="lsh-body">' + (rows.length ? shelf(rows.slice(0, 8)) : '<p class="lsh-empty">' + esc(A('لا توجد كتب هنا بعد', 'No books here yet')) + '</p><div class="lsh-board" aria-hidden="true"></div>') +
+        '</div><i class="lsh-art" aria-hidden="true">' + ic(p[1]) + '</i></section>';
+    }).join('');
+    return h + (panels ? '<div class="lsh-grid">' + panels + '</div>' : '');
   }
   IS.page('library', async function (tab) {
     if (tab && tab.charAt(0) === '@') { T.sp = tab === '@all' ? '' : tab.slice(1); tab = T.k; } if (IS.SPEC) T.sp = IS.SPEC;
@@ -372,7 +448,7 @@
       }).join('') + '</select>' +
       '<button class="btn pri" data-act="share-file">' + ic('upload') + esc(A('شارك ملفًا', 'Share a file')) + '</button>' +
       (me ? '<a class="btn ghost" href="#library/uploads">' + ic('upload') + esc(A('ملفاتي المرفوعة', 'My uploads')) +
-        '</a><a class="btn ghost" href="#sales">' + ic('cart') + esc(A('مبيعاتي', 'My sales')) + '</a>' : '') + '</div>' + (clinicalLibrary() ? '<div id="lpartbar">' + partBar(list) + '</div>' : '') + '<div id="lres">' + renderFiles(list.slice()) + '</div>' +
+        '</a><a class="btn ghost" href="#sales">' + ic('cart') + esc(A('مبيعاتي', 'My sales')) + '</a>' : '') + '</div>' + (clinicalLibrary() ? '<div id="lpartbar"></div>' : '') + '<div id="lres">' + renderFiles(list.slice()) + '</div>' +
       (me ? '<div class="library-extra">' + collBox() + '</div>' : '');
     IS.after = function () {
       var sel = {}, fill = function () {
@@ -380,19 +456,16 @@
         var r = list.filter(function (f) { if (subs.length && !fileSubjects(f).some(function (id) { return subs.includes(id); })) return false; if (coll && (coll.items || []).indexOf(f.id) < 0) return false;
           if (w.length) { var hay = IS.norm([f.title, f.about, f.author, f.series_title].concat(IS.librarySubjectNames(f), f.tags || [], kind(f.kind).slice(2), +f.price > 0 ? ['paid', 'مدفوع'] : ['free', 'مجاني']).join(' ')); if (!w.every(function (x) { return hay.indexOf(x) >= 0; })) return false; } return true; });
         var clin = clinicalLibrary();
-        if (clin) { var pb = $('#lpartbar'); if (pb) pb.innerHTML = partBar(r); }
-        if (clin && T.part) {
-          var parts1 = IS.seriesCollapse(r.slice()).filter(function (f) { return partOf(f) === T.part; });
-          $('#lres').innerHTML = renderFiles([].concat.apply([], parts1.map(function (f) { return f._parts || [f]; })), coll);
-        } else if (clin && !coll && r.length) {
-          var all = IS.seriesCollapse(r.slice());
-          $('#lres').innerHTML = PARTS.map(function (p) {
-            var rows = all.filter(function (f) { return partOf(f) === p[0]; }); if (!rows.length) return '';
-            rows.sort(function (a, b) { return (T.sort === 'new' ? 0 : IS.ratingSort(a, b, T.sort)) || publishedTime(b).localeCompare(publishedTime(a)); });
-            return '<section class="lpsec lp-' + p[0] + '"><header><span>' + ic(p[1]) + '</span><h2>' + esc(A(p[2], p[3])) + '</h2><small>' + N(rows.length) + '</small>' +
-              (rows.length > 3 ? '<button type="button" class="link" data-lpart="' + p[0] + '">' + esc(A('عرض الكل', 'Show all')) + ic('chev', 'fl') + '</button>' : '') + '</header>' +
-              '<div class="grid g4 files">' + rows.slice(0, 3).map(function (f) { return f._parts ? IS.seriesCard(f) : fileCard(f); }).join('') + '</div></section>';
+        if (clin && !coll) {
+          var lay = T.lay = layout(), items = mrItems(w, subs).concat(IS.seriesCollapse(r.slice()));
+          var pb = $('#lpartbar'); if (pb) pb.innerHTML = partBar();
+          var html = !T.part && !T.org ? shelfView(items, lay, !!(w.length || subs.length)) : PARTS.filter(function (p) { return !T.part || T.part === p[0]; }).map(function (p) {
+            var rows = ordered(items.filter(function (f) { return partOf(f, lay) === p[0]; }), lay); if (!rows.length) return '';
+            return '<section class="lpsec lp-' + p[0] + '"><header><span>' + ic(p[1]) + '</span><h2 lang="en">' + esc(p[2]) + '</h2><small>' + N(rows.length) + '</small></header>' +
+              '<div class="grid g4 files' + (T.org ? ' lorgon' : '') + '">' + rows.map(itemCard).join('') + '</div></section>';
           }).join('');
+          $('#lres').innerHTML = html || renderFiles([], null);
+          if (IS.loadBookFeedback) IS.loadBookFeedback($('#lres')).catch(function () {});
         } else $('#lres').innerHTML = renderFiles(r, coll);
         IS.hydrateLibraryCovers($('#lres')).catch(function () {});
         if (IS.hydrateFeedReactions) IS.hydrateFeedReactions($('#lres'));
@@ -404,8 +477,41 @@
       if (IS.LTAG) { $('#lq').value = IS.LTAG; IS.LTAG = ''; }
       IS.libFill = fill; fill(); $('#lq').oninput = fill;
       var main0 = $('#lres') && $('#lres').parentNode;
-      if (main0 && clinicalLibrary()) main0.addEventListener('click', function (e) { var b = e.target.closest('[data-lpart]'); if (!b) return; e.preventDefault(); T.part = b.getAttribute('data-lpart'); fill();
-        var bar = $('#lpartbar'); if (bar && b.closest('.lpsec')) bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      async function saveLayout(lay) {
+        try { await DB.upsert('settings', { id: 'lib_layout', value: JSON.stringify(lay) }); IS.SET.lib_layout = JSON.stringify(lay); }
+        catch (err) { IS.toast(A('لم يُحفظ الترتيب', 'The order was not saved'), true); }
+        fill();
+      }
+      function partList(lay, part) {
+        var all = mrItems([], []).concat(IS.seriesCollapse(list.slice()));
+        return ordered(all.filter(function (f) { return partOf(f, lay) === part; }), lay).map(keyOf);
+      }
+      if (main0 && clinicalLibrary()) {
+        main0.addEventListener('click', function (e) {
+          var o = e.target.closest('[data-lorg]');
+          if (o) { e.preventDefault(); T.org = !T.org; fill(); return; }
+          var mv = e.target.closest('[data-lmove]');
+          if (mv) {
+            e.preventDefault(); var key = mv.closest('[data-lkey]').getAttribute('data-lkey'), lay = Object.assign({}, IS.SET.lib_layout ? JSON.parse(IS.SET.lib_layout) : {}), cur = layout();
+            var item = mrItems([], []).concat(IS.seriesCollapse(list.slice())).find(function (f) { return keyOf(f) === key; }); if (!item) return;
+            var part = partOf(item, cur);
+            var keys = partList(cur, part), i = keys.indexOf(key), j = i + (+mv.getAttribute('data-lmove'));
+            if (i < 0 || j < 0 || j >= keys.length) return;
+            keys.splice(j, 0, keys.splice(i, 1)[0]);
+            keys.forEach(function (k, n) { lay[k] = Object.assign({}, cur[k] || {}, lay[k] || {}, { p: part, o: n }); });
+            saveLayout(lay); return;
+          }
+          var b = e.target.closest('[data-lpart]'); if (!b) return; e.preventDefault(); T.part = b.getAttribute('data-lpart'); fill();
+          var bar = $('#lpartbar'); if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        main0.addEventListener('change', function (e) {
+          var sel = e.target.closest('[data-lsetpart]'); if (!sel) return;
+          var key = sel.closest('[data-lkey]').getAttribute('data-lkey'), lay = Object.assign({}, IS.SET.lib_layout ? JSON.parse(IS.SET.lib_layout) : {});
+          var cur = layout(), keys = partList(cur, sel.value).filter(function (k) { return k !== key; }).concat(key);
+          keys.forEach(function (k, n) { lay[k] = Object.assign({}, cur[k] || {}, lay[k] || {}, { p: sel.value, o: n }); });
+          saveLayout(lay);
+        });
+      }
       $('#library-sort').onchange = function () { T.sort = this.value; fill(); };
       IS.$$('[data-lf]').forEach(function (i) { i.onchange = function () { sel[i.value] = i.checked; fill(); }; });
     };

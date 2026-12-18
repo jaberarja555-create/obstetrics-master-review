@@ -2088,3 +2088,11 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
   Other clinical subjects (only when it has files); «All» shows each part under its own heading (three cards, «عرض الكل»). A series shows only under Series.
 - Local tests: the local copy talks to the REAL Supabase (fglawgpusfbgkokpnoej is allowed); block it in Playwright (`p.route(/supabase/, r => r.abort())`)
   to use the practice store.
+- **Library shelves (owner, 19 Dec 2026, his picture; replaces the group tabs of 7cbd8ec9):** the Clinical library (js/library.js
+  `shelfView`) = a wide «Series» panel (the four Master Review books on one wooden shelf with «4 books», each other series as one cover with
+  «N parts») and a 2 × 2 grid of subject panels Medicine · Pediatrics · Obstetrics & Gynaecology · Surgery (Other only when it has books):
+  navy title band with an English name, «Show all» (the part's full cards, with «Whole library» to come back), covers on a shelf
+  (css/mr.css "Library shelves"). Group names are English only; it is «Series», never «Series and groups». Master Review books show in the
+  Series panel AND in their subject's panel. Dr. Maiada's Medicine cases default to Medicine (`DEF_LAYOUT`). **Arrange library** (team with
+  settings edit): each book gets a part chooser and ↑ / ↓; saved in `settings.lib_layout` ({key: {p, o}}, key = file id, 's:' + series id or
+  'mr:' + book id). Searches hide empty panels.

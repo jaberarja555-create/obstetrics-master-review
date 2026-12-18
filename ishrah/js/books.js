@@ -94,6 +94,7 @@
       '<a class="btn ghost sm bk-read" href="' + href + '">' + ic('open') + esc(A('افتح الكتاب', 'Open the book')) + '</a></div>' +
       '<div class="bk-feedback" data-bk-feedback' + (row ? '' : ' hidden') + '>' + (row ? feedbackMarkup(b, row) : '') + '</div></article>';
   }
+  IS.bookCard = card;
   IS.booksShelf = function () {
     return '<section class="bk-shelf"><header><h2>📚 ' + esc(A('كتب Master Review', 'Master Review books')) + '</h2><a href="#books">' + esc(A('الكل', 'All')) + '</a></header>' +
       '<div class="bk-row">' + BOOKS.map(card).join('') + '</div></section>';
@@ -343,6 +344,7 @@
     setTimeout(function () { IS.prepareBooks(); }, 12000);
     window.addEventListener('online', function () { setTimeout(function () { IS.prepareBooks(); }, 8000); });
   }
+  IS.loadBookFeedback = function (root) { return loadBookFeedback(root, false); };
   async function loadBookFeedback(root, openComments) {
     var cards = IS.$$('[data-master-book]', root);
     if (!cards.length) return;
@@ -376,7 +378,8 @@
   function shelfForSection(main) {
     var sh = main.querySelector('.bk-shelf'); if (!sh) return;
     var sec = IS.mySection && IS.mySection(), spec = IS.SPEC, sid = sec && sec.id;
-    var keep = spec !== 'medicine' ? [] : sid === 'clinical' ? ['master'] : sid === 'house' ? ['ho', 'exam'] : [];
+    /* Clinical: the Master Review books now sit in their own groups inside the library (js/library.js mrItems) */
+    var keep = spec !== 'medicine' ? [] : sid === 'clinical' ? [] : sid === 'house' ? ['ho', 'exam'] : [];
     Array.prototype.forEach.call(sh.querySelectorAll('.bk-card'), function (c) {
       var kind = c.classList.contains('ho-book') ? 'ho' : c.classList.contains('exam-book') ? 'exam' : c.hasAttribute('data-master-book') ? 'master' : '';
       if (keep.indexOf(kind) < 0) c.remove();
