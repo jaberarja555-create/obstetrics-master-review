@@ -62,8 +62,7 @@
        ['permission', 'users', A('عمل شخص آخر بإذنه', 'Someone else\u2019s work, with permission'), A('ينشر مجانًا مع ذكر صاحبه.', 'Shared free, crediting the creator.')],
        ['free_source', 'open', A('مادة مجانية مرخّصة', 'Free licensed material'), A('ترخيصها يسمح بإعادة النشر. ينشر مجانًا مع ذكر المصدر.', 'Its licence allows sharing. Free, with the source.')]]
         .map(function (o) { return '<label class="rorg-o"><input type="radio" name="rights_origin" value="' + o[0] + '" required' + (org === o[0] ? ' checked' : '') + '><span class="rorg-i">' + ic(o[1]) + '</span><span class="rorg-t"><b>' + esc(o[2]) + '</b><small>' + esc(o[3]) + '</small></span></label>'; }).join('') +
-      '</div><label class="fl" data-rights-source' + (org && org !== 'original' ? '' : ' hidden') + '><span>' + esc(A('رابط المصدر أو تفاصيل الإذن', 'Source link or permission details')) +
-      '</span><textarea name="rights_source" rows="2" maxlength="500"' + (org && org !== 'original' ? ' required' : ' disabled') + '>' + esc(f.rights_source || '') + '</textarea></label>' +
+      '</div>' +
       '<label class="chk"><input type="checkbox" name="rights_confirmed" value="yes" required' + (f.rights_confirmed ? ' checked' : '') + '><span>' +
       esc(A('أؤكد أن لي حق مشاركة كل ما في هذا الرفع، وأنني اتبعت القواعد أعلاه.',
         'I confirm I have the right to share every file and image in this upload and have followed the rules above.')) + '</span></label></fieldset>';
@@ -92,9 +91,6 @@
     var target = event.target, form = target.form;
     if (!form || !target.matches('[name=rights_origin], [name=sale]')) return;
     var origin = form.elements.rights_origin.value;
-    var source = form.elements.rights_source, hasSource = !!origin && origin !== 'original';
-    source.closest('[data-rights-source]').hidden = source.disabled = !hasSource;
-    source.required = hasSource;
     var paidOption = form.querySelector('[name=sale][value=paid]');
     if (!paidOption) return;
     paidOption.disabled = origin !== 'original';
@@ -105,19 +101,18 @@
     if (isPaid && target.name === 'sale') price.focus();
   });
   IS.readSell = function (d) {
-    var origin = d.rights_origin, source = String(d.rights_source || '').trim();
+    var origin = d.rights_origin;   /* no source link any more (owner, 19 Dec 2026: «رابط المصدر، remove this part»; supabase/075) */
     if (d.rights_confirmed !== 'yes' || !['original', 'free_source', 'permission'].includes(origin)) {
       throw new Error(A('اختر مصدر المحتوى وأكد حقك في مشاركته.', 'Choose the content origin and confirm your right to share it.'));
     }
     if (d.sale === 'paid' && origin !== 'original') {
       throw new Error(A('يمكنك بيع عملك الأصلي فقط.', 'Only your original work can be sold.'));
     }
-    if (origin !== 'original' && !source) throw new Error(A('اذكر مصدر المحتوى أو تفاصيل الإذن.', 'Add the source or permission details.'));
     var price = d.sale === 'paid' ? Math.round(+d.price || 0) : 0;
     if (d.sale === 'paid' && !(price >= 1)) throw new Error(A('اكتب سعرًا صحيحًا أو اختر «مجاني».', 'Enter a valid price or choose Free.'));
     var tags = String(d.tags || '').split(/[,،;\n]+/).map(function (x) { return x.replace(/^#/, '').trim().slice(0, 30); }).filter(Boolean);
     tags = tags.filter(function (x, i) { return tags.map(function (y) { return y.toLowerCase(); }).indexOf(x.toLowerCase()) === i; }).slice(0, 8);
-    return { price: price, tags: tags, rights_origin: origin, rights_source: origin === 'original' ? null : source.slice(0, 500), rights_confirmed: true };
+    return { price: price, tags: tags, rights_origin: origin, rights_source: null, rights_confirmed: true };
   };
 
   /* ---- buying ---- */

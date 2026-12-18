@@ -2099,3 +2099,7 @@ perfect; a Sudan exam look», then his picture (navy and gold: Sudan flag and Kh
 - **A series is one book on the shelf (owner, 19 Dec 2026):** in the Series panel every series (Master Review, Case Files, any uploaded
   series) stands as ONE cover with its count; tapping it opens that series' books on a shelf under the row (`T.ser`, `serBook`, `.lsh-open`;
   tapping again or × closes; a file series also links to its series page). Master Review uses the owner's cover `img/books/master-review.webp`.
+- **No source link in library uploads (owner, 19 Dec 2026: «رابط المصدر، remove this part»):** the upload and edit forms no longer have
+  «رابط المصدر أو تفاصيل الإذن» (js/sell.js; `rights_source` is sent as null). Content origin, the rights tick and «paid = own work only» stay.
+  `075_no_source_field.sql` takes the "source required" check out of the upload guard and the two revision functions by rewriting their
+  current definitions in place (tested on a local Postgres: 3 functions changed, running it again changes nothing).
